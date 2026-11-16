@@ -249,11 +249,33 @@ async function run() {
   const entryMap = {};
   for (const e of entries) entryMap[e.headword] = e;
 
+  // Fill in exampleIds for entries without an explicit <!-- example: --> token by
+  // exact chunk match: an example cites an entry if one of its conlang chunks,
+  // stripped of punctuation and case, equals the headword (parentheticals dropped).
+  // Deliberately conservative — inflected forms won't match; explicit tokens win.
+  const normChunk = (s) => s.toLowerCase().replace(/[.,!?"“”‘’;:()]/g, '').trim();
+  for (const e of entries) {
+    if (e.exampleIds.length) continue;
+    const head = normChunk(e.headword.replace(/\s*\(.*\)$/, ''));
+    if (!head) continue;
+    for (const [eid, ex] of Object.entries(examplesMap)) {
+      if (ex.segments.some((seg) => normChunk(seg.cl) === head)) {
+        e.exampleIds.push(eid);
+        if (e.exampleIds.length >= 3) break;
+      }
+    }
+  }
+
   const artifacts = {
     headings,
     entries: entryMap,
     glosses,
     examples,
+    // Just the headword strings, for the diacritic typer's client-side
+    // "is this a known word" highlighting — a much smaller payload than
+    // entries.json, and page-scoped (see DiacriticTyper.astro) rather than
+    // shipped in the site-wide inlined head script.
+    headwords: Object.keys(entryMap),
   };
   for (const [name, data] of Object.entries(artifacts)) {
     await writeFile(path.join(genRoot, `${name}.json`), JSON.stringify(data, null, 2) + '\n', 'utf8');

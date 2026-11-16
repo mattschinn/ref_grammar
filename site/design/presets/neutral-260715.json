@@ -1,0 +1,117 @@
+{
+  "type": {
+    "sizeBody": "1.28rem",
+    "leadingBody": 1.49,
+    "measure": "72ch",
+    "scaleConlang": 1.5,
+    "scaleEtym": 0.73,
+    "scaleIpa": 0.89,
+    "scaleLeipzig": 0.8,
+    "scaleTranslation": 0.98,
+    "headingWeight": 800,
+    "headingTracking": "0",
+    "headingVariant": "normal",
+    "headingScale": 1,
+    "headingTransform": "none",
+    "headingSpaceAbove": "3em",
+    "headingSpaceBelow": "0.7em",
+    "headingRule": "none"
+  },
+  "example": {
+    "pad": "0.9em 1.1em",
+    "radius": "0.4rem",
+    "rule": "3px solid var(--cl-accent)",
+    "chunkGap": "1.25em"
+  },
+  "cols": {
+    "count": 2,
+    "gap": "2.5em",
+    "rule": "none"
+  },
+  "features": {
+    "exampleIsland": true,
+    "interlinearGrid": true,
+    "hoverHighlight": true,
+    "colsIslands": false,
+    "badges": true,
+    "headingRules": false
+  },
+  "name": "neutral-260715",
+  "description": "Author-saved 2026-07-15: bookish base pulled toward neutral, toned-down colors; IBM Plex Sans 800 headings.",
+  "fonts": {
+    "body": {
+      "family": "EB Garamond",
+      "source": "google",
+      "fallbacks": [
+        "Brill",
+        "Georgia",
+        "serif"
+      ]
+    },
+    "heading": {
+      "family": "IBM Plex Sans",
+      "source": "google",
+      "fallbacks": [
+        "sans-serif"
+      ]
+    },
+    "conlang": {
+      "family": "EB Garamond",
+      "source": "google",
+      "fallbacks": [
+        "serif"
+      ]
+    },
+    "ipa": {
+      "family": "Brill",
+      "source": "self",
+      "fallbacks": [
+        "serif"
+      ]
+    },
+    "etym": {},
+    "leipzig": {},
+    "translation": {
+      "family": "EB Garamond",
+      "source": "google",
+      "fallbacks": [
+        "serif"
+      ]
+    },
+    "ui": {},
+    "code": {
+      "family": "ui-monospace",
+      "source": "system",
+      "fallbacks": [
+        "Consolas",
+        "monospace"
+      ]
+    }
+  },
+  "themes": {
+    "dark": {
+      "bg": "#292932",
+      "bgNav": "#242422",
+      "bgSidebar": "#1f1f1d",
+      "accent": "#91846a",
+      "accentHigh": "#cecab9",
+      "accentLow": "#524b30",
+      "conlangColor": "var(--cl-accent-high)",
+      "badgeSettled": "#4a8f5c",
+      "badgeProvisional": "#b0802b",
+      "badgeOpen": "#a8555f"
+    },
+    "light": {
+      "bg": "#eceae1",
+      "bgNav": "#ffffff",
+      "bgSidebar": "#f3f1ec",
+      "accent": "#434b61",
+      "accentHigh": "#363c5c",
+      "accentLow": "#f6e3ef",
+      "conlangColor": "var(--cl-accent)",
+      "badgeSettled": "#2e7042",
+      "badgeProvisional": "#8a6114",
+      "badgeOpen": "#93404a"
+    }
+  }
+}

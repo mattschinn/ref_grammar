@@ -1,0 +1,233 @@
+---
+// /explore/ — the word wander. Lowest-commitment door: an infinite scroll of
+// random words, one pane per word, the next pane peeking under the fold as the
+// invitation to keep going. On wide screens panes are two-column (photo | text)
+// with sides alternating pane-to-pane; on narrow screens they stack. Domain
+// chips lead to the /explore/[domain]/ picture grids; landing here from a grid
+// (or any #word permalink) seeds the next few panes with domain-mates before
+// the feed drifts back to fully random. All rendering is client-side over the
+// build-time payload so appending a pane is instant.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { buildExploreWords } from '../../lib/explore';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const words = buildExploreWords(base);
+---
+
+<StarlightPage frontmatter={{ title: 'Wander', template: 'splash', tableOfContents: false, pagefind: false }}>
+  <section class="xp" data-base={base}>
+    <script type="application/json" id="xp-words" set:html={JSON.stringify(words)} />
+    <div class="xp-feed"></div>
+    <div class="xp-sentinel" aria-hidden="true"></div>
+  </section>
+</StarlightPage>
+
+<script>
+  const root = document.querySelector('.xp') as HTMLElement;
+  if (root) {
+    const base = root.dataset.base!;
+    const words = JSON.parse(document.getElementById('xp-words')!.textContent || '[]');
+    const byHead: Record<string, any> = {};
+    for (const w of words) byHead[w.head] = w;
+    const withImg = words.filter((w: any) => w.img);
+    const feed = root.querySelector('.xp-feed') as HTMLElement;
+    const sentinel = root.querySelector('.xp-sentinel') as HTMLElement;
+
+    const DOMAIN_LABELS: Record<string, string> = {
+      food: 'food', produce: 'fruit & veg', drink: 'drinks', kitchen: 'the kitchen',
+      home: 'around the house', time: 'time words', weather: 'weather', talking: 'talking',
+      sounds: 'sounds & ideophones', feelings: 'feelings', mind: 'the mind', people: 'people',
+      body: 'the body', nature: 'the natural world', travel: 'coming & going', places: 'places',
+      music: 'music', work: 'work & money', health: 'aches & ailments', hedges: 'hedges & softeners',
+      'little-words': 'little words', qualities: 'sizes & qualities', having: 'having & giving',
+      play: 'games & play',
+    };
+
+    // ---- picking the next word ----
+    const recent: string[] = []; // last shown heads, to avoid quick repeats
+    const RECENT_MAX = Math.min(12, Math.max(1, words.length - 1));
+    const queue: any[] = []; // domain-seeded panes waiting to be appended
+
+    function remember(head: string) {
+      recent.push(head);
+      while (recent.length > RECENT_MAX) recent.shift();
+    }
+
+    function nextRandom(): any {
+      // lean toward picturable words so the wander stays image-heavy
+      const pool = withImg.length && Math.random() < 0.65 ? withImg : words;
+      for (let tries = 0; tries < 24; tries++) {
+        const w = pool[Math.floor(Math.random() * pool.length)];
+        if (!recent.includes(w.head)) return w;
+      }
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    // Arriving on a specific word (from a domain grid, or a shared #permalink):
+    // queue a few of its domain-mates — photos first — so the next panes stay on
+    // theme, then let the feed drift back to random.
+    function seedDomainMates(w: any) {
+      queue.length = 0;
+      if (!w.domains?.length) return;
+      const mates = words.filter(
+        (x: any) => x.head !== w.head && !recent.includes(x.head) &&
+          x.domains.some((d: string) => w.domains.includes(d))
+      );
+      for (let i = mates.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [mates[i], mates[j]] = [mates[j], mates[i]];
+      }
+      mates.sort((a: any, b: any) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
+      queue.push(...mates.slice(0, 4));
+    }
+
+    function nextWord(): any {
+      return queue.shift() || nextRandom();
+    }
+
+    // ---- building a pane ----
+    const el = (tag: string, cls: string, text?: string) => {
+      const n = document.createElement(tag);
+      n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    };
+
+    let flip = false; // alternate photo side pane-to-pane (imaged panes only)
+
+    function buildPane(w: any): HTMLElement {
+      const pane = el('article', 'xp-pane');
+      pane.dataset.head = w.head;
+
+      if (w.img) {
+        if (flip) pane.classList.add('xp-flip');
+        flip = !flip;
+        const media = el('figure', 'xp-media');
+        const img = document.createElement('img');
+        img.className = 'xp-img';
+        img.loading = 'lazy';
+        img.src = w.img;
+        img.alt = w.def;
+        media.appendChild(img);
+        if (w.credit && w.credit.creator) {
+          const cap = el('figcaption', 'xp-credit');
+          const a = document.createElement('a');
+          a.href = w.credit.source; a.rel = 'noopener'; a.target = '_blank';
+          a.textContent = `photo: ${w.credit.creator} (${w.credit.license})`;
+          cap.appendChild(a);
+          media.appendChild(cap);
+        }
+        pane.appendChild(media);
+      } else {
+        pane.classList.add('xp-noimg');
+      }
+
+      const body = el('div', 'xp-body');
+      const head = el('div', 'xp-head');
+      head.appendChild(el('span', 'xp-word', w.head));
+      if (w.audio) {
+        const btn = el('button', 'xp-audio', '▶ hear it') as HTMLButtonElement;
+        btn.title = 'hear it';
+        let player: HTMLAudioElement | null = null;
+        btn.addEventListener('click', () => {
+          if (!player) player = new Audio(w.audio);
+          player.play();
+        });
+        head.appendChild(btn);
+      } else {
+        head.appendChild(el('span', 'xp-audio-pending', 'recording coming'));
+      }
+      body.appendChild(head);
+      if (w.ipa) body.appendChild(el('p', 'xp-ipa', w.ipa));
+      body.appendChild(el('p', 'xp-def', w.def));
+
+      const domains = el('div', 'xp-domains');
+      for (const d of w.domains) {
+        const a = document.createElement('a');
+        a.className = 'xp-chip';
+        a.href = `${base}explore/${d}/`;
+        a.textContent = `more ${DOMAIN_LABELS[d] || d} →`;
+        domains.appendChild(a);
+      }
+      body.appendChild(domains);
+
+      if (w.ex) {
+        const fig = el('figure', 'xp-example');
+        const grid = el('div', 'xp-ex-grid');
+        for (const seg of w.ex.segments) {
+          const chunk = el('div', 'xp-ex-chunk');
+          chunk.appendChild(el('span', 'xp-ex-cl', seg.cl));
+          chunk.appendChild(el('span', 'xp-ex-etym', seg.etym));
+          grid.appendChild(chunk);
+        }
+        fig.appendChild(grid);
+        fig.appendChild(el('div', 'xp-ex-translation', `“${w.ex.translation}”`));
+        body.appendChild(fig);
+      }
+
+      const links = el('p', 'xp-links');
+      const dict = document.createElement('a');
+      dict.className = 'xp-dictlink';
+      dict.href = `${base}dictionary/dictionary/#${w.slug}`;
+      dict.textContent = 'this word in the dictionary →';
+      links.appendChild(dict);
+      body.appendChild(links);
+
+      pane.appendChild(body);
+      return pane;
+    }
+
+    // ---- the feed ----
+    // Update the #permalink to whichever pane owns the screen.
+    const hashIO = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            const head = (e.target as HTMLElement).dataset.head!;
+            history.replaceState(null, '', '#' + encodeURIComponent(head));
+          }
+        }
+      },
+      { threshold: 0.55 }
+    );
+
+    function appendPane(w: any) {
+      remember(w.head);
+      const pane = buildPane(w);
+      feed.appendChild(pane);
+      hashIO.observe(pane);
+    }
+
+    // Keep panes coming: whenever the sentinel drifts near the viewport, add one.
+    const moreIO = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) appendPane(nextWord());
+      },
+      { rootMargin: '160% 0px' }
+    );
+
+    // Back/forward or a hand-edited hash: jump to that word's pane, appending
+    // one (with fresh domain seeding) if it isn't in the feed yet.
+    window.addEventListener('hashchange', () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      const w = h && byHead[h];
+      if (!w) return;
+      let pane = feed.querySelector(`[data-head="${CSS.escape(w.head)}"]`);
+      if (!pane) {
+        seedDomainMates(w);
+        appendPane(w);
+        pane = feed.lastElementChild!;
+      }
+      pane.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // First panes: the #word if one was asked for (seeding its domain-mates),
+    // else random; a second pane right away so the peek exists before any scroll.
+    const h0 = decodeURIComponent(location.hash.slice(1));
+    const first = (h0 && byHead[h0]) || nextRandom();
+    if (first.domains && h0 && byHead[h0]) seedDomainMates(first);
+    appendPane(first);
+    appendPane(nextWord());
+    moreIO.observe(sentinel);
+  }
+</script>

@@ -109,12 +109,20 @@ export function parseDictionary(md) {
         inEntries = /^4\.?\s+Entries/i.test(text);
       } else if (level === 3 && inEntries) {
         push();
-        cur = { headword: text, slug, pos: '', ipa: '', foot: '', shortDef: '' };
+        cur = { headword: text, slug, pos: '', ipa: '', foot: '', shortDef: '', domains: [], exampleIds: [] };
       }
       continue;
     }
 
     if (!cur) continue;
+    if (!cur.domains.length) {
+      const dm = raw.match(/^\*\*Domains:\*\*\s*(.+?)\.?\s*$/);
+      // labels are lowercase kebab-case; anything else ([Open] stubs, prose) is ignored
+      if (dm) cur.domains = dm[1].split(',').map((d) => d.trim()).filter((d) => /^[a-z][a-z-]*$/.test(d));
+    }
+    for (const m of raw.matchAll(/<!--\s*example:\s*(E\d{3})\s*-->/g)) {
+      if (!cur.exampleIds.includes(m[1])) cur.exampleIds.push(m[1]);
+    }
     if (!cur.pos && /\*\*Part of speech:\*\*/.test(raw)) {
       const pos = raw.match(/\*\*Part of speech:\*\*\s*(.+?)\s*(?:\*\*|$)/);
       const ipa = raw.match(/\*\*IPA:\*\*\s*(.+?)\s*(?:\*\*|$)/);

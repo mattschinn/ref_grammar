@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="The daughter sweeps an arm toward the inside, inviting the guest in">
+  <!-- U1-L1 scene 2: daughter welcomes the guest in — big sweeping "come in" arm. -->
+  <rect width="800" height="450" fill="#f2e7d5"/>
+  <rect y="360" width="800" height="90" fill="#e0cdaf"/>
+  <rect y="356" width="800" height="8" fill="#c9b18c"/>
+  <!-- doorway at left with guest just outside -->
+  <rect x="70" y="50" width="200" height="320" fill="#bcd8dc"/>
+  <rect x="62" y="42" width="216" height="336" fill="none" stroke="#8d5a3b" stroke-width="16"/>
+  <!-- guest, small, at threshold -->
+  <g>
+    <path d="M130 370 q0 -80 42 -80 q42 0 42 80 z" fill="#5f9ea0"/>
+    <circle cx="172" cy="266" r="30" fill="#c68863"/>
+    <path d="M144 258 a30 30 0 0 1 56 0 q0 -20 -28 -20 q-28 0 -28 20z" fill="#7d7468"/>
+    <circle cx="172" cy="234" r="10" fill="#7d7468"/>
+    <g fill="none" stroke="#3d3a44" stroke-width="2.5">
+      <circle cx="162" cy="266" r="7.5"/>
+      <circle cx="182" cy="266" r="7.5"/>
+    </g>
+    <circle cx="162" cy="266" r="2.8" fill="#3d3a44"/>
+    <circle cx="182" cy="266" r="2.8" fill="#3d3a44"/>
+    <path d="M162 282 q10 8 20 0" fill="none" stroke="#3d3a44" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- daughter: plum top, hair buns, arm sweeping inward (to the right) -->
+  <g>
+    <path d="M430 370 q0 -115 62 -115 q62 0 62 115 z" fill="#a8447e"/>
+    <!-- sweeping arm toward the interior -->
+    <path d="M540 292 Q610 268 648 292" fill="none" stroke="#a8447e" stroke-width="24" stroke-linecap="round"/>
+    <circle cx="660" cy="296" r="14" fill="#e8b48c"/>
+    <!-- other arm relaxed -->
+    <path d="M444 300 Q428 326 434 350" fill="none" stroke="#a8447e" stroke-width="24" stroke-linecap="round"/>
+    <circle cx="436" cy="358" r="12" fill="#e8b48c"/>
+    <!-- head -->
+    <circle cx="492" cy="218" r="42" fill="#e8b48c"/>
+    <path d="M452 206 a42 42 0 0 1 80 0 q0 -28 -40 -28 q-40 0 -40 28z" fill="#3d3a44"/>
+    <circle cx="446" cy="188" r="13" fill="#3d3a44"/>
+    <circle cx="538" cy="188" r="13" fill="#3d3a44"/>
+    <!-- bright face -->
+    <circle cx="478" cy="218" r="4" fill="#3d3a44"/>
+    <circle cx="506" cy="218" r="4" fill="#3d3a44"/>
+    <path d="M470 204 q8 -6 16 -2" fill="none" stroke="#3d3a44" stroke-width="3" stroke-linecap="round"/>
+    <path d="M498 202 q8 -4 16 2" fill="none" stroke="#3d3a44" stroke-width="3" stroke-linecap="round"/>
+    <path d="M478 238 q14 14 28 0 q-14 22 -28 0z" fill="#3d3a44"/>
+    <circle cx="462" cy="234" r="7" fill="#e79ac2" opacity="0.7"/>
+    <circle cx="522" cy="234" r="7" fill="#e79ac2" opacity="0.7"/>
+  </g>
+  <!-- motion swoosh following the invite -->
+  <path d="M560 330 q70 -20 130 6" fill="none" stroke="#d9a441" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/>
+  <rect x="96" y="374" width="150" height="24" rx="10" fill="#a8447e" opacity="0.85"/>
+</svg>

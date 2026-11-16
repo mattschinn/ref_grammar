@@ -1,99 +1,48 @@
 ---
 // In-site diacritic typer. UI ported from tools/diacritic-typer/diacritic_typer.html,
-// rewired to the shared engine (window.Diacritics from src/scripts/diacritics.js,
-// inlined in <head> via astro.config.mjs). Styles live in the global stylesheet
-// src/styles/diacritic-typer.css (registered as customCss) so the spans this
-// script creates dynamically pick them up and the whole widget tracks Starlight's
-// light/dark theme.
+// then redesigned around the shared engine (window.Diacritics from
+// src/scripts/diacritics.js, inlined in <head> via astro.config.mjs):
+// - Single box. Diacritics compose live, in place, as you type (Telex/IME-style)
+//   via the engine's incremental `step`/`createComposeState` primitives, rather
+//   than a separate raw-trigger input box next to a converted output box.
+// - A discovery popup auto-appears near the caret after a composable base
+//   letter, offering its diacritic variants (glyph + trigger label). Clicking
+//   one calls the same `step()` a typed trigger would.
+// - Words that already have a dictionary entry are underlined live (exact
+//   citation-form match only — no stemming, same conservative philosophy as
+//   remark-conlang.mjs's hovercard links). The headword list is this page's
+//   own JSON payload (below), not the site-wide inlined head script, since
+//   only this page needs it — see src/scripts/build-content.mjs's `headwords`
+//   artifact.
+// - The IPA keypad is unchanged. The Rules cheat sheet is unchanged.
+// Styles: src/styles/diacritic-typer.css (box/keypad/cheat-sheet chrome) and
+// src/styles/diacritic-popup.css (the popup, new — mirrors hovercard.css being
+// its own file for the site's other floating-popup widget).
+
+import headwords from '../generated/headwords.json';
 ---
 
 <div class="dt-typer">
-  <div class="dt-main-layout">
-    <div class="dt-left-col">
-      <div class="dt-io">
-        <div class="dt-box">
-          <div class="dt-box-label">Input — type postfix triggers (see cheat sheet)</div>
-          <div
-            id="dt-input"
-            class="dt-input-editable"
-            contenteditable="true"
-            spellcheck="false"
-            data-placeholder="Try: cancio`n, ni~ra, zaJb, a3, tQ, bi4t, a:, o:"
-          ></div>
-        </div>
-        <div class="dt-box">
-          <div class="dt-box-label">Output</div>
-          <button class="dt-copy-btn" id="dt-copy-btn">Copy</button>
-          <div class="dt-output" id="dt-output"></div>
-        </div>
-      </div>
+  <div class="dt-box">
+    <div class="dt-box-label">Type postfix triggers — composes live. A popup will offer the trigger for each letter as you go; see the cheat sheet below for the full list.</div>
+    <button class="dt-copy-btn" id="dt-copy-btn">Copy</button>
+    <div
+      id="dt-input"
+      class="dt-input-editable"
+      contenteditable="true"
+      spellcheck="false"
+      data-placeholder="Try: cancio`n, ni~ra, zaVb, a3, tV, bi4t, a:, o:"
+    ></div>
+  </div>
 
-      <details class="dt-details">
-        <summary>Settings</summary>
-        <div class="dt-settings">
-          <div class="dt-settings-row">
-            <span class="dt-settings-label">Font</span>
-            <div class="dt-settings-controls">
-              <select id="dt-font-select" aria-label="Font">
-                <option value="dt-font-garamond">EB Garamond</option>
-                <option value="dt-font-brill">Brill</option>
-                <option value="dt-font-mono">Monospace</option>
-              </select>
-              <button id="dt-bold-btn" class="dt-style-btn dt-bold" aria-label="Bold" aria-pressed="false">B</button>
-              <button id="dt-italic-btn" class="dt-style-btn dt-italic" aria-label="Italic" aria-pressed="false">I</button>
-            </div>
-          </div>
-          <div class="dt-settings-row">
-            <span class="dt-settings-label">Size</span>
-            <div class="dt-settings-controls dt-size-control">
-              <input type="range" id="dt-size-slider" min="12" max="64" step="1" value="32" />
-              <span class="dt-size-value" id="dt-size-value">32px</span>
-            </div>
-          </div>
-          <div class="dt-settings-row">
-            <span class="dt-settings-label">Rules</span>
-            <div class="dt-settings-controls dt-settings-checks">
-              <label><input type="checkbox" id="dt-strict-toggle" /> Strict mode</label>
-              <label><input type="checkbox" id="dt-stack-toggle" /> Stack diacritics</label>
-            </div>
-          </div>
-        </div>
-      </details>
+  <div class="dt-inline-settings">
+    <label><input type="checkbox" id="dt-strict-toggle" /> Strict mode</label>
+    <label><input type="checkbox" id="dt-stack-toggle" /> Stack diacritics</label>
+  </div>
 
-      <details class="dt-details">
-        <summary>Rules cheat sheet</summary>
-        <div class="dt-cheat">
-          <table>
-            <thead>
-              <tr><th style="width: 70px">Trigger</th><th>Diacritic</th><th>Applies to</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>`</code></td><td>acute accent</td><td><code>s r n m a e i o u y w x</code></td></tr>
-              <tr><td><code>4</code></td><td>grave accent</td><td><code>a e i o u y w</code></td></tr>
-              <tr><td><code>~</code></td><td>tilde</td><td><code>i y w</code></td></tr>
-              <tr><td><code>J</code></td><td>ogonek</td><td><code>a e o u</code></td></tr>
-              <tr><td><code>V</code></td><td>háček</td><td><code>s r n</code></td></tr>
-              <tr><td><code>^</code></td><td>circumflex</td><td><code>a e i o u w y</code></td></tr>
-              <tr><td><code>:</code></td><td>diaeresis</td><td><code>a e i o u y</code></td></tr>
-              <tr><td><code>Q</code></td><td>thorn / eth</td><td><code>t</code> → þ, <code>d</code> → ð</td></tr>
-              <tr><td><code>3</code></td><td>ligature</td><td><code>a</code> → æ; <code>e</code>, <code>o</code> → œ</td></tr>
-              <tr><td><code>7</code> or <code>.</code></td><td>interpunct</td><td>any letter <small>(<code>.</code> must be between two letters)</small></td></tr>
-            </tbody>
-          </table>
-          <p class="dt-note">
-            Triggers are postfix — type the base letter first, then the trigger. Capitalization of the
-            base letter is preserved. When one element of an <code>ii</code> digraph takes a diacritic, the
-            other automatically becomes dotless (<code>ı</code>). Capital triggers <code>J V Q</code> act as
-            diacritics only in non-word-initial position. Toggle <em>Stack diacritics</em> to combine marks
-            on one letter; <em>Strict mode</em> drops combinations with no precomposed Unicode form.
-          </p>
-        </div>
-      </details>
-    </div>
-
-    <aside class="dt-ipa-aside">
-      <div class="dt-ipa-aside-label">IPA keys</div>
-      <div class="dt-ipa-pad" id="dt-ipa-pad">
+  <section class="dt-ipa-section">
+    <div class="dt-ipa-aside-label">IPA keys</div>
+    <div class="dt-ipa-pad" id="dt-ipa-pad">
         <div class="dt-ipa-group">
           <span class="dt-ipa-group-label">Vowels</span>
           <div class="dt-ipa-keys">
@@ -169,8 +118,37 @@
           <code>◌̃</code>-style buttons are combining diacritics — they attach to the preceding character.
         </p>
       </div>
-    </aside>
-  </div>
+  </section>
+
+  <details class="dt-details">
+    <summary>Rules cheat sheet</summary>
+    <div class="dt-cheat">
+      <table>
+        <thead>
+          <tr><th style="width: 70px">Trigger</th><th>Diacritic</th><th>Applies to</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>`</code></td><td>acute accent</td><td><code>s r n m a e i o u y w x</code></td></tr>
+          <tr><td><code>4</code></td><td>grave accent</td><td><code>a e i o u y w</code></td></tr>
+          <tr><td><code>~</code></td><td>tilde</td><td><code>i y w</code></td></tr>
+          <tr><td><code>J</code></td><td>ogonek</td><td><code>a e o u</code></td></tr>
+          <tr><td><code>V</code></td><td>háček / thorn / eth</td><td><code>s r n</code> (háček); <code>t</code> → þ, <code>d</code> → ð</td></tr>
+          <tr><td><code>^</code></td><td>circumflex</td><td><code>a e i o u w y</code></td></tr>
+          <tr><td><code>:</code></td><td>diaeresis</td><td><code>a e i o u y</code></td></tr>
+          <tr><td><code>3</code></td><td>ligature</td><td><code>a</code> → æ; <code>e</code>, <code>o</code> → œ</td></tr>
+          <tr><td><code>7</code> or <code>.</code></td><td>interpunct</td><td>any letter <small>(<code>.</code> must be between two letters)</small></td></tr>
+        </tbody>
+      </table>
+      <p class="dt-note">
+        Triggers are postfix — type the base letter first, then the trigger. Capitalization of the
+        base letter is preserved. When one element of an <code>ii</code> digraph takes a diacritic, the
+        other automatically becomes dotless (<code>ı</code>). Capital triggers <code>J V</code> act as
+        diacritics only in non-word-initial position. Toggle <em>Stack diacritics</em> to combine marks
+        on one letter; <em>Strict mode</em> drops combinations with no precomposed Unicode form.
+      </p>
+    </div>
+  </details>
+  <script type="application/json" id="dt-headwords" set:html={JSON.stringify(headwords)} />
 </div>
 
 <script>
@@ -183,22 +161,37 @@
 
     const $ = (id) => document.getElementById(id);
     const input = $('dt-input');
-    const output = $('dt-output');
     const strictToggle = $('dt-strict-toggle');
     const stackToggle = $('dt-stack-toggle');
-    const fontSelect = $('dt-font-select');
     const copyBtn = $('dt-copy-btn');
-    const sizeSlider = $('dt-size-slider');
-    const sizeValue = $('dt-size-value');
-    const boldBtn = $('dt-bold-btn');
-    const italicBtn = $('dt-italic-btn');
 
-    function update() {
-      output.textContent = D.convert(input.textContent, {
-        strict: strictToggle.checked,
-        stack: stackToggle.checked,
-      });
-      highlightInput();
+    const LS = (k) => 'dt_' + k;
+    strictToggle.checked = localStorage.getItem(LS('strict')) === '1';
+    stackToggle.checked = localStorage.getItem(LS('stack')) === '1';
+    strictToggle.addEventListener('change', () => {
+      localStorage.setItem(LS('strict'), strictToggle.checked ? '1' : '0');
+      updatePopup();
+    });
+    stackToggle.addEventListener('change', () => {
+      localStorage.setItem(LS('stack'), stackToggle.checked ? '1' : '0');
+    });
+
+    function opts() {
+      return { strict: strictToggle.checked, stack: stackToggle.checked };
+    }
+
+    // — Compose state: kept in lockstep with the box's visible text. —
+    let composeState = D.createComposeState();
+    let lastText = '';
+
+    // Any edit we didn't drive ourselves via step() (backspace, mid-string
+    // click + edit, cut, drag-drop, IPA-keypad insert) rebuilds state from
+    // whatever text is actually on screen, treating each character as its
+    // own unmodified base letter. Self-healing: state can never corrupt or
+    // diverge from the DOM, at the cost of not being able to stack a further
+    // trigger onto a letter typed before the last non-typing edit.
+    function resyncFromDom(text) {
+      composeState = D.stateFromText(text);
     }
 
     function getCaretOffset(el) {
@@ -243,100 +236,51 @@
       sel.addRange(range);
     }
 
-    function escapeHtml(s) {
-      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    function isCaretAtTail() {
+      const total = Array.from(input.textContent || '').length;
+      return getCaretOffset(input) === total;
     }
 
-    function highlightInput() {
-      const text = input.textContent;
-      if (!text) {
-        if (input.innerHTML !== '') input.innerHTML = '';
-        return;
+    function handleInput() {
+      const text = input.textContent || '';
+      const prevChars = Array.from(lastText);
+      const curChars = Array.from(text);
+      const isSingleAppend =
+        curChars.length === prevChars.length + 1 &&
+        text.startsWith(lastText) &&
+        isCaretAtTail();
+
+      if (isSingleAppend) {
+        step(curChars[curChars.length - 1]);
+      } else {
+        resyncFromDom(text);
       }
-      const offset = getCaretOffset(input);
-      const chars = Array.from(text);
-      const mask = D.computeTriggerMask(text, stackToggle.checked);
-      const triggers = mask.triggers;
-      const receivers = mask.receivers;
-      function classFor(i) {
-        if (triggers[i]) return 'dt-trigger';
-        if (receivers[i]) return 'dt-receiver';
-        return '';
+
+      const rendered = composeState.result.join('');
+      if (rendered !== text) {
+        input.textContent = rendered;
+        setCaretOffset(input, Array.from(rendered).length);
       }
-      let html = '';
-      let i = 0;
-      while (i < chars.length) {
-        const cls = classFor(i);
-        let run = '';
-        while (i < chars.length && classFor(i) === cls) {
-          run += chars[i];
-          i++;
-        }
-        html += cls ? '<span class="' + cls + '">' + escapeHtml(run) + '</span>' : escapeHtml(run);
-      }
-      if (input.innerHTML !== html) {
-        input.innerHTML = html;
-        setCaretOffset(input, offset);
-      }
+      lastText = rendered;
+      updatePopup();
+      updateHighlights();
     }
 
-    input.addEventListener('input', update);
+    function step(ch) {
+      D.step(composeState, ch, opts());
+    }
 
-    const LS = (k) => 'dt_' + k;
-    strictToggle.addEventListener('change', () => {
-      localStorage.setItem(LS('strict'), strictToggle.checked ? '1' : '0');
-      update();
-    });
-    strictToggle.checked = localStorage.getItem(LS('strict')) === '1';
-    stackToggle.addEventListener('change', () => {
-      localStorage.setItem(LS('stack'), stackToggle.checked ? '1' : '0');
-      update();
-    });
-    stackToggle.checked = localStorage.getItem(LS('stack')) === '1';
+    input.addEventListener('input', handleInput);
 
     input.addEventListener('paste', (e) => {
       e.preventDefault();
       const text = (e.clipboardData || window.clipboardData).getData('text');
-      document.execCommand('insertText', false, text);
+      document.execCommand('insertText', false, D.convert(text, opts()));
     });
-
-    const FONT_CLASSES = ['dt-font-garamond', 'dt-font-brill', 'dt-font-mono'];
-    function applyFont(cls) {
-      FONT_CLASSES.forEach((c) => output.classList.remove(c));
-      output.classList.add(cls);
-      localStorage.setItem(LS('font'), cls);
-    }
-    fontSelect.addEventListener('change', (e) => applyFont(e.target.value));
-    const savedFont = localStorage.getItem(LS('font')) || 'dt-font-garamond';
-    fontSelect.value = savedFont;
-    applyFont(savedFont);
-
-    function applySize(px) {
-      output.style.fontSize = px + 'px';
-      sizeValue.textContent = px + 'px';
-      localStorage.setItem(LS('size'), String(px));
-    }
-    sizeSlider.addEventListener('input', (e) => applySize(parseInt(e.target.value, 10)));
-    const savedSize = parseInt(localStorage.getItem(LS('size')) || '32', 10);
-    sizeSlider.value = savedSize;
-    applySize(savedSize);
-
-    function applyStyle(kind, active) {
-      const btn = kind === 'bold' ? boldBtn : italicBtn;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', String(active));
-      if (kind === 'bold') output.style.fontWeight = active ? '600' : '400';
-      else output.style.fontStyle = active ? 'italic' : 'normal';
-      localStorage.setItem(LS(kind), active ? '1' : '0');
-    }
-    boldBtn.addEventListener('click', () => applyStyle('bold', !boldBtn.classList.contains('active')));
-    italicBtn.addEventListener('click', () => applyStyle('italic', !italicBtn.classList.contains('active')));
-    applyStyle('bold', localStorage.getItem(LS('bold')) === '1');
-    applyStyle('italic', localStorage.getItem(LS('italic')) === '1');
 
     copyBtn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(output.textContent);
+        await navigator.clipboard.writeText(input.textContent || '');
         const orig = copyBtn.textContent;
         copyBtn.textContent = 'Copied';
         setTimeout(() => {
@@ -345,7 +289,160 @@
       } catch (e) {}
     });
 
-    // IPA keypad — insert at saved caret position inside input.
+    // — Discovery popup —
+    let popup = null;
+    function ensurePopup() {
+      if (popup) return popup;
+      popup = document.createElement('div');
+      popup.className = 'dt-variant-popup';
+      popup.hidden = true;
+      document.body.appendChild(popup);
+      return popup;
+    }
+
+    function currentVariants() {
+      const result = composeState.result;
+      const baseLetters = composeState.baseLetters;
+      if (!result.length) return null;
+      const last = result.length - 1;
+      const base = baseLetters[last].charAt(0);
+      const alreadyComposed = result[last] !== base;
+      if (alreadyComposed && !stackToggle.checked) return null;
+      let variants = D.getVariants(base);
+      if (strictToggle.checked) variants = variants.filter((v) => v.precomposed);
+      if (!variants.length) return null;
+      return variants;
+    }
+
+    function getCaretRect() {
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return input.getBoundingClientRect();
+      const range = sel.getRangeAt(0).cloneRange();
+      range.collapse(false);
+      const marker = document.createElement('span');
+      marker.textContent = '​';
+      range.insertNode(marker);
+      const rect = marker.getBoundingClientRect();
+      const parent = marker.parentNode;
+      parent.removeChild(marker);
+      if (parent) parent.normalize();
+      return rect;
+    }
+
+    // Prefers *below* the caret (unlike hovercard.js's above-first, which
+    // suits hovering over inline body text) — this popup anchors to a caret
+    // inside an open textbox, where below reads as the natural
+    // autocomplete-style position and won't cover text above the box.
+    function positionPopup(el, rect) {
+      const margin = 8;
+      const cw = el.offsetWidth;
+      const ch = el.offsetHeight;
+      let left = window.scrollX + rect.left;
+      left = Math.min(left, window.scrollX + document.documentElement.clientWidth - cw - margin);
+      left = Math.max(left, window.scrollX + margin);
+      let top = window.scrollY + rect.bottom + margin;
+      if (rect.bottom + ch + margin > document.documentElement.clientHeight) {
+        top = window.scrollY + rect.top - ch - margin;
+      }
+      el.style.left = `${left}px`;
+      el.style.top = `${top}px`;
+    }
+
+    function hidePopup() {
+      if (popup) popup.hidden = true;
+    }
+
+    function updatePopup() {
+      if (!isCaretAtTail()) return hidePopup();
+      const variants = currentVariants();
+      if (!variants) return hidePopup();
+
+      const el = ensurePopup();
+      el.innerHTML = '';
+      const list = document.createElement('div');
+      list.className = 'dt-variant-list';
+      for (const v of variants) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dt-variant-btn' + (v.precomposed ? '' : ' dt-variant-nonprecomposed');
+        btn.innerHTML =
+          `<span class="dt-variant-glyph">${v.char}</span><span class="dt-variant-key">${v.trigger}</span>`;
+        btn.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          step(v.trigger);
+          const rendered = composeState.result.join('');
+          input.textContent = rendered;
+          setCaretOffset(input, Array.from(rendered).length);
+          lastText = rendered;
+          input.focus();
+          updatePopup();
+          updateHighlights();
+        });
+        list.appendChild(btn);
+      }
+      el.appendChild(list);
+      el.hidden = false;
+      positionPopup(el, getCaretRect());
+    }
+
+    document.addEventListener('mousedown', (e) => {
+      if (!popup || popup.hidden) return;
+      if (popup.contains(e.target) || input.contains(e.target)) return;
+      hidePopup();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && popup && !popup.hidden) hidePopup();
+    });
+
+    // — Dictionary word highlighting: exact citation-form match only. No —
+    // stemming/inflection-awareness — deliberately mirrors remark-conlang.mjs's
+    // exact-match hovercard-link philosophy, so a highlighted word here means
+    // the same thing a hovercard link means elsewhere on the site.
+    const headwordsEl = document.getElementById('dt-headwords');
+    let KNOWN_WORDS = new Set();
+    try {
+      KNOWN_WORDS = new Set(JSON.parse((headwordsEl && headwordsEl.textContent) || '[]'));
+    } catch (e) {}
+
+    let highlightLayer = null;
+    function ensureHighlightLayer() {
+      if (highlightLayer) return highlightLayer;
+      highlightLayer = document.createElement('div');
+      highlightLayer.className = 'dt-highlight-layer';
+      document.body.appendChild(highlightLayer);
+      return highlightLayer;
+    }
+
+    // Rendering as an underline overlay (rather than injecting <mark> spans
+    // into the contenteditable) avoids fighting the caret the same way the
+    // old two-box trigger/receiver highlighting used to.
+    function updateHighlights() {
+      const layer = ensureHighlightLayer();
+      layer.innerHTML = '';
+      const textNode = input.firstChild;
+      if (!textNode || textNode.nodeType !== Node.TEXT_NODE) return;
+      const text = textNode.textContent || '';
+
+      const wordPattern = /[^\s.,!?;:()"“”‘’·]+/gu;
+      let m;
+      while ((m = wordPattern.exec(text))) {
+        const word = m[0];
+        if (!KNOWN_WORDS.has(word)) continue;
+        const range = document.createRange();
+        range.setStart(textNode, m.index);
+        range.setEnd(textNode, m.index + word.length);
+        for (const r of range.getClientRects()) {
+          const mark = document.createElement('div');
+          mark.className = 'dt-known-word';
+          mark.style.left = `${window.scrollX + r.left}px`;
+          mark.style.top = `${window.scrollY + r.bottom - 2}px`;
+          mark.style.width = `${r.width}px`;
+          layer.appendChild(mark);
+        }
+      }
+    }
+
+    // — IPA keypad — insert at saved caret position inside input. —
     let savedRange = null;
     function saveSelection() {
       const sel = window.getSelection();
@@ -382,7 +479,10 @@
       sel.removeAllRanges();
       sel.addRange(range);
       savedRange = range.cloneRange();
-      update();
+      resyncFromDom(input.textContent || '');
+      lastText = composeState.result.join('');
+      updatePopup();
+      updateHighlights();
     }
 
     document.querySelectorAll('.dt-ipa-key').forEach((btn) => {
@@ -392,8 +492,6 @@
         if (ch != null) insertAtCaret(ch);
       });
     });
-
-    update();
   }
 
   if (document.readyState === 'loading') {

@@ -1,0 +1,128 @@
+{
+  "type": {
+    "sizeBody": "1.125rem",
+    "leadingBody": 1.6,
+    "measure": "72ch",
+    "scaleConlang": 1.45,
+    "scaleEtym": 0.9,
+    "scaleIpa": 0.95,
+    "scaleLeipzig": 0.8,
+    "scaleTranslation": 1,
+    "headingWeight": 600,
+    "headingTracking": "0",
+    "headingVariant": "normal",
+    "headingScale": 1,
+    "headingTransform": "none",
+    "headingSpaceAbove": "2.2em",
+    "headingSpaceBelow": "0.7em",
+    "headingRule": "1px solid var(--cl-accent-low)"
+  },
+  "example": {
+    "pad": "0.9em 1.1em",
+    "radius": "0.4rem",
+    "rule": "3px solid var(--cl-accent)",
+    "chunkGap": "1.25em"
+  },
+  "cols": {
+    "count": 2,
+    "gap": "2.5em",
+    "rule": "none"
+  },
+  "features": {
+    "exampleIsland": true,
+    "interlinearGrid": true,
+    "hoverHighlight": true,
+    "colsIslands": false,
+    "badges": true,
+    "headingRules": false
+  },
+  "name": "studio",
+  "description": "Figure-ground inversion: Inter sans body makes serif examples pop. Conlang line EB Garamond italic ×1.45, Literata translation, Inconsolata gloss. Cool gray / slate-blue.",
+  "fonts": {
+    "body": {
+      "family": "Inter",
+      "source": "google",
+      "fallbacks": [
+        "sans-serif"
+      ]
+    },
+    "heading": {
+      "family": "Inter",
+      "source": "google",
+      "fallbacks": [
+        "sans-serif"
+      ]
+    },
+    "ui": {
+      "family": "Inter",
+      "source": "google",
+      "fallbacks": [
+        "sans-serif"
+      ]
+    },
+    "conlang": {
+      "family": "EB Garamond",
+      "source": "google",
+      "fallbacks": [
+        "Brill",
+        "serif"
+      ]
+    },
+    "ipa": {
+      "family": "Brill",
+      "source": "self",
+      "fallbacks": [
+        "EB Garamond",
+        "serif"
+      ]
+    },
+    "translation": {
+      "family": "Literata",
+      "source": "google",
+      "fallbacks": [
+        "serif"
+      ]
+    },
+    "leipzig": {
+      "family": "Inconsolata",
+      "source": "google",
+      "fallbacks": [
+        "monospace"
+      ]
+    },
+    "etym": {},
+    "code": {
+      "family": "Inconsolata",
+      "source": "google",
+      "fallbacks": [
+        "monospace"
+      ]
+    }
+  },
+  "themes": {
+    "dark": {
+      "bg": "#191b1e",
+      "bgNav": "#222529",
+      "bgSidebar": "#1d2023",
+      "accent": "#8ab4e8",
+      "accentHigh": "#b6d2f4",
+      "accentLow": "#2a3340",
+      "conlangColor": "var(--cl-accent-high)",
+      "badgeSettled": "#6fae8a",
+      "badgeProvisional": "#c09a3e",
+      "badgeOpen": "#c07a72"
+    },
+    "light": {
+      "bg": "#f7f8fa",
+      "bgNav": "#ffffff",
+      "bgSidebar": "#eef0f4",
+      "accent": "#4a6fa5",
+      "accentHigh": "#2f4d78",
+      "accentLow": "#dde5f0",
+      "conlangColor": "var(--cl-accent)",
+      "badgeSettled": "#2e7042",
+      "badgeProvisional": "#8a6114",
+      "badgeOpen": "#93404a"
+    }
+  }
+}

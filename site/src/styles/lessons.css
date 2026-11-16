@@ -1,0 +1,290 @@
+/* Lessons UI (roadmap L3 POC). Applies design tokens only — every color, font,
+   and radius comes from tokens.css (the generated SSOT); no raw values except
+   spacing. Prefix: .ry- (lesson islands), shared with pages/lessons/*. */
+
+/* — shared bits — */
+.ry-cl {
+  font-family: var(--cl-font-conlang);
+  font-size: calc(1em * var(--cl-scale-conlang));
+  color: var(--cl-conlang-color);
+  font-style: italic;
+}
+.ry-ipa {
+  font-family: var(--cl-font-ipa);
+  font-size: calc(1em * var(--cl-scale-ipa) * 0.85);
+  color: var(--cl-ui-muted);
+}
+.ry-etym {
+  font-family: var(--cl-font-etym);
+  font-size: calc(1em * var(--cl-scale-etym));
+  color: var(--cl-ui-muted);
+  font-style: italic;
+}
+.ry-hint, .ry-stagedir, .ry-notice {
+  color: var(--cl-ui-muted);
+  font-size: 0.95em;
+}
+.ry-notice {
+  background: var(--cl-example-bg);
+  border-left: var(--cl-example-rule);
+  border-radius: var(--cl-example-radius);
+  padding: 0.5em 0.9em;
+}
+.ry-lesson button, .ry-deck button, .ry-import-label {
+  font: inherit;
+  cursor: pointer;
+  color: var(--cl-ui-text);
+  background: var(--cl-card-bg);
+  border: 1px solid var(--cl-card-border);
+  border-radius: var(--cl-example-radius);
+  padding: 0.3em 0.9em;
+}
+.ry-lesson button:hover, .ry-deck button:hover, .ry-import-label:hover {
+  border-color: var(--cl-accent);
+}
+
+/* — progress dots — */
+.ry-progress {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0 0 1.2rem;
+}
+.ry-dot {
+  font-size: 0.8em;
+  opacity: 0.65;
+}
+.ry-dot.is-past { border-color: var(--cl-accent-low); opacity: 0.85; }
+.ry-dot.is-here {
+  background: var(--cl-highlight-bg);
+  border-color: var(--cl-accent);
+  opacity: 1;
+}
+
+/* — step frame + nav — */
+.ry-step { min-height: 16rem; }
+.ry-stepnav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.6rem;
+  border-top: 1px solid var(--cl-card-border);
+  padding-top: 0.9rem;
+}
+.ry-next { background: var(--cl-highlight-bg); border-color: var(--cl-accent); }
+
+/* — step 0: scenario — */
+.ry-cover {
+  width: 100%;
+  border-radius: var(--cl-example-radius);
+  border: var(--cl-figure-border);
+}
+.ry-scenario {
+  font-size: 1.15em;
+  margin: 0.9em 0 1.4em;
+}
+.ry-vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.6rem;
+}
+a.ry-vocab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.55em 0.8em;
+  background: var(--cl-example-bg);
+  border-left: var(--cl-example-rule);
+  border-radius: var(--cl-example-radius);
+  text-decoration: none;
+}
+.ry-vocab-word {
+  font-family: var(--cl-font-conlang);
+  font-size: calc(1em * var(--cl-scale-conlang));
+  font-style: italic;
+  color: var(--cl-conlang-color);
+}
+.ry-vocab-gloss { color: var(--cl-ui-muted); font-size: 0.9em; }
+
+/* — step 1: slideshow — */
+.ry-slideshow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.ry-slides { flex: 1; }
+.ry-slide { margin: 0; }
+.ry-slide img {
+  width: 100%;
+  border-radius: var(--cl-example-radius);
+  border: var(--cl-figure-border);
+}
+.ry-slide-nav { font-size: 1.4em; padding: 0.2em 0.6em; }
+.ry-slide-count { text-align: center; color: var(--cl-ui-muted); }
+
+/* — step 2: dialogue — */
+.ry-dialogue { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+.ry-line {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  background: var(--cl-example-bg);
+  border-left: 3px solid var(--ry-hue, var(--cl-accent));
+  border-radius: var(--cl-example-radius);
+  padding: var(--cl-example-pad);
+}
+.ry-hue-a { --ry-hue: var(--cl-accent); }
+.ry-hue-b { --ry-hue: var(--cl-typer-receiver); }
+.ry-hue-c { --ry-hue: var(--cl-badge-provisional); }
+.ry-line-img {
+  width: 9rem;
+  flex: none;
+  border-radius: var(--cl-example-radius);
+  border: var(--cl-figure-border);
+}
+.ry-line-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.7rem;
+  row-gap: 0.25rem;
+}
+.ry-speaker {
+  flex-basis: 100%;
+  font-variant: var(--cl-heading-variant);
+  font-size: 0.85em;
+  color: var(--ry-hue, var(--cl-accent));
+}
+.ry-line .ry-cl { font-size: calc(1.15em * var(--cl-scale-conlang)); }
+.ry-reveal, .ry-play { font-size: 0.8em; padding: 0.15em 0.6em; }
+.ry-audio-pending {
+  font-size: 0.75em;
+  color: var(--cl-ui-muted);
+  border: 1px dashed var(--cl-card-border);
+  border-radius: var(--cl-example-radius);
+  padding: 0.1em 0.5em;
+}
+.ry-tr { flex-basis: 100%; font-family: var(--cl-font-translation); }
+
+/* — step 3: quiz — */
+.ry-q-prompt { font-size: 1.1em; }
+.ry-q-cl { font-size: calc(1.1em * var(--cl-scale-conlang)); }
+.ry-choices { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.8rem; }
+.ry-choices-img .ry-choice { flex: 1 1 12rem; max-width: 16rem; padding: 0.35rem; }
+.ry-choice img { width: 100%; border-radius: calc(var(--cl-example-radius) * 0.75); display: block; }
+.ry-choices-txt .ry-choice { padding: 0.6em 1em; }
+.ry-choice.is-right { border-color: var(--cl-badge-settled); background: var(--cl-highlight-bg); }
+.ry-choice.is-wrong { border-color: var(--cl-badge-open); opacity: 0.55; }
+.ry-q-feedback { min-height: 1.4em; color: var(--cl-ui-muted); }
+.ry-quiz-done { color: var(--cl-badge-settled); font-size: 1.1em; }
+
+/* — step 4: speak — */
+.ry-speak-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+.ry-speak-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  background: var(--cl-example-bg);
+  border-radius: var(--cl-example-radius);
+  padding: var(--cl-example-pad);
+}
+.ry-speak-item .ry-cl { font-size: calc(1.2em * var(--cl-scale-conlang)); }
+.ry-speak-check { margin-left: auto; display: flex; gap: 0.4rem; align-items: baseline; font-size: 0.85em; color: var(--cl-ui-muted); }
+.ry-self { font-size: 0.9em; }
+.ry-speak-item.is-said { border-left: 3px solid var(--cl-badge-settled); }
+
+/* — step 5: lineage — */
+.ry-lineage {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+.ry-flip {
+  min-height: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  text-align: center;
+  background: var(--cl-example-bg);
+  border-left: var(--cl-example-rule);
+}
+.ry-flip[aria-pressed='true'] { background: var(--cl-highlight-bg); }
+.ry-flip-back { display: flex; flex-direction: column; gap: 0.3rem; }
+.ry-flip-tr { font-size: 0.9em; }
+.ry-whisper {
+  margin-top: 1.6rem;
+  background: var(--cl-example-bg);
+  border-radius: var(--cl-example-radius);
+  padding: 0.7em 1em;
+}
+.ry-whisper summary {
+  cursor: pointer;
+  color: var(--cl-ui-muted);
+  font-variant: var(--cl-heading-variant);
+}
+
+/* — step 6: done — */
+.ry-done-h { font-variant: var(--cl-heading-variant); }
+.ry-queue { background: var(--cl-highlight-bg); border-color: var(--cl-accent); font-size: 1.05em; }
+.ry-queue-done { color: var(--cl-badge-settled); }
+.ry-onward { display: flex; gap: 1.2rem; margin-top: 1.6rem; flex-wrap: wrap; }
+
+/* — landing page — */
+.ry-course-intro { font-size: 1.1em; }
+.ry-deck {
+  background: var(--cl-example-bg);
+  border-left: var(--cl-example-rule);
+  border-radius: var(--cl-example-radius);
+  padding: 1em 1.2em;
+  margin: 1.5rem 0;
+}
+.ry-deck h2 { margin-top: 0; }
+.ry-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: var(--cl-card-bg);
+  border: 1px solid var(--cl-card-border);
+  border-radius: var(--cl-example-radius);
+  padding: 1em 1.2em;
+  margin: 0.6rem 0;
+}
+.ry-card-cl { font-size: calc(1.25em * var(--cl-scale-conlang)); }
+.ry-card-back { display: flex; flex-direction: column; gap: 0.2rem; }
+.ry-grade { display: flex; gap: 0.6rem; }
+.ry-grade-btn[data-ok] { border-color: var(--cl-badge-settled); }
+.ry-deck-tools { display: flex; gap: 0.6rem; margin-top: 0.8rem; font-size: 0.85em; }
+.ry-units {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.ry-unit {
+  background: var(--cl-card-bg);
+  border: 1px solid var(--cl-card-border);
+  border-radius: var(--cl-example-radius);
+  padding: 1em 1.2em;
+}
+.ry-unit h3 { margin-top: 0; }
+.ry-unit-n {
+  display: block;
+  font-size: 0.75em;
+  color: var(--cl-accent);
+  font-variant: var(--cl-heading-variant);
+}
+.ry-unit-planned { opacity: 0.6; }
+.ry-planned-tag { color: var(--cl-ui-muted); font-style: italic; }
+.ry-lesson-list { padding-left: 1.1em; }
+.ry-course-note { color: var(--cl-ui-muted); margin-top: 2rem; }
+
+/* — small screens — */
+@media (max-width: 40rem) {
+  .ry-line { flex-direction: column; align-items: stretch; }
+  .ry-line-img { width: 100%; }
+}

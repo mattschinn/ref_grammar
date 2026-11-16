@@ -1,20 +1,45 @@
 ---
-title: Conlang Reference Grammar
-description: An interactive reference grammar, dictionary, and example corpus for the conlang.
+title: Rickety Yak
+description: A little language, made at home — wander its words, learn it in lessons, or dive into the reference grammar.
 template: splash
-hero:
-  tagline: A descriptive grammar, lexicon, and glossed example corpus — interlinked.
-  actions:
-    # Hero action links are NOT auto-prefixed with `base`, so include it.
-    - text: Open the grammar
-      link: /ref_grammar/reference/language_reference/
-      icon: right-arrow
-      variant: primary
-    - text: Browse the dictionary
-      link: /ref_grammar/dictionary/dictionary/
-      icon: open-book
 ---
 
-This site is compiled deterministically from the canonical Markdown sources under
-`docs/`. The reference grammar is the backbone; dictionary entries, glosses, and
-example sentences cross-link into it.
+{/* The three-doors landing. Almost no text — the doors carry it.
+    Hero action links are NOT auto-prefixed with `base`, so include it. */}
+
+<div class="home">
+  <header class="home-hero">
+    <p class="home-kicker">a little language, made at home</p>
+    <p class="home-title">Rickety Yak</p>
+    <p class="home-sub">pick a door</p>
+  </header>
+
+  <nav class="home-doors">
+    <a class="home-door" href="/ref_grammar/explore/">
+      <img src="/ref_grammar/img/home/wander.svg" alt="" width="400" height="300" />
+      <span class="home-door-name">Wander</span>
+      <span class="home-door-blurb">one word, one picture at a time</span>
+    </a>
+    <a class="home-door" href="/ref_grammar/lessons/">
+      <img src="/ref_grammar/img/home/learn.svg" alt="" width="400" height="300" />
+      <span class="home-door-name">Learn</span>
+      <span class="home-door-blurb">short visual lessons at one family's front door</span>
+    </a>
+    <a class="home-door" href="/ref_grammar/reference/language_reference/">
+      <img src="/ref_grammar/img/home/dive.svg" alt="" width="400" height="300" />
+      <span class="home-door-name">Deep dive</span>
+      <span class="home-door-blurb">the full grammar, rule by rule</span>
+    </a>
+  </nav>
+
+  <p class="home-side">
+    or go straight to the <a href="/ref_grammar/dictionary/dictionary/">dictionary</a> ·
+    <a href="/ref_grammar/quickref/phonology-quickref/">quickrefs</a> ·
+    <a href="/ref_grammar/tools/diacritic-typer/">diacritic typer</a>
+  </p>
+
+  <p class="home-foot">
+    One language, three doors in — every word behind every door lives in the same
+    hand-kept corpus, and it's all just files.
+  </p>
+</div>

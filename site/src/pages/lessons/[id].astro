@@ -1,0 +1,345 @@
+---
+// Lesson player (lessons roadmap L3 proof of concept). One page per lesson in
+// the `lessons` content collection; all sentence content is resolved at build
+// time from the corpus (src/lib/lessons.ts). The interactive stepper below is
+// a single vanilla-JS island — no framework beyond what Starlight carries.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { resolveExample, resolveVocab } from '../../lib/lessons';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  return lessons.map((l) => ({ params: { id: l.id }, props: { entry: l } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const img = (id: string) => `${base}img/lessons/${id}.svg`;
+
+const lines = d.dialogue.map((ln) => ({
+  ...resolveExample(ln.ex, base),
+  speaker: ln.speaker,
+  speakerName: d.speakers[ln.speaker]?.name ?? ln.speaker,
+  hue: d.speakers[ln.speaker]?.hue ?? 'a',
+  image: ln.image,
+}));
+const byEid = Object.fromEntries(lines.map((l) => [l.eid, l]));
+const vocab = d.vocab.map((v) => ({ ...v, ...resolveVocab(v.word, base) }));
+const speakLines = d.speak.map((eid) => byEid[eid]);
+const anyAudio = lines.some((l) => l.audioExists);
+const title = `Unit ${d.unit} · Lesson ${d.lesson} — ${d.title}`;
+
+// What the finish step feeds the review deck (plan §9: sentences are the item).
+const deckItems = lines.map((l) => l.eid);
+
+const STEPS = ['Scene', 'Watch', 'Lines', 'Check', 'Say it', 'Roots', 'Done'];
+---
+
+<StarlightPage frontmatter={{ title, tableOfContents: false, pagefind: false }}>
+  <div class="ry-lesson" data-lesson={entry.id} data-deck-items={JSON.stringify(deckItems)}>
+    <nav class="ry-progress" aria-label="Lesson progress">
+      {STEPS.map((s, i) => (
+        <button class="ry-dot" data-goto={i} aria-label={s}><span>{s}</span></button>
+      ))}
+    </nav>
+
+    <!-- Step 0 — scenario frame -->
+    <section class="ry-step" data-step="0">
+      <img class="ry-cover" src={img(d.cover)} alt={`Cover illustration: ${d.title}`} />
+      <p class="ry-scenario">{d.scenario}</p>
+      <div class="ry-vocab-strip">
+        <h3>Words you'll meet</h3>
+        <div class="ry-vocab-grid">
+          {vocab.map((v) => (
+            <a
+              class="cl-ref cl-dict ry-vocab"
+              href={v.url}
+              data-card-title={v.headword}
+              data-card-body={v.cardBody}
+            >
+              <span class="ry-vocab-word">{v.headword}</span>
+              <span class="ry-vocab-gloss">{v.gloss}</span>
+            </a>
+          ))}
+        </div>
+        <p class="ry-hint">Hover or tap a word for its dictionary card — click through for the full entry.</p>
+      </div>
+    </section>
+
+    <!-- Step 1 — watch first (audio-first when recordings exist; plan §6.3) -->
+    <section class="ry-step" data-step="1" hidden>
+      {!anyAudio && (
+        <p class="ry-notice">🎙 Author recordings are pending — follow the pictures for now, sound joins later.</p>
+      )}
+      <p class="ry-stagedir">Watch the visit unfold once, before any words. What's happening?</p>
+      <div class="ry-slideshow">
+        <button class="ry-slide-nav" data-slide="-1" aria-label="Previous scene">‹</button>
+        <div class="ry-slides">
+          {lines.map((l, i) => (
+            <figure class="ry-slide" data-slide-i={i} hidden={i !== 0}>
+              <img src={img(l.image)} alt={`Scene ${i + 1} of ${lines.length}`} />
+              {l.audioExists && <audio preload="none" src={l.audioUrl}></audio>}
+            </figure>
+          ))}
+        </div>
+        <button class="ry-slide-nav" data-slide="1" aria-label="Next scene">›</button>
+      </div>
+      <p class="ry-slide-count"><span class="ry-slide-now">1</span> / {lines.length}</p>
+    </section>
+
+    <!-- Step 2 — the dialogue, line by line -->
+    <section class="ry-step" data-step="2" hidden>
+      <p class="ry-stagedir">Now with the words. Tap a line to check what it means.</p>
+      <div class="ry-dialogue">
+        {lines.map((l, i) => (
+          <div class={`ry-line ry-hue-${l.hue}`} data-eid={l.eid}>
+            <img class="ry-line-img" src={img(l.image)} alt={`Scene ${i + 1}`} />
+            <div class="ry-line-body">
+              <span class="ry-speaker">{l.speakerName}</span>
+              <span class="ry-cl">{l.conlang}</span>
+              {l.ipa && <span class="ry-ipa">{l.ipa}</span>}
+              {l.audioExists ? (
+                <button class="ry-play" data-audio={l.audioUrl} aria-label="Play line">▶</button>
+              ) : (
+                <span class="ry-audio-pending" title="Author recording pending">🎙 soon</span>
+              )}
+              <button class="ry-reveal" aria-expanded="false">meaning?</button>
+              <span class="ry-tr" hidden>“{l.translation}”</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Step 3 — comprehension taps (picture-choice, reply-match) -->
+    <section class="ry-step" data-step="3" hidden>
+      <p class="ry-stagedir">Quick check — stay inside the visit.</p>
+      <div class="ry-quiz">
+        {d.activities.map((a, qi) => (
+          <div class="ry-q" data-q={qi} hidden={qi !== 0}>
+            {a.type === 'picture-choice' ? (
+              <>
+                <p class="ry-q-prompt">
+                  Which moment is this? <span class="ry-cl ry-q-cl">{byEid[a.prompt].conlang}</span>
+                </p>
+                <div class="ry-choices ry-choices-img">
+                  {a.choices.map((c, ci) => (
+                    <button class="ry-choice" data-correct={ci === 0 ? '1' : undefined}>
+                      <img src={img(c)} alt="" />
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <p class="ry-q-prompt">
+                  Someone says <span class="ry-cl ry-q-cl">{byEid[a.prompt].conlang}</span> — what do you say back?
+                </p>
+                <div class="ry-choices ry-choices-txt">
+                  {a.choices.map((c, ci) => (
+                    <button class="ry-choice" data-correct={ci === 0 ? '1' : undefined}>
+                      <span class="ry-cl">{byEid[c].conlang}</span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+            <p class="ry-q-feedback" aria-live="polite"></p>
+          </div>
+        ))}
+        <p class="ry-quiz-done" hidden>✓ All checked — nicely done.</p>
+      </div>
+    </section>
+
+    <!-- Step 4 — speak (shadow the author audio; honest self-check, plan §6.6) -->
+    <section class="ry-step" data-step="4" hidden>
+      <p class="ry-stagedir">Your turn. Say each line out loud — big, like you mean it.</p>
+      <div class="ry-speak-list">
+        {speakLines.map((l) => (
+          <div class="ry-speak-item">
+            <span class="ry-cl">{l.conlang}</span>
+            {l.ipa && <span class="ry-ipa">{l.ipa}</span>}
+            {l.audioExists ? (
+              <button class="ry-play" data-audio={l.audioUrl} aria-label="Play line">▶</button>
+            ) : (
+              <span class="ry-audio-pending" title="Author recording pending">🎙 soon</span>
+            )}
+            <span class="ry-speak-check">
+              said it?
+              <button class="ry-self" data-ok="1">felt good</button>
+              <button class="ry-self">once more</button>
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Step 5 — lineage reveal (unlocked post-comprehension; plan §4) + whisper -->
+    <section class="ry-step" data-step="5" hidden>
+      <p class="ry-stagedir">
+        Here's the secret: you already knew these words. Flip each line to see where it comes from.
+      </p>
+      <div class="ry-lineage">
+        {lines.map((l) => (
+          <button class="ry-flip" aria-pressed="false">
+            <span class="ry-flip-front"><span class="ry-cl">{l.conlang}</span></span>
+            <span class="ry-flip-back" hidden>
+              <span class="ry-etym">← {l.segments.map((s) => s.etym).join(' ')}</span>
+              <span class="ry-flip-tr">“{l.translation}”</span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <details class="ry-whisper">
+        <summary>A whisper of grammar</summary>
+        <p>{d.whisper.text}</p>
+        <p><a href={base + d.whisper.refPath}>{d.whisper.refLabel} →</a></p>
+      </details>
+    </section>
+
+    <!-- Step 6 — queue to the review deck (plan §6.9) -->
+    <section class="ry-step" data-step="6" hidden>
+      <h3 class="ry-done-h">That's the visit.</h3>
+      <p>
+        Six formulas, all of them whole sayable things. They'll come back for review
+        tomorrow — that's how they stick.
+      </p>
+      <button class="ry-queue">Add {deckItems.length} lines to my review deck</button>
+      <p class="ry-queue-done" hidden>✓ In the deck — see <a href={base + 'lessons/'}>the lessons page</a> tomorrow.</p>
+      <div class="ry-onward">
+        <a href={base + 'lessons/'}>← All lessons</a>
+        <a href={base + 'dictionary/dictionary/'}>Dictionary</a>
+        <a href={base + 'reference/language_reference/'}>Reference grammar</a>
+      </div>
+    </section>
+
+    <div class="ry-stepnav">
+      <button class="ry-back" disabled>← Back</button>
+      <button class="ry-next">Next →</button>
+    </div>
+  </div>
+</StarlightPage>
+
+<script>
+  const root = document.querySelector('.ry-lesson') as HTMLElement;
+  if (root) {
+    const steps = [...root.querySelectorAll<HTMLElement>('.ry-step')];
+    const dots = [...root.querySelectorAll<HTMLElement>('.ry-dot')];
+    const back = root.querySelector('.ry-back') as HTMLButtonElement;
+    const next = root.querySelector('.ry-next') as HTMLButtonElement;
+    let cur = 0;
+
+    function show(i: number, scroll = true) {
+      cur = Math.max(0, Math.min(steps.length - 1, i));
+      steps.forEach((s, si) => (s.hidden = si !== cur));
+      dots.forEach((d, di) => d.classList.toggle('is-here', di === cur));
+      dots.forEach((d, di) => d.classList.toggle('is-past', di < cur));
+      back.disabled = cur === 0;
+      next.hidden = cur === steps.length - 1;
+      if (scroll) root.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+    back.addEventListener('click', () => show(cur - 1));
+    next.addEventListener('click', () => show(cur + 1));
+    dots.forEach((d, di) => d.addEventListener('click', () => show(di)));
+
+    // slideshow (step 1)
+    const slides = [...root.querySelectorAll<HTMLElement>('.ry-slide')];
+    const nowEl = root.querySelector('.ry-slide-now');
+    let slide = 0;
+    root.querySelectorAll<HTMLButtonElement>('.ry-slide-nav').forEach((b) =>
+      b.addEventListener('click', () => {
+        slide = (slide + Number(b.dataset.slide) + slides.length) % slides.length;
+        slides.forEach((s, si) => (s.hidden = si !== slide));
+        if (nowEl) nowEl.textContent = String(slide + 1);
+        slides[slide].querySelector('audio')?.play().catch(() => {});
+      })
+    );
+
+    // audio play buttons
+    root.querySelectorAll<HTMLButtonElement>('.ry-play').forEach((b) =>
+      b.addEventListener('click', () => new Audio(b.dataset.audio!).play().catch(() => {}))
+    );
+
+    // per-line meaning reveal (step 2)
+    root.querySelectorAll<HTMLButtonElement>('.ry-reveal').forEach((b) =>
+      b.addEventListener('click', () => {
+        const tr = b.parentElement!.querySelector<HTMLElement>('.ry-tr')!;
+        tr.hidden = !tr.hidden;
+        b.setAttribute('aria-expanded', String(!tr.hidden));
+        b.textContent = tr.hidden ? 'meaning?' : 'hide';
+      })
+    );
+
+    // quiz (step 3): shuffle choices, grade, advance question by question
+    const qs = [...root.querySelectorAll<HTMLElement>('.ry-q')];
+    qs.forEach((q) => {
+      const wrap = q.querySelector<HTMLElement>('.ry-choices')!;
+      [...wrap.children]
+        .map((c) => ({ c, r: Math.random() }))
+        .sort((a, b) => a.r - b.r)
+        .forEach(({ c }) => wrap.appendChild(c));
+      const fb = q.querySelector<HTMLElement>('.ry-q-feedback')!;
+      wrap.querySelectorAll<HTMLButtonElement>('.ry-choice').forEach((c) =>
+        c.addEventListener('click', () => {
+          if (q.dataset.done) return;
+          if (c.dataset.correct) {
+            q.dataset.done = '1';
+            c.classList.add('is-right');
+            fb.textContent = '✓';
+            setTimeout(() => {
+              const qi = Number(q.dataset.q);
+              if (qi + 1 < qs.length) {
+                q.hidden = true;
+                qs[qi + 1].hidden = false;
+              } else {
+                q.hidden = true;
+                root.querySelector<HTMLElement>('.ry-quiz-done')!.hidden = false;
+              }
+            }, 700);
+          } else {
+            c.classList.add('is-wrong');
+            fb.textContent = 'Not that one — try again.';
+          }
+        })
+      );
+    });
+
+    // speak self-check (step 4)
+    root.querySelectorAll<HTMLButtonElement>('.ry-self').forEach((b) =>
+      b.addEventListener('click', () => {
+        const item = b.closest('.ry-speak-item')!;
+        item.classList.toggle('is-said', !!b.dataset.ok);
+      })
+    );
+
+    // lineage flip cards (step 5)
+    root.querySelectorAll<HTMLButtonElement>('.ry-flip').forEach((b) =>
+      b.addEventListener('click', () => {
+        const backFace = b.querySelector<HTMLElement>('.ry-flip-back')!;
+        const frontFace = b.querySelector<HTMLElement>('.ry-flip-front')!;
+        const flipped = backFace.hidden;
+        backFace.hidden = !flipped;
+        frontFace.hidden = flipped;
+        b.setAttribute('aria-pressed', String(flipped));
+      })
+    );
+
+    // queue to review deck (step 6) — Leitner ladder lives in localStorage
+    const KEY = 'ry-review-v1';
+    root.querySelector<HTMLButtonElement>('.ry-queue')?.addEventListener('click', (e) => {
+      const items: string[] = JSON.parse(root.dataset.deckItems || '[]');
+      let store: any = { v: 1, items: {} };
+      try { store = JSON.parse(localStorage.getItem(KEY) || '') || store; } catch {}
+      const day = 86400e3;
+      for (const eid of items) {
+        if (!store.items[eid]) store.items[eid] = { rung: 0, due: Date.now() + day, added: Date.now() };
+      }
+      localStorage.setItem(KEY, JSON.stringify(store));
+      (e.currentTarget as HTMLElement).hidden = true;
+      root.querySelector<HTMLElement>('.ry-queue-done')!.hidden = false;
+    });
+
+    show(0, false);
+  }
+</script>

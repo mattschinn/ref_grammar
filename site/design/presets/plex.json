@@ -1,0 +1,122 @@
+{
+  "type": {
+    "sizeBody": "1.125rem",
+    "leadingBody": 1.6,
+    "measure": "72ch",
+    "scaleConlang": 1.35,
+    "scaleEtym": 0.9,
+    "scaleIpa": 0.95,
+    "scaleLeipzig": 0.8,
+    "scaleTranslation": 1,
+    "headingWeight": 600,
+    "headingTracking": "0",
+    "headingVariant": "normal",
+    "headingScale": 1,
+    "headingTransform": "none",
+    "headingSpaceAbove": "2.2em",
+    "headingSpaceBelow": "0.7em",
+    "headingRule": "1px solid var(--cl-accent-low)"
+  },
+  "example": {
+    "pad": "0.9em 1.1em",
+    "radius": "0.4rem",
+    "rule": "3px solid var(--cl-accent)",
+    "chunkGap": "1.25em"
+  },
+  "cols": {
+    "count": 2,
+    "gap": "2.5em",
+    "rule": "none"
+  },
+  "features": {
+    "exampleIsland": true,
+    "interlinearGrid": true,
+    "hoverHighlight": true,
+    "colsIslands": false,
+    "badges": true,
+    "headingRules": false
+  },
+  "name": "plex",
+  "description": "One superfamily, three coordinated voices: IBM Plex Serif body, Plex Sans headings/ui, Plex Mono gloss + code. Neutral, Plex-blue accent.",
+  "fonts": {
+    "body": {
+      "family": "IBM Plex Serif",
+      "source": "google",
+      "fallbacks": [
+        "Georgia",
+        "serif"
+      ]
+    },
+    "heading": {
+      "family": "IBM Plex Sans",
+      "source": "google",
+      "fallbacks": [
+        "sans-serif"
+      ]
+    },
+    "ui": {
+      "family": "IBM Plex Sans",
+      "source": "google",
+      "fallbacks": [
+        "sans-serif"
+      ]
+    },
+    "conlang": {
+      "family": "IBM Plex Serif",
+      "source": "google",
+      "fallbacks": [
+        "serif"
+      ]
+    },
+    "ipa": {
+      "family": "Brill",
+      "source": "self",
+      "fallbacks": [
+        "IBM Plex Serif",
+        "serif"
+      ]
+    },
+    "leipzig": {
+      "family": "IBM Plex Mono",
+      "source": "google",
+      "fallbacks": [
+        "monospace"
+      ]
+    },
+    "code": {
+      "family": "IBM Plex Mono",
+      "source": "google",
+      "fallbacks": [
+        "monospace"
+      ]
+    },
+    "etym": {},
+    "translation": {}
+  },
+  "themes": {
+    "dark": {
+      "bg": "#161616",
+      "bgNav": "#1f1f1f",
+      "bgSidebar": "#1a1a1a",
+      "accent": "#78a9ff",
+      "accentHigh": "#a6c8ff",
+      "accentLow": "#0a2d5c",
+      "conlangColor": "var(--cl-accent-high)",
+      "badgeSettled": "#5aa06a",
+      "badgeProvisional": "#c0972b",
+      "badgeOpen": "#c06a72"
+    },
+    "light": {
+      "bg": "#f6f6f6",
+      "bgNav": "#ffffff",
+      "bgSidebar": "#eeeeee",
+      "accent": "#0f62fe",
+      "accentHigh": "#0043ce",
+      "accentLow": "#d0e2ff",
+      "conlangColor": "var(--cl-accent)",
+      "badgeSettled": "#2e7042",
+      "badgeProvisional": "#8a6114",
+      "badgeOpen": "#93404a"
+    }
+  }
+}

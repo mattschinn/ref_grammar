@@ -1,0 +1,60 @@
+/* Diacritic-variant discovery popup, created at runtime by
+   DiacriticTyper.astro and appended to <body> (so it isn't clipped by any
+   ancestor's overflow). Own file, mirroring hovercard.css being the site's
+   other floating-popup widget's dedicated stylesheet. Reuses the hovercard's
+   card tokens for visual consistency between the two popup patterns. */
+
+.dt-variant-popup {
+  position: absolute;
+  z-index: 60;
+  border: 1px solid var(--cl-card-border);
+  background: var(--cl-card-bg);
+  border-radius: 6px;
+  padding: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+.dt-variant-popup[hidden] {
+  display: none;
+}
+
+.dt-variant-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 260px;
+}
+
+.dt-variant-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 40px;
+  padding: 6px 8px;
+  border: 1px solid var(--cl-card-border);
+  border-radius: 5px;
+  background: var(--cl-bg);
+  color: var(--cl-ui-text);
+  cursor: pointer;
+  font-family: inherit;
+}
+.dt-variant-btn:hover,
+.dt-variant-btn:focus-visible {
+  border-color: var(--cl-ui-text);
+  background: var(--cl-code-bg);
+}
+.dt-variant-btn.dt-variant-nonprecomposed {
+  border-style: dashed;
+  opacity: 0.75;
+}
+
+.dt-variant-glyph {
+  font-family: 'Brill', 'EB Garamond', serif;
+  font-size: 20px;
+  line-height: 1;
+}
+.dt-variant-key {
+  font-family: var(--sl-font-mono);
+  font-size: 10px;
+  color: var(--cl-ui-muted);
+}

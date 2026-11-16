@@ -15,7 +15,7 @@ The canonical documents live under `docs/`; everything else is tooling or assets
 - **`docs/quickref/`** — generated snapshots (`phonology-quickref.md`, `orthography-quickref.md`, `dictionary-index.md`); rebuilt by the quickref-updater skill, never hand-authored.
 - **`data/paradigms/`** — paradigm tables as CSV.
 - **`pdf/`** — the PDF pipeline: `build.ps1` / `build-dictionary.ps1` (+ `.cmd` wrappers), `assets/` (fonts, LaTeX preambles, title page), `out/` (built PDFs), `build_tmp/` (scratch, gitignored).
-- **`site/`** — the Astro + Starlight HTML site (the deterministic Markdown→HTML compiler).
+- **`site/`** — the Astro + Starlight HTML site (the deterministic Markdown→HTML compiler). Its visual design is a **generated token system**: `site/src/styles/tokens.css` + `fonts.css` are emitted from a preset by `site/scripts/apply-design.mjs` (`site/design/presets/*.json`) and must never be hand-edited; explore/tune looks in `tools/design-sandbox.html`. See `site/design/README.md` and `planning/site-design-system-plan.md`.
 - **`tools/`** — standalone author tools (`diacritic-typer/diacritic_typer.html`).
 - **`drafts/`** — proposal inbox/archive (see Drafts workflow).
 - **`planning/`** — living multi-session roadmaps with checkable tasks (distinct from `drafts/`: a roadmap is an ongoing checklist, not a one-shot proposal to integrate and archive).
@@ -50,6 +50,7 @@ Procedural workflows the author has formalized live as Claude Code skills under 
 | `ref-grammar-section-draft-and-integrate` | Draft and/or integrate sections of the descriptive reference docs. Owns altitude and placement; pairs with `writing-style`. Does not govern `dictionary.md`. |
 | `writing-style` | The prose canon — sentence/paragraph-level discipline for the reference docs. Owns *how sentences read*; flags structural/altitude issues and routes them. |
 | `spell2ipa` | Deterministic spelling→IPA drafter (`spell2ipa.py`). A drafter, not an oracle; also called from the dictionary workflow. |
+| `word-images` | Fetch, vet, and manage the CC-licensed word photos behind the site's `/explore/` wander (Openverse fetch → mandatory visual vetting → attribution manifest); also the own-art replacement path and manifest audits. Never edits canon docs. |
 
 ## Drafts workflow
 

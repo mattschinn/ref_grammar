@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="The daughter waves both hands, laughing it off — no need to apologize">
+  <!-- U1-L1 scene 4: the wave-off. Both palms up, big warm grin. -->
+  <rect width="800" height="450" fill="#f2e7d5"/>
+  <rect y="360" width="800" height="90" fill="#e0cdaf"/>
+  <rect y="356" width="800" height="8" fill="#c9b18c"/>
+  <!-- daughter front and center, both hands waving off -->
+  <g>
+    <path d="M330 370 q0 -118 70 -118 q70 0 70 118 z" fill="#a8447e"/>
+    <!-- both arms up, palms out -->
+    <path d="M344 292 Q296 250 300 212" fill="none" stroke="#a8447e" stroke-width="26" stroke-linecap="round"/>
+    <path d="M456 292 Q504 250 500 212" fill="none" stroke="#a8447e" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="298" cy="200" r="16" fill="#e8b48c"/>
+    <circle cx="502" cy="200" r="16" fill="#e8b48c"/>
+    <!-- head -->
+    <circle cx="400" cy="214" r="44" fill="#e8b48c"/>
+    <path d="M358 202 a44 44 0 0 1 84 0 q0 -30 -42 -30 q-42 0 -42 30z" fill="#3d3a44"/>
+    <circle cx="352" cy="184" r="13" fill="#3d3a44"/>
+    <circle cx="448" cy="184" r="13" fill="#3d3a44"/>
+    <!-- laughing face: closed happy eyes -->
+    <path d="M376 212 q8 -8 16 0" fill="none" stroke="#3d3a44" stroke-width="4" stroke-linecap="round"/>
+    <path d="M408 212 q8 -8 16 0" fill="none" stroke="#3d3a44" stroke-width="4" stroke-linecap="round"/>
+    <path d="M382 234 q18 18 36 0 q-18 26 -36 0z" fill="#3d3a44"/>
+    <circle cx="366" cy="232" r="8" fill="#e79ac2" opacity="0.7"/>
+    <circle cx="434" cy="232" r="8" fill="#e79ac2" opacity="0.7"/>
+  </g>
+  <!-- wave-off motion arcs by each hand -->
+  <g fill="none" stroke="#d9a441" stroke-width="6" stroke-linecap="round">
+    <path d="M262 214 q-16 -18 -8 -40"/>
+    <path d="M246 236 q-24 -22 -16 -56"/>
+    <path d="M538 214 q16 -18 8 -40"/>
+    <path d="M554 236 q24 -22 16 -56"/>
+  </g>
+</svg>

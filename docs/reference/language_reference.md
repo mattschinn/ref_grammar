@@ -1,6 +1,6 @@
 # Language Reference: Working Sketch
 
-**Version:** v3.11 (June 2026)
+**Version:** v3.14 (September 2026)
 **Predecessor:** v2.7 and earlier — see §9 (Versioning Notes).
 
 A starting-point descriptive grammar for the conlang, an a priori language derived from General American English (GA) through a designed cascade of regular sound changes and grammaticalizations. Many features are still under analysis; this document captures current commitments and flags open questions. It is the top-level document of a set — see §8 for the full document hierarchy.
@@ -68,7 +68,7 @@ GA's mass/count line is not inherited wholesale: some GA mass nouns are reanalyz
 Possession and case-like marking are still under design. Likely candidates for grammaticalization:
 
 - A possessive marker from a fused GA *of*-construction. (Attested possession-adjacent items — *bauyǫ* "my own," *obii* "go by (a name)" — await dictionary entry. `[Lexicon: bauyǫ, obii pending]`)
-- Locative/directional case-like elements from prepositions that have phonologically fused with their nominal heads (especially likely given the heavy elision processes).
+- A small innovated layer of noun-side spatial prepositions (§3.6). Inherited GA prepositions fuse into the verb complex, not onto nominal heads, so no fused case-like marking is expected here.
 
 These remain open pending further design work. A distributive element *-au* (from GA *all*) is attested fused onto object marking (*ŕeushiię·au* "cherishing it all"); its place in number marking is **[Open]**. `[Lexicon: -au pending]`
 
@@ -120,7 +120,7 @@ The pronominal system's canonical home is `verbal-system.md` §5: pronouns are a
 
 ### 3.6 Adpositions and Spatial Language
 
-Many GA prepositions have phonologically fused with their hosts and are on a path toward case-like behavior. The full system remains open.
+GA prepositions fuse into the **verb complex** (see `verbal-system.md` §13), not onto nouns; no nominal case system is emerging. Noun-side relations are carried by information-structure marking (topic syntax, the visibility particles, the definite-object suffix) and by a small **innovated preposition layer** — new noun-side prepositions grammaticalized from GA material whose semantic space does not match the GA originals (e.g. a general goal/allative from GA *toward*, working form *tou*, without GA *to*'s arrival entailment). The innovated layer is **[Open]** — candidates under exploration, none yet committed.
 
 A specific case worth flagging: *with* in the frame's complement structure (see `verbal-system.md` §13) appears to have grammaticalized from a preposition into a verbal-complementizer-like role. Whether this generalizes to other prepositions, and whether a productive case-like system emerges, is **[Open]**.
 
@@ -270,6 +270,12 @@ Two constructions are settled enough to commit:
 <!-- example: E019 -->
 <!-- preview E019 · auto-generated from examples.md · do not edit -->
 > *pons rheĩ.*  
+> (there's u)pon-us rain.  
+> EXIST rain  
+> "There is rain."  
+<!-- /preview -->
+<!-- preview E019 · auto-generated from examples.md · do not edit -->
+> *pons rheĩ.*  
 > EXIST rain  
 > "There is rain."  
 <!-- /preview -->
@@ -308,7 +314,7 @@ A small handful of attested derivations to anchor the system — **illustrative 
 |---|---|---|---|
 | *sodium* | *hoiiǫ* | "salt" | /s/ → /h/; intervocalic /d/ elision; labial /m/ colors schwa to /o/, then elides leaving nasalization |
 | *countenance* | *hoʔnʔnts* | "face" | Heavy schwa elision; prosodic appendix with multiple syllabic-consonant nuclei |
-| *Rochester* | *ritsstw* | (toponym) | /st/ → /ts/; vowel elision; appendix /w̩/ |
+| *Rochester* | *rhitsstw* | (toponym) | /tʃ/ → /ts/; /st/ kept before the syllabic /w̩/; vowel elision; appendix /w̩/ |
 | *carrot* | *ŕeut* | "carrot" | M1 rhotic metathesis; /h/ as devoicing feature on tap |
 | *today* | *ŕe* | "today" / "now!" | Light-monosyllabic foot; high-frequency irregular shifts |
 | *pass out* | *beussou* | "to fall asleep" | Geminate /sː/ at stressed-syllable boundary; lexical /ʔ/-drop |
@@ -323,7 +329,7 @@ Areas where the grammar is not yet committed:
 - **Pitch contrastiveness** (placement is settled); the `phonology.md` §5 backlog, including the /ai/ conditioning bucket and the compound-junction rules.
 - **Number marking** and basic noun morphology. **Politeness register** and greeting forms. **Numerals.**
 - **Adjective system**, ordering, and modification.
-- **Locative/directional case-like marking**; **motion verb morphology.**
+- **The innovated noun-side preposition layer** (§3.6); **motion verb morphology.**
 - **Imperatives**; sequential connectives (a first connective inventory is at §3.8; sequencing/then-words remain open).
 - **Nominal possession marking** (predicative possession is settled — `verbal-system.md` §13), **relative-clause-like constructions**, **descriptive extension.**
 - **Aspect system** in extended discourse.
@@ -356,7 +362,7 @@ The project's current document set (the rationale for treating it as a working s
 
 ## Appendix A: The Design and Construction of the Conlang
 
-The body of this document and its siblings describes the conlang synchronically, with diachronic development from General American English (GA) supplied in marked *Origin* and *Analytical note* blocks. This appendix collects material of a different kind — the project's design goals, its construction method, its typological models, and its lexicon-design intentions. None of it is needed to use or learn the language; it is design context, gathered here so the descriptive body stays free of it.
+The body of this document and its siblings describes the conlang synchronically, with diachronic development from General American English (GA) supplied in marked *Origin* and *Analytical note* blocks. This appendix collects material of a different kind — the project's design goals, its construction method, its typological models, its lexicon-design intentions, and its working theory of why form alone does not make a language. None of it is needed to use or learn the language; it is design context, gathered here so the descriptive body stays free of it.
 
 ### A.1 Design philosophy and goals
 
@@ -420,6 +426,24 @@ The conlang is spoken by anthropomorphic-animal residents of a planet. Their cul
 ### A.5 The document set as a working specification
 
 This document set is a living specification, refined as design proceeds and explicitly versioned. It serves three purposes simultaneously: a working reference for the designer, the canonical context to feed into LLM-assisted conlang reasoning, and the seed of an eventual full descriptive grammar. The document manifest itself — the file-by-file map of the set — is §8.
+
+### A.6 Beyond form: the function loop
+
+Most constructed languages are never spoken — not by a community, and not by their creators. Part of that is the baseline difficulty of learning any language; part of it is structural, and the structural part is inherited from the genre this project itself uses.
+
+**The direction-of-fit problem.** A reference grammar of a natural language is a summary of usage that already exists: the fieldworker starts from a corpus of people greeting, arguing, and ordering coffee, and the morphology chapters are a lossy compression of that record. Conlanging borrows the genre but runs it backwards — the description is written first, in the hope that usage will precipitate out of it. It does not, because description is the residue of use, not its seed. The toolkit conlanging imports from linguistics (IPA, Leipzig glossing, the descriptive-grammar chapter outline) is precisely the slice of the field that presupposes a living practice to describe. The genre is not wrong; pointed this way, it produces a specification rather than a language.
+
+**The one-strategy signature.** Natural languages solve every communicative problem with layered, partially redundant strategies — a directive can be carried by imperative morphology, by lexical choice, by intonation, by indirection — and each layer, having evolved under use, carries a different social meaning. A form-first conlang has exactly one strategy per function: the one in the table. A one-to-one mapping between function and form is the signature of a cipher, and it is what makes a conlang read as conjugation tables rather than as something organic. Believability lives less in the inventory of forms than in the traffic among competing ways of saying the same thing.
+
+**The fluency gap.** Native speakers mostly do not compose utterances from grammar; they retrieve prefabricated chunks, and idiomaticity is knowing which of the thousand grammatical renderings a speaker would actually use (Pawley & Syder 1983 on nativelike selection and fluency). A conlang with a complete grammar and no formulaic layer is unspeakable fluently *by construction* — there is nothing to retrieve, only things to compute.
+
+**Why this project is half-exempt, and half not.** The construction method already encodes function diachronically: grammar here is grammaticalized GA discourse material, and the etyma are pragmatic routines before they are morphemes (*go ahead and-* is a piece of interactional negotiation, not an affix). In the Givón sense — today's morphology is yesterday's syntax, and the day before's discourse — the cascade runs on function. The gap is synchronic: the *documentation* and the *practice* are form-first even where the diachrony is not. Appendix B already takes the corrective stance for the verb lexicon (build verbs to showcase divergence, not to mirror GA one-to-one); this section generalizes it.
+
+**The commitment: a second loop.** The fix is not less form but an added, function-driven loop: tasks posed function-first generate usage; the usage accumulates as texts, formulas, and competing strategies; and the grammar then describes what accumulated — restoring the genre's natural direction of fit. Concretely:
+
+- **Translation exercises are prompted by function and social parameters, not by English sentences.** A prompt names a goal and a situation (who to whom, stakes, register) and lets the language's own architecture pick the constructions. Each prompt invites a *second rendering* with a genuinely different strategy, plus a note on when a speaker would choose each — redundancy and its social differentiation are manufactured deliberately. Dialogue and connected text outrank isolated sentences, because the highest-frequency material in speech (openings, closings, backchannels, repair) only surfaces there.
+- **The grammar gains a function-to-form route.** The reference chapters organize by form; a complementary layer organizes by task — how requests, questions, thanks, reference-tracking are done, each entry pointing back into the form chapters — and connected texts with running pragmatic commentary (why this construction here, what the alternative would have implied) become a first-class genre alongside paradigm tables.
+- **The dictionary treats formulas as first-class.** Routine formulae — greetings, closings, thanks, attention-getters, discourse connectives — get headword status, since they are the raw material of fluency (and, conveniently, future grammaticalization inputs for the cascade). Entries record register and near-synonym division of labor: a meaning served by exactly one word is the lexical version of the one-strategy signature.
 
 ---
 
@@ -619,6 +643,18 @@ This is more apparatus than current dictionary entries carry, and most of it can
 ---
 
 ## 9. Versioning Notes
+
+### v3.14, September 2026 — §6 *Rochester* row corrected
+
+The illustrative derivation table's *Rochester* row now uses the current headword, *rhitsstw* (formerly *ritsstw*). Its note is corrected: the /ts/ comes from GA /tʃ/, and GA /st/ never becomes /ts/. The Rochester flip was retired in `phonology.md` v4.12, and the /st/ survives before the syllabic /w̩/. The §2 orientation abstract is unchanged; `phonology.md`'s Abstract did not change in v4.11–v4.12.
+
+### v3.13, July 2026 — Appendix A.6: the function loop
+
+**New Appendix A.6 "Beyond form: the function loop"** — the project's working theory of why form-first construction alone produces specifications rather than speakable languages, distilled from the 2026-07-10 method discussion: the direction-of-fit problem (descriptive grammar presupposes usage; conlanging runs the genre backwards), the one-strategy signature (one form per function reads as a cipher; believability lives in redundant competing strategies), the fluency gap (Pawley & Syder's formulaic-chunk argument), and the committed corrective — a function-driven second loop feeding usage (function-first translation prompts with second renderings, a function-to-form route into the grammar, formulaic entries and near-synonym division of labor in the dictionary) back into the description. Appendix A intro's scope list extended to match. Design-meta only; no descriptive-body, status-tag, or terminology change. Companion planning artifacts from the same session: typology briefs 16 (phatics) and 17 (nicknaming, a brief-15 pivot) in `planning/typology_exploration/`, and translation exercise #5 in `drafts/`.
+
+### v3.12, July 2026 — preposition-fusion direction corrected (§3.6, §3.2, §7)
+
+**§3.6** previously claimed "many GA prepositions have phonologically fused with their hosts and are on a path toward case-like behavior" — inaccurate, per author ruling in the typology-brief consolidation (2026-07-05): preposition fusion targets the **verb complex** (`verbal-system.md` §13), not nouns, and no nominal case system is emerging. §3.6 now states the verb-side fusion path plus the planned **innovated noun-side preposition layer** (new coinages with re-cut semantic spaces, e.g. *tou* < *toward*; **[Open]**, no candidate committed). The same misstatement was corrected in its two echoes: the **§3.2** "likely candidates" bullet (fused locative/directional elements on nominal heads → innovated preposition layer) and the **§7** open-questions line ("locative/directional case-like marking" → "the innovated noun-side preposition layer"). Direction and candidate inventory are explored in `planning/typology_exploration/` (brief 03 and the round synthesis).
 
 ### v3.11, June 2026 — existential example migrated to the centralized corpus (roadmap B1b)
 

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A front door with a knock">
+  <!-- U1-L1 cover: the front door, someone knocking. Flat house-interior palette. -->
+  <rect width="800" height="450" fill="#f2e7d5"/>
+  <!-- wall + floor -->
+  <rect y="360" width="800" height="90" fill="#e0cdaf"/>
+  <rect y="356" width="800" height="8" fill="#c9b18c"/>
+  <!-- window with curtains -->
+  <rect x="90" y="90" width="150" height="150" rx="8" fill="#bcd8dc"/>
+  <rect x="90" y="90" width="150" height="150" rx="8" fill="none" stroke="#8d5a3b" stroke-width="8"/>
+  <line x1="165" y1="95" x2="165" y2="235" stroke="#8d5a3b" stroke-width="6"/>
+  <path d="M82 84 q30 80 0 162 l-18 0 0 -162 z" fill="#d9a441"/>
+  <path d="M248 84 q-30 80 0 162 l18 0 0 -162 z" fill="#d9a441"/>
+  <!-- door -->
+  <rect x="470" y="60" width="200" height="300" rx="10" fill="#8d5a3b"/>
+  <rect x="490" y="85" width="160" height="115" rx="6" fill="#a06c48"/>
+  <rect x="490" y="220" width="160" height="115" rx="6" fill="#a06c48"/>
+  <circle cx="645" cy="212" r="9" fill="#d9a441"/>
+  <!-- door mat -->
+  <rect x="480" y="372" width="180" height="26" rx="10" fill="#a8447e" opacity="0.85"/>
+  <!-- knock sparks -->
+  <g stroke="#a8447e" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M436 120 q14 18 0 36"/>
+    <path d="M414 108 q22 30 0 60"/>
+    <path d="M392 96 q30 42 0 84"/>
+  </g>
+  <!-- plant -->
+  <rect x="300" y="300" width="56" height="60" rx="8" fill="#c46a4f"/>
+  <g fill="#6d9b68">
+    <ellipse cx="328" cy="270" rx="14" ry="38"/>
+    <ellipse cx="304" cy="282" rx="12" ry="30" transform="rotate(-28 304 282)"/>
+    <ellipse cx="352" cy="282" rx="12" ry="30" transform="rotate(28 352 282)"/>
+  </g>
+</svg>

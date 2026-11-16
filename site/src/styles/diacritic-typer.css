@@ -1,7 +1,7 @@
 /* In-site diacritic typer (src/components/DiacriticTyper.astro). Adapted from the
    standalone tool, rewired to Starlight theme variables so it tracks light/dark.
-   Global (not component-scoped) because the highlight spans are created at runtime
-   via innerHTML and would not receive a scoped-style attribute. */
+   Global (not component-scoped) because the popup (diacritic-popup.css) is
+   created at runtime and appended to <body>, outside this component's tree. */
 
 .dt-typer {
   --dt-border: var(--cl-card-border);
@@ -14,31 +14,9 @@
   box-sizing: border-box;
 }
 
-.dt-main-layout {
-  display: grid;
-  grid-template-columns: 1fr 272px;
-  gap: 32px;
-  align-items: start;
-}
-@media (max-width: 800px) {
-  .dt-main-layout {
-    grid-template-columns: 1fr;
-  }
-  .dt-ipa-aside {
-    position: static;
-  }
-}
-.dt-left-col {
-  min-width: 0;
-}
-.dt-ipa-aside {
-  position: sticky;
-  top: 5rem;
-}
 .dt-ipa-aside-label,
 .dt-box-label,
-.dt-ipa-group-label,
-.dt-settings-label {
+.dt-ipa-group-label {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -48,10 +26,6 @@
   margin-bottom: 12px;
 }
 
-.dt-io {
-  display: grid;
-  gap: 16px;
-}
 .dt-box {
   border: 1px solid var(--dt-border);
   border-radius: 6px;
@@ -59,12 +33,14 @@
   position: relative;
 }
 .dt-box-label {
-  padding: 10px 14px 0;
+  padding: 10px 60px 0 14px;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: normal;
 }
-.dt-input-editable,
-.dt-output {
+.dt-input-editable {
   width: 100%;
-  min-height: 160px;
+  min-height: 320px;
   padding: 10px 14px 14px;
   border: none;
   background: transparent;
@@ -72,8 +48,6 @@
   font-size: 16px;
   line-height: 1.4;
   outline: none;
-}
-.dt-input-editable {
   font-family: var(--sl-font-mono);
   white-space: pre-wrap;
   word-wrap: break-word;
@@ -86,27 +60,6 @@
   color: var(--dt-muted);
   opacity: 0.7;
 }
-.dt-output {
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  font-family: 'EB Garamond', 'Brill', serif;
-}
-.dt-output.dt-font-garamond {
-  font-family: 'EB Garamond', 'Brill', serif;
-}
-.dt-output.dt-font-brill {
-  font-family: 'Brill', 'EB Garamond', serif;
-}
-.dt-output.dt-font-mono {
-  font-family: var(--sl-font-mono);
-}
-
-.dt-trigger {
-  color: var(--cl-typer-trigger);
-}
-.dt-receiver {
-  color: var(--cl-typer-receiver);
-}
 
 .dt-copy-btn {
   position: absolute;
@@ -118,6 +71,26 @@
 }
 .dt-copy-btn:hover {
   opacity: 1;
+}
+
+.dt-inline-settings {
+  margin-top: 12px;
+  display: flex;
+  gap: 18px;
+  font-size: 13px;
+  color: var(--dt-muted);
+}
+.dt-inline-settings label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.dt-ipa-section {
+  margin-top: 24px;
+  border-top: 1px solid var(--dt-border);
+  padding-top: 16px;
 }
 
 .dt-details {
@@ -136,40 +109,6 @@
   color: var(--cl-ui-text);
 }
 
-.dt-settings {
-  margin-top: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.dt-settings-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 13px;
-}
-.dt-settings-label {
-  width: 56px;
-  flex-shrink: 0;
-}
-.dt-settings-controls {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.dt-settings-checks {
-  gap: 18px;
-  color: var(--dt-muted);
-}
-.dt-settings-checks label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.dt-typer select,
 .dt-typer button {
   font-family: inherit;
   font-size: 13px;
@@ -180,34 +119,8 @@
   border-radius: 4px;
   cursor: pointer;
 }
-.dt-typer select:hover,
 .dt-typer button:hover {
   border-color: var(--cl-ui-text);
-}
-.dt-style-btn {
-  width: 28px;
-  height: 28px;
-  padding: 0;
-}
-.dt-style-btn.dt-bold {
-  font-weight: 600;
-}
-.dt-style-btn.dt-italic {
-  font-style: italic;
-}
-.dt-style-btn.active {
-  background: var(--cl-ui-text);
-  color: var(--cl-bg);
-  border-color: var(--cl-ui-text);
-}
-.dt-size-control input[type='range'] {
-  width: 110px;
-  accent-color: var(--cl-accent);
-}
-.dt-size-value {
-  font-variant-numeric: tabular-nums;
-  min-width: 36px;
-  font-size: 12px;
 }
 
 .dt-cheat {
@@ -255,25 +168,28 @@
 .dt-ipa-pad {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 .dt-ipa-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
+/* Fixed-track grid rather than wrapped flex: wrapped flex packs rows greedily
+   by content width, which can strand the first button alone on its own row
+   when the remaining space doesn't fit a second one. A grid keeps every
+   button the same width and every row evenly filled. */
 .dt-ipa-keys {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 8px;
 }
 .dt-ipa-key {
   font-family: 'Brill', 'EB Garamond', serif;
-  font-size: 18px;
+  font-size: 24px;
   line-height: 1;
-  min-width: 36px;
-  height: 36px;
-  padding: 0 8px !important;
+  height: 46px;
+  padding: 0 4px !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -284,4 +200,22 @@
 .dt-ipa-key:active {
   background: var(--cl-ui-text);
   color: var(--cl-bg);
+}
+
+/* Dictionary word highlighting: an overlay of underline bars positioned over
+   the box (see DiacriticTyper.astro's updateHighlights()), not spans injected
+   into the contenteditable — keeps the caret from being disturbed. */
+.dt-highlight-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.dt-known-word {
+  position: absolute;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--cl-accent);
+  opacity: 0.6;
 }

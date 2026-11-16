@@ -1,0 +1,38 @@
+---
+// /explore/[domain]/ — the picture-dictionary grid for one Domains label
+// (dictionary.md §1). Cells link back into the wander at that word.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { buildExploreWords, domainIndex, DOMAIN_LABELS } from '../../lib/explore';
+
+export async function getStaticPaths() {
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  const idx = domainIndex(buildExploreWords(base));
+  return [...idx.entries()].map(([domain, words]) => ({
+    params: { domain },
+    props: { words, label: DOMAIN_LABELS[domain] || domain },
+  }));
+}
+
+const { words, label } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// photos first — the grid should open on pictures
+const sorted = [...words].sort((a, b) => Number(!!b.img) - Number(!!a.img));
+---
+
+<StarlightPage frontmatter={{ title: label, template: 'splash', tableOfContents: false, pagefind: false }}>
+  <section class="xp-domain">
+    <p class="xp-domain-head">
+      <a class="xp-backlink" href={`${base}explore/`}>← wander</a>
+      <span class="xp-domain-count">{words.length} {words.length === 1 ? 'word' : 'words'}</span>
+    </p>
+    <div class="xp-grid">
+      {sorted.map((w) => (
+        <a class={`xp-cell ${w.img ? 'has-img' : 'no-img'}`} href={`${base}explore/#${encodeURIComponent(w.head)}`}>
+          {w.img && <img src={w.img} alt={w.def} loading="lazy" />}
+          <span class="xp-cell-word">{w.head}</span>
+          <span class="xp-cell-gloss">{w.def}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</StarlightPage>

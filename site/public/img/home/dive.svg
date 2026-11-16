@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="An open reference book with a magnifying glass">
+  <!-- home door 3: the deep dive — the open grammar, examined closely -->
+  <rect width="400" height="300" fill="#f2e7d5"/>
+  <rect y="242" width="400" height="58" fill="#e0cdaf"/>
+  <rect y="238" width="400" height="6" fill="#c9b18c"/>
+  <!-- open book -->
+  <path d="M78 220 q62 -26 122 0 l0 -128 q-60 -26 -122 0 z" fill="#ffffff" stroke="#3d3a44" stroke-width="3"/>
+  <path d="M322 220 q-62 -26 -122 0 l0 -128 q60 -26 122 0 z" fill="#ffffff" stroke="#3d3a44" stroke-width="3"/>
+  <path d="M200 92 l0 128" stroke="#c9b18c" stroke-width="3"/>
+  <!-- text lines, left page -->
+  <g stroke="#9a938a" stroke-width="3" stroke-linecap="round">
+    <path d="M95 118 h88 M95 132 h74 M95 146 h84 M95 160 h60"/>
+    <path d="M212 118 h60 M212 168 h84 M212 182 h70 M212 196 h80"/>
+  </g>
+  <!-- an example island on the right page -->
+  <rect x="210" y="128" width="92" height="28" rx="4" fill="#bcd8dc" opacity="0.7"/>
+  <text x="222" y="147" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#3d3a44">ŕe §4.2</text>
+  <!-- section mark, left page -->
+  <text x="112" y="184" font-family="Georgia, serif" font-size="20" fill="#b5813f">§</text>
+  <!-- magnifying glass over the seam -->
+  <g>
+    <circle cx="238" cy="96" r="34" fill="#bcd8dc" opacity="0.5"/>
+    <circle cx="238" cy="96" r="34" fill="none" stroke="#8d5a3b" stroke-width="7"/>
+    <path d="M263 121 l30 30" stroke="#8d5a3b" stroke-width="10" stroke-linecap="round"/>
+    <text x="238" y="106" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#3d3a44">ĩ</text>
+  </g>
+</svg>

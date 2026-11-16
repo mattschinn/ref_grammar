@@ -68,8 +68,7 @@
 | nocquiiayo | [Open] | n. | decaf coffee | n |
 | nocquiie-ŕóųzǫ | [Open] | n. | Down syndrome | n |
 | nocquiissprıĩ | [Open] | n. | early spring; ~March | n |
-| noê | /noˈɛ/ | adv. | in a way; sort of | n |
-| nóè | /noˈɛ/ | interj./adv. | no way! | n |
+| noê | /noˈɛ/ | adv./interj. | in a way; sort of; no way! | n |
 | nóeıìe | /noɛˈiɛ/ | interj. | no idea; beats me | n |
 | noë | /noe/ | v. | to annoy; to irritate | n |
 | noës | /ˈnoez/ | n. | noise | n |

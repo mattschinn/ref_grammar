@@ -1,6 +1,6 @@
 # Examples
 
-**Version:** v0.6 (June 2026)
+**Version:** v0.7 (July 2026)
 **Status:** Sibling reference document, parallel to `phonology.md`, `orthography.md`, `verbal-system.md`, and `dictionary.md`. Holds a single source of truth for glossed example sentences; other reference documents and dictionary entries cite by ID rather than reproducing glosses inline.
 
 A working corpus of glossed example sentences in the conlang. Each entry is a numbered, dated block with five gloss layers (Conlang, IPA, Etymological, Leipzig, Translation) plus metadata. The corpus is not a translation set or a teaching grammar — it is a record of material that surfaced something interesting about phonology, morphology, syntax, or pragmatics, retained so the observation is recoverable later.
@@ -87,6 +87,8 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - `#onomatopoeia` — onomatopoeic ideophones introduced by *-ðs*
 - `#information-structure` — topic / backgrounding / given-new packaging
 - `#clause-linking` — inter-clause linkers (*rhishisben*, *kyii*)
+- `#lesson` — sentence authored for / used by a site lesson (`planning/lessons-plan.md` §7)
+- `#lesson-only` — lesson sentence not (yet) cited by any grammar document or dictionary entry
 
 ---
 
@@ -94,9 +96,9 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E001 {#E001}
 
-- **Conlang:** Ŕeus | bémmo | oų | rĩbii·hii. | Oų | riis·hii | o | noê.
-- **IPA:** /ɾ̥ɛ:s bɛm:o õ: ɾɪbihi. õ: ɾis:i o no'ɛ/
-- **Etymological:** Today.is | (a)bit.more | on.the | nippy.side. | On.the | nice.side | though | (i)n.a.way.
+- **Conlang:** Bémmo | oų | rĩbii·hii | ŕe. | Oų | riis·hii | o | noê.
+- **IPA:** /bɛm:o õ: ɾɪbihi ɾ̥ɛ. õ: ɾis:i o no'ɛ/
+- **Etymological:** (a)bit-more | on-the | nippy-side | today. | On-the | nice-side | though | (i)n-a-way.
 - **Leipzig:** today\COP bit-CMPR on-DEF nippy-NMLZ ‖ on-DEF nice-NMLZ though in-DEF-way
 - **Translation:** "It's a little more chillier today, in a pleasant kind of way."
 - **Tags:** #weather #comparative #hedging
@@ -112,6 +114,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 - **Conlang:** Rimmase | spli·oþw.
 - **IPA:** /—/ — pending phonology pass
+- **Etymological:** (I)-got-myself | split-off.
 - **Leipzig:** 1SG.LVC.NVOL.PST split-CONCORD
 - **Translation:** "I drifted off / I got split off (from the group)."
 - **Tags:** #concord #frame
@@ -122,8 +125,9 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E003 {#E003}
 
-- **Conlang:** Rhii | riauset | rekriiâkm | nopiiem.
+- **Conlang:** Rhii | riauśels | rekriiâhii | nopiiem.
 - **IPA:** /—/ — pending phonology pass
+- **Etymological:** We | got-our-selves | yicketty-yacking | in-the-P.M.
 - **Leipzig:** 1PL get.oneself.IPFV chat.IDEO-CONCORD evening
 - **Gesture (χ):** wrist rotation, "and so on"
 - **Translation:** "We were chatting in the evening."
@@ -135,7 +139,8 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E004 {#E004}
 
-- **Conlang:** Rimmase | ię | þ | rishś, | a | bayen, | een | een.
+- **Conlang:** Rimmase | ię | þrishś, | o | bayen, | een een.
+- **Etymological:** Got-myself | doing | the-dishes, | on | my-end, | again and again.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** 1SG.LVC.NVOL.PST do.CONCORD REC dish-ITER on 1SG.end again again
 - **Translation:** "I got (myself) doing the dishes, on my end, again and again."
@@ -148,6 +153,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E005 {#E005}
 
 - **Conlang:** Enniip | ounoheun | splitn.
+- **Etymological:** Ended-up | going-ahead-and | splitting.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** MP.ENDUP.PST LVC.VOL.IPFV split-CONCORD
 - **Translation:** "It ended up that (they) went ahead and left."
@@ -160,6 +166,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E006 {#E006}
 
 - **Conlang:** Rhi·iiniies | ounahen | splitn.
+- **Etymological:** What-(I/you/we)-need-is | going-ahead-and | splitting.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** MP.NEED LVC.VOL.HAB split-CONCORD
 - **Translation:** "What I need is to leave."
@@ -172,6 +179,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E007 {#E007}
 
 - **Conlang:** Reś | beųheun | split.
+- **Etymological:** (I)-guess | (they)-went-ahead-and | split.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** MP.GUESS LVC.VOL split
 - **Translation:** "Apparently (they) left."
@@ -184,6 +192,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E008 {#E008}
 
 - **Conlang:** Nóuśshè | beųheun | split.
+- **Etymological:** (I)n-a-nutshell | (they)-went-ahead-and | split.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** MP.SUMM LVC.VOL split
 - **Translation:** "Long story short, (they) left."
@@ -195,7 +204,8 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E009 {#E009}
 
-- **Conlang:** Ei | o | nóè.
+- **Conlang:** Ei | o | noê.
+- **Etymological:** They | go | "No way."
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** 3SG QUOT "no.way"
 - **Translation:** "She was like, 'No way.'"
@@ -208,6 +218,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E010 {#E010}
 
 - **Conlang:** Beunheumm | rhentt, | rhemmemmêm.
+- **Etymological:** Went-ahead-and | went, | boom, boom, boom.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** 1SG.VOL say.PRF, IDEO
 - **Gesture (χ):** back-of-hand rhythmic clap
@@ -221,6 +232,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E011 {#E011}
 
 - **Conlang:** Eia | quo | ounoheun | meiknet.
+- **Etymological:** They-are | quote | going-ahead-and | making-it.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** 3SG QUO LVC.VOL.IPFV come-CONCORD
 - **Translation:** "She said she'd come."
@@ -233,6 +245,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E012 {#E012}
 
 - **Conlang:** Bentt | oðerren | quo, | o | mau | ouhen | meiktt.
+- **Etymological:** (they)-went | on-their-end | quote, | "Oh, | Imma | go-ahead-and | make-it."
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** say.PST 3SG.STR QUO, Q.OPEN 1SG LVC.VOL.HAB come-CONCORD
 - **Translation:** "She was like, 'I'll come.'"
@@ -245,18 +258,20 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E013 {#E013}
 
 - **Conlang:** Bauyen, | e | o | quo | "þiiaii".
+- **Etymological:** (on)-my-end, | I | go | quote | "finally"
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** 1SG.STR, 1SG QUOT QUO "finally"
 - **Translation:** "Me, I was like, 'Finally!'"
 - **Tags:** #quotative
-- **Cited from:** `verbal-system.md` §12.2
+- **Cited from:** `verbal-system.md` §12.2 (to v2.14; no longer cited)
 - **Added:** 2026-06-28
-- **Revised:** —
-- **Notes:** Ported from the inline glossed block in `verbal-system.md` §12.2 (quote-oneself); now transcluded via token. Etymological line deferred. Turning *quo* on one's own thought reports an internal reaction never spoken aloud; the left-dislocated strong pronoun *bauyen* reads as taking a conversational turn. Works cleanly only in the first person. **[Provisional]**
+- **Revised:** 2026-11-06 — thought reading withdrawn (author ruling; `verbal-system.md` v2.15).
+- **Notes:** Ported from the inline glossed block in `verbal-system.md` §12.2 (quote-oneself). Etymological line deferred. **The quote-oneself reading is withdrawn:** *quo* introduces a reported utterance only (like English *that*), so the sentence no longer marks an unspoken reaction — inner thought is marked by *eńhii* (E063). Free translation kept pending author review; the left-dislocated strong pronoun *bauyen* still reads as taking a conversational turn.
 
 ### E014 {#E014}
 
 - **Conlang:** Ei | o, | ohei | meikntt | ea.
+- **Etymological:** They | go, | "Oh hey, | (you're)-making-it | at all?"
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** 3SG QUOT, Q.DIR come-CONCORD Q
 - **Translation:** "She went, 'Coming?'"
@@ -269,6 +284,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E015 {#E015}
 
 - **Conlang:** Rimmaseu | beikw.
+- **Etymological:** Got-myself-a | vehicle.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** 1SG.LVC.NVOL.PST=ART vehicle
 - **Translation:** "I have a vehicle."
@@ -281,6 +297,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E016 {#E016}
 
 - **Conlang:** Ritm | o | rhémstwè.
+- **Etymological:** (I)-got-them | a | gramstervate.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** get.3PL ART book
 - **Translation:** "(I/they) gave them the book."
@@ -293,6 +310,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E017 {#E017}
 
 - **Conlang:** Beunheun | þil·tm·ę·aų·et, | o | riųś.
+- **Etymological:** Went-ahead-and | filled-them-in-on-it, | the | news.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** LVC.VOL fill.in-PFV-3PL-on-3SG, ART news
 - **Translation:** "I told her the news."
@@ -305,6 +323,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E018 {#E018}
 
 - **Conlang:** …ebıĩ | ounoheun | meiknet | ea.
+- **Etymological:** am.I | going-ahead-and | making-it | at-all.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** be.1SG LVC.VOL.IPFV come-CONCORD Q
 - **Translation:** "…whether (I) was coming."
@@ -317,6 +336,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E019 {#E019}
 
 - **Conlang:** pons | rheĩ.
+- **Etymological:** (there's u)pon-us | rain.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** EXIST rain
 - **Translation:** "There is rain."
@@ -328,8 +348,8 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E020 {#E020}
 
-- **Conlang:** Beunheun | ospokwþ | o | bäeĩyi.
-- **Etymological:** (I).went.ahead.and | spoke.with | the | manager.
+- **Conlang:** Beunheun | spokwþ | o | bäeĩyi.
+- **Etymological:** (I)-went-ahead-and | spoke-with | the | manager.
 - **Translation:** "I spoke with the manager."
 - **Tags:** #frame #speech
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.4.b)
@@ -340,7 +360,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E021 {#E021}
 
 - **Conlang:** Rhii | riauseto | rekriiâ | þri·ei·iiǫ.
-- **Etymological:** we | got.ourselves.to | yakitty-yak | for.a.eon.
+- **Etymological:** we | got.ourselves.to | yakitty-yak | for-a-eon.
 - **Translation:** "We talked for hours."
 - **Tags:** #frame #ideophone #duration
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.4.a)
@@ -351,6 +371,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E022 {#E022}
 
 - **Conlang:** Nóuśshè | eia | ounoheun | rhikriutt.
+- **Etymological:** (I)n-a-nutshell | they-are | going-ahead-and | recruiting.
 - **Translation:** "Long story short, they're hiring."
 - **Tags:** #matrix-particle
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§B.8.a)
@@ -361,6 +382,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E023 {#E023}
 
 - **Conlang:** Beunheumm | rhentt, | rekriiâ.
+- **Etymological:** Went-ahead-and | went, | yakitty-yak.
 - **Translation:** "I said it — yakitty-yak."
 - **Tags:** #quotative #ideophone
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.1.a)
@@ -371,6 +393,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E024 {#E024}
 
 - **Conlang:** Rimmaśe | oę, | rekriiâ.
+- **Etymological:** Got-myself | going, | yakittiy-yak.
 - **Translation:** "It slipped out / I blurted it out."
 - **Tags:** #quotative #ideophone #frame
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.1.b)
@@ -381,6 +404,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E025 {#E025}
 
 - **Conlang:** Rimmaśeto | o, | rhemmemmêm.
+- **Etymological:** Got-myself-to | go, | boom, boom, boom.
 - **Translation:** "I finally said it."
 - **Tags:** #quotative #frame #frame-aspect
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.2.a)
@@ -391,6 +415,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E026 {#E026}
 
 - **Conlang:** Rimmaśe | oę | rhemmemmêm, | rhishisben | ei | retmseto | baurzıĩ.
+- **Etymological:** Got-myself | going | boom, boom, boom, | which-is-when | they | got-themself-to | barge-in.
 - **Translation:** "I was saying it when she walked in."
 - **Tags:** #quotative #frame #clause-linking
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.2.b)
@@ -401,7 +426,8 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E027 {#E027}
 
 - **Conlang:** beunheun | þiltm·ę·ą | o | riųś.
-- **Translation:** "I filled them in on some news."
+- **Etymological:** Went-ahead-and | filled-them-in-on | the | news.
+- **Translation:** "I told them the news."
 - **Tags:** #possession #transfer #information-structure
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.3.a)
 - **Added:** 2026-06-28
@@ -411,7 +437,8 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E028 {#E028}
 
 - **Conlang:** Riųś·wiis, | beunheun | þiltm·en.
-- **Translation:** "News-wise, I filled them in."
+- **Etymological:** News-wise, | (I)-went-ahead-and | filled-them-in.
+- **Translation:** "I told them the news."
 - **Tags:** #possession #information-structure
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.3.a)
 - **Added:** 2026-06-28
@@ -421,6 +448,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E029 {#E029}
 
 - **Conlang:** Nou | riųś, | beunheun | þiltm·en.
+- **Etymological:** (You)know | the news, | (I)-went-ahead-and | filled-them-in(-on-it).
 - **Translation:** "You know the news — I told her."
 - **Tags:** #possession #information-structure
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.3.b)
@@ -431,6 +459,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E030 {#E030}
 
 - **Conlang:** Reś | eia | ounoheun | quo | beussno.
+- **Etymological:** (I)-guess | they-are | going-ahead-and | quote | passing-out.
 - **Translation:** "They say they'll be passing out (but who knows)."
 - **Tags:** #matrix-particle #evidential #quotative
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§B.5)
@@ -441,6 +470,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E031 {#E031}
 
 - **Conlang:** Resquo | enniip | ounoheun | splitm | oðerren.
+- **Etymological:** (I)-guess-quote | ended-up | going-ahead-and | splitting | on-their-end.
 - **Translation:** "I heard she ended up leaving."
 - **Tags:** #matrix-particle #evidential #quotative
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§B.6.b)
@@ -450,7 +480,8 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E032 {#E032}
 
-- **Conlang:** Reś | ets | ounoheun | rheinn.
+- **Conlang:** Reś | ounoheun | rheinn.
+- **Etymological:** (I)-guess | (it's)-going-ahead-and | raining.
 - **Translation:** "I guess it's raining."
 - **Tags:** #matrix-particle #evidential #weather
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§B.7)
@@ -461,6 +492,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E033 {#E033}
 
 - **Conlang:** rimmase | nouśę | o | rheĩ.
+- **Etymological:** Got-myself | noticing | the | rain.
 - **Translation:** "I notice the rain."
 - **Tags:** #frame #weather
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§B.7)
@@ -470,7 +502,8 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E034 {#E034}
 
-- **Conlang:** rimmase | nouśnðs | riprprp.
+- **Conlang:** rimmase | nouśn | ḿ | riprprp.
+- **Etymological:** Got-myself | noticing | some | drip, drip, drip. 
 - **Translation:** "...noticing the drip-drip-drip."
 - **Tags:** #ideophone #onomatopoeia
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§B.7)
@@ -480,7 +513,8 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E035 {#E035}
 
-- **Conlang:** rimmase | nouśnðs | bet bät bet bät.
+- **Conlang:** rimmase | nouś | ḿ | bet bät bet bät.
+- **Etymological:** Got-myself | noticing | some | pitter patter. 
 - **Translation:** "...noticing the pitter-patter."
 - **Tags:** #ideophone #onomatopoeia
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§B.7)
@@ -491,6 +525,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E036 {#E036}
 
 - **Conlang:** hii | ossii, | pons | rheĩ.
+- **Etymological:** (you)-see | outside | (there's-u)pon-us | rain.
 - **Translation:** "Look outside — there's rain."
 - **Tags:** #existential #weather
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§B.7)
@@ -501,6 +536,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E037 {#E037}
 
 - **Conlang:** no | ossii, | pons | rheĩ.
+- **Etymological:** (you)-know | outside | (there's-u)pon-us | rain.
 - **Translation:** "You know outside — there's rain."
 - **Tags:** #existential #weather
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§B.7)
@@ -511,26 +547,29 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E038 {#E038}
 
 - **Conlang:** meiyi | ei | beunheun | split.
+- **Etymological:** Maybe | they | went-ahead-and | split.
 - **Translation:** "Word is, she left."
 - **Tags:** #evidential
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§B.8.a)
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {word is, they went ahead and split}. *meiyi* "word is" colors the whole clause clause-initially but, unlike a true matrix particle, can also move to modify a part (*ei beunheun meiyi split*) — a membership-criterion edge case (`verbal-system.md` §11).
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {word is, they went ahead and split}. *meiyi* "word is" colors the whole clause clause-initially but, unlike a true matrix particle, can also move to modify a part (*ei beunheun meiyi split*) — a membership-criterion edge case (`verbal-system.md` §11). [Author verdict: ] it is an adverb, not a matrix particle. 
 
 ### E039 {#E039}
 
 - **Conlang:** ei | o | quo | o | noê.
+- **Etymological:** They | go | quote | "Oh, | no way."
 - **Translation:** "She was like, quote, 'oh, no way.'"
 - **Tags:** #quotative
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§C.9.a)
 - **Added:** 2026-06-28
-- **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {they go, quote, "oh, no way"}. Fuller variant of E009 showing all three optional markers — quotative *o* (< *go*), source *quo* (< *quote*), opener *o* (< *oh*). Spelling *noê* (draft) vs canon *nóè* (E009) — flag for review.
+- **Revised:** 2026-08-12
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {they go, quote, "oh, no way"}. Fuller variant of E009 showing all three optional markers — quotative *o* (< *go*), source *quo* (< *quote*), opener *o* (< *oh*). ~~Spelling *noê* (draft) vs canon *nóè* (E009) — flag for review.~~ **Resolved 2026-08-12:** the draft spelling was right. *noê* and *nóè* have been merged into one headword (`dictionary.md` changelog 2026-08-12) and E009 is respelled to match.
 
 ### E040 {#E040}
 
 - **Conlang:** ei | o, | riiy.
+- **Etymological:** They | go, | (not)-really.
 - **Translation:** "She said no."
 - **Tags:** #quotative
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§C.9.b)
@@ -541,6 +580,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E041 {#E041}
 
 - **Conlang:** ei | o, | rhitmmtm.
+- ** Etymological:** They | go, | nuh-uh-uh. 
 - **Translation:** "She said no (dismissively)."
 - **Tags:** #quotative #ideophone
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§C.9.b)
@@ -551,16 +591,18 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E042 {#E042}
 
 - **Conlang:** E | o, | þiiaii.
+- **Etymological:** I | go, | 'finally.'
 - **Translation:** "I said, 'finally.'"
 - **Tags:** #quotative
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§C.10.b)
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {I go, 'finally'}. Plain first-person quotative — contrast with E013's quote-oneself (*Bauyen … quo*), which marks an unspoken internal reaction.
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {I go, 'finally'}. Plain first-person quotative: bare *o* reports something said aloud — contrast E063, where fronted *eńhii* marks the same words as unspoken thought. (Earlier contrast with E013's quote-oneself withdrawn 2026-11-06.)
 
 ### E043 {#E043}
 
 - **Conlang:** rhii | riauseto | rekriiâ.
+- **Etymological:** We | got-ourselves-to | yakitty-yack.
 - **Translation:** "We got to chatting."
 - **Tags:** #frame #frame-aspect #ideophone
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§G.13.b)
@@ -570,7 +612,8 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E044 {#E044}
 
-- **Conlang:** riauseto | bekw | noqoų | ba'ųıì.
+- **Conlang:** riauseto | bekw | noquoų | ba'ųıì.
+- **Etymological:** Got-ourselves-to | bicker | (o)n-account-of | money
 - **Translation:** "We argued about money."
 - **Tags:** #frame #reciprocal
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§G.14.a)
@@ -581,6 +624,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 ### E045 {#E045}
 
 - **Conlang:** riusto | bekw, | o | ba'ųıì.
+- **Etymological:** Got-us-to | bicker, |the | money
 - **Translation:** "Money got us arguing."
 - **Tags:** #frame #reciprocal
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§G.14.b)
@@ -698,6 +742,91 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Revised:** —
 - **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Get it over-there}. *reut* "get it" + *ouðeu* "over there."
 
+### E057 {#E057}
+
+- **Conlang:** Óhò!
+- **Etymological:** oh.hey!
+- **IPA:** /ˈoho/
+- **Translation:** "Hey! / Hi!"
+- **Tags:** #lesson #lesson-only
+- **Cited from:** `site/src/content/lessons/u1-l1.yaml` (lesson U1-L1)
+- **Added:** 2026-07-11
+- **Revised:** —
+- **Notes:** **[Provisional — author review pending]** Lesson-pilot entry (lessons roadmap L3): dialogue line 1 of U1-L1 "At the door" — the guest's greeting at the open door. Single attested formula; form, IPA, and etymology are the dictionary's (*óhò*). Both GA syllables survive (/ˈoho/), hence the fused etym chunk `oh.hey!`.
+
+### E058 {#E058}
+
+- **Conlang:** Óhò! | Baurzıĩ!
+- **Etymological:** oh.hey! | barge.in!
+- **IPA:** /ˈoho ‖ bɑɾˈzĩ/
+- **Translation:** "Hi! Come on in!"
+- **Tags:** #lesson #lesson-only
+- **Cited from:** `site/src/content/lessons/u1-l1.yaml` (lesson U1-L1)
+- **Added:** 2026-07-11
+- **Revised:** —
+- **Notes:** **[Provisional — author review pending]** Lesson-pilot entry (L3): U1-L1 line 2 — the daughter returns the greeting and invites the guest in. Two attested formulas juxtaposed (*óhò*, *baurzıĩ* interjection sense 2); no syntax between them.
+
+### E059 {#E059}
+
+- **Conlang:** Pauyiiś…
+- **Etymological:** apologies…
+- **IPA:** /pɑˈjis/
+- **Translation:** "My apologies… (I'm late.)"
+- **Tags:** #lesson #lesson-only
+- **Cited from:** `site/src/content/lessons/u1-l1.yaml` (lesson U1-L1)
+- **Added:** 2026-07-11
+- **Revised:** —
+- **Notes:** **[Provisional — author review pending]** Lesson-pilot entry (L3): U1-L1 line 3 — the guest, stepping in flustered, apologizes for arriving late. Attested interjection *pauyiiś*; the lateness is scene context (image), not encoded linguistically.
+
+### E060 {#E060}
+
+- **Conlang:** Noê!
+- **Etymological:** no.way!
+- **IPA:** /noˈɛ/
+- **Translation:** "No way! (Don't be silly — it's fine.)"
+- **Tags:** #lesson #lesson-only
+- **Cited from:** `site/src/content/lessons/u1-l1.yaml` (lesson U1-L1)
+- **Added:** 2026-07-11
+- **Revised:** 2026-08-12
+- **Notes:** **[Provisional — author review pending]** Lesson-pilot entry (L3): U1-L1 line 4 — the daughter waves off the apology. **Pragmatic call flagged:** this uses *noê* to reject an apology ("don't worry about it"), an extension of the dictionary's refusal/disbelief senses; confirm or recast (cf. the phatics brief, `planning/typology_exploration/`). Respelled from *Nóè* 2026-08-12 with the headword merge (`dictionary.md` changelog).
+
+### E061 {#E061}
+
+- **Conlang:** Meirei!
+- **Etymological:** m'aidez!
+- **IPA:** /meiˈɾei/
+- **Translation:** "Come here! / Come on through!"
+- **Tags:** #lesson #lesson-only
+- **Cited from:** `site/src/content/lessons/u1-l1.yaml` (lesson U1-L1)
+- **Added:** 2026-07-11
+- **Revised:** —
+- **Notes:** **[Provisional — author review pending]** Lesson-pilot entry (L3): U1-L1 line 5 — the parent calls the guest through to the kitchen. Attested interjection *meirei*. Etym-line caveat: the source is French *m'aidez* (via *mayday*) per the dictionary, not native GA material; the line records it as-is.
+
+### E062 {#E062}
+
+- **Conlang:** Ohô!
+- **Etymological:** oh.(i).see!
+- **IPA:** /oˈho/
+- **Translation:** "Ahh, I see!"
+- **Tags:** #lesson #lesson-only
+- **Cited from:** `site/src/content/lessons/u1-l1.yaml` (lesson U1-L1)
+- **Added:** 2026-07-11
+- **Revised:** —
+- **Notes:** **[Provisional — author review pending]** Lesson-pilot entry (L3): U1-L1 line 6 — the guest smells dinner cooking and gets it. Attested realization interjection *ohô*; the parenthesized `(i)` is the absorbed GA */aɪ/* per the dictionary's derivation. Minimal pair with E057's *óhò* (pitch/diacritic contrast) — the lesson's one deliberate listening challenge.
+
+### E063 {#E063}
+
+- **Conlang:** Eńhii, | e | o, | "þiiaii".
+- **Etymological:** inside, | I | go, | "finally"
+- **IPA:** /—/ — pending phonology pass
+- **Leipzig:** inside, 1SG QUOT "finally"
+- **Translation:** "Inside, I was like, 'Finally!'"
+- **Tags:** #quotative
+- **Cited from:** `verbal-system.md` §12.2
+- **Added:** 2026-11-06
+- **Revised:** —
+- **Notes:** **[Provisional]** Author ruling 2026-11-06. Fronted *eńhii* "inside" marks the quote as unspoken thought and contrasts it with speech; without it, *E o, "þiiaii"* (E042) reports an utterance. Supersedes E013's quote-oneself as the thought strategy.
+
 ---
 
 ## 6. Display conventions
@@ -724,6 +853,10 @@ An inline `§E001` *mention* (as opposed to the transclusion token) resolves to 
 ---
 
 ## Versioning notes
+
+### v0.7, July 2026 — first lesson dialogue entered (lessons L3 proof of concept)
+
+**E057–E062** added: the six dialogue lines of lesson U1-L1 "At the door" (`planning/lessons-plan.md` §5.1), piloting lessons as the corpus's third consumer (plan §7). Each line is a single attested formula interjection (*óhò*, *baurzıĩ*, *pauyiiś*, *nóè*, *meirei*, *ohô*) — conlang forms, IPA, and etymologies come from the existing dictionary entries; **no new lexicon or grammar was created**. All **[Provisional — author review pending]** and corpus-only with respect to the reference docs (transcluded only by the lesson file). Tags `#lesson` and `#lesson-only` registered per plan §7. One pragmatic call flagged for review: E060 uses *nóè* to wave off an apology, an extension of the dictionary's refusal/disbelief senses.
 
 ### v0.6, June 2026 — Translation Exercise #2 imported in full (roadmap B2)
 

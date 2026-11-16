@@ -18,6 +18,13 @@ An **ideophone** is a vivid, often sound-symbolic word that *depicts* rather tha
 <!-- example: E010 -->
 <!-- preview E010 · auto-generated from examples.md · do not edit -->
 > *Beunheumm rhentt, rhemmemmêm.*  
+> Went-ahead-and went, boom, boom, boom.  
+> 1SG.VOL say.PRF, IDEO  
+> χ back-of-hand rhythmic clap  
+> "I said it — boom, boom, boom."  
+<!-- /preview -->
+<!-- preview E010 · auto-generated from examples.md · do not edit -->
+> *Beunheumm rhentt, rhemmemmêm.*  
 > 1SG.VOL say.PRF, IDEO  
 > χ back-of-hand rhythmic clap  
 > "I said it — boom, boom, boom."  
@@ -56,6 +63,13 @@ A defining trait is **obligatoriness**: when the quotative verb *o* introduces n
 - **As a predicate.** An ideophone can verbalize — take a frame and concord and head its own clause (`verbal-system.md` §4.2.3): *rekriiâ* → *rekriiâkm* "chatting."
 
 <!-- example: E003 -->
+<!-- preview E003 · auto-generated from examples.md · do not edit -->
+> *Rhii riauśels rekriiâhii nopiiem.*  
+> We got-our-selves yicketty-yacking in-the-P.M.  
+> 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  
+> χ wrist rotation, "and so on"  
+> "We were chatting in the evening."  
+<!-- /preview -->
 <!-- preview E003 · auto-generated from examples.md · do not edit -->
 > *Rhii riauset rekriiâkm nopiiem.*  
 > 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  

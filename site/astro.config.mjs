@@ -33,6 +33,10 @@ export default defineConfig({
 				'./src/styles/site-theme.css',
 				'./src/styles/hovercard.css',
 				'./src/styles/diacritic-typer.css',
+				'./src/styles/diacritic-popup.css',
+				'./src/styles/lessons.css',
+				'./src/styles/explore.css',
+				'./src/styles/home.css',
 			],
 			head: [
 				{ tag: 'script', content: headJS },
@@ -41,6 +45,8 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/mattschinn/ref_grammar' },
 			],
 			sidebar: [
+				{ label: 'Wander', items: [{ label: 'A word at a time', link: '/explore/' }] },
+				{ label: 'Learn', items: [{ label: 'Lessons — Course 1', link: '/lessons/' }] },
 				{ label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },
 				{ label: 'Dictionary', items: [{ autogenerate: { directory: 'dictionary' } }] },
 				{ label: 'Quick reference', items: [{ autogenerate: { directory: 'quickref' } }] },

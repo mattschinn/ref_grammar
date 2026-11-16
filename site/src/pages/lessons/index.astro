@@ -1,0 +1,182 @@
+---
+// Course landing page + review deck (lessons roadmap L3/L5 preview).
+// The deck is a two-button Leitner ladder over localStorage — no accounts,
+// no backend, JSON export as insurance (planning/lessons-plan.md §9).
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { lessonExamplePool } from '../../lib/lessons';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const lessons = (await getCollection('lessons')).sort(
+  (a, b) => a.data.unit - b.data.unit || a.data.lesson - b.data.lesson
+);
+const pool = lessonExamplePool(base);
+
+// Course 1 shape, from planning/lessons-plan.md §5. Only built lessons link.
+const UNITS = [
+  { n: 1, title: 'At the door', blurb: 'Arrivals, greetings, small apologies — the phrases you remember 15 years later.' },
+  { n: 2, title: 'The kitchen table', blurb: 'Food, having, needing. The most picturable words in the language.' },
+  { n: 3, title: 'Coming and going', blurb: 'The family day — and the little helper every verb rides on.' },
+  { n: 4, title: 'Calls and messages', blurb: 'She said she’d come. Talking about talking.' },
+  { n: 5, title: 'Things happen', blurb: 'Spills, oversleeping, blurting things out. The other half of the grammar.' },
+];
+---
+
+<StarlightPage frontmatter={{ title: 'Lessons — Rickety Yak, Course 1', tableOfContents: false, pagefind: false }}>
+  <p class="ry-course-intro">
+    Short visual lessons in the household Rickety Yak of one middle-class family.
+    Ten minutes each: watch a scene, catch the lines, say them big, then flip them
+    over to find the English hiding underneath. No tables, no drills — the grammar
+    only ever whispers.
+  </p>
+
+  <!-- Review deck -->
+  <section class="ry-deck" data-pool={JSON.stringify(pool)}>
+    <h2>Review</h2>
+    <div class="ry-deck-status"><p class="ry-deck-msg">Checking your deck…</p></div>
+    <div class="ry-deck-card" hidden>
+      <p class="ry-deck-count"></p>
+      <div class="ry-card">
+        <span class="ry-cl ry-card-cl"></span>
+        <button class="ry-card-flip">flip</button>
+        <div class="ry-card-back" hidden>
+          <span class="ry-card-tr"></span>
+          <span class="ry-etym ry-card-etym"></span>
+        </div>
+      </div>
+      <div class="ry-grade" hidden>
+        <button class="ry-grade-btn" data-ok="1">got it</button>
+        <button class="ry-grade-btn">not yet</button>
+      </div>
+    </div>
+    <div class="ry-deck-tools">
+      <button class="ry-export">Export deck</button>
+      <label class="ry-import-label">Import<input type="file" class="ry-import" accept=".json" hidden /></label>
+    </div>
+  </section>
+
+  <!-- Units -->
+  <section class="ry-units">
+    {UNITS.map((u) => {
+      const built = lessons.filter((l) => l.data.unit === u.n);
+      return (
+        <div class={`ry-unit ${built.length ? '' : 'ry-unit-planned'}`}>
+          <h3><span class="ry-unit-n">Unit {u.n}</span> {u.title}</h3>
+          <p>{u.blurb}</p>
+          {built.length ? (
+            <ul class="ry-lesson-list">
+              {built.map((l) => (
+                <li>
+                  <a href={`${base}lessons/${l.id}/`}>
+                    Lesson {l.data.lesson} — {l.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="ry-planned-tag">planned</p>
+          )}
+        </div>
+      );
+    })}
+  </section>
+
+  <p class="ry-course-note">
+    Every sentence in these lessons lives in the same corpus the
+    <a href={base + 'reference/language_reference/'}>reference grammar</a> and
+    <a href={base + 'dictionary/dictionary/'}>dictionary</a> cite — one language, three doors in.
+  </p>
+</StarlightPage>
+
+<script>
+  const deck = document.querySelector('.ry-deck') as HTMLElement;
+  if (deck) {
+    const KEY = 'ry-review-v1';
+    const LADDER = [1, 3, 7, 21, 60]; // days per rung (plan §9)
+    const pool = JSON.parse(deck.dataset.pool || '{}');
+    const msg = deck.querySelector('.ry-deck-msg') as HTMLElement;
+    const cardWrap = deck.querySelector('.ry-deck-card') as HTMLElement;
+    const count = deck.querySelector('.ry-deck-count') as HTMLElement;
+    const cl = deck.querySelector('.ry-card-cl') as HTMLElement;
+    const backFace = deck.querySelector('.ry-card-back') as HTMLElement;
+    const tr = deck.querySelector('.ry-card-tr') as HTMLElement;
+    const etym = deck.querySelector('.ry-card-etym') as HTMLElement;
+    const flip = deck.querySelector('.ry-card-flip') as HTMLButtonElement;
+    const grade = deck.querySelector('.ry-grade') as HTMLElement;
+
+    const load = () => {
+      try { return JSON.parse(localStorage.getItem(KEY) || '') || { v: 1, items: {} }; }
+      catch { return { v: 1, items: {} }; }
+    };
+    const save = (s: any) => localStorage.setItem(KEY, JSON.stringify(s));
+    let store = load();
+    let due: string[] = [];
+
+    function refresh() {
+      store = load();
+      due = Object.keys(store.items).filter((e) => store.items[e].due <= Date.now() && pool[e]);
+      const total = Object.keys(store.items).length;
+      if (!total) {
+        msg.textContent = 'Nothing in your deck yet — finish a lesson and its lines land here.';
+        cardWrap.hidden = true;
+      } else if (!due.length) {
+        const nextDue = Math.min(...Object.values<any>(store.items).map((i) => i.due));
+        msg.textContent = `All ${total} lines rested. Next review ${new Date(nextDue).toLocaleDateString()}.`;
+        cardWrap.hidden = true;
+      } else {
+        msg.textContent = '';
+        cardWrap.hidden = false;
+        count.textContent = `${due.length} to review`;
+        deal();
+      }
+    }
+
+    function deal() {
+      const eid = due[0];
+      const item = pool[eid];
+      cl.textContent = item.conlang;
+      tr.textContent = `“${item.translation}”`;
+      etym.textContent = item.etym ? `← ${item.etym}` : '';
+      backFace.hidden = true;
+      grade.hidden = true;
+      flip.hidden = false;
+    }
+
+    flip.addEventListener('click', () => {
+      backFace.hidden = false;
+      grade.hidden = false;
+      flip.hidden = true;
+    });
+
+    deck.querySelectorAll<HTMLButtonElement>('.ry-grade-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        const eid = due.shift()!;
+        const it = store.items[eid];
+        it.rung = b.dataset.ok ? Math.min(it.rung + 1, LADDER.length - 1) : Math.max(it.rung - 1, 0);
+        it.due = Date.now() + LADDER[it.rung] * 86400e3;
+        save(store);
+        due.length ? (count.textContent = `${due.length} to review`, deal()) : refresh();
+      })
+    );
+
+    (deck.querySelector('.ry-export') as HTMLButtonElement).addEventListener('click', () => {
+      const blob = new Blob([localStorage.getItem(KEY) || '{"v":1,"items":{}}'], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ry-review-deck.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    (deck.querySelector('.ry-import') as HTMLInputElement).addEventListener('change', async (e) => {
+      const f = (e.target as HTMLInputElement).files?.[0];
+      if (!f) return;
+      try {
+        const data = JSON.parse(await f.text());
+        if (data && data.items) { save(data); refresh(); }
+      } catch { msg.textContent = 'That file didn’t look like a deck export.'; }
+    });
+
+    refresh();
+  }
+</script>

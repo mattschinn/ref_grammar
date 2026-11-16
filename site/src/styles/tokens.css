@@ -1,44 +1,42 @@
-/* GENERATED — single source of truth for site design. Edit via site/design/presets
-   + apply-design.mjs, not by hand. (Hand-written once for D1; D4 makes it generated.)
-
-   Every color, font, size, spacing, and feature decision lives here. Other
-   stylesheets consume these --cl-* tokens; none define design values. The bridge
-   block at the bottom maps Starlight's own --sl-* variables onto the tokens so the
-   framework chrome tracks the design too. */
+/* GENERATED from site/design/presets/neutral-260716.json on 2026-07-16 — do not edit by hand.
+   Single source of truth for site design. Edit the preset + re-run site/scripts/apply-design.mjs.
+   Other stylesheets consume these --cl-* tokens; the bridge at the bottom maps Starlight's
+   --sl-* variables onto them. */
 
 :root {
-  /* — fonts (stacks include self-hosted/system fallbacks) — */
-  --cl-font-body: 'EB Garamond', 'Brill', Georgia, serif;
-  --cl-font-heading: var(--cl-font-body);
-  --cl-font-ui: var(--cl-font-body);            /* nav, sidebar, buttons */
-  --cl-font-code: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
-    'DejaVu Sans Mono', 'Brill', monospace;
-  --cl-font-conlang: 'Brill', 'EB Garamond', serif;   /* example conlang line */
+  /* — fonts — */
+  --cl-font-body: 'EB Garamond', Brill, Georgia, serif;
+  --cl-font-heading: 'DM Sans', 'IBM Plex Sans', sans-serif;
+  --cl-font-ui: var(--cl-font-body);
+  --cl-font-code: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --cl-font-conlang: 'EB Garamond', serif;
   --cl-font-etym: var(--cl-font-body);
-  --cl-font-ipa: 'Brill', serif;
+  --cl-font-ipa: Brill, serif;
   --cl-font-leipzig: var(--cl-font-body);
-  --cl-font-translation: var(--cl-font-body);
+  --cl-font-translation: 'EB Garamond', serif;
 
   /* — type scale & rhythm — */
-  --cl-size-body: 1.125rem;
-  --cl-leading-body: 1.6;
-  --cl-measure: 72ch;                 /* max text column width; applied in D5a */
-  --cl-scale-conlang: 1.35;           /* multipliers on body size */
-  --cl-scale-etym: 0.9;
-  --cl-scale-ipa: 0.95;
+  --cl-size-body: 1.28rem;
+  --cl-leading-body: 1.49;
+  --cl-measure: 72ch;
+  --cl-scale-conlang: 1.5;
+  --cl-scale-etym: 0.73;
+  --cl-scale-ipa: 0.89;
   --cl-scale-leipzig: 0.8;
-  --cl-scale-translation: 1.0;
-  --cl-heading-weight: 600;
+  --cl-scale-translation: 0.98;
+  --cl-heading-weight: 800;
   --cl-heading-tracking: 0;
-  --cl-heading-variant: normal;        /* e.g. small-caps */
-  --cl-heading-space-above: 2.2em;
+  --cl-heading-variant: normal;
+  --cl-heading-scale: 1.15;
+  --cl-heading-transform: none;
+  --cl-heading-space-above: 3em;
   --cl-heading-space-below: 0.7em;
-  --cl-heading-rule: none;             /* e.g. 1px solid var(--cl-accent-low) */
+  --cl-heading-rule: none;
 
   /* — example block ("island") — */
   --cl-example-pad: 0.9em 1.1em;
   --cl-example-radius: 0.4rem;
-  --cl-example-rule: 3px solid var(--cl-accent);   /* left rule */
+  --cl-example-rule: 3px solid var(--cl-accent);
   --cl-chunk-gap: 1.25em;
 
   /* — columned prose islands — */
@@ -53,15 +51,16 @@
 
 /* — per-theme colors (dark = default, matching Starlight) — */
 :root {
-  --cl-bg: #1a1a1a;          --cl-bg-nav: #242422;      --cl-bg-sidebar: #1f1f1d;
-  --cl-accent: #b85a92;      --cl-accent-high: #ecb6d6;  --cl-accent-low: #3a2630;
+  --cl-bg: #292932;          --cl-bg-nav: #242422;      --cl-bg-sidebar: #1f1f1d;
+  --cl-accent: #91846a;      --cl-accent-high: #cecab9;  --cl-accent-low: #524b30;
   --cl-conlang-color: var(--cl-accent-high);
   --cl-example-bg: color-mix(in srgb, var(--cl-accent) 8%, transparent);
   --cl-highlight-bg: color-mix(in srgb, var(--cl-accent) 22%, transparent);
   --cl-badge-settled: #4a8f5c; --cl-badge-provisional: #b0802b; --cl-badge-open: #a8555f;
   --cl-card-bg: var(--cl-bg-nav); --cl-card-border: var(--sl-color-gray-5);
+  --cl-typer-trigger: #d96bb0; --cl-typer-receiver: #8cc0ea;
 
-  /* consumed by hovercard.css / diacritic-typer.css (values = current site) */
+  /* consumed by hovercard.css / diacritic-typer.css (Starlight-derived) */
   --cl-card-title: var(--sl-color-white);
   --cl-card-body: var(--sl-color-gray-2);
   --cl-ref-section-border: var(--sl-color-gray-4);
@@ -69,19 +68,16 @@
   --cl-ui-text-accent: var(--sl-color-text-accent, var(--cl-accent));
   --cl-ui-muted: var(--sl-color-gray-3);
   --cl-code-bg: var(--sl-color-gray-6);
-  --cl-typer-trigger: #d96bb0;
-  --cl-typer-receiver: #8cc0ea;
 }
 :root[data-theme='light'] {
-  --cl-bg: #fafaf8;          --cl-bg-nav: #ffffff;      --cl-bg-sidebar: #f3f1ec;
-  --cl-accent: #a8447e;      --cl-accent-high: #7c3158;  --cl-accent-low: #f6e3ef;
+  --cl-bg: #eceae1;          --cl-bg-nav: #ffffff;      --cl-bg-sidebar: #f3f1ec;
+  --cl-accent: #434b61;      --cl-accent-high: #363c5c;  --cl-accent-low: #f6e3ef;
   --cl-conlang-color: var(--cl-accent);
   --cl-example-bg: color-mix(in srgb, var(--cl-accent) 5%, transparent);
   --cl-highlight-bg: color-mix(in srgb, var(--cl-accent) 14%, transparent);
   --cl-badge-settled: #2e7042; --cl-badge-provisional: #8a6114; --cl-badge-open: #93404a;
   --cl-card-bg: var(--cl-bg-nav); --cl-card-border: var(--sl-color-gray-5);
-  --cl-typer-trigger: #b14d86;
-  --cl-typer-receiver: #6aa5d9;
+  --cl-typer-trigger: #b14d86; --cl-typer-receiver: #6aa5d9;
 }
 
 /* — bridge: Starlight consumes the tokens — */

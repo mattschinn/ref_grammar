@@ -1,0 +1,128 @@
+{
+  "type": {
+    "sizeBody": "1.125rem",
+    "leadingBody": 1.6,
+    "measure": "72ch",
+    "scaleConlang": 1.35,
+    "scaleEtym": 0.82,
+    "scaleIpa": 0.95,
+    "scaleLeipzig": 0.8,
+    "scaleTranslation": 1,
+    "headingWeight": 600,
+    "headingTracking": "0",
+    "headingVariant": "normal",
+    "headingScale": 1,
+    "headingTransform": "none",
+    "headingSpaceAbove": "2.2em",
+    "headingSpaceBelow": "0.7em",
+    "headingRule": "1px solid var(--cl-accent-low)"
+  },
+  "example": {
+    "pad": "0.9em 1.1em",
+    "radius": "0.4rem",
+    "rule": "3px solid var(--cl-accent)",
+    "chunkGap": "1.25em"
+  },
+  "cols": {
+    "count": 2,
+    "gap": "2.5em",
+    "rule": "none"
+  },
+  "features": {
+    "exampleIsland": true,
+    "interlinearGrid": true,
+    "hoverHighlight": true,
+    "colsIslands": false,
+    "badges": true,
+    "headingRules": false
+  },
+  "name": "concordance",
+  "description": "The corpus-tool voice. Source Serif 4 body, Source Sans 3 headings, entire gloss block in JetBrains Mono. Prominent hover, amber accent. (Iosevka vendored only if this becomes the finalist.)",
+  "fonts": {
+    "body": {
+      "family": "Source Serif 4",
+      "source": "google",
+      "fallbacks": [
+        "Georgia",
+        "serif"
+      ]
+    },
+    "heading": {
+      "family": "Source Sans 3",
+      "source": "google",
+      "fallbacks": [
+        "sans-serif"
+      ]
+    },
+    "ui": {
+      "family": "Source Sans 3",
+      "source": "google",
+      "fallbacks": [
+        "sans-serif"
+      ]
+    },
+    "conlang": {
+      "family": "Source Serif 4",
+      "source": "google",
+      "fallbacks": [
+        "serif"
+      ]
+    },
+    "ipa": {
+      "family": "Brill",
+      "source": "self",
+      "fallbacks": [
+        "Source Serif 4",
+        "serif"
+      ]
+    },
+    "leipzig": {
+      "family": "JetBrains Mono",
+      "source": "google",
+      "fallbacks": [
+        "monospace"
+      ]
+    },
+    "etym": {
+      "family": "JetBrains Mono",
+      "source": "google",
+      "fallbacks": [
+        "monospace"
+      ]
+    },
+    "code": {
+      "family": "JetBrains Mono",
+      "source": "google",
+      "fallbacks": [
+        "monospace"
+      ]
+    },
+    "translation": {}
+  },
+  "themes": {
+    "dark": {
+      "bg": "#1c1a15",
+      "bgNav": "#26231c",
+      "bgSidebar": "#201d17",
+      "accent": "#e0a84f",
+      "accentHigh": "#f2c983",
+      "accentLow": "#3a2f18",
+      "conlangColor": "var(--cl-accent-high)",
+      "badgeSettled": "#7fae5c",
+      "badgeProvisional": "#c0972b",
+      "badgeOpen": "#c07a72"
+    },
+    "light": {
+      "bg": "#faf8f3",
+      "bgNav": "#ffffff",
+      "bgSidebar": "#f2eee4",
+      "accent": "#8a6114",
+      "accentHigh": "#5f420a",
+      "accentLow": "#f0e4c8",
+      "conlangColor": "var(--cl-accent)",
+      "badgeSettled": "#2e7042",
+      "badgeProvisional": "#8a6114",
+      "badgeOpen": "#93404a"
+    }
+  }
+}

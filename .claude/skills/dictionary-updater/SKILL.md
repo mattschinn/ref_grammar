@@ -123,7 +123,7 @@ If the user did not provide sound changes, offer to derive them from the GA etym
 
 ## Step 6: Show the proposed entry; wait for approval
 
-Before writing anything to the file, present the full proposed entry to the user in the dictionary's current schema format (see `dictionary.md` §1): `#### Etymology` section, labeled form line (`**Part of speech:**`, `**IPA:**`, `**Foot:**`), Phonological development line, then `#### Definition`. Mark `[Open]` where the user chose to leave fields unresolved.
+Before writing anything to the file, present the full proposed entry to the user in the dictionary's current schema format (see `dictionary.md` §1): `#### Etymology` section, labeled form line (`**Part of speech:**`, `**IPA:**`, `**Foot:**`), a `**Domains:**` line (one to three lowercase browsing labels from the working domain set in §5's 2026-07-16 changelog entry — propose them; they feed the site's picture-dictionary wander), Phonological development line, then `#### Definition`. Mark `[Open]` where the user chose to leave fields unresolved.
 
 Wait for explicit approval ("looks good," "go ahead," "write it," etc.) before proceeding to Step 7. The user may request changes; iterate until approved.
 
@@ -196,6 +196,8 @@ Invoked from `example-adder.md` when a word appears in a gloss but has no dictio
    *GA etymon* — [Open: stub — sourced from examples.md §EXXX; full derivation pending].
 
    **Part of speech:** [Open]  **IPA:** [Open]  **Foot:** [Open].
+
+   **Domains:** [Open].
 
    Phonological development: [Open].
 

@@ -1,0 +1,121 @@
+{
+  "type": {
+    "sizeBody": "1.125rem",
+    "leadingBody": 1.6,
+    "measure": "72ch",
+    "scaleConlang": 1.35,
+    "scaleEtym": 0.9,
+    "scaleIpa": 0.95,
+    "scaleLeipzig": 0.8,
+    "scaleTranslation": 1,
+    "headingWeight": 600,
+    "headingTracking": "0",
+    "headingVariant": "normal",
+    "headingScale": 1,
+    "headingTransform": "none",
+    "headingSpaceAbove": "2.2em",
+    "headingSpaceBelow": "0.7em",
+    "headingRule": "1px solid var(--cl-accent-low)"
+  },
+  "example": {
+    "pad": "0.9em 1.1em",
+    "radius": "0.4rem",
+    "rule": "3px solid var(--cl-accent)",
+    "chunkGap": "1.25em"
+  },
+  "cols": {
+    "count": 2,
+    "gap": "2.5em",
+    "rule": "none"
+  },
+  "features": {
+    "exampleIsland": true,
+    "interlinearGrid": true,
+    "hoverHighlight": true,
+    "colsIslands": false,
+    "badges": true,
+    "headingRules": false
+  },
+  "name": "field-notes",
+  "description": "SIL linguistics-monograph voice. Gentium Book Plus body (near-complete IPA — serves conlang + ipa), Inter headings, Inconsolata gloss. Olive/ochre.",
+  "fonts": {
+    "body": {
+      "family": "Gentium Book Plus",
+      "source": "google",
+      "fallbacks": [
+        "Charis SIL",
+        "serif"
+      ]
+    },
+    "heading": {
+      "family": "Inter",
+      "source": "google",
+      "fallbacks": [
+        "sans-serif"
+      ]
+    },
+    "conlang": {
+      "family": "Gentium Book Plus",
+      "source": "google",
+      "fallbacks": [
+        "serif"
+      ]
+    },
+    "ipa": {
+      "family": "Gentium Book Plus",
+      "source": "google",
+      "fallbacks": [
+        "serif"
+      ]
+    },
+    "leipzig": {
+      "family": "Inconsolata",
+      "source": "google",
+      "fallbacks": [
+        "monospace"
+      ]
+    },
+    "etym": {},
+    "translation": {},
+    "ui": {
+      "family": "Inter",
+      "source": "google",
+      "fallbacks": [
+        "sans-serif"
+      ]
+    },
+    "code": {
+      "family": "Inconsolata",
+      "source": "google",
+      "fallbacks": [
+        "monospace"
+      ]
+    }
+  },
+  "themes": {
+    "dark": {
+      "bg": "#20221c",
+      "bgNav": "#2a2c24",
+      "bgSidebar": "#25271f",
+      "accent": "#a8bf6a",
+      "accentHigh": "#cbdd97",
+      "accentLow": "#363a29",
+      "conlangColor": "var(--cl-accent-high)",
+      "badgeSettled": "#7fae5c",
+      "badgeProvisional": "#c0a02b",
+      "badgeOpen": "#b8756a"
+    },
+    "light": {
+      "bg": "#faf9f4",
+      "bgNav": "#ffffff",
+      "bgSidebar": "#f1efe6",
+      "accent": "#6b7f3a",
+      "accentHigh": "#4f5f27",
+      "accentLow": "#e8ecd6",
+      "conlangColor": "var(--cl-accent)",
+      "badgeSettled": "#4a7042",
+      "badgeProvisional": "#8a6114",
+      "badgeOpen": "#93404a"
+    }
+  }
+}

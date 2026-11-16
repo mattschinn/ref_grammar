@@ -1,49 +1,52 @@
-# Starlight Starter Kit: Basics
+# site/ — the interactive grammar site
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+An Astro + Starlight static site that compiles the canonical Markdown under `../docs/`
+into HTML and deploys to GitHub Pages at
+[`https://mattschinn.github.io/ref_grammar/`](https://mattschinn.github.io/ref_grammar/)
+via `.github/workflows/deploy-pages.yml` (push to `main`). The site is a **read-only
+consumer** of the docs — it never edits them.
 
-```
-npm create astro@latest -- --template starlight
-```
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+## Build
 
 ```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+npm install
+npm run build      # prebuild (scripts/build-content.mjs) → astro build
+npm run dev        # local dev server
+npm run check      # content build + link check (run after touching scripts/plugins)
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+Requires **Node ≥ 22.12** (Astro 6). Clear `node_modules/.astro` if output looks stale.
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+## Pipeline
 
-Static assets, like favicons, can be placed in the `public/` directory.
+`scripts/build-content.mjs` assembles the sibling docs into one `language_reference`
+page, syncs example previews, and emits JSON to `src/generated/`. `astro build` then
+runs `src/plugins/remark-conlang.mjs`, which turns `§`-references, dictionary headwords,
+and gloss tags into hover-carded links. Client scripts are inlined in
+`astro.config.mjs` `headJS` in load-bearing order (`diacritics.js` → `hovercard.js` →
+`search-diacritics.js`).
 
-## 🧞 Commands
+## Lessons (proof of concept)
 
-All commands are run from the root of the project, from a terminal:
+`/lessons/` is a course landing page (unit cards + a localStorage review deck) and
+`/lessons/<id>/` a lesson player, generated from the `lessons` content collection
+(`src/content/lessons/*.yaml`). Lesson files hold only EXXX references;
+`src/lib/lessons.ts` resolves them against `src/generated/examples.json` at build
+time (missing audio under `public/audio/examples/EXXX.mp3` warns, never blocks).
+Scene art lives in `public/img/lessons/`; styling in `src/styles/lessons.css`
+consumes design tokens only. Plan: `../planning/lessons-plan.md` §12.1.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Design system
 
-## 👀 Want to learn more?
+**All visual design is generated from a preset file — never hand-edit `src/styles/tokens.css`
+or `src/styles/fonts.css`.**
 
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+```
+design/presets/<name>.json  ──apply-design.mjs──▶  src/styles/tokens.css + fonts.css
+```
+
+- Explore looks interactively in `../tools/design-sandbox.html` (no build; double-click).
+- Apply one: `node scripts/apply-design.mjs design/presets/bookish.json`, then rebuild.
+- Schema + the five curated presets: `design/README.md`.
+- Full plan (deploy fix, token SSOT, sandbox, presets, apply pipeline, site features):
+  `../planning/site-design-system-plan.md`.

@@ -69,7 +69,7 @@ Delivers propagation + reuse. Everything below A depends on A1.
 
 ## Milestone E — Coordinated-ingestion skill (needs A)
 
-- [ ] **E1. Orchestrator skill.** Formalize the multi-doc fan-out: a new sentence may carry new grammar (→ reference docs), new words (→ `dictionary-updater` stub), new sound rules (→ flag for phonology), plus the example (→ `examples.md`) and its tokens. Build over `example-adder` / `dictionary-updater` with propagation rules baked in.
+- [ ] **E1. Orchestrator skill.** Formalize the multi-doc fan-out: a new sentence may carry new grammar (→ reference docs), new words (→ `dictionary-updater` stub), new sound rules (→ flag for phonology), plus the example (→ `examples.md`) and its tokens. Build over `example-adder` / `dictionary-updater` with propagation rules baked in. **→ Design + task breakdown now live in `planning/skills-consolidation-plan.md` (Milestone O, opened 2026-07-02); execute there and check this off when its O2 lands.**
 
 ## Milestone F — Run the loop (needs E + author's offline work)
 

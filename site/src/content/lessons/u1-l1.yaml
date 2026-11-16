@@ -1,0 +1,59 @@
+# Unit 1, Lesson 1 — the pilot lesson (lessons roadmap L3 proof of concept).
+# Sentences are EXXX references into docs/reference/examples.md — never inlined here.
+unit: 1
+lesson: 1
+title: "A guest at the door"
+unitTitle: "At the door"
+scenario: >-
+  Saturday, late morning. There's a knock — it's a family friend,
+  a little later than she said she'd be.
+cover: u1/cover
+
+speakers:
+  guest: { name: "The guest", hue: b }
+  daughter: { name: "The daughter", hue: a }
+  mom: { name: "Mom", hue: c }
+
+dialogue:
+  - { ex: E057, speaker: guest, image: u1/scene1 }
+  - { ex: E058, speaker: daughter, image: u1/scene2 }
+  - { ex: E059, speaker: guest, image: u1/scene3 }
+  - { ex: E060, speaker: daughter, image: u1/scene4 }
+  - { ex: E061, speaker: mom, image: u1/scene5 }
+  - { ex: E062, speaker: guest, image: u1/scene6 }
+
+activities:
+  - type: picture-choice
+    prompt: E058
+    choices: [u1/scene2, u1/scene5, u1/scene3]
+  - type: picture-choice
+    prompt: E059
+    choices: [u1/scene3, u1/scene6, u1/scene2]
+  - type: picture-choice
+    prompt: E062
+    choices: [u1/scene6, u1/scene4, u1/scene1]
+  - type: reply-match
+    prompt: E057
+    choices: [E058, E061, E059]
+  - type: reply-match
+    prompt: E059
+    choices: [E060, E062, E057]
+
+speak: [E057, E059, E060]
+
+whisper:
+  text: >-
+    Two of these words look like twins: óhò "hey!" and ohô "ahh, I see!".
+    The little marks aren't decoration — they tell you which syllable
+    carries the melody, and that's the whole difference between hailing
+    someone and getting it. Rickety Yak writes its music down.
+  refLabel: "How the accents work — reference grammar"
+  refPath: "reference/language_reference/"
+
+vocab:
+  - { word: "óhò", gloss: "hey! / hi!" }
+  - { word: "baurzıĩ", gloss: "come on in!" }
+  - { word: "pauyiiś", gloss: "my apologies!" }
+  - { word: "nóè", gloss: "no way! / don't be silly!" }
+  - { word: "meirei", gloss: "come here!" }
+  - { word: "ohô", gloss: "ahh, I see!" }

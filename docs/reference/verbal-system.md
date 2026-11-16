@@ -1,6 +1,6 @@
 # The Verbal System
 
-**Version:** v2.13 (June 2026)
+**Version:** v2.15 (November 2026)
 **Status:** Sibling reference document, parallel to `phonology.md` and `orthography.md`. The language reference's §3.4 is a high-level summary that points here. Supersession history: §17.
 
 **Abstract.** The verbal system grammaticalizes the subject's relationship to the event: every framed verb commits to either the volitional go-ahead frame (the subject deliberately undertook the event) or the non-volitional get-oneself frame (the subject's relationship to the event is qualified in some other way). The go-ahead side is deliberately compact; the get-oneself side is richer, hosting four readings — happenstance, effortful self-benefit, threshold, and backdrop — selected jointly by frame aspect, concord shape, and the verb's own event structure. The frames do not stand alone: they combine with a pronominal system in which pronouns are aspect carriers, while the language's only tense lives in a small class of matrix particles that scaffold whole clauses with modal meaning. A possession construction derives having, getting, choosing, and giving from frame-plus-nominal combination, with the recognitional-iterative nominal as its deverbal special case; three stative-domain strategies carry the meanings the morphology cannot host. This document is the canonical reference for all of these systems; the verb-lexicon-building methodology lives in `language_reference.md` Appendix B.
@@ -164,6 +164,12 @@ A third shape is attested: the **passive-shaped concord**, patterned on the GA p
 <!-- example: E002 -->
 <!-- preview E002 · auto-generated from examples.md · do not edit -->
 > *Rimmase spli·oþw.*  
+> (I)-got-myself split-off.  
+> 1SG.LVC.NVOL.PST split-CONCORD  
+> "I drifted off / I got split off (from the group)."  
+<!-- /preview -->
+<!-- preview E002 · auto-generated from examples.md · do not edit -->
+> *Rimmase spli·oþw.*  
 > 1SG.LVC.NVOL.PST split-CONCORD  
 > "I drifted off / I got split off (from the group)."  
 <!-- /preview -->
@@ -223,7 +229,7 @@ The June 2026 **B12 elicitation** (battery: every verb lemma in `dictionary.md` 
 | *piquô* (pick out) | *piknô* | — |
 | *beussou* (pass out) | *beussnou* | *beustou* |
 | *baurzıĩ* (barge in) | *baurznıĩ* | *baurztıĩ* |
-| *pikkp* (pick up) | *piknip* | *pikttp* |
+| *pikwp* (pick up) | *piknip* | *pikttp* |
 | *toutw* (total to) | *tolntw* | *toultw* |
 | *ŕequôþw* (check off) | *ŕeknôþw* | *ŕektôþw* |
 | *þilnn* (fill in) | *þilnenn* | *þilðnn* (coronal voices to ð in the voiced environment) |
@@ -244,6 +250,12 @@ The object pronoun *it* hosts the infix exactly as an incorporated particle does
 An ideophone (§12; `ideophones.md`) is not confined to following the quotative verb — it can serve as the main predicate itself, taking a frame and concord exactly as a verb stem does. The dialect-speech ideophone *rekriiâ* verbalizes with concord *-km*:
 
 <!-- example: E003 | -gesture -->
+<!-- preview E003 · auto-generated from examples.md · do not edit -->
+> *Rhii riauśels rekriiâhii nopiiem.*  
+> We got-our-selves yicketty-yacking in-the-P.M.  
+> 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  
+> "We were chatting in the evening."  
+<!-- /preview -->
 <!-- preview E003 · auto-generated from examples.md · do not edit -->
 > *Rhii riauset rekriiâkm nopiiem.*  
 > 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  
@@ -424,6 +436,12 @@ Yes/no questions add the particle *ea* (from GA *at all*) at the end of the clau
 <!-- example: E018 -->
 <!-- preview E018 · auto-generated from examples.md · do not edit -->
 > *…ebıĩ ounoheun meiknet ea.*  
+> am.I going-ahead-and making-it at-all.  
+> be.1SG LVC.VOL.IPFV come-CONCORD Q  
+> "…whether (I) was coming."  
+<!-- /preview -->
+<!-- preview E018 · auto-generated from examples.md · do not edit -->
+> *…ebıĩ ounoheun meiknet ea.*  
 > be.1SG LVC.VOL.IPFV come-CONCORD Q  
 > "…whether (I) was coming."  
 <!-- /preview -->
@@ -507,6 +525,12 @@ The construction stacks the **recognitional marker** (REC, *þ ~ y*, from GA *th
 ### 7.2 The frame meets the recognitional nominal
 
 <!-- example: E004 -->
+<!-- preview E004 · auto-generated from examples.md · do not edit -->
+> *Rimmase ię þrishś, o bayen, een een.*  
+> Got-myself doing the-dishes, on my-end, again and again.  
+> 1SG.LVC.NVOL.PST do.CONCORD REC dish-ITER on 1SG.end again again  
+> "I got (myself) doing the dishes, on my end, again and again."  
+<!-- /preview -->
 <!-- preview E004 · auto-generated from examples.md · do not edit -->
 > *Rimmase ię þ rishś, a bayen, een een.*  
 > 1SG.LVC.NVOL.PST do.CONCORD REC dish-ITER on 1SG.end again again  
@@ -652,6 +676,12 @@ A small class of particles places a whole clause inside a modal or evidential fr
 <!-- example: E005 -->
 <!-- preview E005 · auto-generated from examples.md · do not edit -->
 > *Enniip ounoheun splitn.*  
+> Ended-up going-ahead-and splitting.  
+> MP.ENDUP.PST LVC.VOL.IPFV split-CONCORD  
+> "It ended up that (they) went ahead and left."  
+<!-- /preview -->
+<!-- preview E005 · auto-generated from examples.md · do not edit -->
+> *Enniip ounoheun splitn.*  
 > MP.ENDUP.PST LVC.VOL.IPFV split-CONCORD  
 > "It ended up that (they) went ahead and left."  
 <!-- /preview -->
@@ -681,6 +711,12 @@ The really-need particle codes want and, more weakly, must:
 <!-- example: E006 -->
 <!-- preview E006 · auto-generated from examples.md · do not edit -->
 > *Rhi·iiniies ounahen splitn.*  
+> What-(I/you/we)-need-is going-ahead-and splitting.  
+> MP.NEED LVC.VOL.HAB split-CONCORD  
+> "What I need is to leave."  
+<!-- /preview -->
+<!-- preview E006 · auto-generated from examples.md · do not edit -->
+> *Rhi·iiniies ounahen splitn.*  
 > MP.NEED LVC.VOL.HAB split-CONCORD  
 > "What I need is to leave."  
 <!-- /preview -->
@@ -690,6 +726,12 @@ The **guess particle** *reś* marks the clause as something the speaker holds at
 <!-- example: E007 -->
 <!-- preview E007 · auto-generated from examples.md · do not edit -->
 > *Reś beųheun split.*  
+> (I)-guess (they)-went-ahead-and split.  
+> MP.GUESS LVC.VOL split  
+> "Apparently (they) left."  
+<!-- /preview -->
+<!-- preview E007 · auto-generated from examples.md · do not edit -->
+> *Reś beųheun split.*  
 > MP.GUESS LVC.VOL split  
 > "Apparently (they) left."  
 <!-- /preview -->
@@ -697,6 +739,12 @@ The **guess particle** *reś* marks the clause as something the speaker holds at
 The **summary particle** *nóuśshè* caps a clause as a summation — "in short," the conversational *insomma*:
 
 <!-- example: E008 -->
+<!-- preview E008 · auto-generated from examples.md · do not edit -->
+> *Nóuśshè beųheun split.*  
+> (I)n-a-nutshell (they)-went-ahead-and split.  
+> MP.SUMM LVC.VOL split  
+> "Long story short, (they) left."  
+<!-- /preview -->
 <!-- preview E008 · auto-generated from examples.md · do not edit -->
 > *Nóuśshè beųheun split.*  
 > MP.SUMM LVC.VOL split  
@@ -744,11 +792,12 @@ Each probe below is a **designed test item, not attested data** — a sentence w
 
 ## 12. Quotation
 
-The language has no lexical verb "say." Reported speech, thought, and stance all run on a single quotative verb, *o* (< GA *go*), which takes its content after it — either the quoted material itself or, when nothing is quoted, an obligatory ideophone that carries the manner. Whether a quote is **direct** or **indirect** is signalled by particle choice, not by a complementizer.
+The language has no lexical verb "say." Reported speech and thought both run on a single quotative verb, *o* (< GA *go*), which takes its content after it — either the quoted material itself or, when nothing is quoted, an obligatory ideophone that carries the manner. Bare *o* reports something said aloud; an unspoken thought is marked by the adverb *eńhii* "inside" (§12.2). Whether a quote is **direct** or **indirect** is signalled by particle choice, not by a complementizer.
 
 <!-- example: E009 -->
 <!-- preview E009 · auto-generated from examples.md · do not edit -->
-> *Ei o nóè.*  
+> *Ei o noê.*  
+> They go "No way."  
 > 3SG QUOT "no.way"  
 > "She was like, 'No way.'"  
 <!-- /preview -->
@@ -769,15 +818,27 @@ The perfect of the verb is suppletive-looking *rhentt* (< GA *went*), used for c
 <!-- example: E010 | -gesture -->
 <!-- preview E010 · auto-generated from examples.md · do not edit -->
 > *Beunheumm rhentt, rhemmemmêm.*  
+> Went-ahead-and went, boom, boom, boom.  
+> 1SG.VOL say.PRF, IDEO  
+> "I said it — boom, boom, boom."  
+<!-- /preview -->
+<!-- preview E010 · auto-generated from examples.md · do not edit -->
+> *Beunheumm rhentt, rhemmemmêm.*  
 > 1SG.VOL say.PRF, IDEO  
 > "I said it — boom, boom, boom."  
 <!-- /preview -->
 
 ### 12.2 Function
 
-**Direct vs indirect is carried by the particles.** An indirect report needs nothing but the source marker *quo*; the embedded clause keeps its own shape and there is no quote boundary:
+**Direct vs indirect is carried by the particles.** An indirect report needs nothing but the source marker *quo*, which works like English *that* in "she said that…": it introduces a reported utterance, and only an utterance — it does not mark thought. **[Provisional]** The embedded clause keeps its own shape and there is no quote boundary:
 
 <!-- example: E011 -->
+<!-- preview E011 · auto-generated from examples.md · do not edit -->
+> *Eia quo ounoheun meiknet.*  
+> They-are quote going-ahead-and making-it.  
+> 3SG QUO LVC.VOL.IPFV come-CONCORD  
+> "She said she'd come."  
+<!-- /preview -->
 <!-- preview E011 · auto-generated from examples.md · do not edit -->
 > *Eia quo ounoheun meiknet.*  
 > 3SG QUO LVC.VOL.IPFV come-CONCORD  
@@ -789,20 +850,27 @@ A **direct** quote is set off by a clause-initial *quo* plus the opener *o*, and
 <!-- example: E012 -->
 <!-- preview E012 · auto-generated from examples.md · do not edit -->
 > *Bentt oðerren quo, o mau ouhen meiktt.*  
+> (they)-went on-their-end quote, "Oh, Imma go-ahead-and make-it."  
+> say.PST 3SG.STR QUO, Q.OPEN 1SG LVC.VOL.HAB come-CONCORD  
+> "She was like, 'I'll come.'"  
+<!-- /preview -->
+<!-- preview E012 · auto-generated from examples.md · do not edit -->
+> *Bentt oðerren quo, o mau ouhen meiktt.*  
 > say.PST 3SG.STR QUO, Q.OPEN 1SG LVC.VOL.HAB come-CONCORD  
 > "She was like, 'I'll come.'"  
 <!-- /preview -->
 
-**Quote-oneself: stance with nothing uttered.** Turning *quo* on one's own thought reports an internal reaction that was never spoken aloud. The left-dislocated strong pronoun reads as taking a conversational turn:
+**Inner thought: *eńhii*.** Bare *o* reports something said aloud: *E o, "þiiaii"* "I said, 'Finally'" (E042). An unspoken reaction takes the adverb *eńhii* "inside." Speakers usually put it first, which puts the weight on "inside" and sets the thought against what was said aloud:
 
-<!-- example: E013 -->
-<!-- preview E013 · auto-generated from examples.md · do not edit -->
-> *Bauyen, e o quo "þiiaii".*  
-> 1SG.STR, 1SG QUOT QUO "finally"  
-> "Me, I was like, 'Finally!'"  
+<!-- example: E063 -->
+<!-- preview E063 · auto-generated from examples.md · do not edit -->
+> *Eńhii, e o, "þiiaii".*  
+> inside, I go, "finally"  
+> inside, 1SG QUOT "finally"  
+> "Inside, I was like, 'Finally!'"  
 <!-- /preview -->
 
-This works cleanly only in the **first person**: a speaker can quote their own unspoken thought, but reporting someone *else's* unspoken reaction this way fails, and the adverbs *eńhii* "internally" and *rhiþoupii* (< GA *without a peep*) step in instead. **[Provisional]** *(The internal-thought use overlaps the quotable-thought territory of cognition verbs — to be treated when that domain is worked.)*
+*eńhii* is not limited to the first person: *Ei o eńhii, þiiaii* "She was like, inside, 'finally.'" Its partner *rhiþoupii* (< GA *without a peep*) works differently: it says nothing was spoken, rather than placing the words inside someone's head (*Rhiþoupii, ei o, þiiaii*). **[Provisional]** *(Reported thought overlaps the territory of cognition verbs — to be treated when that domain is worked.)*
 
 ### 12.3 Distribution
 
@@ -810,6 +878,12 @@ This works cleanly only in the **first person**: a speaker can quote their own u
 - **Clipped questions.** A quoted question may be clipped (subjectless), licensed by the interrogative just as elsewhere (§5.5), and marked by *ohei*:
 
 <!-- example: E014 -->
+<!-- preview E014 · auto-generated from examples.md · do not edit -->
+> *Ei o, ohei meikntt ea.*  
+> They go, "Oh hey, (you're)-making-it at all?"  
+> 3SG QUOT, Q.DIR come-CONCORD Q  
+> "She went, 'Coming?'"  
+<!-- /preview -->
 <!-- preview E014 · auto-generated from examples.md · do not edit -->
 > *Ei o, ohei meikntt ea.*  
 > 3SG QUOT, Q.DIR come-CONCORD Q  
@@ -835,7 +909,7 @@ Tags: `QUOT` (the verb *o*; perfect `QUOT.PRF` ~ *say.PRF*), `QUO` (*quo*), `Q.O
 ### 12.7 Open questions
 
 - The *talk/speak* register split — whether *ospii* (< *speak*) and the *o*-plus-ideophone strategy divide by formality — is unresolved on a weak diagnostic. **[Open — round 3]**
-- Whether quote-oneself's first-person restriction is absolute, and how it relates to cognition-verb reported thought. **[Open]**
+- Whether fronting *eńhii* is the default for reported thought or a focus option, and how *eńhii*-marked thought relates to cognition verbs. **[Open]**
 - The fine semantics of *quo*-position (salience vs doubt). **[Open]**
 
 ---
@@ -845,6 +919,12 @@ Tags: `QUOT` (the verb *o*; perfect `QUOT.PRF` ~ *say.PRF*), `QUO` (*quo*), `Q.O
 The language has no everyday verb *have*. Possession, acquisition, choosing, and giving are carried by the frames combining directly with a nominal — the **possession construction**. What GA spreads across *have*, *get*, *pick*, and *give*, the conlang derives from frame choice and frame aspect over a bare noun.
 
 <!-- example: E015 -->
+<!-- preview E015 · auto-generated from examples.md · do not edit -->
+> *Rimmaseu beikw.*  
+> Got-myself-a vehicle.  
+> 1SG.LVC.NVOL.PST=ART vehicle  
+> "I have a vehicle."  
+<!-- /preview -->
 <!-- preview E015 · auto-generated from examples.md · do not edit -->
 > *Rimmaseu beikw.*  
 > 1SG.LVC.NVOL.PST=ART vehicle  
@@ -868,6 +948,12 @@ With a recipient in the *get*-slot, the construction causativizes into giving, v
 <!-- example: E016 -->
 <!-- preview E016 · auto-generated from examples.md · do not edit -->
 > *Ritm o rhémstwè.*  
+> (I)-got-them a gramstervate.  
+> get.3PL ART book  
+> "(I/they) gave them the book."  
+<!-- /preview -->
+<!-- preview E016 · auto-generated from examples.md · do not edit -->
+> *Ritm o rhémstwè.*  
 > get.3PL ART book  
 > "(I/they) gave them the book."  
 <!-- /preview -->
@@ -877,6 +963,12 @@ The extension resists a topic-marked definite object; explicit-volition *rib* wi
 **Abstract possessa: informing.** The transfer pattern reaches beyond handing over objects to causing someone to come to possess *information*. The verb *þilnn* (< GA *fill in*) "fill (someone) in, inform" instantiates it with an abstract possessum: the recipient and the thing told agglutinate in sequence onto the perfective stem.
 
 <!-- example: E017 -->
+<!-- preview E017 · auto-generated from examples.md · do not edit -->
+> *Beunheun þil·tm·ę·aų·et, o riųś.*  
+> Went-ahead-and filled-them-in-on-it, the news.  
+> LVC.VOL fill.in-PFV-3PL-on-3SG, ART news  
+> "I told her the news."  
+<!-- /preview -->
 <!-- preview E017 · auto-generated from examples.md · do not edit -->
 > *Beunheun þil·tm·ę·aų·et, o riųś.*  
 > LVC.VOL fill.in-PFV-3PL-on-3SG, ART news  
@@ -971,6 +1063,14 @@ Negated clauses replace the bare pronoun with a not-quite fusion (§5.2.1); the 
 ---
 
 ## 17. Versioning notes
+
+### v2.15, November 2026 — inner thought marked by *eńhii*; quote-oneself withdrawn (§12)
+
+Author ruling (2026-11-06): bare *o* reports an utterance (*E o, "þiiaii"*, E042), and the adverb *eńhii* "inside" is the marker of unspoken thought, usually fronted for focus and contrast: *Eńhii, e o, "þiiaii"* (new E063). *quo* is restated as a speech-only subordinator, like English *that* in "she said that…" **[Provisional]**. The **quote-oneself** analysis (v2.4: *quo* on one's own words = unspoken reaction, first person only; E013) is **withdrawn** — the author no longer hears *quo* as suggesting thought. Its first-person restriction goes with it; *eńhii* now works in any person rather than as a third-person fallback. §12 lead drops "stance"; §12.7's first-person-restriction question is closed and replaced by one on whether *eńhii*-fronting is default or focus. E013 stays in `examples.md`, no longer cited here, its thought reading struck.
+
+### v2.14, September 2026 — *pikkp* respelled *pikwp* in §4.2.2
+
+The stem is now headworded *pikwp* /ˈpikw̩p/ (`dictionary.md` changelog 2026-09-27, author ruling). /kʷ/ was promoted to a phoneme, and the former plain geminate /kː/ was reanalysed as /k/ + syllabic /w̩/. In the §4.2.2 infixation table, only the row's citation form changes. **Its infixed forms stand as they are, with no labialization** (author ruling): PROG *piknip*, PRET *pikttp*. Companion: `phonology.md` v4.11–v4.12.
 
 ### v2.13, June 2026 — inline examples migrated to the centralized corpus (roadmap B1b)
 

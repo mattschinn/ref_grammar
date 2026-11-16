@@ -9,3 +9,25 @@
 .sl-markdown-content {
   font-size: var(--cl-size-body);
 }
+
+/* Headings: Starlight has no heading-font hook of its own, so the heading
+   tokens are applied here. Sizes multiply Starlight's responsive --sl-text-h*
+   variables rather than replacing them, so the mobile/desktop step survives. */
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)),
+h1[id='_top'] {
+  font-family: var(--cl-font-heading);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-heading-tracking);
+  font-variant: var(--cl-heading-variant);
+  text-transform: var(--cl-heading-transform);
+}
+h1[id='_top'] { font-size: calc(var(--sl-text-h1) * var(--cl-heading-scale)); }
+.sl-markdown-content h1:not(:where(.not-content *)) { font-size: calc(var(--sl-text-h1) * var(--cl-heading-scale)); }
+.sl-markdown-content h2:not(:where(.not-content *)) { font-size: calc(var(--sl-text-h2) * var(--cl-heading-scale)); }
+.sl-markdown-content h3:not(:where(.not-content *)) { font-size: calc(var(--sl-text-h3) * var(--cl-heading-scale)); }
+.sl-markdown-content h4:not(:where(.not-content *)) { font-size: calc(var(--sl-text-h4) * var(--cl-heading-scale)); }
+.sl-markdown-content h5:not(:where(.not-content *)) { font-size: calc(var(--sl-text-h5) * var(--cl-heading-scale)); }
+.sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
+  margin-top: var(--cl-heading-space-above);
+  margin-bottom: var(--cl-heading-space-below);
+}

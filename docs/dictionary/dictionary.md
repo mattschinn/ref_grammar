@@ -736,7 +736,7 @@ Phonological development: /p/ → /b/ (§4.4.1); /æ/ + following /n/ → /ɛ̃/
 
 **Domains:** sounds, body.
 
-Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; same flag as *béntsıìy*; contrast *reųś*, *rékwıì* where /v/ → /r/ — possible conditioning by following vowel quality]; /ɔɪ/ → /oe/ (diphthong; same pathway as *boë* ← *boy*) [Open: orthographic note — established grapheme for /oe/ is the ligature `oë`; `boeś` written without ligature may represent hiatus /bo.ɛs/ rather than the diphthong /boes/ — user confirmation needed]; final /s/ → /s/ (devoiced, written `ś`: GA /s/ was voiceless; non-onset default is /z/, so devoicing mark required to preserve voicelessness).
+Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; same flag as *béntsıìy*; contrast *reųś*, *réquıì* where /v/ → /r/ — possible conditioning by following vowel quality]; /ɔɪ/ → /oe/ (diphthong; same pathway as *boë* ← *boy*) [Open: orthographic note — established grapheme for /oe/ is the ligature `oë`; `boeś` written without ligature may represent hiatus /bo.ɛs/ rather than the diphthong /boes/ — user confirmation needed]; final /s/ → /s/ (devoiced, written `ś`: GA /s/ was voiceless; non-onset default is /z/, so devoicing mark required to preserve voicelessness).
 
 #### Definition
 
@@ -991,7 +991,7 @@ Phonological development: /s/ → /h/ (debuccalization); intervocalic /d/ elided
 
 **Domains:** body.
 
-Phonological development: onset /k/ → /h/; /aʊ/ → /o/; E3 schwa elision in unstressed positions; /n/ → syllabic /n̩/; /st/ → /ts/; coda /ʔ/ preserved.
+Phonological development: onset /k/ → /h/; /aʊ/ → /o/; E3 schwa elision in unstressed positions; /n/ → syllabic /n̩/; /ns/ → /nts/ (intrusive /t/, the prince–prints stop, `phonology.md` §4.4.7; formerly cited as /st/ → /ts/, the retired Rochester flip); coda /ʔ/ preserved.
 
 #### Definition
 
@@ -1008,11 +1008,11 @@ A showcase for syllabic-consonant phonology: three nuclei follow the stressed vo
 #### Etymology
 *coconut* — the fruit; no semantic shift.
 
-**Part of speech:** n.  **IPA:** /ˈhohoˌnɪt/  **Foot:** (ˈH)(L)(L) [Open: foot structure of three-syllable output].
+**Part of speech:** n.  **IPA:** /ˈhohoˌnɪʔ/  **Foot:** (ˈH)(L)(L) [Open: foot structure of three-syllable output].
 
 **Domains:** food, produce.
 
-Phonological development: onset /k/→/h/ twice (§4.4.1, both syllables); /oʊ/→/o/ (§4.4.2) for both /koʊ/ syllables; medial /ə/ → /o/ [Open: E3 predicts /ə/→∅, which would give cluster /hn/; the surface /o/ between the second /h/ and /n/ requires /ə/→/o/ rather than elision — same open rule as *nobêt* but without the /n/-conditioning; possibly a more general /ə/→/o/ rule in unstressed open-syllable position before a nasal]; /n/ stays (onset of the secondary-stressed syllable, same stress-onset blocking environment as *benıîä* etc.); /ʌ/→/ɪ/ (§4.4.2); /t/ stays [Open: E2a predicts /t/→/ʔ/].
+Phonological development: onset /k/→/h/ twice (§4.4.1, both syllables); /oʊ/→/o/ (§4.4.2) for both /koʊ/ syllables; medial /ə/ → /o/ [Open: E3 predicts /ə/→∅, which would give cluster /hn/; the surface /o/ between the second /h/ and /n/ requires /ə/→/o/ rather than elision — same open rule as *nobêt* but without the /n/-conditioning; possibly a more general /ə/→/o/ rule in unstressed open-syllable position before a nasal]; /n/ stays (onset of the secondary-stressed syllable, same stress-onset blocking environment as *benıîä* etc.); /ʌ/→/ɪ/ (§4.4.2); coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell).
 
 #### Definition
 
@@ -1052,7 +1052,7 @@ Phonological development: /kl/ onset shielded; coda /k/ → ∅ (coda k-loss).
 1. (impersonal) to click; to suddenly make sense — *it clicked (for me)*.
 
 #### Morphology
-Perfect *klikt* (< *clicked*): the etymological /k/ resurfaces before the suffix — a latent-coda alternation parallel to linking *r* (see changelog).
+Past *klkt* (< *clicked*; `verbal-system.md` §4.2.2, coda-class paradigm): the etymological /k/ resurfaces before the suffix — a latent-coda alternation parallel to linking *r* (see changelog). Progressive *klihıĩ*, where the resurfaced consonant stands before a vowel and is [h] (`phonology.md` §2.1). *(Formerly given here as *klikt*; corrected 2026-09-27, author ruling.)*
 
 ---
 
@@ -1189,7 +1189,7 @@ Cross-refs: *skwkw* (paradigmatic opposite on the polarity axis, go-ahead side);
 
 **Derivational prefix *nocquii-***, forming compounds that denote "a small lack" — a quantitative or qualitative falling-short of the base noun. Productive. The combining form is *nocquii-*; the junction behaves per the phonology:
 
-- Before an obstruent, the dropped coda /ʔ/ geminates the following consonant. When the geminating consonant is /k/, gemination **bleeds debuccalization** (a geminate /kː/ does not debuccalize to /h/ the way a singleton onset /k/ does), yielding /h/ ~ /kː/ alternations between free and bound forms.
+- Before an obstruent, the dropped coda /ʔ/ geminates the following consonant. An /h/-initial base does not geminate: it keeps a single [h] (`phonology.md` §2.1). *(The earlier statement here, that a geminate /kː/ escapes debuccalization and yields /h/ ~ /kː/ alternations — the coffee shield — was retired 2026-09-27; `phonology.md` §4.4.16.)*
 - Before a vowel or rhotic, a linker *-e-* appears.
 
 [Open: combining-form rules inferred from attested compounds; ratify. Open: stress/pitch placement in compounds undetermined.]
@@ -1423,7 +1423,7 @@ Concord *nounet* (progressive-shaped); *nouret* (past-derived, < *noted*, the *m
 
 Phonological development: /oʊ/→/oː/ (regular long reflex — the pair diverges precisely here: *nott* took the short reduction); medial /t/ → ∅ [Open: flap elision]; /ɪs/→`ś`.
 
-Cross-refs: *nott*; *ouś* (August) is unrelated. Connective offspring *nousso* ×2 (`language_reference.md` §3.8).
+Cross-refs: *nott*; *ouss* (August) is unrelated. Connective offspring *nousso* ×2 (`language_reference.md` §3.8).
 
 #### Definition
 1. to notice; to perceive (any modality; visual by default). 2. *(get-oneself)* to happen to perceive; *(imperfect)* first-noticing.
@@ -1557,11 +1557,11 @@ Phonological development: prothetic /o/ before the /sp/ cluster [Open: epentheti
 #### Etymology
 *squeaky(-clean)* — the cleanliness sense, clipped of *clean*.
 
-**Part of speech:** adj.  **IPA:** /oskwiˈhiː/  **Foot:** [Open].
+**Part of speech:** adj.  **IPA:** /oskʷiˈhiː/  **Foot:** [Open].
 
 **Domains:** qualities, home.
 
-Phonological development: prothetic /o/ (squeaky prothesis); /skw/ intact; medial /k/→/h/ (k-breathing — the `-hii` is etymological, not the predicative element); final /i/→/iː/ under stress.
+Phonological development: prothetic /o/ (squeaky prothesis); GA /skw/ intact as /s/ + /kʷ/ (transcription /kw/ → /kʷ/ 2026-09-27, /kʷ/ promoted to a phoneme); medial /k/→/h/ (k-breathing — the `-hii` is etymological, not the predicative element); final /i/→/iː/ under stress.
 
 #### Definition
 1. clean; spotless. — *aų osquihii hii* "on the spotless side" (the second *hii* is the predicative element, `language_reference.md` §3.3).
@@ -1601,16 +1601,16 @@ Phonological development: *over* → `ou` /oː/ (/v/→∅; /ər/ smoothed); *th
 
 ---
 
-### ouś
+### ouss
 
 #### Etymology
-*August* — GA /ˈɔːɡəst/, proper noun.
+*August* — GA /ˈɔːɡəst/, proper noun. Formerly headworded *ouś* /ˈoːs/ (respelled 2026-09-27, author ruling).
 
-**Part of speech:** proper n.  **IPA:** /ˈoːs/  **Foot:** (ˈH).
+**Part of speech:** proper n.  **IPA:** /ˈoːsː/  **Foot:** (ˈH).
 
 **Domains:** time.
 
-Phonological development: /ɔː/→/oː/ (back long vowel; written `ou`); /ɡ/→/ɾ/ (tap merger, §4.4.1) → intervocalic → E1 elides; /ə/→∅ (E3); coda /st/→/ts/ (§4.4.1) → /t/→/ʔ/ (E2a) → drops [Open: /ʔ/-drop condition here]; /s/ in coda position → non-onset → /z/ → devoiced → `ś`.
+Phonological development: /ɔː/→/oː/ (back long vowel; written `ou`); /ɡ/→/ɾ/ (tap merger, §4.4.1) → intervocalic → E1 elides; /ə/→∅ (E3); word-final /st/ → the long sibilant /sː/ `ss` (the fates of /st/, `phonology.md` §4.4.7).
 
 #### Definition
 
@@ -1705,16 +1705,16 @@ Phonological development: /p/→/p/ (blocked before /i/, §4.4.1 /p/→/b/ rule)
 
 ---
 
-### pikkp
+### pikwp
 
 #### Etymology
-*pick up* — fused phrase; inherits GA *pick up*'s polysemy.
+*pick up* — fused phrase; inherits GA *pick up*'s polysemy. Formerly headworded *pikkp* /ˈpikːp/ (respelled 2026-09-27, author ruling).
 
-**Part of speech:** v.  **IPA:** /ˈpikːp/  **Foot:** (ˈH) with /p/ appendix [Open].
+**Part of speech:** v.  **IPA:** /ˈpikw̩p/  **Foot:** [Open: to be redone after the respelling].
 
 **Domains:** having, home.
 
-Phonological development: word-initial /p/ resists voicing; /ɪ/→/i/ [Open: tensing]; *up*: /ʌ/→/ɨ/→∅ in appendix [Open: appendix /ɨ/-deletion — the *skwkw* parallel]; /k…p/ → /kːp/ [Open: fusion-boundary geminate].
+Phonological development: word-initial /p/ resists voicing; /ɪ/→/i/ [Open: tensing]; *up*: /ʌ/ → syllabic /w̩/ before the labial /p/, written ⟨w⟩ after ⟨k⟩ as in *barnkw*, *nokw* (⟨kw⟩ in a coda = /k/ + syllabic /w̩/) [Open: the vowel's rounding by the following /p/ — cf. the labial transfer in *skwkw*]. The former analysis — appendix /ɨ/-deletion plus a fusion-boundary geminate /kːp/ — is withdrawn with the respelling; the lexicon no longer has a plain geminate [kː].
 
 #### Definition
 1. to pick up; to grab and lift. 2. to pick up (information); to learn in passing. 3. to pick up; to tidy.
@@ -1765,11 +1765,11 @@ Phonological development: *upon us* /əˌpɑn ˈʌs/ → /pons/ (initial /ə/ lo
 #### Etymology
 *pout* — GA /paʊt/.
 
-**Part of speech:** v.  **IPA:** /pot/  **Foot:** (ˈH).
+**Part of speech:** v.  **IPA:** /poʔ/  **Foot:** (ˈH).
 
 **Domains:** feelings, body.
 
-Phonological development: /p/→/p/; /aʊ/→/o/ (§4.4.2 /au, or/→/o/); coda /t/ retained [Open: E2a predicts /t/→/ʔ/; retention here unexplained — possibly analogy or high-frequency blocking].
+Phonological development: /p/→/p/; /aʊ/→/o/ (§4.4.2 /au, or/→/o/); coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell).
 
 #### Definition
 
@@ -1851,10 +1851,10 @@ Conventionally co-produced with a **wrist-rotation gesture** glossable as "and s
 
 ---
 
-### rékwıì
+### réquıì
 
 #### Etymology
-*victory* — GA /ˈvɪktəri/.
+*victory* — GA /ˈvɪktəri/. Formerly headworded *rékwıì* (respelled 2026-09-27, author ruling: ⟨qu⟩ spells /kʷ/ at the start of a syllable).
 
 **Part of speech:** n.  **IPA:** /ɾɛˈkʷi/  **Foot:** (L)(ˈL) [Open: /kʷ/ onset weight].
 
@@ -1873,11 +1873,11 @@ Phonological development: /v/→/ɾ/ [Open: /v/ before front vowel /ɪ/ → tap 
 #### Etymology
 *narrate* — GA /nəˈɹeɪt/.
 
-**Part of speech:** v.  **IPA:** /ɾɛˈɾɛjt/  **Foot:** (L)(ˈH).
+**Part of speech:** v.  **IPA:** /ɾɛˈɾɛjʔ/  **Foot:** (L)(ˈH).
 
 **Domains:** talking.
 
-Phonological development: /n/→/ɾ/ (tap merger, §4.4.1); /ə/→/ɛ/ (initial unstressed /ə/→/ɛ/, §4.4.2); /ɹ/→/ɻ/→R-Assim→/ɾ/ (since /ɾ/ from /n/ present); /eɪ/→/ɛj/ [Open: /eɪ/→/ɛj/ near-preservation, not full /ɛː/ shift]; coda /t/ retained [Open: E2a predicts /t/→/ʔ/].
+Phonological development: /n/→/ɾ/ (tap merger, §4.4.1); /ə/→/ɛ/ (initial unstressed /ə/→/ɛ/, §4.4.2); /ɹ/→/ɻ/→R-Assim→/ɾ/ (since /ɾ/ from /n/ present); /eɪ/→/ɛj/ [Open: /eɪ/→/ɛj/ near-preservation, not full /ɛː/ shift]; coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell).
 
 #### Definition
 
@@ -1923,11 +1923,11 @@ Phonological development: *I guess* /aɪ ɡɛs/ → /ɾɛs/ (/aɪ/ reduced/lost;
 #### Etymology
 *get it* — caused motion "bring, take, fetch." The extended form *reuto* incorporates the *it* object; a further extension *reutto* "get it to" (geminate /tː/ from *it* + *to*) also lives under this lemma, **not** as a separate headword (B12 elicitation, 2026-06-23).
 
-**Part of speech:** v.  **IPA:** /ˈɾɛːt/ (extended *reuto* /ɾɛːˈto/)  **Foot:** (ˈH) / (H)(ˈL) [Open].
+**Part of speech:** v.  **IPA:** /ˈɾɛːʔ/ (extended *reuto* /ɾɛːˈto/)  **Foot:** (ˈH) / (H)(ˈL) [Open].
 
 **Domains:** having, travel.
 
-Phonological development: /ɡ/ → /ɾ/ (soft-six tapping → onset; written `r`); /ɛ/ → /ɛː/ `eu` [Open: lengthening]; coda /t/ retained (no glottalization here — cf. the unexpected /t/-retention in *pot*, *rérèyt*) [Open]; in *reuto*, the *it* object surfaces as a final /o/ [Open: object incorporation].
+Phonological development: /ɡ/ → /ɾ/ (soft-six tapping → onset; written `r`); /ɛ/ → /ɛː/ `eu` [Open: lengthening]; coda /t/ → /ʔ/ in the bare form (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell); the /t/ surfaces as an onset in *reuto* and as geminate /tː/ in *reutto*; in *reuto*, the *it* object surfaces as a final /o/ [Open: object incorporation].
 
 #### Definition
 
@@ -2189,11 +2189,11 @@ Phonological development: /w/→/ɻ/ (§4.4.1); /aɪ/→/ɛː/ (§4.4.2 /ai/→/
 #### Etymology
 *report* — the written or delivered account.
 
-**Part of speech:** n.  **IPA:** /ɻiˈboet/  **Foot:** (L)(ˈH) [Open].
+**Part of speech:** n.  **IPA:** /ɻiˈboeʔ/  **Foot:** (L)(ˈH) [Open].
 
 **Domains:** work, talking.
 
-Phonological development: GA rhotic /ɻ/ retained `rh`; /p/→/b/ (pass-out voicing, word-medial — the v4.1 restatement's anchor); /ɔr/→/oe/ (report gliding — the rule's namesake) `oë`; coda /t/ retained [Open: coda-/t/ conditioning — see changelog].
+Phonological development: GA rhotic /ɻ/ retained `rh`; /p/→/b/ (pass-out voicing, word-medial — the v4.1 restatement's anchor); /ɔr/→/oe/ (report gliding — the rule's namesake) `oë`; coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell).
 
 #### Definition
 1. a report; a written account.
@@ -2557,11 +2557,11 @@ The two irregular shifts — /t/ → /h/ and /eɪ/ → short /ɛ/ — are one-of
 #### Etymology
 *check off* — completing, finishing.
 
-**Part of speech:** v.  **IPA:** /ɾ̥ɛˈkwoθw̩/ [Open]  **Foot:** [Open].
+**Part of speech:** v.  **IPA:** /ɾ̥ɛˈkʷoθw̩/ [Open]  **Foot:** [Open].
 
 **Domains:** work.
 
-Phonological development: /tʃ/→/ɾ̥/ (cherish tapping, at the GA stress stage) [Open: fork ordering — see changelog]; /k/ → `qu` before the rounded vowel [Open: `qu` distribution]; *off* → /oθw̩/ — fin-thin + labial rescue (the satellite *oþw*'s derivation, free-standing).
+Phonological development: /tʃ/→/ɾ̥/ (cherish tapping, at the GA stress stage) [Open: fork ordering — see changelog]; /k/ → /kʷ/ `qu` before the rounded vowel (transcription /kw/ → /kʷ/ 2026-09-27, /kʷ/ promoted to a phoneme) [Open: `qu` distribution]; *off* → /oθw̩/ — fin-thin + labial rescue (the satellite *oþw*'s derivation, free-standing).
 
 #### Definition
 1. to finish; to complete; to check off.
@@ -2631,7 +2631,7 @@ Cross-refs: *nocquıî* (paradigmatic opposite on the polarity axis, get-oneself
 
 #### Notes
 
-A showcase for vowelless syllabification: /skʷkʷ/ has no vocalic nucleus, the first /kʷ/ serving as the syllable's nucleus. Novel for the lexicon — other consonant-heavy forms (*hoʔnʔnts*, *ritsstw*, *toutw*) retain at least one full vowel. [Open: foot structure and the metrical status of a syllabic obstruent.]
+A showcase for vowelless syllabification: /skʷkʷ/ has no vocalic nucleus, the first /kʷ/ serving as the syllable's nucleus. Novel for the lexicon — other consonant-heavy forms (*hoʔnʔnts*, *rhitsstw*, *toutw*) retain at least one full vowel. [Open: foot structure and the metrical status of a syllabic obstruent.]
 
 Pairs with the reinforcer *ęy* (sense 1 only): optional emphatic floor-of-the-scale particle, licensed only by *skwkw* within the LVC, not surviving the adverbial/substitutional uses (sense 2). See *ęy*.
 
@@ -2648,11 +2648,11 @@ Layers with the positive get-oneself frame (GET-ONESELF) productively but narrow
 #### Etymology
 *split* — colloquial "to leave"; transitive "to share."
 
-**Part of speech:** v.  **IPA:** /ˈsplɪt/  **Foot:** (ˈL) [Open].
+**Part of speech:** v.  **IPA:** /ˈsplɪʔ/  **Foot:** (ˈL) [Open].
 
 **Domains:** travel.
 
-Phonological development: /spl/ shielded; coda /t/ retained [Open: coda-/t/ conditioning — see changelog].
+Phonological development: /spl/ shielded; coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell). The inflected forms keep /t/ where it is no longer a singleton coda (*splitn*, *splitnoþw*: before /n/); intervocalic *splitoþw* [Open: the fossil resurrection (`phonology.md` §4.4.14) predicts a tap there, cf. *rhikriuri*].
 
 #### Definition
 1. (intransitive) to leave; to depart (volitional in the bare stem). 2. (transitive) to split; to share (something, with someone).
@@ -2695,16 +2695,16 @@ Phonological development: onset /tʰ/ written `th` (orthography §2.1 note, v3.2
 
 ---
 
-### toś
+### toss
 
 #### Etymology
-*toast* — GA /toʊst/.
+*toast* — GA /toʊst/. Formerly headworded *toś* /ˈtos/ (respelled 2026-09-27, author ruling).
 
-**Part of speech:** n.  **IPA:** /ˈtos/  **Foot:** (ˈH).
+**Part of speech:** n.  **IPA:** /ˈtosː/  **Foot:** (ˈH).
 
 **Domains:** food, kitchen.
 
-Phonological development: /t/→/t/; /oʊ/→/o/ [Open: /oʊ/→/o/ short reduction rather than /oː/ — possibly high-frequency]; coda /st/→/ts/ (§4.4.1) → /t/→/ʔ/ (E2a) → drops [Open: /ʔ/-drop condition]; /s/ in coda (non-onset) → /z/→devoiced → `ś`.
+Phonological development: /t/→/t/; /oʊ/→/o/ [Open: /oʊ/→/o/ short reduction rather than /oː/ — possibly high-frequency]; word-final /st/ → the long sibilant /sː/ `ss` (the fates of /st/, `phonology.md` §4.4.7).
 
 #### Definition
 
@@ -2723,7 +2723,7 @@ Phonological development: /t/→/t/; /oʊ/→/o/ [Open: /oʊ/→/o/ short reduct
 
 Phonological development: /oʊ/ → /oː/; intervocalic tap /ɾ/ elided (E1); coda /ɫ/ → ∅ (E2c; rule stated in `phonology.md` §4.4.3, full path conditions [Open] there); smoothing of /oː + ə/ → /oː/; final unstressed /u/ → syllabic /w̩/ (phonology §4.3 step 7).
 
-Cross-refs: *ritsstw* (parallel appendix /w̩/).
+Cross-refs: *rhitsstw* (parallel appendix /w̩/).
 
 #### Definition
 
@@ -2881,6 +2881,25 @@ Phonological development: *-wise* /waɪz/ → /-wiz/ (/aɪ/→/i/ `ii`; final /z
 ## 5. Changelog
 
 A running record of additions and changes to the dictionary, with dates and any open questions surfaced.
+
+### 2026-09-27
+
+- **/kʷ/ promoted to a phoneme** (author ruling, the consonant-inventory round — `planning/inventory-reanalysis-handoff.md` ruling 28). The doubled consonant in *nocquıî* /noˈkʷːi/ and *récquıìś* /ˈɾɛkʷːis/ is one long labialized stop, not /k/ + /w/. Two onset transcriptions brought into line: *ŕequôþw* /ɾ̥ɛˈkʷoθw̩/, *osquihii* /oskʷiˈhiː/. Coda ⟨kw⟩ keeps its separate reading, /k/ + syllabic /w̩/ (*barnkw*, *nokw*, *bekw*).
+- ***rékwıì* respelled *réquıì*** /ɾɛˈkʷi/ (author ruling), bringing it into line with the positional spelling rule: ⟨qu⟩ at the start of a syllable, ⟨kw⟩ at the end. Collation slot unchanged.
+- ***kli*'s past is *klkt*** (author ruling), matching `verbal-system.md` §4.2.2. The entry's "perfect *klikt*" is corrected.
+- **Word-final sibilant voicing follows the GA etymon** (author ruling; `phonology.md` v4.11 §2.1): a voiceless GA final gives ⟨ś⟩ [s], a voiced one ⟨s⟩ [z]. The GA form is taken **as pronounced**: a final /z/ that devoices in speech counts as voiceless (author ruling). *pauyiiś* (< *apologies*), *récquıìś* (< *likewise*), *riųś* (< *news*) and the non-headword *bouś* (< *boat* + *is*) all conform, since the author devoices their GA finals. All 16 word-final sibilant headwords follow the rule; none is changed.
+- ***toś* → *toss*** /ˈtosː/ **and *ouś* → *ouss*** /ˈoːsː/ (author ruling): word-final GA /st/ gives the long sibilant /sː/ (`phonology.md` v4.12, the fates of /st/). Their old derivations ran through the retired Rochester flip (/st/ → /ts/ → /ʔ/ → drop). Collation slots are unchanged.
+- ***hoʔnʔnts***: the derivation's "/st/ → /ts/" is corrected to the intrusive /t/ of /ns/ → /nts/ (the prince–prints stop).
+- ***nocquıî*** Morphology: the coffee-shield statement (geminate /kː/ escapes debuccalization; /h/ ~ /kː/ alternations) is struck. The rule is retired (`phonology.md` §4.4.16), and an /h/-initial base keeps a single [h].
+- ***pikkp* respelled *pikwp*** /ˈpikw̩p/ (author ruling). This withdraws the entry's appendix-deletion and fusion-geminate flags, and leaves the lexicon with **no plain geminate [kː]**. Foot to be redone.
+- **Deferred propagation:** `verbal-system.md` §4.2.2's infixation table still lists *pikkp* with *piknip* / *pikttp* (the infixed forms need an author check against the new seam, *pik|wp*); `phonology.md` §4.4.5's pass-out-voicing resisters still cite *pikkp*. Both were done in the registry pass the same day (`phonology.md` v4.12, `verbal-system.md` v2.14): the infixed forms stand as they are (author ruling). Historical changelog mentions of *pikkp* are left as written. `docs/quickref/dictionary-index.md` updates at the next quickref rebuild.
+
+### 2026-09-25
+
+- **Coda /t/ closed: singleton coda /t/ always glottalizes** (author ruling, the consonant-inventory round — `planning/inventory-reanalysis-handoff.md` ruling 19). This closes the coda-/t/ conditioning question logged 2026-06-12 ("glottaling … vs. retention"): there was no conditioning, only mis-transcription. Six transcriptions corrected to /ʔ/: *pot* /poʔ/, *rérèyt* /ɾɛˈɾɛjʔ/, *reut* /ˈɾɛːʔ/, *hóhonìt* /ˈhohoˌnɪʔ/, *rhibôet* /ɻiˈboeʔ/, *split* /ˈsplɪʔ/. /t/ survives wherever it is not a singleton coda — in clusters (*splitn*; *bots* "boat's"), as an onset (*reuto*), as a geminate (*reutto*). The author's worked alternation, not yet a headword: *boat* → *box* /boʔ/; *boat* + *is* (clitic) → *bouś*, where the GA-stage coda /t/ tapped before the vowel, the tap dropped, and /o/ + schwa smoothed to /oː/; possessive *boat's* → *bots*.
+- **Spellings unchanged for now.** The six keep single ⟨t⟩ for /ʔ/, the precedent *nobêt* and *ŕeut* already set; the planned ⟨x⟩ respell (ruling 10) will move all /ʔ/ spellings together, so nothing is respelled twice. **Exempt:** the ideophone *bet bät* (phonotactically exempt, `ideophones.md` §5).
+- **Surfaced:** intervocalic *splitoþw* keeps a written /t/ where the fossil resurrection predicts a tap (cf. *rhikriuri*) — flagged [Open] in the entry.
+- **Deferred propagation:** `phonology.md` §4.4.11's coda-glottaling note ("unexpected /t/ retention in *pot* and *rérèyt* … [Open]") and §5.2's matching item close in the inventory round's registry pass, under one versioning note; `docs/quickref/dictionary-index.md` shows the old transcriptions until the next quickref rebuild.
 
 ### 2026-08-17
 
