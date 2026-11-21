@@ -1,6 +1,6 @@
 # Examples
 
-**Version:** v0.7 (July 2026)
+**Version:** v0.8 (November 2026)
 **Status:** Sibling reference document, parallel to `phonology.md`, `orthography.md`, `verbal-system.md`, and `dictionary.md`. Holds a single source of truth for glossed example sentences; other reference documents and dictionary entries cite by ID rather than reproducing glosses inline.
 
 A working corpus of glossed example sentences in the conlang. Each entry is a numbered, dated block with five gloss layers (Conlang, IPA, Etymological, Leipzig, Translation) plus metadata. The corpus is not a translation set or a teaching grammar — it is a record of material that surfaced something interesting about phonology, morphology, syntax, or pragmatics, retained so the observation is recoverable later.
@@ -359,14 +359,14 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E021 {#E021}
 
-- **Conlang:** Rhii | riauseto | rekriiâ | þri·ei·iiǫ.
-- **Etymological:** we | got.ourselves.to | yakitty-yak | for-a-eon.
+- **Conlang:** Rhii | riauseto | rekriiâ | þorreiiǫ.
+- **Etymological:** we | got.ourselves.to | yakitty-yak | for-an-eon.
 - **Translation:** "We talked for hours."
 - **Tags:** #frame #ideophone #duration
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.4.a)
 - **Added:** 2026-06-28
-- **Revised:** —
-- **Notes:** **[Provisional — author review pending]** Imported from Translation Exercise #2. The ideophone *rekriiâ* "chat / yak" heads the clause under the get-oneself frame (cf. E003), with infinitive-shaped concord reading the chatter as completed. Dictionary check: *rekriiâ* and *þri·ei·iiǫ* "for a long time" are attested. **Reconciled to canon spelling (flag for review):** the draft wrote *Rhi* (1PL) → canon *rhii* (`verbal-system.md` §5.2), and *riaśeto* → *riauseto* (the get-oneself stem is *riause-*).
+- **Revised:** 2026-11-15 (*þri·ei·iiǫ* respelt *þorreiiǫ*, author ruling; `dictionary.md` changelog 2026-11-15)
+- **Notes:** **[Provisional — author review pending]** Imported from Translation Exercise #2. The ideophone *rekriiâ* "chat / yak" heads the clause under the get-oneself frame (cf. E003), with infinitive-shaped concord reading the chatter as completed. Dictionary check: *rekriiâ* and *þorreiiǫ* "for a long time" are attested. **Reconciled to canon spelling (flag for review):** the draft wrote *Rhi* (1PL) → canon *rhii* (`verbal-system.md` §5.2), and *riaśeto* → *riauseto* (the get-oneself stem is *riause-*).
 
 ### E022 {#E022}
 
@@ -704,13 +704,13 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E053 {#E053}
 
-- **Conlang:** riausse | rhiimm | þri·ei·iiǫ.
+- **Conlang:** riausse | rhiimm | þorreiiǫ.
 - **Translation:** "We're driving for hours."
 - **Tags:** #frame #motion #duration
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (Motion)
 - **Added:** 2026-06-28
-- **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Got ourselves driving for a eon}. Get-oneself frame + *rhiimm* "drive" + the duration adverb *þri·ei·iiǫ* (cf. E021).
+- **Revised:** 2026-11-15 (*þri·ei·iiǫ* respelt *þorreiiǫ*, author ruling; `dictionary.md` changelog 2026-11-15)
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Got ourselves driving for a eon}. Get-oneself frame + *rhiimm* "drive" + the duration adverb *þorreiiǫ* (cf. E021).
 
 ### E054 {#E054}
 
@@ -853,6 +853,10 @@ An inline `§E001` *mention* (as opposed to the transclusion token) resolves to 
 ---
 
 ## Versioning notes
+
+### v0.8, November 2026 — *þorreiiǫ* respelling
+
+E021 and E053 cite the duration adverb as *þorreiiǫ* (formerly *þri·ei·iiǫ*), following the author's respelling of the headword (`dictionary.md` changelog 2026-11-15). E021's etymological line now reads *for-an-eon*.
 
 ### v0.7, July 2026 — first lesson dialogue entered (lessons L3 proof of concept)
 

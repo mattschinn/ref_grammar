@@ -1,9 +1,9 @@
 # Phonology Reference
 
-**Version:** v4.12 (September 2026)
+**Version:** v4.14 (November 2026)
 **Predecessor:** v3 and earlier — see §7 (Versioning Notes).
 
-**Abstract.** The phonology derives from General American English through a designed cascade of regular sound changes, frozen at a synchronic stage. Its character: a small, reorganized consonant inventory; widespread vowel clusters and long vowels from intervocalic elision; permissive onsets against restricted codas; post-stress syllabic-consonant material housed in a prosodic appendix; and pitch dissociated from stress, analyzed as the residue of GA prominence after stress migrated to the word-final position. Suprasegmentals — pitch, length, nasalization, breathy voice — do as much expressive work as segments. This document is the canonical reference for the inventories, the syllable and metrical structure, the rule cascade with worked derivations, and the phonological open-questions backlog.
+**Abstract.** The phonology derives from General American English through a designed cascade of regular sound changes, frozen at a synchronic stage. Its character: a small, reorganized consonant inventory; widespread vowel clusters and long vowels from intervocalic elision; permissive onsets against restricted codas; post-stress syllabic-consonant material housed in a prosodic appendix; and pitch dissociated from stress, analyzed as the residue of GA prominence where stress migrated into the word's final vowels. Suprasegmentals — pitch, length, nasalization, breathy voice — do as much expressive work as segments. This document is the canonical reference for the inventories, the syllable and metrical structure, the rule cascade with worked derivations, and the phonological open-questions backlog.
 
 `language_reference.md` §2 carries this document's orientation abstract.
 
@@ -33,7 +33,7 @@ The unifying thread is that suprasegmentals do as much expressive work as segmen
 
 The conlang's prosodic and segmental shape inverts GA almost completely.
 
-GA is stress-timed, with aggressive vowel reduction in unstressed positions, initial-leaning stress, default trochaic feet (DUM-bah), and stress as the primary locus of prominence. The conlang is closer to syllable-timed, with the GA reductions *frozen into the surface lexicon* rather than performed live. Stress is final, the default foot is iambic (bah-DUM), and pitch carries a melodic dimension that GA does not have. A GA listener hears the conlang's segmental material as recognizable but the rhythmic shape as foreign — which is exactly the design intent.
+GA is stress-timed, with aggressive vowel reduction in unstressed positions, initial-leaning stress, default trochaic feet (DUM-bah), and stress as the primary locus of prominence. The conlang is closer to syllable-timed, with the GA reductions *frozen into the surface lexicon* rather than performed live. Stress falls in the word's final vowels, the default foot is iambic (bah-DUM), and pitch carries a melodic dimension that GA does not have. A GA listener hears the conlang's segmental material as recognizable but the rhythmic shape as foreign — which is exactly the design intent.
 
 Three further inversions worth flagging up front:
 
@@ -112,6 +112,8 @@ The /i/ vs. /ɪ/ contrast deserves a note: /i/ is the short tense vowel inherite
 
 **Diphthongs (monomoraic):** /ei, oe, ia/ **[Settled]**
 
+/oe/ has allophonic rounding on its second element, coloured by the first: **[oœ ~ oɛ]**. Stress and every vowel mark fall on the first element. **[Provisional — author statement 2026-11-15]**
+
 The conlang has two diphthong classes, distinguished by mora count: monomoraic diphthongs above (with /j/ or vocalic glide as the consonantal second element) and bimoraic *diphthongal long vowels* under "Long" (with a vocalic second mora). The contrast `ei` /ei/ (monomoraic) vs. `iie` /iɛ/ (bimoraic) is the cleanest minimal pair for the distinction. See `orthography.md` §3.3–3.4.
 
 **Suprasegmental contrasts on vowels:** see §2.3.
@@ -160,6 +162,13 @@ Three things follow from the right-headed foot construction in §3.2:
 
 If an unstressed vowel followed the final vowel historically, one of three things happened: it smoothed into the stressed vowel (lengthening), elided (creating clusters), or received the stress instead (becoming the new final vocalic position).
 
+**The final vowel run.** Intervocalic elision often leaves a word ending in several vowels in hiatus, with no consonant between them. The **final vowel run** is the stretch of vocalic nuclei after the word's last consonant. A length digraph or diphthong counts as one nucleus, and the prosodic appendix (§3.5) is outside the run. Stress falls on **one vowel of the run**, not necessarily the last. **[Provisional — author statement 2026-11-15]**
+
+- **Stress stays** on the vowel continuing the GA primary stress when that vowel survives inside the final run. That vowel is then both stressed and high-pitched (§3.4). Attested: *baıĩ* /ˈbɑĩ/ < *MOney*, *benıîä* /bɛˈniæ/ < *vaNIlla*, *hoiiǫ* /ˈhoiõ/ < *SOdium*, *þiiaii* /ˈθi.a.i/ < *FInally*, *piiquóä* /piˈkʷoæ/ < *peek Over at*, *bąêų* /bɑ̃ˈɛ̃ː/ < *baNAna*, *réıì* /ˈɾɛ.i/ < *DAIry*, *þorreiiǫ* /θoɻɛˈiõ/ < *for an Eon*. Phrasal etyma can carry a second GA stress. *nóeıìe* /noɛˈiɛ/ < *NO iDEa* keeps stress on the primary vowel of *idea* and also a pitch accent on *no* (see §5.4, multi-stress GA etyma).
+- **Stress moves** when the GA primary-stress vowel lies outside the final run. It lands on the run's vowel continuing a GA secondary stress where there is one: the ideophone *rekriiâ* < *YAkitty-YAK*, with stress on the final *a* and a pitch accent on the first syllable (author ruling 2026-11-16; the current spelling does not yet show it). Otherwise it lands on the final vocalic position as described above (*Emma* /ɛma/). The GA primary-stress vowel keeps a pitch accent (§3.4).
+
+In a one-nucleus run the two cases share a position. They differ only in whether a pitch accent survives on an earlier syllable.
+
 **Stress in adjectival predication.** In the *aų* X *hii* predication pattern (`language_reference.md` §3.3), the closing element *hii* carries the phrase-final prominence, exempting the adjective itself from final-position stress. This is a phrase-level fact, not a lexical exception: the adjective's word-level stress is unchanged; the predicative element simply outranks it in the phrase. **[Provisional]** The analysis of *hii* itself (plausibly < GA *side*, riding the price splinter's /aɪ/ → /i(ː)/ reflex) is **[Open]** at `language_reference.md` §3.3.
 
 ### 3.4 Pitch placement
@@ -167,6 +176,13 @@ If an unstressed vowel followed the final vowel historically, one of three thing
 **Pitch falls on the syllable that carried primary stress in the GA etymon.** The placement claim is the basic descriptive fact. **[Settled]**
 
 The analytical framing: pitch is best understood as the **phonetic residue of GA-style prominence** after stress has migrated to the final vocalic position, rather than as an independently assigned prosodic dimension. Speakers do not target pitch as a separate articulatory dimension; they retain GA-style prominence on its inherited syllable (where prominence in English already bundles loudness, length, and F0) and superimpose the conlang's final-stress rule on top. Loudness and length transfer to the final vowel; F0 stays behind on the etymological-stress syllable. The audible "pitch on V₁, stress on V_final" pattern falls out of this redistribution, rather than being assigned by a separate rule.
+
+**Two kinds of prominent syllable.** **[Provisional — author statement 2026-11-15]**
+
+- A **stressed** syllable is louder and long. Its pitch depends on whether stress moved (§3.3). Where stress **stayed** on the GA primary vowel, the stressed syllable is also high-pitched. Where stress **moved**, its pitch is conditional on phrasal prosody and prominence (§5.4, variable pitch).
+- A **pitch-accented** syllable is high-pitched without being stressed. It is the residue left on the GA primary vowel when stress moved away.
+
+A word therefore has either one prominent syllable (stressed, and high because stress stayed) or two (a pitch accent, then the stress).
 
 Pitch and stress are usually on **different** syllables. Where GA stress was initial (most multisyllabic GA etyma), the conlang's stress has migrated to the final position while pitch has stayed where it was. *Emma* /ɛma/ has pitch on /ɛ/, stress on /a/. *Emily* /ɛmiː/ has pitch on /ɛ/, stress on /iː/.
 
@@ -428,7 +444,7 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 
 **kr-whispering** · the whispered r · Stratum 1 · **[Settled]**
 - **Statement:** /kr/ → /ɾ̥/ — the /k/ devoices the rhotic and merges in.
-- **Environment:** word-initial onset only. Medially /k/ + rhotic is retained as a cluster (*rekriiâ*, *rhikriutt*). The dental cluster /θr-/ does not collapse (*þri·ei·iiǫ* keeps /θɻ/); the asymmetry is unexplained. **[Open]**
+- **Environment:** word-initial onset only. Medially /k/ + rhotic is retained as a cluster (*rekriiâ*, *rhikriutt*). Whether the dental cluster /θr-/ collapses is unattested. Its only witness, *þri·ei·iiǫ*, was respelt *þorreiiǫ* /θoɻɛˈiõ/ (author rulings 2026-11-15/16), in which *for* keeps its vowel. **[Open]**
 
 **the wandering r** · the whispered r · legacy **M1** · Stratum 2 · **[Settled in core, Open in edges]**
 - **Statement:** intervocalic /ɻ/ relocates to onset position. Motivated by GA r-coloring: the retroflex's articulation already extends across adjacent vowels, making it phonologically "loose" and relocatable in a way other consonants are not.
@@ -626,6 +642,12 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 - **Environment:** attested before triconsonantal /skw-/ (*osquihii*) and biconsonantal /sp-/ (*ospii*, *ospokwþ*); but the /spj-/ of *spyi* does **not** trigger it, and glideless extreme forms tolerate clusterhood outright (*skwkw*). The conditioning is therefore not cleanly segmental — possibly lexical or frequency-sensitive.
 - **Attestations:** *osquihii* (< *squeaky*), *ospii* (< *speak*), *ospokwþ* (< *speak* + *with*).
 - **Notes:** the prothetic vowel's quality (/o/, not /ɛ/ or /ə/) may connect to the §5.1 rounding item. The *ospii*-triggers / *spyi*-doesn't split is the open conditioning question.
+
+**smile prothesis** · vowel resolution · stratum [Open] · **[Provisional — author statement 2026-11-21]**
+- **Statement:** a prothetic /ɛ/ appears before a word-initial voiceless nasal.
+- **Ordering:** follows the rise of the voiceless nasal (/sm/ → /m̥/ in *ḿiiy*), which it needs as input.
+- **Attestations:** *ḿiiy* /ɛˈm̥iː/ (< *smile*). /n̥/ is predicted to behave the same, but no word begins with it (*eńhii*'s /ɛ/ is from GA *in-*). Initial /ɾ̥/ is not recorded with it (*ŕe*, *ŕeut*); whether only the nasals trigger it is **[Open]**.
+- **Notes:** the prothetic vowel is /ɛ/, against squeaky prothesis's /o/. Whether it surfaces after a vowel-final word is **[Open]**. Surfaced in the Dimples spelling round, where the voiceless nasals are spelled `emh`/`enh` (`drafts/dimples-orthography.md`).
 
 
 **smoothing** · vowel resolution · Stratum 3 · **[Settled]**
@@ -899,9 +921,9 @@ Carried forward and newly surfaced from dictionary work:
 
 - **Appendix–pitch interaction.** If pitch is contrastive (still open), does the appendix participate in the pitch contour, or is it pitch-flat?
 - **Pitch contrastiveness.** Whether minimal pairs distinguishable only by pitch placement actually exist (audio-recorded verification deferred). Under the residue analysis (§3.4), low minimal-pair density is **structurally expected** — GA stress's segment-shaping power has absorbed most of the territory pitch could carry contrast in — and is not, on its own, evidence about contrastiveness, allophony, or vestigiality. Search strategy: GA stress-shift derivational pairs are not clean candidates (vowel quality co-varies with stress in GA); target pairs where the GA etyma share segment quality across the stress site. Acoustic data collection is the other prong: the §3.4 phonetic predictions (V₁ retains slight length and amplitude; F0 peak nucleus-aligned) are falsifiable with recordings.
-- **Multi-stress GA etyma.** When a GA word had primary + secondary stress, does the conlang preserve both as pitch peaks, or only the primary?
+- **Multi-stress GA etyma.** When a GA word had primary + secondary stress, does the conlang preserve both as pitch peaks, or only the primary? Partial answer (author, 2026-11-15; §3.3): a GA secondary stress inside the final vowel run can attract the moved stress, leaving the pitch accent on the primary. Phrasal etyma such as *nóeıìe* < *NO iDEa* show a second GA stress surviving as a pitch accent. Whether simple words do the same is still open.
 - ~~**Candidate minimal pair (*noê* / *nóè*).**~~ **Withdrawn, August 2026 — the pair was not one.** *nóè* was assigned first-syllable pitch on the strength of a **NO** way! reading of its GA source; the ordinary realization is *no WAY!*, which leaves *no* unstressed. The withdrawal rests on that GA premise alone. *(The acoustic corroboration originally cited here — a flat mean contour, +1.8 Hz early-to-late — was measured on a corrupted extraction and is withdrawn; see v4.10. Re-measurement gives a −0.7 pp centroid difference and near-identical contours across the two, which is consistent with homophony but rests on three usable repetitions and establishes nothing.)* The two headwords have been merged into one entry with two etymologies (`dictionary.md` §*noê*; author ruling 2026-08-12). The contrastiveness question above is therefore **still open and still without a candidate pair** — this one is removed from the ledger rather than answered. Search strategy unchanged.
-- **Variable pitch on the new final stress.** **[Open — data gathering]** Where stress relocated to the final vowel, it consistently carries length and (relative) loudness, but pitch appears to vary: the final is sometimes low, retaining the pitch of the originally unstressed GA syllable, and sometimes high. Author's hypothesis (2026-08-12) is that the variation is genuine, carries no meaning difference, and may be conditioned by emphasis or focus. **There is currently no acoustic support for it, in either direction.** The pilot-01 figures cited here until 2026-08-17 (10 of 10 falling against 8 of 20 rising; Fisher p = 0.03; Mann–Whitney p = 0.02) were measured on a corrupted extraction that captured the recording's spoken English digit slates instead of the words, and are withdrawn. Re-measured on corrected, content-verified audio the contrast dissolves: first-syllable-pitch words rise in **2 of 9** repetitions and final-stressed words in **4 of 17** — statistically indistinguishable (Fisher p = 1.000; Mann–Whitney p = 0.196). Final-stressed words do scatter more widely (sd 3.5 st against 1.8 st, range −3.8 to +8.1), which is the one figure pointing the hypothesis's way, but Levene's test gives p = 0.484 and it is not established either. The pilot also contains no focus manipulation, so the conditioning environment remains untested regardless. If confirmed, this is a statement about optional post-lexical accent, not about lexical contrast, and bears on §3.4 and on `orthography.md` §3.7's circumflex. Protocol: `planning/audio-pipeline-plan.md` §7.
+- **Variable pitch on the new final stress.** **[Open — data gathering]** Where stress relocated to the final vowel, it consistently carries length and (relative) loudness, but pitch appears to vary: the final is sometimes low, retaining the pitch of the originally unstressed GA syllable, and sometimes high. Author's hypothesis (2026-08-12) is that the variation is genuine, carries no meaning difference, and may be conditioned by emphasis or focus. Sharpened 2026-11-15 (§3.4, two kinds of prominent syllable): the variation is expected only where stress **moved**, where the stressed vowel's pitch depends on phrasal prosody and prominence. Where stress **stayed** on the GA primary vowel, the stressed vowel is high. It has not been checked whether the pilot data below bear on the sharpened form. That needs the pilot words re-sorted into stayed and moved classes (`planning/audio-pipeline-plan.md` §7). **There is currently no acoustic support for it, in either direction.** The pilot-01 figures cited here until 2026-08-17 (10 of 10 falling against 8 of 20 rising; Fisher p = 0.03; Mann–Whitney p = 0.02) were measured on a corrupted extraction that captured the recording's spoken English digit slates instead of the words, and are withdrawn. Re-measured on corrected, content-verified audio the contrast dissolves: first-syllable-pitch words rise in **2 of 9** repetitions and final-stressed words in **4 of 17** — statistically indistinguishable (Fisher p = 1.000; Mann–Whitney p = 0.196). Final-stressed words do scatter more widely (sd 3.5 st against 1.8 st, range −3.8 to +8.1), which is the one figure pointing the hypothesis's way, but Levene's test gives p = 0.484 and it is not established either. The pilot also contains no focus manipulation, so the conditioning environment remains untested regardless. If confirmed, this is a statement about optional post-lexical accent, not about lexical contrast, and bears on §3.4 and on `orthography.md` §3.7's circumflex. Protocol: `planning/audio-pipeline-plan.md` §7.
 
 ### 5.5 Compound-junction phonology
 
@@ -975,6 +997,24 @@ Technical vocabulary used throughout. Inline short definitions appear in earlier
 ---
 
 ## 7. Versioning notes
+
+### v4.14, November 2026 — smile prothesis
+
+Author statement from the Dimples spelling round (`drafts/dimples-orthography.md`), **[Provisional]**.
+
+- **§4.4.10, smile prothesis** (new). A prothetic /ɛ/ appears before a word-initial voiceless nasal. Its only witness is *ḿiiy* "a smile", now /ɛˈm̥iː/ (was /ˈm̥iː/). Its stratum and its behaviour after a vowel-final word are **[Open]**.
+
+### v4.13, November 2026 — stress in the final vowel run; two kinds of prominent syllable
+
+Author statements made during the Hanging Garden spelling-reform round (`drafts/hanging-garden-orthography.md`). All new claims are **[Provisional]**.
+
+- **§3.3, the final vowel run.** Stress falls on one vowel of the run of nuclei after the last consonant, not necessarily the last vowel. It **stays** on the GA primary-stress vowel when that vowel survives in the run, and otherwise **moves**, to a GA secondary-stress vowel or else to the final position. This refines "final vocalic position" and clears *vanilla* (*benıîä*) and *sodium* (*hoiiǫ*), which had looked like exceptions. Every attested multi-vowel run now fits. *réıì* < *DAIry* looked like a counter-form until its stress was corrected to the `e`.
+- **§3.4, two kinds of prominent syllable.** A stressed syllable is loud. It is high-pitched where stress stayed, and prosodically conditioned where stress moved. A pitch-accented syllable is high-pitched and unstressed: the residue on the GA primary vowel. The pitch-residue analysis is unchanged.
+- **§5.4.** The variable-pitch hypothesis is sharpened to the moved-stress case, and stays **[Open — data gathering]**. The multi-stress item gains a partial answer and stays open.
+- **§2.2.** /oe/ has allophonic rounding [oœ ~ oɛ], with marks and stress on the first element.
+- **§4.4.3, kr-whispering.** The /θr-/ non-collapse note lost its only witness when *þri·ei·iiǫ* was respelt *þorreiiǫ*. It is now recorded as unattested, **[Open]**.
+- **Abstract and overview.** "Word-final position" and "Stress is final" now read "the word's final vowels." The orientation abstract in `language_reference.md` §2 is regenerated to match.
+- **Dictionary IPA corrected** to match: *baıĩ* /ˈbɑĩ/ (was /bɑˈĩ/), *þiiaii* /ˈθi.a.i/ (was /θi.aˈi/), *réıì* /ˈɾɛ.i/ (was /ɾɛˈi/).
 
 ### v4.12, September 2026 — §4.4 registry brought into line with the v4.11 inventory
 

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Four Orthographies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<style>
+@font-face { font-family: "EBG"; src: url("fonts/EBG-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "EBG"; src: url("fonts/EBG-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "BrillX"; src: url("fonts/BrillX-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "BrillX"; src: url("fonts/BrillX-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "CrimsonX"; src: url("fonts/CrimsonX-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CrimsonX"; src: url("fonts/CrimsonX-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "CormorantX"; src: url("fonts/CormorantX-normal.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "CormorantX"; src: url("fonts/CormorantX-italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "InterX"; src: url("fonts/InterX-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "InterX"; src: url("fonts/InterX-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "DMSansX"; src: url("fonts/DMSansX-normal.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: "DMSansX"; src: url("fonts/DMSansX-italic.woff2") format("woff2"); font-weight: 100 1000; font-style: italic; font-display: swap; }
+
+/* Layout: one book page. A control rail, then a single column of justified running
+   text set like a printed page with a folio, then small-print notes underneath. */
+:root {
+  --paper: #edf0ec;
+  --page: #f9faf7;
+  --ink: #1b2220;
+  --muted: #5b6561;
+  --rule: #c5ccc7;
+  --accent: #3443a8;
+  --f-ortho: "EBG", "BrillX", "Iowan Old Style", Georgia, serif;
+  --f-ostyle: normal;
+  --f-ui: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #131816; --page: #1a201e; --ink: #e4e9e5; --muted: #95a09a; --rule: #2f3834; --accent: #9ba7ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #131816; --page: #1a201e; --ink: #e4e9e5; --muted: #95a09a; --rule: #2f3834; --accent: #9ba7ff;
+  color-scheme: dark;
+}
+/* anything a face lacks falls back to Brill, which covers every letter on the page */
+:root[data-face="brill"] { --f-ortho: "BrillX", Georgia, serif; }
+:root[data-face="crimson"] { --f-ortho: "CrimsonX", "BrillX", Georgia, serif; }
+:root[data-face="cormorant"] { --f-ortho: "CormorantX", "BrillX", Georgia, serif; }
+:root[data-face="inter"] { --f-ortho: "InterX", "BrillX", system-ui, sans-serif; }
+:root[data-face="dmsans"] { --f-ortho: "DMSansX", "BrillX", system-ui, sans-serif; }
+:root[data-ostyle="italic"] { --f-ostyle: italic; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-ui); font-size: 15px; line-height: 1.5;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.o { font-family: var(--f-ortho); font-style: var(--f-ostyle); }
+
+.rail { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.rail .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding-block: 10px; }
+.group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lab { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--page); }
+.seg button, .turn { font: inherit; font-size: 13px; color: var(--ink); background: transparent; border: 0; padding: 6px 11px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button[data-font] { font-size: 14px; }
+.turn { border: 1px solid var(--rule); border-radius: 6px; background: var(--page); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.page { max-width: 40rem; margin: 28px auto 0; background: var(--page); border: 1px solid var(--rule);
+  padding: clamp(28px, 6vw, 64px) clamp(20px, 6vw, 68px) clamp(22px, 4vw, 40px); }
+.text { font-family: var(--f-ortho); font-style: var(--f-ostyle); font-size: clamp(18px, 2.1vw, 21px); line-height: 1.62;
+  text-align: justify; overflow-wrap: anywhere; }
+.text p { margin: 0; text-indent: 1.4em; }
+.text p:first-child { text-indent: 0; }
+.folio { margin-top: 1.6em; text-align: center; font-family: var(--f-ortho); font-style: var(--f-ostyle); font-size: 15px; color: var(--muted); font-variant-numeric: oldstyle-nums; }
+
+footer { max-width: 40rem; margin: 30px auto 36px; color: var(--muted); font-size: 12px; line-height: 1.55; display: grid; gap: 7px; }
+footer p { margin: 0; }
+footer .o { font-size: 1.2em; color: var(--ink); }
+footer .key { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; padding-block: 4px 6px; border-block: 1px solid var(--rule); }
+footer .key dt { text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px; padding-top: 2px; }
+footer .key dd { margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="rail">
+  <div class="wrap">
+    <div class="group"><span class="lab">Spelling</span>
+      <div class="seg" role="group" aria-label="Spelling">
+        <button id="sys-cur" data-sys="cur" type="button">Original</button>
+        <button id="sys-hg" data-sys="hg" type="button">Hanging Garden</button>
+        <button id="sys-rev" data-sys="rev" type="button">Freckles</button>
+        <button id="sys-dim" data-sys="dim" type="button">Dimples</button>
+      </div>
+    </div>
+    <div class="group"><span class="lab">Register</span>
+      <div class="seg" role="group" aria-label="Register">
+        <button id="reg-casual" data-reg="casual" type="button">Casual</button>
+        <button id="reg-formal" data-reg="formal" type="button">Formal</button>
+      </div>
+    </div>
+    <div class="group"><span class="lab">Typeface</span>
+      <div class="seg" role="group" aria-label="Typeface">
+        <button id="font-ebg" style="font-family: EBG, serif" data-font="ebg" type="button">EB Garamond</button>
+        <button id="font-brill" style="font-family: BrillX, serif" data-font="brill" type="button">Brill</button>
+        <button id="font-crimson" style="font-family: CrimsonX, serif" data-font="crimson" type="button">Crimson Text</button>
+        <button id="font-cormorant" style="font-family: CormorantX, serif" data-font="cormorant" type="button">Cormorant</button>
+        <button id="font-inter" style="font-family: InterX, sans-serif" data-font="inter" type="button">Inter</button>
+        <button id="font-dmsans" style="font-family: DMSansX, sans-serif" data-font="dmsans" type="button">DM Sans</button>
+      </div>
+    </div>
+    <div class="group"><span class="lab">Style</span>
+      <div class="seg" role="group" aria-label="Style">
+        <button id="style-roman" data-style="roman" type="button">Roman</button>
+        <button id="style-italic" data-style="italic" type="button" style="font-style: italic">Italic</button>
+      </div>
+    </div>
+    <button class="turn" id="turn" type="button">Next page</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <article class="page" aria-label="Sample page">
+    <div class="text" id="text" lang="und"></div>
+    <div class="folio" id="folio"></div>
+  </article>
+
+  <footer>
+    <p id="key-thesis"></p>
+    <dl class="key" id="key"></dl>
+    <p>The page is nonsense: real words strung together at random. Every word is a dictionary headword or a word from an example sentence in <i>examples.md</i>, 226 words in all. The same words appear in the same order in all four spellings. Next page draws a new arrangement.</p>
+    <p><b>Hanging Garden</b> is the version drafted in <i>drafts/hanging-garden-orthography.md</i>: tilde for nasal, ring for voiceless, <span class="o">ṙ</span> for /ɻ/, dot below for a pitch accent, ogonek below for stress. <b>Freckles</b> is Hanging Garden with the same features moved into new pots, and every mark above the letter: dot above for nasal, acute for both pitch accent and stress (a stressed nasal vowel stacks both above it: <span class="o">bȧeu̇́</span>, <span class="o">bényȯ́</span>), <span class="o">ṙ</span> for /ɻ/ (as in Hanging Garden), <span class="o">enh emh</span> for voiceless n and m (the <span class="o">e</span> only where no vowel precedes), <span class="o">rh</span> for voiceless r, <span class="o">ss</span> for the marked /s/, <span class="o">th</span> for both /θ/ and /ð/, <span class="o">ä</span> for /æ/ and <span class="o">oö</span> for the /oe/ diphthong (both as in Hanging Garden, every mark on the <span class="o">o</span>), and <span class="o">ea</span> for long /eː/.</p>
+    <p><b>Nasal i and the dotless rule.</b> A dot can't mark a nasal <span class="o">i</span>, because the letter already has one, so Freckles writes it <span class="o">ï</span>. Freckles also drops the dotless rule: both letters of <span class="o">ii</span> keep their dots whatever marks they carry, so a nasal <span class="o">ii</span> has three dots over two letters (<span class="o">báiï</span> "money", <span class="o">ṙiï</span> "to call") and a marked one reads <span class="o">béntsiíy</span>, <span class="o">thiíaii</span>. Nasality usually lengthens the vowel, so the nasal mark mostly sits on the helper letter of a length digraph (<span class="o">riu̇ss</span> "news"), and a nasal <span class="o">i</span> is rare: nine words. With <span class="o">ï</span>, the diaeresis takes a third job beside <span class="o">ä</span> and <span class="o">oö</span>.</p>
+    <p><b>Dimples</b> is Freckles with the nasal moved back under the letter as an ogonek: <span class="o">bąeų́</span> "banana", <span class="o">riųss</span> "news", <span class="o">thoṙeiíǫ</span> "for ages". The ogonek leaves the <span class="o">i</span>'s dot alone, so a nasal <span class="o">i</span> is plain <span class="o">į</span> (<span class="o">báiį</span> "money", <span class="o">ṙeį</span> "rain") and the diaeresis keeps only <span class="o">ä</span> and <span class="o">oö</span>. A stressed nasal vowel has one mark on each side of the letter instead of two above. Like Freckles, it keeps both dots of <span class="o">ii</span>.</p>
+    <p><b>Tune marks are recomputed</b> for the reforms from where the stress falls. A pitch accent is always written. Stress is written when the word ends in two or more vowels, and in formal register when a pitch accent sits elsewhere. Nine words from the examples end in several vowels and have no recorded stress (<span class="o">bewii·iit spli·oþw ię een eia ea þil·tm·ę·aų·et oę þiltm·ę·ą</span>), so they are left without a stress mark.</p>
+    <p><b>Collisions in Freckles and Dimples.</b> Only one word in the lexicon has long /eː/: <span class="o">rheat</span> "carrot". But <span class="o">ea</span> "at all" and <span class="o">eia</span> "they are" in the examples already spell <i>e</i> + <i>a</i>, and now read like the digraph. <span class="o">ss</span> spells both the old <span class="o">ś</span> and the long /sː/ (<span class="o">nouss</span> "notice", <span class="o">ouss</span> "August"), and <span class="o">ś</span> + <span class="o">sh</span> gives <span class="o">nóussshe</span>. <span class="o">rh</span> switches meaning from /ɻ/ to voiceless r. <span class="o">th</span> was already taken: <span class="o">thių</span> "a tune" has aspirated /tʰ/, and now looks like it starts with /θ/.</p>
+    <p>Letters a typeface lacks are drawn from Brill.</p>
+  </footer>
+</main>
+
+<script>
+// [original, hg casual, hg formal, freckles casual, freckles formal, dimples casual, dimples formal]
+const W = [["baıĩ","bąıĩ","bąıĩ","báiï","báiï","báiį","báiį"],["barnkw","barnkw","barnkw","barnkw","barnkw","barnkw","barnkw"],["baŕaumss","bar̊aumss","bar̊aumss","barhaumss","barhaumss","barhaumss","barhaumss"],["baŕâuss","bar̊auss","bar̊auss","barhauss","barhauss","barhauss","barhauss"],["baŕep","bar̊ep","bar̊ep","barhep","barhep","barhep","barhep"],["bárkennò","bạrkenno","bạrkennǫ","bárkenno","bárkennó","bárkenno","bárkennó"],["baunnw","baunnw","baunnw","baunnw","baunnw","baunnw","baunnw"],["baurrits","bauṙits","bauṙits","bauṙits","bauṙits","bauṙits","bauṙits"],["baurzıĩ","baurzıĩ","baurzıĩ","baurziï","baurziï","baurziį","baurziį"],["bauwouwou","bauwouwou","bauwouwou","bauwouwou","bauwouwou","bauwouwou","bauwouwou"],["bawiiquoh","bawiiquoh","bawiiquoh","bawiiquoh","bawiiquoh","bawiiquoh","bawiiquoh"],["bayarę","bayarẽ","bayarẽ","bayarė","bayarė","bayarę","bayarę"],["bäeĩyi","bäeĩyi","bäeĩyi","bäeïyi","bäeïyi","bäeįyi","bäeįyi"],["bąêų","bãeų̃","bãeų̃","bȧeu̇́","bȧeu̇́","bąeų́","bąeų́"],["bekw","bekw","bekw","bekw","bekw","bekw","bekw"],["belkm","belkm","belkm","belkm","belkm","belkm","belkm"],["bemmw","bemmw","bemmw","bemmw","bemmw","bemmw","bemmw"],["béntsıìy","bẹntsiiy","bẹntsıįy","béntsiiy","béntsiíy","béntsiiy","béntsiíy"],["benıîä","benıįä","benıįä","beniíä","beniíä","beniíä","beniíä"],["benkwtt","benkwtt","benkwtt","benkwtt","benkwtt","benkwtt","benkwtt"],["benskyi","benskyi","benskyi","benskyi","benskyi","benskyi","benskyi"],["bényǫ","bẹnyõ","bẹnyǫ̃","bényȯ","bényȯ́","bényǫ","bényǫ́"],["beńt","ben̊t","ben̊t","benht","benht","benht","benht"],["béo·ò","bẹo·ǫ","bẹo·ǫ","béo·ó","béo·ó","béo·ó","béo·ó"],["bessts","bessts","bessts","bessts","bessts","bessts","bessts"],["bet","bet","bet","bet","bet","bet","bet"],["bät","bät","bät","bät","bät","bät","bät"],["béuksoè","bẹuksoę","bẹuksoę","béuksoé","béuksoé","béuksoé","béuksoé"],["beušiioskô","beušiiosko","beušiiosko","beušiiosko","beušiiosko","beušiiosko","beušiiosko"],["beusp","beusp","beusp","beusp","beusp","beusp","beusp"],["beussou","beussou","beussou","beussou","beussou","beussou","beussou"],["beųtw","beũtw","beũtw","beu̇tw","beu̇tw","beųtw","beųtw"],["bewii·iit","bewii·iit","bewii·iit","bewii·iit","bewii·iit","bewii·iit","bewii·iit"],["bewiipessô","bewiipesso","bewiipesso","bewiipesso","bewiipesso","bewiipesso","bewiipesso"],["beikw","beikw","beikw","beikw","beikw","beikw","beikw"],["beiskiiy","beiskiiy","beiskiiy","beiskiiy","beiskiiy","beiskiiy","beiskiiy"],["bęiink","bẽıįnk","bẽıįnk","bėiínk","bėiínk","bęiínk","bęiínk"],["boëś","boös̊","boös̊","boöss","boöss","boöss","boöss"],["boë","boö","boö","boö","boö","boö","boö"],["bǫëiio","bõöiiǫ","bõöiiǫ","bȯöiió","bȯöiió","bǫöiió","bǫöiió"],["e","e","e","e","e","e","e"],["eiem","ęiem","ęiem","éiem","éiem","éiem","éiem"],["emmáwwè","emmạwwe","emmạwwę","emmáwwe","emmáwwé","emmáwwe","emmáwwé"],["eńhii","en̊hii","en̊hii","enhhii","enhhii","enhhii","enhhii"],["eplii","eplii","eplii","eplii","eplii","eplii","eplii"],["éuskrıì","ẹuskrii","ẹuskrıį","éuskrii","éuskrií","éuskrii","éuskrií"],["ęy","ẽy","ẽy","ėy","ėy","ęy","ęy"],["hitsn","hitsn","hitsn","hitsn","hitsn","hitsn","hitsn"],["hohô","hoho","hoho","hoho","hoho","hoho","hoho"],["hoiiǫ","hǫiiõ","hǫiiõ","hóiiȯ","hóiiȯ","hóiiǫ","hóiiǫ"],["hoʔnʔnts","hoʔnʔnts","hoʔnʔnts","hoʔnʔnts","hoʔnʔnts","hoʔnʔnts","hoʔnʔnts"],["hóhonìt","họhonit","họhonįt","hóhonit","hóhonít","hóhonit","hóhonít"],["hoë","hoö","hoö","hoö","hoö","hoö","hoö"],["hoś","hos̊","hos̊","hoss","hoss","hoss","hoss"],["kli","kli","kli","kli","kli","kli","kli"],["kyii","kyii","kyii","kyii","kyii","kyii","kyii"],["meiktt","meiktt","meiktt","meiktt","meiktt","meiktt","meiktt"],["meirei","meirei","meirei","meirei","meirei","meirei","meirei"],["ḿiiy","m̊iiy","m̊iiy","emhiiy","emhiiy","emhiiy","emhiiy"],["nobêt","nobet","nobet","nobet","nobet","nobet","nobet"],["noblę","noblẽ","noblẽ","noblė","noblė","noblę","noblę"],["nocquıî","nocquii","nocquii","nocquii","nocquii","nocquii","nocquii"],["nocquiiayo","nocquiiayo","nocquiiayo","nocquiiayo","nocquiiayo","nocquiiayo","nocquiiayo"],["nocquiie-ŕóųzǫ","nocquiie-r̊ọũzõ","nocquiie-r̊ọũzǫ̃","nocquiie-rhóu̇zȯ","nocquiie-rhóu̇zȯ́","nocquiie-rhóųzǫ","nocquiie-rhóųzǫ́"],["nocquiissprıĩ","nocquiissprıĩ","nocquiissprıĩ","nocquiisspriï","nocquiisspriï","nocquiisspriį","nocquiisspriį"],["noê","noę","noę","noé","noé","noé","noé"],["nóeıìe","nọeıįe","nọeıįe","nóeiíe","nóeiíe","nóeiíe","nóeiíe"],["noë","noö","noö","noö","noö","noö","noö"],["noës","noös","noös","noös","noös","noös","noös"],["nokw","nokw","nokw","nokw","nokw","nokw","nokw"],["nott","nott","nott","nott","nott","nott","nott"],["nouś","nous̊","nous̊","nouss","nouss","nouss","nouss"],["nóuśshè","nọus̊she","nọus̊shę","nóussshe","nóussshé","nóussshe","nóussshé"],["o","o","o","o","o","o","o"],["ohei","ohei","ohei","ohei","ohei","ohei","ohei"],["ohô","oho","oho","oho","oho","oho","oho"],["óhò","ọho","ọhǫ","óho","óhó","óho","óhó"],["ospii","ospii","ospii","ospii","ospii","ospii","ospii"],["osquihii","osquihii","osquihii","osquihii","osquihii","osquihii","osquihii"],["ossıî","ossii","ossii","ossii","ossii","ossii","ossii"],["ouðeu","ouðeu","ouðeu","outheu","outheu","outheu","outheu"],["ouss","ouss","ouss","ouss","ouss","ouss","ouss"],["ǫ","õ","õ","ȯ","ȯ","ǫ","ǫ"],["pauyiis","pauyiis","pauyiis","pauyiis","pauyiis","pauyiis","pauyiis"],["pauyiiś","pauyiis̊","pauyiis̊","pauyiiss","pauyiiss","pauyiiss","pauyiiss"],["piiem","piiem","piiem","piiem","piiem","piiem","piiem"],["piiquóä","piiquǫä","piiquǫä","piiquóä","piiquóä","piiquóä","piiquóä"],["pikwp","pikwp","pikwp","pikwp","pikwp","pikwp","pikwp"],["piquô","piquo","piquo","piquo","piquo","piquo","piquo"],["ponś","pons̊","pons̊","ponss","ponss","ponss","ponss"],["pot","pot","pot","pot","pot","pot","pot"],["quo","quo","quo","quo","quo","quo","quo"],["récquıìś","rẹcquiis̊","rẹcquıįs̊","récquiiss","récquiíss","récquiiss","récquiíss"],["réıì","ręii","ręii","réii","réii","réii","réii"],["rekriiâ","rẹkriią","rẹkriią","rékriiá","rékriiá","rékriiá","rékriiá"],["réquıì","rẹquii","rẹquıį","réquii","réquií","réquii","réquií"],["rérèyt","rẹreyt","rẹręyt","réreyt","réréyt","réreyt","réréyt"],["renw","renw","renw","renw","renw","renw","renw"],["reś","res̊","res̊","ress","ress","ress","ress"],["reut","reut","reut","reut","reut","reut","reut"],["reųś","reũs̊","reũs̊","reu̇ss","reu̇ss","reųss","reųss"],["ręim","rẽim","rẽim","rėim","rėim","ręim","ręim"],["rib","rib","rib","rib","rib","rib","rib"],["rıírǫ","rịırõ","rịırǫ̃","ríirȯ","ríirȯ́","ríirǫ","ríirǫ́"],["rhitmmtm","ṙitmmtm","ṙitmmtm","ṙitmmtm","ṙitmmtm","ṙitmmtm","ṙitmmtm"],["rhitsstw","ṙitsstw","ṙitsstw","ṙitsstw","ṙitsstw","ṙitsstw","ṙitsstw"],["riprprp","riprprp","riprprp","riprprp","riprprp","riprprp","riprprp"],["riuś","rius̊","rius̊","riuss","riuss","riuss","riuss"],["riųś","riũs̊","riũs̊","riu̇ss","riu̇ss","riųss","riųss"],["rheiiem","ṙeiięm","ṙeiięm","ṙeiiém","ṙeiiém","ṙeiiém","ṙeiiém"],["rheĩ","ṙeĩ","ṙeĩ","ṙeï","ṙeï","ṙeį","ṙeį"],["rhemmemmêm","ṙemmemmem","ṙemmemmem","ṙemmemmem","ṙemmemmem","ṙemmemmem","ṙemmemmem"],["rhemmêś","ṙemmes̊","ṙemmes̊","ṙemmess","ṙemmess","ṙemmess","ṙemmess"],["rhéulyèś","ṙẹulyes̊","ṙẹulyęs̊","ṙéulyess","ṙéulyéss","ṙéulyess","ṙéulyéss"],["rhibôet","ṙiboöt","ṙiboöt","ṙiboöt","ṙiboöt","ṙiboöt","ṙiboöt"],["rhiib","ṙiib","ṙiib","ṙiib","ṙiib","ṙiib","ṙiib"],["rhiiy","ṙiiy","ṙiiy","ṙiiy","ṙiiy","ṙiiy","ṙiiy"],["rhilqui","ṙilqui","ṙilqui","ṙilqui","ṙilqui","ṙilqui","ṙilqui"],["rhilþ","ṙilþ","ṙilþ","ṙilth","ṙilth","ṙilth","ṙilth"],["rhiitsô","ṙiitso","ṙiitso","ṙiitso","ṙiitso","ṙiitso","ṙiitso"],["rhiiynii","ṙiiynii","ṙiiynii","ṙiiynii","ṙiiynii","ṙiiynii","ṙiiynii"],["rhiiyshêush","ṙiiysheush","ṙiiysheush","ṙiiysheush","ṙiiysheush","ṙiiysheush","ṙiiysheush"],["rhiiysseunnou","ṙiiysseunnou","ṙiiysseunnou","ṙiiysseunnou","ṙiiysseunnou","ṙiiysseunnou","ṙiiysseunnou"],["rhikriutt","ṙikriutt","ṙikriutt","ṙikriutt","ṙikriutt","ṙikriutt","ṙikriutt"],["rhiksse","ṙiksse","ṙiksse","ṙiksse","ṙiksse","ṙiksse","ṙiksse"],["rhink","ṙink","ṙink","ṙink","ṙink","ṙink","ṙink"],["rhinnw","ṙinnw","ṙinnw","ṙinnw","ṙinnw","ṙinnw","ṙinnw"],["rhishisben","ṙishisben","ṙishisben","ṙishisben","ṙishisben","ṙishisben","ṙishisben"],["rhiþoupii","ṙiþoupii","ṙiþoupii","ṙithoupii","ṙithoupii","ṙithoupii","ṙithoupii"],["rhiušp","ṙiušp","ṙiušp","ṙiušp","ṙiušp","ṙiušp","ṙiušp"],["rhiwıĩ","ṙiwıĩ","ṙiwıĩ","ṙiwiï","ṙiwiï","ṙiwiį","ṙiwiį"],["rhıĩ","ṙıĩ","ṙıĩ","ṙiï","ṙiï","ṙiį","ṙiį"],["ŕe","r̊e","r̊e","rhe","rhe","rhe","rhe"],["ŕequôþw","r̊equoþw","r̊equoþw","rhequothw","rhequothw","rhequothw","rhequothw"],["ŕeush","r̊eush","r̊eush","rheush","rheush","rheush","rheush"],["ŕeut","r̊eut","r̊eut","rheat","rheat","rheat","rheat"],["skwkw","skwkw","skwkw","skwkw","skwkw","skwkw","skwkw"],["split","split","split","split","split","split","split"],["spyi","spyi","spyi","spyi","spyi","spyi","spyi"],["thių","thiũ","thiũ","thiu̇","thiu̇","thių","thių"],["toss","toss","toss","toss","toss","toss","toss"],["toutw","toutw","toutw","toutw","toutw","toutw","toutw"],["twıítò","twịıto","twịıtǫ","twíito","twíitó","twíito","twíitó"],["þiiaii","þıįaii","þıįaii","thiíaii","thiíaii","thiíaii","thiíaii"],["þilnn","þilnn","þilnn","thilnn","thilnn","thilnn","thilnn"],["þliu","þliu","þliu","thliu","thliu","thliu","thliu"],["þokss","þokss","þokss","thokss","thokss","thokss","thokss"],["þorreiiǫ","þoṙeıįõ","þoṙeıįõ","thoṙeiíȯ","thoṙeiíȯ","thoṙeiíǫ","thoṙeiíǫ"],["þott","þott","þott","thott","thott","thott","thott"],["bémmo","bẹmmo","bẹmmǫ","bémmo","bémmó","bémmo","bémmó"],["oų","oũ","oũ","ou̇","ou̇","oų","oų"],["rĩbii·hii","rĩbii·hii","rĩbii·hii","rïbii·hii","rïbii·hii","rįbii·hii","rįbii·hii"],["riis·hii","riis·hii","riis·hii","riis·hii","riis·hii","riis·hii","riis·hii"],["rimmase","rimmase","rimmase","rimmase","rimmase","rimmase","rimmase"],["spli·oþw","spli·oþw","spli·oþw","spli·othw","spli·othw","spli·othw","spli·othw"],["rhii","ṙii","ṙii","ṙii","ṙii","ṙii","ṙii"],["riauśels","riaus̊els","riaus̊els","riaussels","riaussels","riaussels","riaussels"],["rekriiâhii","rẹkriiahii","rẹkriiąhii","rékriiahii","rékriiáhii","rékriiahii","rékriiáhii"],["nopiiem","nopiiem","nopiiem","nopiiem","nopiiem","nopiiem","nopiiem"],["ię","iẽ","iẽ","iė","iė","ię","ię"],["þrishś","þrishs̊","þrishs̊","thrishss","thrishss","thrishss","thrishss"],["bayen","bayen","bayen","bayen","bayen","bayen","bayen"],["een","een","een","een","een","een","een"],["enniip","enniip","enniip","enniip","enniip","enniip","enniip"],["ounoheun","ounoheun","ounoheun","ounoheun","ounoheun","ounoheun","ounoheun"],["splitn","splitn","splitn","splitn","splitn","splitn","splitn"],["rhi·iiniies","ṙi·iiniies","ṙi·iiniies","ṙi·iiniies","ṙi·iiniies","ṙi·iiniies","ṙi·iiniies"],["ounahen","ounahen","ounahen","ounahen","ounahen","ounahen","ounahen"],["beųheun","beũheun","beũheun","beu̇heun","beu̇heun","beųheun","beųheun"],["ei","ei","ei","ei","ei","ei","ei"],["beunheumm","beunheumm","beunheumm","beunheumm","beunheumm","beunheumm","beunheumm"],["rhentt","ṙentt","ṙentt","ṙentt","ṙentt","ṙentt","ṙentt"],["eia","eia","eia","eia","eia","eia","eia"],["meiknet","meiknet","meiknet","meiknet","meiknet","meiknet","meiknet"],["bentt","bentt","bentt","bentt","bentt","bentt","bentt"],["oðerren","oðeṙen","oðeṙen","otheṙen","otheṙen","otheṙen","otheṙen"],["mau","mau","mau","mau","mau","mau","mau"],["ouhen","ouhen","ouhen","ouhen","ouhen","ouhen","ouhen"],["bauyen","bauyen","bauyen","bauyen","bauyen","bauyen","bauyen"],["meikntt","meikntt","meikntt","meikntt","meikntt","meikntt","meikntt"],["ea","ea","ea","ea","ea","ea","ea"],["rimmaseu","rimmaseu","rimmaseu","rimmaseu","rimmaseu","rimmaseu","rimmaseu"],["ritm","ritm","ritm","ritm","ritm","ritm","ritm"],["rhémstwè","ṙẹmstwe","ṙẹmstwę","ṙémstwe","ṙémstwé","ṙémstwe","ṙémstwé"],["beunheun","beunheun","beunheun","beunheun","beunheun","beunheun","beunheun"],["þil·tm·ę·aų·et","þil·tm·ẽ·aũ·et","þil·tm·ẽ·aũ·et","thil·tm·ė·au̇·et","thil·tm·ė·au̇·et","thil·tm·ę·aų·et","thil·tm·ę·aų·et"],["ebıĩ","ebıĩ","ebıĩ","ebiï","ebiï","ebiį","ebiį"],["pons","pons","pons","pons","pons","pons","pons"],["spokwþ","spokwþ","spokwþ","spokwth","spokwth","spokwth","spokwth"],["riauseto","riauseto","riauseto","riauseto","riauseto","riauseto","riauseto"],["rimmaśe","rimmas̊e","rimmas̊e","rimmasse","rimmasse","rimmasse","rimmasse"],["oę","oẽ","oẽ","oė","oė","oę","oę"],["rimmaśeto","rimmas̊eto","rimmas̊eto","rimmasseto","rimmasseto","rimmasseto","rimmasseto"],["retmseto","retmseto","retmseto","retmseto","retmseto","retmseto","retmseto"],["þiltm·ę·ą","þiltm·ẽ·ã","þiltm·ẽ·ã","thiltm·ė·ȧ","thiltm·ė·ȧ","thiltm·ę·ą","thiltm·ę·ą"],["riųś·wiis","riũs̊·wiis","riũs̊·wiis","riu̇ss·wiis","riu̇ss·wiis","riųss·wiis","riųss·wiis"],["þiltm·en","þiltm·en","þiltm·en","thiltm·en","thiltm·en","thiltm·en","thiltm·en"],["nou","nou","nou","nou","nou","nou","nou"],["beussno","beussno","beussno","beussno","beussno","beussno","beussno"],["resquo","resquo","resquo","resquo","resquo","resquo","resquo"],["splitm","splitm","splitm","splitm","splitm","splitm","splitm"],["rheinn","ṙeinn","ṙeinn","ṙeinn","ṙeinn","ṙeinn","ṙeinn"],["nouśę","nous̊ẽ","nous̊ẽ","noussė","noussė","noussę","noussę"],["nouśn","nous̊n","nous̊n","noussn","noussn","noussn","noussn"],["ḿ","m̊","m̊","emh","emh","emh","emh"],["hii","hii","hii","hii","hii","hii","hii"],["ossii","ossii","ossii","ossii","ossii","ossii","ossii"],["no","no","no","no","no","no","no"],["meiyi","meiyi","meiyi","meiyi","meiyi","meiyi","meiyi"],["riiy","riiy","riiy","riiy","riiy","riiy","riiy"],["noquoų","noquoũ","noquoũ","noquou̇","noquou̇","noquoų","noquoų"],["ba'ųıì","ba'ũıį","ba'ũıį","ba'u̇ií","ba'u̇ií","ba'ųií","ba'ųií"],["riusto","riusto","riusto","riusto","riusto","riusto","riusto"],["beŕaumss","ber̊aumss","ber̊aumss","berhaumss","berhaumss","berhaumss","berhaumss"],["beŕaumssm","ber̊aumssm","ber̊aumssm","berhaumssm","berhaumssm","berhaumssm","berhaumssm"],["ą","ã","ã","ȧ","ȧ","ą","ą"],["ritmseto","ritmseto","ritmseto","ritmseto","ritmseto","ritmseto","ritmseto"],["pauyiist·wm","pauyiist·wm","pauyiist·wm","pauyiist·wm","pauyiist·wm","pauyiist·wm","pauyiist·wm"],["reshiseto","reshiseto","reshiseto","reshiseto","reshiseto","reshiseto","reshiseto"],["reshise","reshise","reshise","reshise","reshise","reshise","reshise"],["riausse","riausse","riausse","riausse","riausse","riausse","riausse"],["rhiimm","ṙiimm","ṙiimm","ṙiimm","ṙiimm","ṙiimm","ṙiimm"],["rennausseto","rennausseto","rennausseto","rennausseto","rennausseto","rennausseto","rennausseto"],["him","him","him","him","him","him","him"],["reuto","reuto","reuto","reuto","reuto","reuto","reuto"],["mii","mii","mii","mii","mii","mii","mii"]];
+const SRC = ["dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","dict","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex","ex"];
+
+const KEYS = {
+  cur: { thesis: "Original: orthography.md v3.13, as the dictionary is written now.",
+    rows: [["Above", "acute é pitch · grave è stress · circumflex ê both · acute ń ḿ ŕ ś voiceless · tilde ĩ nasal i and glides · diaeresis ä /æ/, oë /oe/"],
+      ["Letters", "eu iiy length · rh rr /ɻ/ by position · tt /ʔ/ · ı dotless partner"], ["Below", "ogonek ą ę ǫ ų nasal"]] },
+  hg: { thesis: "Hanging Garden: the body above the letter, the tune below it.",
+    rows: [["Above", "tilde ã ẽ ĩ õ ũ w̃ ỹ nasal · ring n̊ m̊ r̊ s̊ voiceless · dot ṙ /ɻ/ · diaeresis ä /æ/, oö /oe/"],
+      ["Letters", "eu iiy length · tt /ʔ/ · ı dotless partner"], ["Below", "dot ẹ pitch accent · ogonek ę stress"]] },
+  rev: { thesis: "Freckles: Hanging Garden's features in new pots. Every mark sits above the letter, and voiceless sonorants and the dentals are spelled with letters.",
+    rows: [["Above", "acute é pitch accent or stress · dot ȧ ė ȯ u̇ ẇ ẏ nasal · diaeresis ï nasal i · dot ṙ /ɻ/ · diaeresis ä /æ/, oö /oe/"],
+      ["Letters", "enh emh voiceless n m · rh voiceless r · ss marked /s/ · th /θ ð/ · ea /eː/ · eu iiy length · tt /ʔ/"],
+      ["Below", "nothing"]] },
+  dim: { thesis: "Dimples: Freckles with the nasal under the letter. The tune sits above, the nasal below.",
+    rows: [["Above", "acute é pitch accent or stress · dot ṙ /ɻ/ · diaeresis ä /æ/, oö /oe/"],
+      ["Letters", "enh emh voiceless n m · rh voiceless r · ss marked /s/ · th /θ ð/ · ea /eː/ · eu iiy length · tt /ʔ/"],
+      ["Below", "ogonek ą ę į ǫ ų w̨ y̨ nasal"]] },
+};
+
+const store = {
+  get(k, d) { try { return localStorage.getItem("ortho3:" + k) || d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("ortho3:" + k, v); } catch (e) {} },
+};
+const state = {
+  sys: store.get("sys", "rev"),
+  formal: store.get("reg", "casual") === "formal",
+  font: store.get("font", "ebg"),
+  italic: store.get("style", "roman") === "italic",
+  page: Math.max(1, parseInt(store.get("page", "1"), 10) || 1),
+};
+if (!KEYS[state.sys]) state.sys = "rev";
+if (!document.querySelector(`[data-font="${state.font}"]`)) state.font = "ebg";
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+// deterministic page from the page number
+function rng(seed) { let a = seed * 2654435761 >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// short words and words from running examples come up more often, as they would in prose
+const AE = W.map((w, i) => /ä/.test(w[0]) ? i : -1).filter(i => i >= 0);
+const WEIGHT = W.map((w, i) => (SRC[i] === "ex" ? 2 : 1) * ([...w[0]].length <= 3 ? 3 : 1) * (AE.includes(i) ? 4 : 1));
+const TOTAL = WEIGHT.reduce((a, b) => a + b, 0);
+function pick(r) { let x = r() * TOTAL; for (let i = 0; i < W.length; i++) { x -= WEIGHT[i]; if (x < 0) return i; } return W.length - 1; }
+function makePage(n) {
+  const r = rng(n), paras = [];
+  const np = 4 + Math.floor(r() * 2);
+  for (let p = 0; p < np; p++) {
+    const sents = [], ns = 3 + Math.floor(r() * 4);
+    for (let s = 0; s < ns; s++) {
+      const len = 3 + Math.floor(r() * 9), toks = [];
+      let last = -1;
+      for (let k = 0; k < len; k++) {
+        let i = pick(r); if (i === last) i = pick(r);
+        last = i;
+        toks.push({ i, comma: k < len - 1 && k > 0 && r() < 0.11 });
+      }
+      const e = r();
+      sents.push({ toks, end: e < 0.08 ? "?" : e < 0.15 ? "!" : e < 0.19 ? "…" : "." });
+    }
+    paras.push(sents);
+  }
+  // every page carries at least two /æ/ words, so ä shows in every spelling
+  const all = paras.flatMap(p => p.flatMap(s => s.toks));
+  let have = all.filter(t => AE.includes(t.i)).length;
+  while (have < 2) { all[Math.floor(r() * all.length)].i = AE[Math.floor(r() * AE.length)]; have = all.filter(t => AE.includes(t.i)).length; }
+  return paras;
+}
+const COL = { cur: [0, 0], hg: [1, 2], rev: [3, 4], dim: [5, 6] };
+function spell(i) { return W[i][COL[state.sys][state.formal ? 1 : 0]]; }
+function cap(t) { const c = [...t.normalize("NFC")]; return c[0].toUpperCase() + c.slice(1).join(""); }
+
+function render() {
+  const root = document.documentElement;
+  root.dataset.face = state.font;
+  root.dataset.ostyle = state.italic ? "italic" : "roman";
+  for (const b of document.querySelectorAll("[data-sys]")) b.setAttribute("aria-pressed", String(b.dataset.sys === state.sys));
+  for (const b of document.querySelectorAll("[data-reg]")) b.setAttribute("aria-pressed", String((b.dataset.reg === "formal") === state.formal));
+  for (const b of document.querySelectorAll("[data-font]")) b.setAttribute("aria-pressed", String(b.dataset.font === state.font));
+  for (const b of document.querySelectorAll("[data-style]")) b.setAttribute("aria-pressed", String((b.dataset.style === "italic") === state.italic));
+
+  $("text").innerHTML = makePage(state.page).map(sents => "<p>" + sents.map(s =>
+    s.toks.map((t, k) => (k === 0 ? cap(spell(t.i)) : spell(t.i)) + (t.comma ? "," : "")).join(" ") + s.end
+  ).map(esc).join(" ") + "</p>").join("");
+  $("folio").textContent = String(state.page);
+
+  const key = KEYS[state.sys];
+  $("key-thesis").textContent = key.thesis;
+  $("key").innerHTML = key.rows.map(([a, b]) => `<dt>${a}</dt><dd><span class="o">${esc(b)}</span></dd>`).join("");
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  const d = t.dataset;
+  if (t.id === "turn") { state.page++; store.set("page", String(state.page)); }
+  else if (d.sys) { state.sys = d.sys; store.set("sys", d.sys); }
+  else if (d.reg) { state.formal = d.reg === "formal"; store.set("reg", d.reg); }
+  else if (d.font) { state.font = d.font; store.set("font", d.font); }
+  else if (d.style) { state.italic = d.style === "italic"; store.set("style", d.style); }
+  else return;
+  render();
+});
+render();
+</script>
+</body>
+</html>

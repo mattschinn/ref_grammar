@@ -51,7 +51,108 @@ const lessons = defineCollection({
 	}),
 });
 
+// Picture lessons (Chapter 1 onward): Rosetta-style scenes + speech bubbles.
+// Unlike `lessons`, forms are carried inline for now: the author's sketch
+// forms aren't corpus entries yet (planning/lessons-plan.md §14). Ids are
+// cross-checked at build time by src/lib/picture-lessons.ts.
+const pose = z.enum(['rest', 'wave', 'up', 'offer', 'hold', 'after-you', 'point']);
+const mood = z.enum(['happy', 'joy', 'sad', 'puzzled', 'think', 'calm']);
+const look = z.enum(['left', 'right', 'up', 'down', 'center', 'up-left', 'up-right']);
+const actor = z.object({
+	who: z.string(),
+	at: z.number(),
+	pose: pose.optional(),
+	mood: mood.optional(),
+	look: look.optional(),
+	holds: z.string().optional(), // "cone:mint" or "cone:mint+mango"
+});
+const mode = z.enum(['drag', 'type']);
+const pictureLessons = defineCollection({
+	loader: glob({ pattern: '**/*.yaml', base: './src/content/picture-lessons' }),
+	schema: z.object({
+		chapter: z.number(),
+		lesson: z.number(),
+		chapterTitle: z.string(),
+		title: z.string(),
+		blurb: z.string(),
+		cover: z.object({ set: z.enum(['street', 'counter', 'card']), actors: z.array(actor) }),
+		words: z.array(
+			z.object({
+				id: z.string(),
+				kind: z.enum(['word', 'flavor']).default('word'),
+				form: z.string(),
+				gloss: z.string(),
+				root: z.string().optional(),
+				note: z.string().optional(),
+			})
+		),
+		pattern: z
+			.object({ frame: z.string(), gloss: z.string(), root: z.string(), note: z.string().optional() })
+			.optional(),
+		moments: z
+			.record(
+				z.string(),
+				z.object({
+					set: z.enum(['street', 'counter']),
+					actors: z.array(actor),
+					lines: z.array(
+						z.object({
+							who: z.string(),
+							say: z.string(),
+							pose: pose.optional(),
+							mood: mood.optional(),
+							look: look.optional(),
+							holds: z.string().optional(),
+						})
+					),
+				})
+			)
+			.default({}),
+		steps: z.array(
+			z.discriminatedUnion('type', [
+				z.object({ type: z.literal('phase'), icon: z.string(), label: z.string() }),
+				z.object({ type: z.literal('present'), moment: z.string() }),
+				z.object({
+					type: z.literal('bubble'),
+					moment: z.string(),
+					blank: z.number(),
+					mode,
+					options: z.array(z.string()).optional(), // word ids; first = correct (shuffled in play)
+				}),
+				z.object({ type: z.literal('flavor-meet'), flavor: z.string() }),
+				z.object({
+					type: z.literal('flavor-name'),
+					flavor: z.string(),
+					mode,
+					options: z.array(z.string()).optional(),
+				}),
+				z.object({
+					type: z.literal('order-listen'),
+					customer: z.string(),
+					flavor: z.string(),
+					ponder: z.array(z.string()),
+				}),
+				z.object({
+					type: z.literal('order-say'),
+					customer: z.string(),
+					flavor: z.string(),
+					ponder: z.array(z.string()),
+					mode,
+					distractors: z.array(z.string()).optional(), // extra word ids for drag tiles
+				}),
+				z.object({
+					type: z.literal('roots'),
+					words: z.array(z.string()),
+					spotlight: z.string().optional(),
+					pattern: z.boolean().optional(),
+				}),
+			])
+		),
+	}),
+});
+
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
 	lessons,
+	pictureLessons,
 };

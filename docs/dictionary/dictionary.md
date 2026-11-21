@@ -78,7 +78,7 @@ A few conventions clarified during early entry-writing, supplementing `orthograp
 #### Etymology
 *money* — GA /ˈmʌni/.
 
-**Part of speech:** n.  **IPA:** /bɑˈĩ/  **Foot:** [Open].
+**Part of speech:** n.  **IPA:** /ˈbɑĩ/  **Foot:** [Open].
 
 **Domains:** work, having.
 
@@ -255,7 +255,7 @@ Phonological development: reduplicative onomatopoeia, not a regular derivation [
 
 ---
 
-### bawiiquoh?
+### bawiiquohǫ
 
 #### Etymology
 *what-we-call-home* — a descriptive circumlocution as etymon, suggesting this is a grammaticalized compound rather than a phonological borrowing of a GA simple word. The `?` in the headword may represent a phonemicized question or evidential particle built into the compound form.
@@ -1114,11 +1114,11 @@ Phonological development [Open]: from Fr. *m'aidez* /mɛˈde/; /m/ retained; vow
 #### Etymology
 *smile*.
 
-**Part of speech:** n.; v.  **IPA:** /ˈm̥iː/  **Foot:** (ˈH).
+**Part of speech:** n.; v.  **IPA:** /ɛˈm̥iː/  **Foot:** [Open] (was (ˈH) before the prothetic /ɛ/).
 
 **Domains:** feelings, body.
 
-Phonological development: /sm/→/m̥/ (s-breathing collapsing into nasal devoicing, §2.3); /aɪ/→/iː/ (price splinter, long reflex; offglide → `iiy`); coda /l/ → ∅.
+Phonological development: /sm/→/m̥/ (s-breathing collapsing into nasal devoicing, §2.3); /aɪ/→/iː/ (price splinter, long reflex; offglide → `iiy`); coda /l/ → ∅; prothetic /ɛ/ before the initial voiceless nasal (smile prothesis, `phonology.md` §4.4.10). The spelling is unchanged until the Dimples respell, which writes the /ɛ/ (*emhiiy*).
 
 #### Definition
 **Noun:** 1. a smile. **Verb:** 1. to smile — stimulus-promotion hosts the involuntary reading (`verbal-system.md` §6).
@@ -1817,7 +1817,7 @@ Phonological development: /l/→/ɻ/ [Open: /ɫ/→/ɻ/ candidate rule — dark-
 #### Etymology
 *dairy* — GA /ˈdeɪri/.
 
-**Part of speech:** n.  **IPA:** /ɾɛˈi/  **Foot:** (L)(ˈL).
+**Part of speech:** n.  **IPA:** /ˈɾɛ.i/  **Foot:** [Open: was (L)(ˈL) before the 2026-11-16 stress correction].
 
 **Domains:** food.
 
@@ -2757,7 +2757,7 @@ Phonological development: not derived (nonce source); /tw/ onset and the dotless
 #### Etymology
 *finally* — interjection "finally!; at last."
 
-**Part of speech:** interj.  **IPA:** /θi.aˈi/  **Foot:** [Open].  **[IPA Prov.]**
+**Part of speech:** interj.  **IPA:** /ˈθi.a.i/  **Foot:** [Open].  **[IPA Prov.]**
 
 **Domains:** talking, feelings.
 
@@ -2825,6 +2825,23 @@ Cross-refs: *þott* (its suppletive deverbal).
 
 ---
 
+### þorreiiǫ
+
+#### Etymology
+*for an eon* — adverb "for a long time" (idiomatic *for an eon*). Formerly headworded *þri·ei·iiǫ* /θɾi.ei.ˈiõ/; respelt by author ruling, 2026-11-15/16. Hanging Garden spelling *þoṙeıįõ* (`planning/hanging-garden-reform-plan.md`).
+
+**Part of speech:** adv.  **IPA:** /θoɻɛˈiõ/  **Foot:** [Open].  **[IPA Prov.]**
+
+**Domains:** time.
+
+Phonological development [Open]: *for* → `þorr` (/f/→/θ/ `þ`; /ɔ/→/o/; /r/→/ɻ/, written `rr` in non-onset position per `orthography.md` §2.6. Report gliding /ɔr/→/oe/ does not apply [Open: presumably because the /ɻ/ syllabifies with the following vowel]); *an* → `e` /ɛ/; *eon* → `iiǫ` (/iː/→/i/ `ii`; final /n/ lost with nasalization `ǫ`). Stress stays on `ii`, the GA primary-stress vowel of *eon* (`phonology.md` §3.3).
+
+#### Definition
+
+1. (adv.) for a long time; for ages.
+
+---
+
 ### þott
 
 #### Etymology
@@ -2840,23 +2857,6 @@ Cross-refs: *þokss*.
 
 #### Definition
 1. a thought; an idea. — REC-eligible as *þokss*'s recognitional nominal: *þ þottś* "the thinkings (you know the kind)" [predicted, unattested].
-
----
-
-### þri·ei·iiǫ
-
-#### Etymology
-*for a eon* — adverb "for a long time" (idiomatic *for an eon*).
-
-**Part of speech:** adv.  **IPA:** /θɾi.ei.ˈiõ/  **Foot:** [Open].  **[IPA Prov.]**
-
-**Domains:** time.
-
-Phonological development [Open]: *for* → `þr` (/f/→/θ/ `þ`; /ɔr/→/ɾ/ `r`); *a eon* → `ei·iiǫ` (hiatus). The interpuncts mark syllable division (formal register).
-
-#### Definition
-
-1. (adv.) for a long time; for ages.
 
 ---
 
@@ -2880,7 +2880,16 @@ Phonological development: *-wise* /waɪz/ → /-wiz/ (/aɪ/→/i/ `ii`; final /z
 
 ## 5. Changelog
 
+### 2026-11-21
+
+- ***ḿiiy* IPA corrected** to /ɛˈm̥iː/ (was /ˈm̥iː/), by author statement: a prothetic /ɛ/ appears before a word-initial voiceless nasal (smile prothesis, `phonology.md` v4.14 §4.4.10). The Foot field is reopened. The spelling waits for the Dimples respell (`planning/dimples-reform-plan.md`), which writes it *emhiiy*.
+
 A running record of additions and changes to the dictionary, with dates and any open questions surfaced.
+
+### 2026-11-15 / 16
+
+- ***þri·ei·iiǫ* respelt *þorreiiǫ*** /θoɻɛˈiõ/ (author rulings). *for* keeps its vowel and its rhotic is the retroflex /ɻ/ (`rr`, not a tap). Stress falls on the `ii` of *eon*, the GA primary-stress vowel. The entry moves from after *þott* to after *þokss* in collation. The examples that cite it (`examples.md` E-entries for "we talked for hours" and "driving for a eon") are updated. `phonology.md` §4.4.3's /θr-/ non-collapse note lost its only witness and now reads unattested.
+- **Stress IPA corrected** to the author's pronunciation (`phonology.md` v4.13 §3.3: stress stays on the GA primary-stress vowel when it survives in the word's final vowels). *baıĩ* /bɑˈĩ/ → /ˈbɑĩ/ (< *MOney*), *þiiaii* /θi.aˈi/ → /ˈθi.a.i/ (< *FInally*), *réıì* /ɾɛˈi/ → /ˈɾɛ.i/ (< *DAIry*). *réıì*'s Foot field is reopened. The spellings are unchanged until the Hanging Garden respell (`planning/hanging-garden-reform-plan.md`), which recomputes tune marks from the corrected stress.
 
 ### 2026-09-27
 

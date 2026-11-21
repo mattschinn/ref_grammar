@@ -170,6 +170,12 @@ A third shape is attested: the **passive-shaped concord**, patterned on the GA p
 <!-- /preview -->
 <!-- preview E002 · auto-generated from examples.md · do not edit -->
 > *Rimmase spli·oþw.*  
+> (I)-got-myself split-off.  
+> 1SG.LVC.NVOL.PST split-CONCORD  
+> "I drifted off / I got split off (from the group)."  
+<!-- /preview -->
+<!-- preview E002 · auto-generated from examples.md · do not edit -->
+> *Rimmase spli·oþw.*  
 > 1SG.LVC.NVOL.PST split-CONCORD  
 > "I drifted off / I got split off (from the group)."  
 <!-- /preview -->
@@ -250,6 +256,12 @@ The object pronoun *it* hosts the infix exactly as an incorporated particle does
 An ideophone (§12; `ideophones.md`) is not confined to following the quotative verb — it can serve as the main predicate itself, taking a frame and concord exactly as a verb stem does. The dialect-speech ideophone *rekriiâ* verbalizes with concord *-km*:
 
 <!-- example: E003 | -gesture -->
+<!-- preview E003 · auto-generated from examples.md · do not edit -->
+> *Rhii riauśels rekriiâhii nopiiem.*  
+> We got-our-selves yicketty-yacking in-the-P.M.  
+> 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  
+> "We were chatting in the evening."  
+<!-- /preview -->
 <!-- preview E003 · auto-generated from examples.md · do not edit -->
 > *Rhii riauśels rekriiâhii nopiiem.*  
 > We got-our-selves yicketty-yacking in-the-P.M.  
@@ -442,6 +454,12 @@ Yes/no questions add the particle *ea* (from GA *at all*) at the end of the clau
 <!-- /preview -->
 <!-- preview E018 · auto-generated from examples.md · do not edit -->
 > *…ebıĩ ounoheun meiknet ea.*  
+> am.I going-ahead-and making-it at-all.  
+> be.1SG LVC.VOL.IPFV come-CONCORD Q  
+> "…whether (I) was coming."  
+<!-- /preview -->
+<!-- preview E018 · auto-generated from examples.md · do not edit -->
+> *…ebıĩ ounoheun meiknet ea.*  
 > be.1SG LVC.VOL.IPFV come-CONCORD Q  
 > "…whether (I) was coming."  
 <!-- /preview -->
@@ -525,6 +543,12 @@ The construction stacks the **recognitional marker** (REC, *þ ~ y*, from GA *th
 ### 7.2 The frame meets the recognitional nominal
 
 <!-- example: E004 -->
+<!-- preview E004 · auto-generated from examples.md · do not edit -->
+> *Rimmase ię þrishś, o bayen, een een.*  
+> Got-myself doing the-dishes, on my-end, again and again.  
+> 1SG.LVC.NVOL.PST do.CONCORD REC dish-ITER on 1SG.end again again  
+> "I got (myself) doing the dishes, on my end, again and again."  
+<!-- /preview -->
 <!-- preview E004 · auto-generated from examples.md · do not edit -->
 > *Rimmase ię þrishś, o bayen, een een.*  
 > Got-myself doing the-dishes, on my-end, again and again.  
@@ -682,6 +706,12 @@ A small class of particles places a whole clause inside a modal or evidential fr
 <!-- /preview -->
 <!-- preview E005 · auto-generated from examples.md · do not edit -->
 > *Enniip ounoheun splitn.*  
+> Ended-up going-ahead-and splitting.  
+> MP.ENDUP.PST LVC.VOL.IPFV split-CONCORD  
+> "It ended up that (they) went ahead and left."  
+<!-- /preview -->
+<!-- preview E005 · auto-generated from examples.md · do not edit -->
+> *Enniip ounoheun splitn.*  
 > MP.ENDUP.PST LVC.VOL.IPFV split-CONCORD  
 > "It ended up that (they) went ahead and left."  
 <!-- /preview -->
@@ -717,6 +747,12 @@ The really-need particle codes want and, more weakly, must:
 <!-- /preview -->
 <!-- preview E006 · auto-generated from examples.md · do not edit -->
 > *Rhi·iiniies ounahen splitn.*  
+> What-(I/you/we)-need-is going-ahead-and splitting.  
+> MP.NEED LVC.VOL.HAB split-CONCORD  
+> "What I need is to leave."  
+<!-- /preview -->
+<!-- preview E006 · auto-generated from examples.md · do not edit -->
+> *Rhi·iiniies ounahen splitn.*  
 > MP.NEED LVC.VOL.HAB split-CONCORD  
 > "What I need is to leave."  
 <!-- /preview -->
@@ -732,6 +768,12 @@ The **guess particle** *reś* marks the clause as something the speaker holds at
 <!-- /preview -->
 <!-- preview E007 · auto-generated from examples.md · do not edit -->
 > *Reś beųheun split.*  
+> (I)-guess (they)-went-ahead-and split.  
+> MP.GUESS LVC.VOL split  
+> "Apparently (they) left."  
+<!-- /preview -->
+<!-- preview E007 · auto-generated from examples.md · do not edit -->
+> *Reś beųheun split.*  
 > MP.GUESS LVC.VOL split  
 > "Apparently (they) left."  
 <!-- /preview -->
@@ -739,6 +781,12 @@ The **guess particle** *reś* marks the clause as something the speaker holds at
 The **summary particle** *nóuśshè* caps a clause as a summation — "in short," the conversational *insomma*:
 
 <!-- example: E008 -->
+<!-- preview E008 · auto-generated from examples.md · do not edit -->
+> *Nóuśshè beųheun split.*  
+> (I)n-a-nutshell (they)-went-ahead-and split.  
+> MP.SUMM LVC.VOL split  
+> "Long story short, (they) left."  
+<!-- /preview -->
 <!-- preview E008 · auto-generated from examples.md · do not edit -->
 > *Nóuśshè beųheun split.*  
 > (I)n-a-nutshell (they)-went-ahead-and split.  
@@ -801,6 +849,12 @@ The language has no lexical verb "say." Reported speech and thought both run on 
 > 3SG QUOT "no.way"  
 > "She was like, 'No way.'"  
 <!-- /preview -->
+<!-- preview E009 · auto-generated from examples.md · do not edit -->
+> *Ei o noê.*  
+> They go "No way."  
+> 3SG QUOT "no.way"  
+> "She was like, 'No way.'"  
+<!-- /preview -->
 
 ### 12.1 Forms
 
@@ -816,6 +870,12 @@ The construction has one verb and three optional markers:
 The perfect of the verb is suppletive-looking *rhentt* (< GA *went*), used for completed speech acts. `[Lexicon: o, quo, ohei, rhentt pending dictionary entries — batch D4]`
 
 <!-- example: E010 | -gesture -->
+<!-- preview E010 · auto-generated from examples.md · do not edit -->
+> *Beunheumm rhentt, rhemmemmêm.*  
+> Went-ahead-and went, boom, boom, boom.  
+> 1SG.VOL say.PRF, IDEO  
+> "I said it — boom, boom, boom."  
+<!-- /preview -->
 <!-- preview E010 · auto-generated from examples.md · do not edit -->
 > *Beunheumm rhentt, rhemmemmêm.*  
 > Went-ahead-and went, boom, boom, boom.  
@@ -841,6 +901,12 @@ The perfect of the verb is suppletive-looking *rhentt* (< GA *went*), used for c
 <!-- /preview -->
 <!-- preview E011 · auto-generated from examples.md · do not edit -->
 > *Eia quo ounoheun meiknet.*  
+> They-are quote going-ahead-and making-it.  
+> 3SG QUO LVC.VOL.IPFV come-CONCORD  
+> "She said she'd come."  
+<!-- /preview -->
+<!-- preview E011 · auto-generated from examples.md · do not edit -->
+> *Eia quo ounoheun meiknet.*  
 > 3SG QUO LVC.VOL.IPFV come-CONCORD  
 > "She said she'd come."  
 <!-- /preview -->
@@ -848,6 +914,12 @@ The perfect of the verb is suppletive-looking *rhentt* (< GA *went*), used for c
 A **direct** quote is set off by a clause-initial *quo* plus the opener *o*, and the quoted material is reproduced verbatim — including its own first person:
 
 <!-- example: E012 -->
+<!-- preview E012 · auto-generated from examples.md · do not edit -->
+> *Bentt oðerren quo, o mau ouhen meiktt.*  
+> (they)-went on-their-end quote, "Oh, Imma go-ahead-and make-it."  
+> say.PST 3SG.STR QUO, Q.OPEN 1SG LVC.VOL.HAB come-CONCORD  
+> "She was like, 'I'll come.'"  
+<!-- /preview -->
 <!-- preview E012 · auto-generated from examples.md · do not edit -->
 > *Bentt oðerren quo, o mau ouhen meiktt.*  
 > (they)-went on-their-end quote, "Oh, Imma go-ahead-and make-it."  
@@ -869,6 +941,12 @@ A **direct** quote is set off by a clause-initial *quo* plus the opener *o*, and
 > inside, 1SG QUOT "finally"  
 > "Inside, I was like, 'Finally!'"  
 <!-- /preview -->
+<!-- preview E063 · auto-generated from examples.md · do not edit -->
+> *Eńhii, e o, "þiiaii".*  
+> inside, I go, "finally"  
+> inside, 1SG QUOT "finally"  
+> "Inside, I was like, 'Finally!'"  
+<!-- /preview -->
 
 *eńhii* is not limited to the first person: *Ei o eńhii, þiiaii* "She was like, inside, 'finally.'" Its partner *rhiþoupii* (< GA *without a peep*) works differently: it says nothing was spoken, rather than placing the words inside someone's head (*Rhiþoupii, ei o, þiiaii*). **[Provisional]** *(Reported thought overlaps the territory of cognition verbs — to be treated when that domain is worked.)*
 
@@ -878,6 +956,12 @@ A **direct** quote is set off by a clause-initial *quo* plus the opener *o*, and
 - **Clipped questions.** A quoted question may be clipped (subjectless), licensed by the interrogative just as elsewhere (§5.5), and marked by *ohei*:
 
 <!-- example: E014 -->
+<!-- preview E014 · auto-generated from examples.md · do not edit -->
+> *Ei o, ohei meikntt ea.*  
+> They go, "Oh hey, (you're)-making-it at all?"  
+> 3SG QUOT, Q.DIR come-CONCORD Q  
+> "She went, 'Coming?'"  
+<!-- /preview -->
 <!-- preview E014 · auto-generated from examples.md · do not edit -->
 > *Ei o, ohei meikntt ea.*  
 > They go, "Oh hey, (you're)-making-it at all?"  
@@ -927,6 +1011,12 @@ The language has no everyday verb *have*. Possession, acquisition, choosing, and
 <!-- /preview -->
 <!-- preview E015 · auto-generated from examples.md · do not edit -->
 > *Rimmaseu beikw.*  
+> Got-myself-a vehicle.  
+> 1SG.LVC.NVOL.PST=ART vehicle  
+> "I have a vehicle."  
+<!-- /preview -->
+<!-- preview E015 · auto-generated from examples.md · do not edit -->
+> *Rimmaseu beikw.*  
 > 1SG.LVC.NVOL.PST=ART vehicle  
 > "I have a vehicle."  
 <!-- /preview -->
@@ -954,6 +1044,12 @@ With a recipient in the *get*-slot, the construction causativizes into giving, v
 <!-- /preview -->
 <!-- preview E016 · auto-generated from examples.md · do not edit -->
 > *Ritm o rhémstwè.*  
+> (I)-got-them a gramstervate.  
+> get.3PL ART book  
+> "(I/they) gave them the book."  
+<!-- /preview -->
+<!-- preview E016 · auto-generated from examples.md · do not edit -->
+> *Ritm o rhémstwè.*  
 > get.3PL ART book  
 > "(I/they) gave them the book."  
 <!-- /preview -->
@@ -963,6 +1059,12 @@ The extension resists a topic-marked definite object; explicit-volition *rib* wi
 **Abstract possessa: informing.** The transfer pattern reaches beyond handing over objects to causing someone to come to possess *information*. The verb *þilnn* (< GA *fill in*) "fill (someone) in, inform" instantiates it with an abstract possessum: the recipient and the thing told agglutinate in sequence onto the perfective stem.
 
 <!-- example: E017 -->
+<!-- preview E017 · auto-generated from examples.md · do not edit -->
+> *Beunheun þil·tm·ę·aų·et, o riųś.*  
+> Went-ahead-and filled-them-in-on-it, the news.  
+> LVC.VOL fill.in-PFV-3PL-on-3SG, ART news  
+> "I told her the news."  
+<!-- /preview -->
 <!-- preview E017 · auto-generated from examples.md · do not edit -->
 > *Beunheun þil·tm·ę·aų·et, o riųś.*  
 > Went-ahead-and filled-them-in-on-it, the news.  

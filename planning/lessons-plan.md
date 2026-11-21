@@ -211,9 +211,39 @@ Lesson-writing is a frequency-driven engine for language design, and it immediat
 5. **Pro-drop ruling** (`verbal-system.md` §5.6, [Open]) — dialogue is where pro-drop shows; Unit 3+ sentences will need a working stance even if provisional.
 6. Several Unit 2–3 nouns are `[Open]` in the dictionary (*bǫëiio*, *bewii·iit*, *beušiioskô*, *bawiiquoh?*, *bárkennò*) — settle before recording audio for them.
 
+## 14. Picture lessons: Chapter 1, "At the ice cream shop" (built 2026-11-16)
+
+The author's sketch (`drafts/chapter-1-ice-cream-sketch.md`) sets a new course opener in a new format: Rosetta-style vector scenes with speech bubbles, drag-then-type drills, and almost no text. It is built alongside the §12.1 pilot, which still works but is no longer the opener. **Open for the author:** does Chapter 1 replace Unit 1 "At the door" (§5.1), and does the family cast of §2/§5.0 give way to the shop cast?
+
+**What exists**
+- **Content:** `site/src/content/picture-lessons/c1-l1.yaml` (greetings) and `c1-l2.yaml` (flavors + *Ounahe eth X*). Each file defines words, scenes ("moments") and an ordered list of steps.
+- **Player:** `/lessons/chapter/<id>/`. Code: `site/src/pages/lessons/chapter/[id].astro` + `site/src/lib/picture-engine.ts`. Step types: `phase`, `present`, `bubble` (drag or type), `flavor-meet`, `flavor-name`, `order-listen` (learner is the shopkeeper: thought bubble, spoken order, click the tub), `order-say` (learner is the customer: says the full sentence; a wrong flavor is served and the customer is sad), `roots`.
+- **Art:** `site/src/lib/scene-art.ts`. The character builder is ported from `scratch-explore-characters/renderers/character-stream.html` (chubby-vector house style), with a fixed cast (bear shopkeeper, bunny, cat, dog), poses, moods, gaze and held cones. Backdrops (street, counter, flavor card), nine flavors, ingredient pictures. Everything is generated SVG; there are no image files.
+- **Checks:** `site/src/lib/picture-lessons.ts` fails the build on unknown word, cast, flavor or moment ids.
+- **Typing is lenient about diacritics:** the right base letters pass, and the bubble then shows the proper spelling. A row of tap-to-insert special letters sits under typing steps.
+- **Audio hook:** `public/audio/lessons/<lesson-id>/<word-id>.mp3`, plus `pattern-<flavor>.mp3` for each order sentence. None are recorded yet; missing files warn at build and never block.
+
+**Departs from §7/§8 (on purpose, for now):** picture lessons carry their forms inline, not as EXXX references, because the sketch's forms aren't corpus entries yet. Once they are reconciled (below), switch the `form` fields to corpus or dictionary references.
+
+**Canon reconciliation needed (not resolved here; the author decides):**
+
+| Gloss | Sketch form | Current canon |
+|---|---|---|
+| welcome / you're welcome | *Relkmlkm!* | dictionary *belkm*, reduplicated *belkmlkm* (initial *b*, not *r*) |
+| vanilla | *bãuxiiä* | dictionary *benıîä* |
+| mint | *benh* | dictionary *beńt* |
+| coconut | *hohont* | dictionary *hóhonìt* |
+| go ahead! | *Ouhe!* | corpus has frame form *ouhen* (E012) |
+| (I'm) going ahead with | *Ounahe eth* | corpus has *ounahen* (E006, spelling "pending the §2.4 paradigm question"); *eth* "with" has no entry |
+| hello, thanks, thanks a lot, bye | *Ohii!*, *O!*, *Ou bello!*, *Hiia Nobex!* | no entries (cf. §13.4) |
+| chocolate, strawberry, pistachio, Oreo, mango, hazelnut | *etyauklt*, *thrạweii*, *bessạssyi*, *ọriio*, *bẹĩyo*, *rheiznlt* | no entries |
+
+Some of these differences may be intended (the Hanging Garden spelling reform is in progress, and some sketch spellings already use its dot-below pitch accent). Others may be revisions. Settle them through `dictionary-updater` before recording audio.
+
 ---
 
 *Changelog:*
+- *2026-11-16 — §14 added: Chapter 1 picture lessons (ice cream shop) built from the author's sketch: new player, scene-art module, two lessons. Canon reconciliation table for the sketch's forms.*
 - *2026-07-11 — proof of concept built (§12.1): U1-L1 end-to-end on the site (corpus entries E057–E062, content collection + resolver, player island, review deck, SVG scene art). Status updated; L0 curriculum sign-off still open.*
 - *2026-07-05 — full proposal pass: learner profile & exit competencies (§3), Course 1 curriculum with per-unit vocab audit and lexical commissions (§5), refined lesson anatomy (§6), corpus/format/SRS/logistics/tech decisions with defenses (§7–§11), phased roadmap (§12), forced canon questions (§13).*
 - *2026-07-02 — created from initial planning conversation (goals, decisions, kinship lever, lesson anatomy strawman, architecture direction).*

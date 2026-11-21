@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap">
+<style>
+/* Fonts are borrowed from the orthography explorer next door. If that folder moves,
+   the page falls back to Georgia and still works. Brill covers every letter. */
+@font-face { font-family: "EBG"; src: url("../orthography-explorer/fonts/EBG-normal.woff2") format("woff2"); font-style: normal; font-display: swap; }
+@font-face { font-family: "EBG"; src: url("../orthography-explorer/fonts/EBG-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: "BrillX"; src: url("../orthography-explorer/fonts/BrillX-normal.woff2") format("woff2"); font-style: normal; font-display: swap; }
+@font-face { font-family: "BrillX"; src: url("../orthography-explorer/fonts/BrillX-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+
+:root {
+  --paper: #edf0ec; --page: #f9faf7; --ink: #1b2220; --muted: #5b6561; --rule: #c5ccc7;
+  --accent: #3443a8; --hi: #e3e7f7; --code: #e6eae6;
+  --settled: #2f6b45; --provisional: #8a5a12; --open: #a2353a;
+  --f-read: "EBG", "BrillX", "Iowan Old Style", Georgia, serif;
+  --f-ui: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-mono: "Cascadia Mono", Consolas, "BrillX", monospace;
+}
+:root[data-theme="dark"] {
+  --paper: #131816; --page: #1a201e; --ink: #e4e9e5; --muted: #95a09a; --rule: #2f3834;
+  --accent: #9ba7ff; --hi: #262d44; --code: #232a27;
+  --settled: #7cc596; --provisional: #e0b265; --open: #f08a8e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-ui); font-size: 14px; line-height: 1.45;
+  display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lab { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.spacer { flex: 1; }
+
+/* ---- top bar ---- */
+.bar { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-bottom: 1px solid var(--rule); background: var(--paper); flex-wrap: wrap; }
+.brand { font-weight: 600; letter-spacing: .02em; }
+.crumb { color: var(--muted); }
+.crumb b { color: var(--ink); font-weight: 500; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--page); }
+.seg button { background: transparent; border: 0; padding: 5px 10px; font-size: 13px; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.turn { border: 1px solid var(--rule); border-radius: 6px; background: var(--page); padding: 5px 10px; font-size: 13px; }
+.turn.primary, .primary { background: var(--accent); color: var(--page); border-color: var(--accent); }
+
+/* ---- three panes ---- */
+.main { display: grid; grid-template-columns: 250px minmax(0, 1fr) 270px; min-height: 0; }
+.left, .right { overflow-y: auto; padding: 12px; border-right: 1px solid var(--rule); }
+.right { border-right: 0; border-left: 1px solid var(--rule); }
+.center { overflow-y: auto; min-width: 0; position: relative; }
+@media (max-width: 1050px) { .main { grid-template-columns: 220px minmax(0, 1fr); } .right { display: none; } }
+
+#find { width: 100%; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--page); color: var(--ink); font: inherit; margin-bottom: 10px; }
+.files details { margin-bottom: 6px; }
+.files summary { cursor: pointer; padding: 2px 0; }
+.files a, .outline a, .hits a { display: block; padding: 2px 6px; border-radius: 4px; color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.files a:hover, .outline a:hover, .hits a:hover { background: var(--hi); }
+.files a.cur { background: var(--ink); color: var(--paper); }
+.files a.ro { color: var(--muted); }
+.outline { margin-top: 4px; }
+.outline a { font-size: 13px; }
+.outline a.l1 { font-weight: 600; }
+.outline a.l3 { padding-left: 18px; color: var(--muted); }
+.outline a.l3.hw { color: var(--ink); font-family: var(--f-read); font-size: 15px; }
+.outline a.on { background: var(--hi); color: var(--ink); }
+.hits { margin-bottom: 10px; }
+.hits a { font-family: var(--f-read); font-size: 15px; }
+.hits a small { font-family: var(--f-ui); color: var(--muted); font-size: 12px; margin-left: 6px; }
+.sep { border: 0; border-top: 1px solid var(--rule); margin: 12px 0 8px; }
+
+/* ---- the page ---- */
+.page { max-width: 48rem; margin: 22px auto 60px; background: var(--page); border: 1px solid var(--rule); padding: 36px clamp(18px, 5vw, 56px) 48px;
+  font-family: var(--f-read); font-size: 17.5px; line-height: 1.55; overflow-wrap: break-word; }
+.page h1, .page h2, .page h3, .page h4, .page h5, .page h6 { font-family: var(--f-read); font-weight: 600; line-height: 1.25; position: relative; scroll-margin-top: 14px; }
+.page h1 { font-size: 1.85em; margin: 0 0 .5em; }
+.page h2 { font-size: 1.4em; margin: 1.6em 0 .5em; padding-top: .4em; border-top: 1px solid var(--rule); }
+.page h3 { font-size: 1.15em; margin: 1.4em 0 .4em; }
+.page h3.hw { font-size: 1.45em; font-weight: 500; }
+.page h4 { font-size: .8em; margin: 1.2em 0 .3em; font-family: var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.page h5, .page h6 { font-size: 1em; margin: 1em 0 .3em; }
+.page p { margin: .55em 0; }
+.page ul, .page ol { padding-left: 1.5em; margin: .5em 0; }
+.page li { margin: .15em 0; }
+.page li > p { margin: .25em 0; }
+.page blockquote { margin: .8em 0; padding: .1em 1em; border-left: 3px solid var(--rule); color: var(--muted); }
+.page hr { border: 0; border-top: 1px solid var(--rule); margin: 1.6em 0; }
+.page code { font-family: var(--f-mono); font-size: .8em; background: var(--code); padding: .08em .3em; border-radius: 3px; }
+.page pre { background: var(--code); padding: 10px 12px; border-radius: 4px; overflow-x: auto; font-size: .85em; line-height: 1.4; }
+.page pre code { background: none; padding: 0; font-size: 1em; }
+.page a { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.page a:hover { border-bottom-color: var(--accent); }
+.tbl { overflow-x: auto; margin: .8em 0; }
+.page table { border-collapse: collapse; font-size: .88em; line-height: 1.35; }
+.page th, .page td { border: 1px solid var(--rule); padding: 4px 8px; vertical-align: top; }
+.page th { background: var(--code); font-weight: 600; text-align: left; }
+.tag { font-family: var(--f-ui); font-size: .7em; letter-spacing: .04em; padding: .05em .45em; border-radius: 3px; border: 1px solid currentColor; white-space: nowrap; vertical-align: .12em; }
+.tag-settled { color: var(--settled); } .tag-provisional { color: var(--provisional); } .tag-open { color: var(--open); }
+.ex-chip { font-family: var(--f-ui); font-size: .68em; padding: .05em .4em; border-radius: 3px; background: var(--hi); border: 0 !important; vertical-align: .15em; }
+.pv { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--muted) 40%, transparent); }
+.assemble { font-family: var(--f-ui); font-size: 13px; color: var(--muted); border: 1px dashed var(--rule); border-radius: 6px; padding: 6px 10px; margin: .8em 0; }
+.img-ph { font-family: var(--f-ui); font-size: .8em; color: var(--muted); }
+.xref-missing { border-bottom: 1px dotted var(--muted); cursor: help; }
+input.task { margin: 0 .4em 0 -1.2em; vertical-align: -.05em; }
+li.task { list-style: none; }
+.banner { font-family: var(--f-ui); font-size: 13px; background: var(--hi); border-radius: 6px; padding: 8px 12px; margin-bottom: 20px; }
+
+.edit-btn { position: absolute; right: 0; top: .15em; font-family: var(--f-ui); font-size: 12px; font-weight: 500; letter-spacing: normal; text-transform: none;
+  border: 1px solid var(--rule); background: var(--page); color: var(--muted); border-radius: 5px; padding: 1px 8px; opacity: 0; transition: opacity .1s; }
+.page h2 .edit-btn { top: .55em; }
+.sec:hover > h1 .edit-btn, .sec:hover > h2 .edit-btn, .sec:hover > h3 .edit-btn, .sec:hover > h4 .edit-btn, .sec:hover > h5 .edit-btn, .sec:hover > h6 .edit-btn, .edit-btn:focus { opacity: 1; }
+.edit-btn:hover { color: var(--accent); border-color: var(--accent); }
+.pre-edit { text-align: right; } .pre-edit .edit-btn { position: static; opacity: .6; }
+.sec.hidden { display: none; }
+
+/* ---- the section editor ---- */
+.editor { font-family: var(--f-ui); margin: 1.2em -18px; border: 1px solid var(--accent); border-radius: 8px; background: var(--paper); }
+.ed-head { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; position: sticky; top: 0; background: var(--paper); z-index: 2; border-radius: 8px 8px 0 0; }
+.ed-head button { border: 1px solid var(--rule); background: var(--page); border-radius: 5px; padding: 3px 10px; font-size: 13px; }
+.ed-head button.primary { background: var(--accent); color: var(--page); border-color: var(--accent); }
+.ed-head button:disabled { opacity: .4; cursor: default; }
+.ed-title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22rem; }
+.ed-ctx { font-size: 12px; padding: 1px 7px; border-radius: 10px; background: var(--code); color: var(--muted); }
+.ed-ctx.conlang { background: var(--accent); color: var(--page); }
+.ed-ctx.ipa { background: var(--provisional); color: var(--page); }
+.editor textarea { display: block; width: 100%; min-height: 8em; max-height: 70vh; resize: vertical; border: 0; padding: 10px 12px; background: var(--page); color: var(--ink);
+  font-family: var(--f-mono); font-size: 14px; line-height: 1.55; tab-size: 4; white-space: pre-wrap; }
+.editor textarea:focus { outline: none; }
+.ed-prevlab { padding: 6px 12px 0; border-top: 1px solid var(--rule); }
+.ed-preview { padding: 0 14px 10px; font-family: var(--f-read); font-size: 16px; background: var(--paper); border-radius: 0 0 8px 8px; }
+.ed-preview h1, .ed-preview h2 { border-top: 0; margin-top: .4em; }
+
+/* ---- right panel: keys ---- */
+.tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+.tabs button { flex: 1; border: 1px solid var(--rule); background: var(--page); border-radius: 5px; padding: 4px; font-size: 13px; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.pad-group { margin-bottom: 10px; }
+.pad-group .lab { display: block; margin-bottom: 4px; }
+.keys { display: flex; flex-wrap: wrap; gap: 3px; }
+.key { min-width: 30px; height: 32px; padding: 0 5px; border: 1px solid var(--rule); background: var(--page); border-radius: 5px; font-family: var(--f-read); font-size: 18px; line-height: 1; }
+.key:hover { border-color: var(--accent); color: var(--accent); }
+.cheat { margin-top: 14px; font-size: 13px; }
+.cheat table { border-collapse: collapse; width: 100%; }
+.cheat td { padding: 2px 4px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.cheat td:first-child { font-family: var(--f-mono); white-space: nowrap; width: 3.5em; }
+.cheat td.o { font-family: var(--f-read); font-size: 16px; }
+.cheat .on { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.cheat p { color: var(--muted); margin: 6px 0; }
+.cheat h4 { margin: 12px 0 4px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+/* ---- status + toast + welcome ---- */
+.status { display: flex; gap: 16px; padding: 4px 14px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
+#toast { position: fixed; left: 50%; bottom: 36px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 7px 14px; border-radius: 6px; font-size: 13px;
+  opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 80vw; z-index: 10; }
+#toast.show { opacity: 1; }
+.welcome { max-width: 36rem; margin: 12vh auto; font-family: var(--f-read); font-size: 18px; line-height: 1.55; }
+.welcome h1 { font-weight: 500; }
+.welcome p { margin: .6em 0; }
+.welcome .turn { font-family: var(--f-ui); font-size: 15px; padding: 8px 16px; margin-top: 10px; }
+.welcome small { font-family: var(--f-ui); font-size: 13px; color: var(--muted); display: block; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <span class="brand">Workbench</span>
+  <span class="crumb" id="crumb"></span>
+  <span class="spacer"></span>
+  <span class="lab">Typer</span>
+  <div class="seg" id="typer-seg" title="Ctrl+; cycles">
+    <button data-mode="off">Off</button>
+    <button data-mode="auto" title="Conlang keys inside *italics*, dictionary headwords and Conlang: lines; IPA keys inside /slashes/">Italics + IPA</button>
+    <button data-mode="all" title="Conlang keys everywhere; IPA keys inside /slashes/">Everywhere</button>
+  </div>
+  <button class="turn" id="theme-btn">Dark</button>
+  <button class="turn" id="folder-btn" hidden>Change folder</button>
+</header>
+
+<div class="main">
+  <nav class="left">
+    <input id="find" type="search" placeholder="Find a section or headword…" autocomplete="off" spellcheck="false">
+    <div class="hits" id="hits"></div>
+    <div class="files" id="files"></div>
+    <hr class="sep">
+    <span class="lab">Outline</span>
+    <div class="outline" id="outline"></div>
+  </nav>
+  <main class="center" id="center">
+    <div class="welcome" id="welcome"></div>
+    <article class="page" id="page" hidden></article>
+  </main>
+  <aside class="right">
+    <div class="tabs" id="pad-tabs">
+      <button data-pad="letters" aria-pressed="true">Letters</button>
+      <button data-pad="ipa" aria-pressed="false">IPA</button>
+    </div>
+    <div id="pad"></div>
+    <div class="cheat" id="cheat"></div>
+  </aside>
+</div>
+
+<footer class="status"><span id="st-doc"></span><span class="spacer"></span><span id="st-save"></span></footer>
+<div id="toast"></div>
+
+<!-- ======================================================================
+     CORE: pure functions (no DOM). Markdown rendering, section splitting,
+     and the typer. Kept separate so it can be tested outside the browser.
+     ====================================================================== -->
+<script id="core">
+'use strict';
+
+/* ---------- CONFIG: edit these tables as the orthography changes ---------- */
+
+// Dimples marks (drafts/dimples-orthography.md §2), typed the way Vietnamese Telex
+// types tones: the letter, then a mark key. The mark keys are letters the conlang
+// never uses (f g j v: none occurs in any dictionary or examples.md word), so there
+// is no Shift and no symbol row. f and j sit under the index fingers: f for the
+// tune above the letter, j for the nose below it.
+//   - a different key on the same side replaces the mark there (ä + f → á), and the two sides stack (ą + f → ą́)
+//   - the same key twice takes the mark off and types the letter itself (a f f → af)
+const MARK_KEYS = {
+  f: { mark: '́', side: 'above', on: 'aeiouwy', name: 'acute', job: 'tune: pitch accent or stress', glyph: '´', ex: 'á ẃ' },
+  j: { mark: '̨', side: 'below', on: 'aeiouwy', name: 'ogonek', job: 'nose: nasal vowel or glide', glyph: '˛', ex: 'ą į w̨' },
+  g: { mark: '̇', side: 'above', on: 'r', name: 'dot', job: 'ṙ, the /ɻ/', glyph: '˙', ex: 'ṙ' },
+  v: { mark: '̈', side: 'above', on: 'ao', name: 'diaeresis', job: 'ä /æ/; oö /oe/', glyph: '¨', ex: 'ä oö' },
+};
+// A '.' between two letters becomes the interpunct when the second letter is typed.
+const INTERPUNCT = '·';
+// Combining marks that sit under the letter; everything else counts as above.
+const BELOW_MARK = /[̖-̙̜-̳̹-̼ͅ]/u;
+
+// IPA keys, active only between /slashes/.
+const IPA_DIRECT = { "'": 'ˈ', ',': 'ˌ', ':': 'ː' };
+const IPA_MARKS = { '~': '̃', '0': '̥', '_': '̩' };   // nasal, voiceless, syllabic
+const IPA_CYCLE_KEY = '=';
+// Press = after the letter; press again to step through the list.
+const IPA_CYCLES = {
+  a: 'ɑæʌɐ', e: 'ɛəɚɝ', i: 'ɪɨı', o: 'ɔɒø', u: 'ʊʉɯ', y: 'ʏ',
+  r: 'ɾɻɹɽʀ', l: 'ɫɬʎ', n: 'ŋɲɳ', m: 'ɱ', t: 'θʈ', d: 'ðɖ', s: 'ʃʂ', z: 'ʒʐ',
+  g: 'ɡɣ', h: 'ʰɦħ', w: 'ʷʍ', j: 'ʲ', b: 'β', v: 'ʋ', x: 'χ', c: 'ç', '?': 'ʔʕ', '|': '‖',
+};
+
+/* ---------- helpers ---------- */
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i').replace(/þ/g, 't').replace(/ð/g, 'd').toLowerCase();
+const slugify = s => fold(s).replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'x';
+
+/* ---------- section splitting ----------
+   A section runs from its heading line to the next heading of any level.
+   Offsets index into the LF-normalised document text. Section 0 is whatever
+   precedes the first heading (often empty). */
+function parseHeadingTitle(raw) {
+  let t = raw.replace(/\s+#+\s*$/, '').trim();
+  let id = null;
+  const m = t.match(/\s*\{#([^}]+)\}\s*$/);
+  if (m) { id = m[1]; t = t.slice(0, m.index).trim(); }
+  const plain = t.replace(/[*_`]/g, '');
+  let num = null;
+  const n = plain.match(/^((?:[A-Z]\.)?\d+(?:\.\d+)*)\.?(?:\s|$)/) || plain.match(/^(E\d{3})\b/) || plain.match(/^Appendix ([A-Z])\b/);
+  if (n) num = n[1];
+  return { title: t, plain, id, num };
+}
+
+function splitSections(text) {
+  const secs = [];
+  let cur = { level: 0, start: 0, bodyStart: 0, title: '', plain: '', num: null, id: 'top' };
+  let fence = null, pos = 0;
+  const lines = text.split('\n');
+  for (const l of lines) {
+    const f = l.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (f) {
+      if (!fence) fence = f[1];
+      else if (f[1][0] === fence[0] && f[1].length >= fence.length && /^ {0,3}[`~]+\s*$/.test(l)) fence = null;
+    } else if (!fence) {
+      const h = l.match(/^(#{1,6})\s+(.+)$/);
+      if (h) {
+        cur.end = pos; secs.push(cur);
+        const t = parseHeadingTitle(h[2]);
+        cur = { level: h[1].length, start: pos, bodyStart: Math.min(pos + l.length + 1, text.length), ...t };
+      }
+    }
+    pos += l.length + 1;
+  }
+  cur.end = text.length; secs.push(cur);
+  const seen = {};
+  for (const s of secs) {
+    if (s.level === 0) continue;
+    let id = s.id || (s.num ? 's-' + s.num : 'h-' + slugify(s.plain));
+    if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
+    s.id = id;
+  }
+  return secs;
+}
+
+/* ---------- inline markdown ---------- */
+const INLINE_TAGS = /<\/?(?:br|sup|sub|span|em|strong|i|b|u|small|kbd|abbr|mark|s|del|ins|code)\b[^<>]*>/gi;
+const STATUS = /\[(Settled|Provisional|Open)((?::|\s[—–-])[^\]]*)?\]/g;
+
+function commentHtml(c) {
+  let m;
+  if ((m = c.match(/^example:\s*(E\d+)/))) return `<a class="ex-chip" data-doc="examples.md" data-sec="${m[1]}" title="Example token — the text after it is transcluded from examples.md">${m[1]}</a>`;
+  if (/^preview\b/.test(c)) return '<span class="pv" title="Auto-generated from examples.md — edit the example there, not here">';
+  if (/^\/preview\b/.test(c)) return '</span>';
+  return '';
+}
+
+function linkHtml(href, title) {
+  href = href.replace(/&amp;/g, '&');
+  const t = title ? ` title="${title}"` : '';
+  if (/^[a-z]+:/i.test(href)) return `<a href="${esc(href)}" target="_blank" rel="noopener"${t}>`;
+  const m = href.match(/(?:^|\/)([\w.-]+\.md)(?:#(.*))?$/);
+  if (m) return `<a data-doc="${esc(m[1])}"${m[2] ? ` data-sec="${esc(m[2])}"` : ''}${t}>`;
+  if (href.startsWith('#')) return `<a data-sec="${esc(href.slice(1))}"${t}>`;
+  return `<a class="xref-missing" title="${esc(href)}">`;
+}
+
+function inline(src) {
+  const slots = [];
+  const put = html => '\u0000' + (slots.push(html) - 1) + '\u0001';
+  let s = src;
+  s = s.replace(/( {2,}|\\)\n/g, () => put('<br>'));
+  s = s.replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, (_, t, c) => put('<code>' + esc(c.replace(/^ ([\s\S]*) $/, '$1')) + '</code>'));
+  s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|<>~^:"'])/g, (_, c) => put(esc(c)));
+  s = s.replace(/<!--([\s\S]*?)-->/g, (_, c) => put(commentHtml(c.trim())));
+  s = s.replace(INLINE_TAGS, m => put(m));
+  s = s.replace(/<(https?:\/\/[^\s>]+)>/g, (_, u) => put(`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`));
+  s = esc(s);
+  s = s.replace(STATUS, (_, t, rest) => put(`<span class="tag tag-${t.toLowerCase()}">`) + t + (rest || '') + put('</span>'));
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (_, alt) => put(`<span class="img-ph">[image${alt ? ': ' + alt : ''}]</span>`));
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, text, href, title) => put(linkHtml(href, title)) + text + put('</a>'));
+  s = s.replace(/\*\*\*(?=\S)([\s\S]*?\S)\*\*\*/g, '<strong><em>$1</em></strong>');
+  s = s.replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^\w])__(?=\S)([\s\S]*?\S)__(?!\w)/g, '$1<strong>$2</strong>');
+  s = s.replace(/\*(?=[^\s*])([^*]*?[^\s*]|[^\s*])\*/g, '<em>$1</em>');
+  s = s.replace(/(^|[^\w])_(?=[^\s_])([^_]*?[^\s_]|[^\s_])_(?!\w)/g, '$1<em>$2</em>');
+  s = s.replace(/~~(?=\S)([\s\S]*?\S)~~/g, '<del>$1</del>');
+  let prev;
+  do { prev = s; s = s.replace(/\u0000(\d+)\u0001/g, (_, i) => slots[+i]); } while (s !== prev && s.includes('\u0000'));
+  return s;
+}
+
+/* ---------- block markdown ---------- */
+const RE = {
+  blank: /^\s*$/,
+  fence: /^ {0,3}(`{3,}|~{3,})\s*(.*)$/,
+  heading: /^ {0,3}(#{1,6})\s+(.*)$/,
+  hr: /^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$/,
+  quote: /^ {0,3}>/,
+  list: /^( *)([-*+]|\d{1,9}[.)])(?:( +)(.*)|$)/,
+  tdelim: /^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/,
+  htmlBlock: /^ {0,3}<\/?(?:details|summary|div|table|thead|tbody|tr|td|th|figure|figcaption|section|aside|dl|dt|dd|center)\b/i,
+};
+const indentOf = l => l.match(/^ */)[0].length;
+const isList = l => RE.list.test(l) && !RE.hr.test(l);
+
+function headingHtml(level, raw, id, editIdx, cls) {
+  const t = parseHeadingTitle(raw);
+  const btn = editIdx != null ? `<button class="edit-btn" data-edit="${editIdx}" title="Edit this section (or double-click anywhere in it)">edit</button>` : '';
+  return `<h${level}${id ? ` id="${esc(id)}"` : ''}${cls ? ` class="${cls}"` : ''}>${inline(t.title)}${btn}</h${level}>`;
+}
+
+function splitRow(line) {
+  let s = line.trim();
+  if (s.startsWith('|')) s = s.slice(1);
+  if (s.endsWith('|') && !s.endsWith('\\|')) s = s.slice(0, -1);
+  const cells = []; let cur = '', code = 0;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '\\' && s[i + 1] === '|') { cur += code ? '|' : '\\|'; i++; continue; }
+    if (ch === '`') code ^= 1;
+    if (ch === '|' && !code) { cells.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
+function commentBlockHtml(c) {
+  const m = c.match(/^assemble:\s*(\S+)/);
+  if (m) return `<div class="assemble">Assembled from <a data-doc="${esc(m[1])}">${esc(m[1])}</a>. The abstract below is a regenerated copy — edit the sibling, not this.</div>`;
+  return commentHtml(c);
+}
+
+function blocks(lines, opt = {}) {
+  let out = '', i = 0;
+  const n = lines.length;
+  while (i < n) {
+    const l = lines[i];
+    if (RE.blank.test(l)) { i++; continue; }
+    let m;
+    if ((m = l.match(RE.fence))) {
+      const f = m[1], body = [];
+      i++;
+      while (i < n && !(new RegExp('^ {0,3}' + (f[0] === '`' ? '`' : '~') + '{' + f.length + ',}\\s*$').test(lines[i]))) body.push(lines[i++]);
+      i++;
+      out += `<pre><code>${esc(body.join('\n'))}</code></pre>`;
+      continue;
+    }
+    if ((m = l.match(RE.heading))) { out += headingHtml(m[1].length, m[2], null, null, opt.hwClass && m[1].length === 3 ? 'hw' : ''); i++; continue; }
+    if (RE.hr.test(l)) { out += '<hr>'; i++; continue; }
+    if (/^ {0,3}<!--/.test(l)) {
+      let j = i, acc = l;
+      while (!acc.includes('-->') && j + 1 < n) acc += '\n' + lines[++j];
+      const end = acc.indexOf('-->');
+      if (end >= 0 && RE.blank.test(acc.slice(end + 3))) {
+        out += commentBlockHtml(acc.slice(acc.indexOf('<!--') + 4, end).trim());
+        i = j + 1; continue;
+      }
+    }
+    if (RE.quote.test(l)) {
+      const inner = [];
+      while (i < n && !RE.blank.test(lines[i]) && (RE.quote.test(lines[i]) || inner.length)) {
+        if (!RE.quote.test(lines[i]) && (isList(lines[i]) || RE.heading.test(lines[i]) || RE.fence.test(lines[i]))) break;
+        inner.push(lines[i].replace(/^ {0,3}> ?/, '')); i++;
+      }
+      out += `<blockquote>${blocks(inner, opt)}</blockquote>`;
+      continue;
+    }
+    if (l.includes('|') && i + 1 < n && lines[i + 1].includes('|') && RE.tdelim.test(lines[i + 1])) {
+      const head = splitRow(l);
+      const align = splitRow(lines[i + 1]).map(c => /^:-+:$/.test(c) ? 'center' : /-:$/.test(c) ? 'right' : '');
+      i += 2;
+      const rows = [];
+      while (i < n && !RE.blank.test(lines[i]) && lines[i].includes('|')) rows.push(splitRow(lines[i++]));
+      const cell = (tag, c, k) => `<${tag}${align[k] ? ` style="text-align:${align[k]}"` : ''}>${inline(c)}</${tag}>`;
+      out += '<div class="tbl"><table><thead><tr>' + head.map((c, k) => cell('th', c, k)).join('') + '</tr></thead><tbody>'
+        + rows.map(r => '<tr>' + head.map((_, k) => cell('td', r[k] || '', k)).join('') + '</tr>').join('') + '</tbody></table></div>';
+      continue;
+    }
+    if (isList(l)) { const r = list(lines, i, opt); out += r.html; i = r.i; continue; }
+    if (RE.htmlBlock.test(l)) {
+      const acc = [];
+      while (i < n && !RE.blank.test(lines[i])) acc.push(lines[i++]);
+      out += acc.join('\n');
+      continue;
+    }
+    const para = [];
+    while (i < n && !RE.blank.test(lines[i])) {
+      const p = lines[i];
+      if (para.length && (RE.fence.test(p) || RE.heading.test(p) || RE.hr.test(p) || RE.quote.test(p) || isList(p))) break;
+      para.push(p.replace(/^ +/, '')); i++;
+    }
+    const html = inline(para.join('\n'));
+    out += opt.tight ? html : `<p>${html}</p>`;
+    opt = { ...opt, tight: false };
+  }
+  return out;
+}
+
+function list(lines, i, opt) {
+  const n = lines.length;
+  const first = lines[i].match(RE.list);
+  const base = first[1].length;
+  const ordered = /\d/.test(first[2]);
+  const start = ordered ? parseInt(first[2], 10) : 1;
+  const items = [];
+  let loose = false;
+  const sameList = m => m && m[1].length < base + 2 && /\d/.test(m[2]) === ordered;
+  while (i < n) {
+    const m = lines[i].match(RE.list);
+    if (!sameList(m) || RE.hr.test(lines[i])) break;
+    const gap = m[3] ? Math.min(m[3].length, 4) : 1;
+    const ci = m[1].length + m[2].length + gap;
+    const item = [m[4] || ''];
+    i++;
+    while (i < n) {
+      const l = lines[i];
+      if (RE.blank.test(l)) {
+        let k = i + 1;
+        while (k < n && RE.blank.test(lines[k])) k++;
+        if (k < n && indentOf(lines[k]) >= ci) { while (i < k) { item.push(''); i++; } loose = true; continue; }
+        break;
+      }
+      const ind = indentOf(l);
+      if (ind >= ci) { item.push(l.slice(ci)); i++; continue; }
+      if (isList(l) || RE.fence.test(l) || RE.heading.test(l) || RE.hr.test(l) || RE.quote.test(l)) {
+        if (ind > base) { item.push(l.slice(Math.min(ind, ci))); i++; continue; }
+        break;
+      }
+      item.push(l.slice(Math.min(ind, ci))); i++;
+    }
+    items.push(item);
+    if (i < n && RE.blank.test(lines[i])) {
+      let k = i;
+      while (k < n && RE.blank.test(lines[k])) k++;
+      if (k < n && sameList(lines[k].match(RE.list)) && !RE.hr.test(lines[k])) { loose = true; i = k; continue; }
+      break;
+    }
+  }
+  const lis = items.map(item => {
+    let cls = '', box = '';
+    const t = item[0].match(/^\[([ xX])\]\s+/);
+    if (t) { cls = ' class="task"'; box = `<input type="checkbox" class="task" disabled${t[1] !== ' ' ? ' checked' : ''}>`; item[0] = item[0].slice(t[0].length); }
+    return `<li${cls}>${box}${blocks(item, { ...opt, tight: !loose })}</li>`;
+  }).join('');
+  const html = ordered ? `<ol${start !== 1 ? ` start="${start}"` : ''}>${lis}</ol>` : `<ul>${lis}</ul>`;
+  return { html, i };
+}
+
+function renderMarkdown(src, opt = {}) {
+  return blocks(src.replace(/\t/g, '    ').split('\n'), opt);
+}
+
+/* ---------- typer ---------- */
+function lastGrapheme(value, pos) {
+  let j = pos;
+  while (j > 0 && /\p{M}/u.test(value[j - 1])) j--;
+  if (j > 0) j--;
+  return { start: j, g: value.slice(j, pos) };
+}
+
+function inIpaSlashes(before) {
+  let inside = false, code = false;
+  for (let j = 0; j < before.length; j++) {
+    const ch = before[j];
+    if (ch === '`') { code = !code; continue; }
+    if (code || ch !== '/') continue;
+    if (inside) inside = false;
+    else if (j === 0 || /[\s(\[{"“'‘—–=→>]/.test(before[j - 1])) inside = true;
+  }
+  return inside && !code;
+}
+
+function inItalics(before) {
+  const s = before.replace(/^\s*(?:[*+-]|\d+[.)])\s+/, '').replace(/`[^`]*`/g, '');
+  let open = false;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '\\') { i++; continue; }
+    if (s[i] === '*') { if (s[i + 1] === '*') { i++; continue; } open = !open; }
+  }
+  return open;
+}
+
+// What kind of typing is happening at the caret: 'ipa', 'conlang' or 'plain'.
+function typingContext(value, pos, mode, docName) {
+  if (mode === 'off') return 'plain';
+  const before = value.slice(value.lastIndexOf('\n', pos - 1) + 1, pos);
+  if (inIpaSlashes(before)) return 'ipa';
+  if (mode === 'all') return 'conlang';
+  if (docName === 'dictionary.md' && /^###\s/.test(before)) return 'conlang';
+  if (/^\s*(?:[-*+]\s+)?\*\*Conlang:?\*\*/.test(before)) return 'conlang';
+  return inItalics(before) ? 'conlang' : 'plain';
+}
+
+// Returns null (type the key normally) or { from, to, text, kind }: replace value[from..to) with text.
+// kind: 'mark' (a mark went on), 'escape' (second press: mark off, letter typed), 'dot' (interpunct).
+function orthoKey(value, pos, key) {
+  if (/^\p{L}$/u.test(key) && value[pos - 1] === '.') {
+    const before = lastGrapheme(value, pos - 1).g;
+    if (before && /\p{L}/u.test(before.normalize('NFD')[0])) return { from: pos - 1, to: pos, text: INTERPUNCT + key, kind: 'dot' };
+  }
+  const k = MARK_KEYS[key];
+  if (!k) return null;
+  const { start, g } = lastGrapheme(value, pos);
+  if (!g) return null;
+  const d = Array.from(g.normalize('NFD'));
+  let base = d[0];
+  const marks = d.slice(1);
+  if (base === 'ı') base = 'i';   // the retired dotless i takes marks as a plain i
+  if (!k.on.includes(base.toLowerCase())) return null;
+  if (marks.includes(k.mark))
+    return { from: start, to: pos, text: (base + marks.filter(m => m !== k.mark).join('')).normalize('NFC') + key, kind: 'escape' };
+  const keep = marks.filter(m => (BELOW_MARK.test(m) ? 'below' : 'above') !== k.side);
+  return { from: start, to: pos, text: (base + keep.join('') + k.mark).normalize('NFC'), kind: 'mark' };
+}
+
+function ipaKey(value, pos, key) {
+  if (IPA_DIRECT[key]) return { from: pos, to: pos, text: IPA_DIRECT[key] };
+  const { start, g } = lastGrapheme(value, pos);
+  if (!g) return null;
+  if (IPA_MARKS[key]) {
+    if (!/\p{L}/u.test(g.normalize('NFD')[0])) return null;
+    if (g.normalize('NFD').includes(IPA_MARKS[key])) return null;
+    return { from: start, to: pos, text: (g + IPA_MARKS[key]).normalize('NFC') };
+  }
+  if (key === IPA_CYCLE_KEY) {
+    const lower = g.toLowerCase();
+    if (IPA_CYCLES[lower]) return { from: start, to: pos, text: Array.from(IPA_CYCLES[lower])[0] };
+    for (const [b, vs] of Object.entries(IPA_CYCLES)) {
+      const arr = Array.from(vs), k = arr.indexOf(g);
+      if (k >= 0) return { from: start, to: pos, text: k + 1 < arr.length ? arr[k + 1] : b };
+    }
+  }
+  return null;
+}
+
+function typerApply(value, pos, key, mode, docName) {
+  const ctx = typingContext(value, pos, mode, docName);
+  if (ctx === 'ipa') return ipaKey(value, pos, key);
+  if (ctx === 'conlang') return orthoKey(value, pos, key);
+  return null;
+}
+</script>
+
+<!-- ======================================================================
+     APP: folder access, rendering, editing, saving.
+     ====================================================================== -->
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const page = $('#page'), center = $('#center');
+
+// Which folders to list, and in what order. Paths are relative to the repo root.
+const DOC_GROUPS = [
+  { label: 'Reference', dir: 'docs/reference', open: true },
+  { label: 'Dictionary', dir: 'docs/dictionary', open: true },
+  { label: 'Drafts', dir: 'drafts' },
+  { label: 'Planning', dir: 'planning' },
+  { label: 'Quickrefs (generated)', dir: 'docs/quickref', readonly: true },
+];
+const PREFERRED = ['language_reference.md', 'phonology.md', 'orthography.md', 'verbal-system.md', 'ideophones.md', 'terminology-registry.md', 'examples.md'];
+
+const S = {
+  root: null, pendingRoot: null, files: [], doc: null, edit: null, dict: [],
+  typerMode: localStorage.getItem('wb.typer') || 'auto',
+};
+
+/* ---------- small utilities ---------- */
+let toastTimer;
+function toast(msg, ms = 2600) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms);
+}
+const idb = {
+  db: null,
+  open() {
+    return this.db ||= new Promise((res, rej) => {
+      const r = indexedDB.open('conlang-workbench', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+  },
+  async get(k) { const db = await this.open(); return new Promise((res, rej) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
+  async set(k, v) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
+};
+
+/* ---------- theme ---------- */
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $('#theme-btn').textContent = t === 'dark' ? 'Light' : 'Dark';
+  localStorage.setItem('wb.theme', t);
+}
+applyTheme(localStorage.getItem('wb.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#theme-btn').onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* ---------- folder access ---------- */
+function welcome(kind, name) {
+  $('#welcome').hidden = false; page.hidden = true;
+  const W = $('#welcome');
+  if (kind === 'unsupported') {
+    W.innerHTML = `<h1>Open this in Chrome or Edge</h1><p>The workbench reads and saves the Markdown files directly on disk. Only Chromium browsers let a local page do that.</p>`;
+    return;
+  }
+  W.innerHTML = kind === 'reconnect'
+    ? `<h1>Welcome back</h1><p>The browser needs a click to let the workbench touch <b>${esc(name)}</b> again.</p><button class="turn primary" id="go">Reconnect to ${esc(name)}</button>`
+    : `<h1>Workbench</h1><p>A reader and editor for the grammar, the dictionary, drafts and plans. It reads the Markdown files in place and saves straight back to them, so git still records every change.</p><p>Pick the <b>rickety-yack</b> folder (the repo root) to start.</p><button class="turn primary" id="go">Open the repo folder</button>`;
+  W.innerHTML += `<small>Nothing is uploaded. The folder permission stays in this browser.</small>`;
+  $('#go').onclick = kind === 'reconnect' ? reconnect : pickFolder;
+}
+
+async function pickFolder() {
+  try {
+    const h = await showDirectoryPicker({ id: 'rickety-yack', mode: 'readwrite' });
+    await connect(h);
+  } catch (e) { if (e.name !== 'AbortError') toast(e.message); }
+}
+async function reconnect() {
+  if ((await S.pendingRoot.requestPermission({ mode: 'readwrite' })) === 'granted') connect(S.pendingRoot);
+}
+$('#folder-btn').onclick = () => { if (confirmLeaveEdit()) pickFolder(); };
+
+async function getDir(path) {
+  let h = S.root;
+  for (const part of path.split('/')) h = await h.getDirectoryHandle(part);
+  return h;
+}
+
+async function connect(h) {
+  S.root = h;
+  try { await (await getDir('docs/reference')).getFileHandle('language_reference.md'); }
+  catch { S.root = null; toast(`“${h.name}” doesn’t look like the repo root (no docs/reference/language_reference.md).`, 5000); return; }
+  try { await idb.set('root', h); } catch {}
+  $('#folder-btn').hidden = false;
+  S.files = [];
+  for (const g of DOC_GROUPS) {
+    let dir;
+    try { dir = await getDir(g.dir); } catch { continue; }
+    const found = [];
+    for await (const [name, e] of dir.entries()) if (e.kind === 'file' && name.endsWith('.md')) found.push({ name, path: g.dir + '/' + name, handle: e, group: g.label, readonly: !!g.readonly });
+    found.sort((a, b) => {
+      const ia = PREFERRED.indexOf(a.name), ib = PREFERRED.indexOf(b.name);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.name.localeCompare(b.name);
+    });
+    S.files.push(...found);
+  }
+  renderFiles();
+  loadDictIndex();
+  $('#welcome').hidden = true; page.hidden = false;
+  const hp = parseHash();
+  if (hp.doc) navigate(hp.doc, hp.at, false);
+  else navigate(localStorage.getItem('wb.last') || 'docs/reference/language_reference.md', null, true);
+}
+
+function fileFor(name) {
+  return S.files.find(f => f.path === name) || S.files.find(f => f.name === name && f.path.startsWith('docs/')) || S.files.find(f => f.name === name);
+}
+
+async function readFile(f) {
+  const file = await f.handle.getFile();
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const bom = bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF;
+  const raw = new TextDecoder('utf-8').decode(bom ? bytes.subarray(3) : bytes);
+  const crlf = (raw.match(/\r\n/g) || []).length, lf = (raw.match(/\n/g) || []).length - crlf;
+  return { raw, text: raw.replace(/\r\n/g, '\n'), eol: crlf > lf ? '\r\n' : '\n', bom, mixed: crlf > 0 && lf > 0, lastModified: file.lastModified };
+}
+
+// Offsets into the LF-normalised text → offsets into the raw file text.
+function normToRaw(raw, n) {
+  let r = 0;
+  for (let k = 0; k < n; k++, r++) if (raw[r] === '\r' && raw[r + 1] === '\n') r++;
+  return r;
+}
+
+async function writeFile(f, raw, bom) {
+  const out = (bom ? '﻿' : '') + raw;
+  const w = await f.handle.createWritable();
+  await w.write(out);
+  await w.close();
+  return (await f.handle.getFile()).lastModified;
+}
+
+/* ---------- left pane ---------- */
+function renderFiles() {
+  const groups = {};
+  for (const f of S.files) (groups[f.group] ||= []).push(f);
+  $('#files').innerHTML = DOC_GROUPS.filter(g => groups[g.label]).map(g => {
+    const cur = S.doc && groups[g.label].includes(S.doc.file);
+    return `<details${g.open || cur ? ' open' : ''}><summary class="lab">${esc(g.label)}</summary>` +
+      groups[g.label].map(f => `<a href="#doc=${encodeURIComponent(f.path)}" data-path="${esc(f.path)}" class="${S.doc && S.doc.file === f ? 'cur' : ''}${f.readonly ? ' ro' : ''}" title="${esc(f.path)}">${esc(f.name.replace(/\.md$/, ''))}</a>`).join('') + '</details>';
+  }).join('');
+}
+
+function renderOutline() {
+  const d = S.doc, isDict = d.file.name === 'dictionary.md';
+  const q = fold($('#find').value.trim());
+  $('#outline').innerHTML = d.secs.map((s, i) => {
+    if (s.level === 0 || s.level > 3 || (isDict && s.level === 1)) return '';
+    if (q && !fold(s.plain).includes(q)) return '';
+    const hw = isDict && s.level === 3 ? ' hw' : '';
+    return `<a href="#${esc(s.id)}" data-i="${i}" class="l${s.level}${hw}" title="${esc(s.plain)}">${esc(s.plain)}</a>`;
+  }).join('');
+}
+
+async function loadDictIndex() {
+  const f = fileFor('dictionary.md');
+  if (!f) return;
+  try {
+    const { text } = await readFile(f);
+    S.dict = splitSections(text).filter(s => s.level === 3).map(s => {
+      const body = text.slice(s.bodyStart, s.end);
+      const pos = (body.match(/\*\*Part of speech:\*\*\s*([^*\n]+?)\s{2,}/) || [])[1] || '';
+      return { word: s.plain, id: s.id, pos };
+    });
+  } catch {}
+}
+
+$('#find').addEventListener('input', () => {
+  const q = fold($('#find').value.trim());
+  if (S.doc) renderOutline();
+  if (!q || !S.dict.length || (S.doc && S.doc.file.name === 'dictionary.md')) { $('#hits').innerHTML = ''; return; }
+  const hits = S.dict.filter(w => fold(w.word).startsWith(q)).concat(S.dict.filter(w => !fold(w.word).startsWith(q) && fold(w.word).includes(q))).slice(0, 12);
+  $('#hits').innerHTML = hits.length ? '<span class="lab">Dictionary</span>' + hits.map(w => `<a data-doc="dictionary.md" data-sec="${esc(w.id)}">${esc(w.word)}<small>${esc(w.pos)}</small></a>`).join('') : '';
+});
+
+/* ---------- navigation ---------- */
+function parseHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  return { doc: p.get('doc'), at: p.get('at') };
+}
+function setHash(path, at, push) {
+  const h = '#doc=' + encodeURIComponent(path) + (at ? '&at=' + encodeURIComponent(at) : '');
+  if (location.hash === h) return;
+  const url = location.href.split('#')[0] + h;
+  try { if (push) history.pushState(null, '', url); else history.replaceState(null, '', url); } catch {}
+}
+window.addEventListener('popstate', () => { const h = parseHash(); if (h.doc && S.root) navigate(h.doc, h.at, false); });
+
+function findSection(secs, key) {
+  if (!key) return -1;
+  key = decodeURIComponent(key).replace(/^§/, '');
+  let k = key;
+  while (k) {
+    const i = secs.findIndex(s => s.num === k || s.id === k || s.id === 's-' + k || s.id === 'w-' + k || s.id === 'h-' + slugify(k));
+    if (i >= 0) return i;
+    if (!k.includes('.')) break;
+    k = k.slice(0, k.lastIndexOf('.'));
+  }
+  return -1;
+}
+
+async function navigate(name, at, push = true) {
+  const f = fileFor(name);
+  if (!f) { toast(`${name} isn’t in this repo.`); return; }
+  if (!S.doc || S.doc.file !== f) {
+    if (!confirmLeaveEdit()) return;
+    await openDoc(f);
+  }
+  let i = findSection(S.doc.secs, at);
+  if (at && i < 0 && S.doc.file.name === 'dictionary.md') {   // the dictionary cites phonology rules as bare §4.4.1
+    return navigate('phonology.md', at, push);
+  }
+  if (i >= 0) scrollToSection(i);
+  else if (at) toast(`§${at} not found in ${f.name}`);
+  else center.scrollTop = 0;
+  setHash(f.path, i >= 0 ? S.doc.secs[i].id : null, push);
+}
+
+function scrollToSection(i) {
+  const el = page.querySelector(`.sec[data-i="${i}"]`);
+  if (el) { center.scrollTop = el.offsetTop - 10; flashOutline(i); }
+}
+
+async function openDoc(f) {
+  const r = await readFile(f);
+  S.doc = { file: f, ...r, secs: splitSections(r.text) };
+  localStorage.setItem('wb.last', f.path);
+  renderDoc();
+  renderFiles();
+  renderOutline();
+  center.scrollTop = 0;
+}
+
+/* ---------- reading view ---------- */
+function sectionHtml(s, i) {
+  const d = S.doc, ro = d.file.readonly, isDict = d.file.name === 'dictionary.md';
+  const body = d.text.slice(s.bodyStart, s.end);
+  const opt = { hwClass: isDict };
+  if (s.level === 0) {
+    if (!body.trim()) return `<section class="sec" data-i="${i}"></section>`;
+    return `<section class="sec" data-i="${i}">${ro ? '' : `<div class="pre-edit"><button class="edit-btn" data-edit="${i}">edit</button></div>`}${renderMarkdown(body, opt)}</section>`;
+  }
+  const line = d.text.slice(s.start, s.bodyStart).replace(/\n$/, '');
+  const raw = line.replace(/^#{1,6}\s+/, '');
+  return `<section class="sec" data-i="${i}">${headingHtml(s.level, raw, s.id, ro ? null : i, isDict && s.level === 3 ? 'hw' : '')}${renderMarkdown(body, opt)}</section>`;
+}
+
+function renderDoc() {
+  const d = S.doc;
+  const banner = d.file.readonly ? `<div class="banner">Generated snapshot, read only. Rebuild it with the quickref-updater skill instead of editing.</div>` : '';
+  page.innerHTML = banner + d.secs.map(sectionHtml).join('');
+  linkify(page);
+  observeSections();
+  const ver = (d.text.match(/^\*\*Version:\*\*\s*(\S+)/m) || [])[1];
+  $('#crumb').innerHTML = `${esc(d.file.path.replace(/[^/]+$/, ''))}<b>${esc(d.file.name)}</b>`;
+  $('#st-doc').textContent = [ver, d.text.split('\n').length + ' lines', d.eol === '\r\n' ? 'CRLF' : 'LF', d.mixed ? 'mixed line endings (kept as they are)' : ''].filter(Boolean).join(' · ');
+}
+
+// Cross-references: `phonology.md` §4.1, phonology.md §4.1, bare §4.1, §E001.
+const SECNUM = '(?:[A-Z]\\.)?\\d+(?:\\.\\d+)*|E\\d{3}';
+const XREF = new RegExp(`([A-Za-z][\\w-]*\\.md)(?:\\s*§\\s?(${SECNUM}))?|§\\s?(${SECNUM})`, 'g');
+function linkify(root) {
+  const known = name => !!fileFor(name);
+  for (const code of root.querySelectorAll('code')) {
+    if (code.closest('a, pre')) continue;
+    const name = code.textContent.trim();
+    if (!/^[\w-]+\.md$/.test(name)) continue;
+    const a = document.createElement('a');
+    if (!known(name)) { a.className = 'xref-missing'; a.title = 'Not in this repo'; }
+    else a.dataset.doc = name;
+    code.replaceWith(a); a.append(code);
+    const nx = a.nextSibling;
+    const m = nx && nx.nodeType === 3 && nx.nodeValue.match(new RegExp(`^\\s*§\\s?(${SECNUM})`));
+    if (m && known(name)) { a.dataset.sec = m[1]; a.append(document.createTextNode(m[0])); nx.nodeValue = nx.nodeValue.slice(m[0].length); }
+  }
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.parentElement.closest('a, pre, code, textarea, .editor') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+  });
+  const nodes = [];
+  while (walker.nextNode()) if (/\.md|§/.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const t = node.nodeValue;
+    XREF.lastIndex = 0;
+    let m, last = 0;
+    const frag = document.createDocumentFragment();
+    while ((m = XREF.exec(t))) {
+      if (m[1] && !known(m[1])) continue;
+      frag.append(t.slice(last, m.index));
+      const a = document.createElement('a');
+      a.textContent = m[0];
+      if (m[1]) { a.dataset.doc = m[1]; if (m[2]) a.dataset.sec = m[2]; }
+      else if (/^E\d{3}$/.test(m[3])) { a.dataset.doc = 'examples.md'; a.dataset.sec = m[3]; }
+      else a.dataset.sec = m[3];
+      frag.append(a);
+      last = m.index + m[0].length;
+    }
+    if (last) { frag.append(t.slice(last)); node.replaceWith(frag); }
+  }
+}
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-doc], a[data-sec], .outline a, .files a');
+  if (!a || a.target === '_blank') return;
+  e.preventDefault();
+  if (a.dataset.path) return navigate(a.dataset.path, null, true);
+  if (a.closest('.outline')) { scrollToSection(+a.dataset.i); setHash(S.doc.file.path, S.doc.secs[+a.dataset.i].id, true); return; }
+  if (a.dataset.doc) return navigate(a.dataset.doc, a.dataset.sec, true);
+  return navigate(S.doc.file.path, a.dataset.sec, true);
+});
+
+/* ---------- scroll spy ---------- */
+let spy = null;
+function observeSections() {
+  spy && spy.disconnect();
+  spy = new IntersectionObserver(entries => {
+    for (const en of entries) if (en.isIntersecting) markOutline(+en.target.dataset.i);
+  }, { root: center, rootMargin: '0px 0px -85% 0px' });
+  page.querySelectorAll('.sec').forEach(s => spy.observe(s));
+}
+function markOutline(i) {
+  let k = i;
+  while (k > 0 && !$(`#outline a[data-i="${k}"]`)) k--;
+  const a = $(`#outline a[data-i="${k}"]`);
+  if (!a || a.classList.contains('on')) return;
+  $('#outline a.on')?.classList.remove('on');
+  a.classList.add('on');
+  a.scrollIntoView({ block: 'nearest' });
+}
+const flashOutline = i => setTimeout(() => markOutline(i), 50);
+
+/* ---------- editing ---------- */
+page.addEventListener('click', e => {
+  const b = e.target.closest('[data-edit]');
+  if (b) { e.preventDefault(); openEditor(+b.dataset.edit); }
+});
+// Double-click anywhere in a section to edit it. The caret lands on the word you
+// double-clicked, and the page scrolls so that line stays under the mouse.
+page.addEventListener('dblclick', e => {
+  if (S.doc.file.readonly || e.target.closest('a, button, input, .editor')) return;
+  const secEl = e.target.closest('.sec');
+  if (!secEl) return;
+  const secs = S.doc.secs;
+  let i = +secEl.dataset.i;
+  // An unnumbered #### (Etymology, Definition, Origin) is part of the ### above it, so
+  // open that whole block: the dictionary entry, the §2.1. Numbered ones (§4.4.1) stand alone.
+  while (secs[i].level > 3 && !secs[i].num) {
+    let p = i - 1;
+    while (p > 0 && secs[p].level >= secs[i].level) p--;
+    if (secs[p].level < 3) break;
+    i = p;
+  }
+  const sel = window.getSelection();
+  let word = '', nth = 0;
+  if (sel && sel.rangeCount && !sel.isCollapsed) {
+    word = sel.toString().trim().normalize('NFC');
+    // Count earlier occurrences text node by text node: Range.toString() glues adjacent
+    // paragraphs together ("Settled" + "Statement"), which hides word boundaries.
+    const sr = sel.getRangeAt(0);
+    const walker = document.createTreeWalker(page.querySelector(`.sec[data-i="${i}"]`).parentNode, NodeFilter.SHOW_TEXT);
+    walker.currentNode = page.querySelector(`.sec[data-i="${i}"]`);
+    const parts = [];
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      if (n.parentElement.closest('button')) continue;
+      if (n === sr.startContainer) { parts.push(n.nodeValue.slice(0, sr.startOffset)); break; }
+      parts.push(n.nodeValue);
+    }
+    nth = parts.reduce((sum, t) => sum + wordPositions(t.normalize('NFC'), word).length, 0);
+  }
+  sel?.removeAllRanges();
+  const clickY = e.clientY;
+  openEditor(i);
+  if (S.edit && word) placeCaretAtWord(word, nth, clickY);
+});
+
+// Start offsets of `word` in `text`, whole words only.
+function wordPositions(text, word) {
+  const out = [], edge = /[\p{L}\p{N}\p{M}]/u;
+  if (!word) return out;
+  for (let k = text.indexOf(word); k >= 0; k = text.indexOf(word, k + 1))
+    if (!edge.test(text[k - 1] || '') && !edge.test(text[k + word.length] || '')) out.push(k);
+  return out;
+}
+
+function placeCaretAtWord(word, nth, clickY) {
+  const ta = S.edit.ta;
+  const hits = wordPositions(ta.value, word);
+  if (!hits.length) return;
+  const at = hits[Math.min(nth, hits.length - 1)];
+  ta.focus();
+  ta.setSelectionRange(at, at + word.length);
+  const y = caretY(ta, at);
+  if (ta.scrollHeight > ta.clientHeight) ta.scrollTop = Math.max(0, y - ta.clientHeight / 3);
+  center.scrollTop += ta.getBoundingClientRect().top + y - ta.scrollTop - clickY;
+}
+
+// Pixel offset of a caret position from the top of the textarea's content (mirror-div measurement).
+function caretY(ta, pos) {
+  const cs = getComputedStyle(ta), m = document.createElement('div');
+  for (const p of ['fontFamily', 'fontSize', 'lineHeight', 'letterSpacing', 'tabSize', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft']) m.style[p] = cs[p];
+  Object.assign(m.style, { position: 'absolute', visibility: 'hidden', top: '0', left: '0', boxSizing: 'border-box', border: '0', width: ta.clientWidth + 'px', whiteSpace: 'pre-wrap', overflowWrap: 'break-word' });
+  m.textContent = ta.value.slice(0, pos);
+  const mark = document.createElement('span');
+  mark.textContent = '​';
+  m.append(mark);
+  document.body.append(m);
+  const y = mark.offsetTop;
+  m.remove();
+  return y;
+}
+
+function editRange() { const d = S.doc, E = S.edit; return [d.secs[E.a].start, d.secs[E.b].end]; }
+
+function openEditor(i) {
+  if (S.doc.file.readonly) return;
+  if (S.edit && !closeEditor()) return;
+  const d = S.doc;
+  // ### and deeper take their subsections along (a dictionary entry with its
+  // Etymology/Definition, a §2.1 with its Origin note). # and ## stop at the
+  // next heading, so opening a chapter never drags in the whole chapter.
+  let b = i;
+  if (d.secs[i].level >= 3) while (b + 1 < d.secs.length && d.secs[b + 1].level > d.secs[i].level) b++;
+  const raw = d.text.slice(d.secs[i].start, d.secs[b].end);
+  const trailing = raw.match(/\n*$/)[0];
+  const wrap = document.createElement('div');
+  wrap.className = 'editor';
+  wrap.innerHTML = `<div class="ed-head"><span class="ed-title"></span><span class="ed-ctx" id="ed-ctx">plain</span><span class="spacer"></span>
+    <button data-act="more" title="Pull the next section into this editor">+ next section</button>
+    <button data-act="cancel" title="Esc">Cancel</button><button data-act="save" class="primary" title="Ctrl+S">Save</button></div>
+    <textarea spellcheck="true"></textarea><div class="ed-prevlab lab">Preview</div><div class="ed-preview"></div>`;
+  const ta = wrap.querySelector('textarea');
+  ta.value = raw.slice(0, raw.length - trailing.length);
+  S.edit = { a: i, b, b0: b, trailing, initial: ta.value, ta, wrap, last: null };
+  page.querySelector(`.sec[data-i="${i}"]`).before(wrap);
+  for (let k = i; k <= b; k++) page.querySelector(`.sec[data-i="${k}"]`).classList.add('hidden');
+  wrap.querySelector('[data-act="save"]').onclick = saveEdit;
+  wrap.querySelector('[data-act="cancel"]').onclick = () => closeEditor();
+  wrap.querySelector('[data-act="more"]').onclick = extendEditor;
+  ta.addEventListener('keydown', onEditorKey);
+  ta.addEventListener('input', () => { S.edit.lastInput = Date.now(); growTa(); schedulePreview(); });
+  ['keyup', 'click', 'focus', 'select'].forEach(ev => ta.addEventListener(ev, updateCtx));
+  ta.addEventListener('mousedown', () => { S.edit.last = null; });
+  refreshEditorChrome();
+  updatePreview();
+  growTa();
+  ta.focus();
+  ta.setSelectionRange(0, 0);
+  ta.scrollTop = 0;
+  $('#st-save').textContent = 'editing';
+}
+
+function refreshEditorChrome() {
+  const E = S.edit, d = S.doc;
+  const s = d.secs[E.a];
+  E.wrap.querySelector('.ed-title').textContent = (s.level ? s.plain : 'Top of file') + (E.b > E.b0 ? `  + ${E.b - E.b0} more` : '');
+  E.wrap.querySelector('[data-act="more"]').disabled = E.b >= d.secs.length - 1;
+}
+
+function extendEditor() {
+  const E = S.edit, d = S.doc;
+  if (E.b >= d.secs.length - 1) return;
+  const next = d.secs[E.b + 1];
+  const raw = d.text.slice(next.start, next.end);
+  const trailing = raw.match(/\n*$/)[0];
+  const ta = E.ta, keepSel = [ta.selectionStart, ta.selectionEnd];
+  const add = E.trailing + raw.slice(0, raw.length - trailing.length);
+  ta.value = ta.value.replace(/\n*$/, '') + add;
+  E.initial = E.initial.replace(/\n*$/, '') + add;
+  E.trailing = trailing;
+  page.querySelector(`.sec[data-i="${E.b + 1}"]`).classList.add('hidden');
+  E.b++;
+  ta.setSelectionRange(...keepSel);
+  refreshEditorChrome(); growTa(); updatePreview();
+}
+
+const isDirty = () => S.edit && S.edit.ta.value !== S.edit.initial;
+function confirmLeaveEdit() {
+  if (!S.edit) return true;
+  if (isDirty() && !confirm('You have unsaved edits in this section. Discard them?')) return false;
+  closeEditor(true);
+  return true;
+}
+function closeEditor(force) {
+  const E = S.edit;
+  if (!E) return true;
+  if (!force && isDirty() && !confirm('Discard your unsaved edits to this section?')) return false;
+  E.wrap.remove();
+  page.querySelectorAll('.sec.hidden').forEach(s => s.classList.remove('hidden'));
+  S.edit = null;
+  $('#st-save').textContent = '';
+  updateCheat('plain');
+  return true;
+}
+window.addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+function growTa() {
+  const ta = S.edit.ta;
+  const top = center.scrollTop;
+  ta.style.height = 'auto';
+  ta.style.height = Math.min(ta.scrollHeight + 4, innerHeight * 0.7) + 'px';
+  center.scrollTop = top;
+}
+let previewTimer;
+function schedulePreview() { clearTimeout(previewTimer); previewTimer = setTimeout(updatePreview, 160); }
+function updatePreview() {
+  if (!S.edit) return;
+  const p = S.edit.wrap.querySelector('.ed-preview');
+  p.innerHTML = renderMarkdown(S.edit.ta.value, { hwClass: S.doc.file.name === 'dictionary.md' });
+  linkify(p);
+}
+
+function replaceRange(ta, from, to, text) {
+  ta.focus();
+  ta.setSelectionRange(from, to);
+  // insertText keeps Ctrl+Z working; setRangeText is the fallback.
+  if (!document.execCommand('insertText', false, text)) {
+    ta.setRangeText(text, from, to, 'end');
+    ta.dispatchEvent(new Event('input'));
+  }
+}
+
+function onEditorKey(e) {
+  const E = S.edit, ta = E.ta;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveEdit(); return; }
+  if (e.key === 'Escape') { e.preventDefault(); closeEditor(); return; }
+  const L = E.last;
+  // Backspace right after a conversion undoes it and leaves the literal keys.
+  if (e.key === 'Backspace' && L && ta.selectionStart === ta.selectionEnd && ta.selectionStart === L.end && ta.value.slice(L.from, L.end) === L.text) {
+    e.preventDefault();
+    replaceRange(ta, L.from, L.end, L.original);
+    E.last = null;
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  if (e.key.length !== 1) { if (e.key !== 'Shift') E.last = null; return; }
+  E.last = null;
+  if (ta.selectionStart !== ta.selectionEnd) return;
+  const pos = ta.selectionStart;
+  const r = typerApply(ta.value, pos, e.key, S.typerMode, S.doc.file.name);
+  if (!r) return;
+  e.preventDefault();
+  const original = ta.value.slice(r.from, r.to) + e.key;
+  replaceRange(ta, r.from, r.to, r.text);
+  E.last = { from: r.from, end: r.from + r.text.length, text: r.text, original };
+}
+
+function updateCtx() {
+  if (!S.edit) return;
+  const ta = S.edit.ta;
+  const c = typingContext(ta.value, ta.selectionStart, S.typerMode, S.doc.file.name);
+  const el = $('#ed-ctx');
+  el.className = 'ed-ctx ' + c;
+  el.textContent = c === 'conlang' ? 'conlang keys' : c === 'ipa' ? 'IPA keys' : S.typerMode === 'off' ? 'typer off' : 'plain';
+  updateCheat(c);
+  const want = c === 'ipa' ? 'ipa' : c === 'conlang' ? 'letters' : padKind;
+  if (want !== padKind) { padKind = want; buildPad(); }
+}
+
+async function saveEdit() {
+  const E = S.edit, d = S.doc;
+  if (!E) return;
+  const [start, end] = editRange();
+  const oldRaw = d.text.slice(start, end);
+  const val = E.ta.value.replace(/\r\n?/g, '\n');
+  const body = val.replace(/\n*$/, '');
+  const newRaw = body ? body + (E.trailing || (end < d.text.length ? '\n' : '')) : '';
+  if (newRaw === oldRaw) { closeEditor(true); toast('No changes'); return; }
+  try {
+    const disk = await readFile(d.file);
+    let base = d.text, at = start;
+    if (disk.text !== d.text) {
+      const idx = oldRaw ? disk.text.indexOf(oldRaw) : -1;
+      if (idx >= 0 && disk.text.indexOf(oldRaw, idx + 1) < 0) {
+        base = disk.text; at = idx;
+        toast(`${d.file.name} changed on disk. Your section was merged into the newer version.`, 4500);
+      } else {
+        try { await navigator.clipboard.writeText(val); } catch {}
+        alert(`${d.file.name} changed on disk, and this section changed too, so saving would clobber someone else's edit.\n\nYour text is on the clipboard. Reload the doc (click it in the sidebar after cancelling) and paste it back in.`);
+        return;
+      }
+    }
+    const next = base.slice(0, at) + newRaw + base.slice(at + oldRaw.length);
+    // Splice into the raw file so every byte outside the section (line endings included) is untouched.
+    const r0 = normToRaw(disk.raw, at), r1 = normToRaw(disk.raw, at + oldRaw.length);
+    const region = disk.raw.slice(r0, r1);
+    const eol = region.includes('\r\n') ? '\r\n' : region.includes('\n') ? '\n' : disk.eol;
+    const lm = await writeFile(d.file, disk.raw.slice(0, r0) + newRaw.replace(/\n/g, eol) + disk.raw.slice(r1), disk.bom);
+    const keepStart = at;
+    closeEditor(true);
+    Object.assign(d, { text: next, eol: disk.eol, bom: disk.bom, lastModified: lm, secs: splitSections(next) });
+    const keepTop = center.scrollTop;
+    renderDoc(); renderOutline();
+    center.scrollTop = keepTop;
+    const i = d.secs.findIndex(s => s.start === keepStart);
+    if (i >= 0) { const el = page.querySelector(`.sec[data-i="${i}"]`); if (el && (el.offsetTop < center.scrollTop || el.offsetTop > center.scrollTop + center.clientHeight)) scrollToSection(i); }
+    if (d.file.name === 'dictionary.md') loadDictIndex();
+    $('#st-save').textContent = 'saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    toast(`Saved ${d.file.name}`);
+  } catch (err) {
+    alert('Save failed: ' + err.message);
+  }
+}
+
+// When you come back to the window, pick up edits made elsewhere (VS Code, Claude Code).
+window.addEventListener('focus', async () => {
+  const d = S.doc;
+  if (!d) return;
+  try {
+    const file = await d.file.handle.getFile();
+    if (file.lastModified === d.lastModified) return;
+    const r = await readFile(d.file);
+    if (r.text === d.text) { d.lastModified = r.lastModified; return; }
+    if (S.edit) { toast(`${d.file.name} changed on disk. Saving will merge if your section wasn’t touched.`, 4500); return; }
+    const keepTop = center.scrollTop;
+    Object.assign(d, r, { secs: splitSections(r.text) });
+    renderDoc(); renderOutline();
+    center.scrollTop = keepTop;
+    toast(`Reloaded ${d.file.name}: it changed on disk.`);
+  } catch {}
+});
+
+/* ---------- typer mode ---------- */
+function setTyperMode(m) {
+  S.typerMode = m;
+  localStorage.setItem('wb.typer', m);
+  document.querySelectorAll('#typer-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+  updateCtx();
+}
+$('#typer-seg').onclick = e => { const b = e.target.closest('button'); if (b) { setTyperMode(b.dataset.mode); S.edit?.ta.focus(); } };
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === ';') {
+    e.preventDefault();
+    const order = ['off', 'auto', 'all'];
+    setTyperMode(order[(order.indexOf(S.typerMode) + 1) % 3]);
+    toast('Typer: ' + { off: 'off', auto: 'italics + IPA', all: 'everywhere' }[S.typerMode], 1200);
+  }
+});
+
+/* ---------- key pad + cheat sheet ---------- */
+const PADS = {
+  letters: [
+    ['Acute', 'á é í ó ú ý ẃ ś ŕ ń ḿ'],
+    ['Grave', 'à è ì ò ù ỳ ẁ'],
+    ['Circumflex', 'â ê î ô û ŷ ŵ'],
+    ['Diaeresis', 'ä ë ï ö ü ÿ'],
+    ['Nasal', 'ą ę ǫ ų ĩ ỹ w̃'],
+    ['Other', 'þ ð ı · ʔ š'],
+  ],
+  ipa: [
+    ['Stress, length, breaks', 'ˈ ˌ ː ‖ |'],
+    ['Vowels', 'ɛ ɪ ɑ ə æ ʌ ɔ ʊ ɨ ɚ ɝ ı'],
+    ['Consonants', 'ɾ ɻ ɹ ʔ θ ð ʃ ʒ tʃ dʒ ŋ ɲ ɫ'],
+    ['Marks (attach to the letter before)', '◌̃ ◌̩ ◌̥ ʷ ʰ ʲ'],
+  ],
+};
+let padKind = 'letters';
+function buildPad() {
+  document.querySelectorAll('#pad-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pad === padKind));
+  $('#pad').innerHTML = PADS[padKind].map(([label, keys]) =>
+    `<div class="pad-group"><span class="lab">${label}</span><div class="keys">` +
+    keys.split(' ').map(k => `<button class="key" data-ins="${k.replace('◌', '')}" title="${k}">${k}</button>`).join('') + '</div></div>').join('');
+}
+$('#pad-tabs').onclick = e => { const b = e.target.closest('button'); if (b) { padKind = b.dataset.pad; buildPad(); } };
+$('#pad').addEventListener('mousedown', e => { if (e.target.closest('.key')) e.preventDefault(); });   // keep the caret in the editor
+$('#pad').addEventListener('click', async e => {
+  const k = e.target.closest('.key');
+  if (!k) return;
+  const text = k.dataset.ins;
+  if (S.edit) {
+    const ta = S.edit.ta;
+    let from = ta.selectionStart, to = ta.selectionEnd, ins = text;
+    if (/^\p{M}/u.test(text) && from === to && from > 0) {   // combining mark: compose with the letter before
+      const g = lastGrapheme(ta.value, from);
+      from = g.start; ins = (g.g + text).normalize('NFC');
+    }
+    replaceRange(ta, from, to, ins);
+    S.edit.last = null;
+  } else {
+    try { await navigator.clipboard.writeText(text); toast(`Copied ${text}`, 1000); } catch { toast('Open a section editor to type into it.'); }
+  }
+});
+
+function updateCheat(ctx) {
+  const on = c => (ctx === c ? ' class="on"' : '');
+  const rank = k => { const r = '`4^:~JVQ7'.indexOf(k); return r < 0 ? 99 : r; };   // number keys would otherwise sort first
+  const ortho = Object.entries(ORTHO_KEYS).sort((x, y) => rank(x[0]) - rank(y[0])).map(([k, v]) => {
+    const ex = v.insert ? 'a' + v.insert + 'b' : v.swap ? 'þ ð' : Array.from(v.letters).slice(0, 4).map(l => (l + v.mark).normalize('NFC')).join(' ');
+    return `<tr><td>${esc(k)}</td><td>${v.name}</td><td class="o">${ex}</td></tr>`;
+  }).join('');
+  const ipa = Object.entries(IPA_DIRECT).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v === 'ː' ? 'length' : v === 'ˈ' ? 'primary stress' : 'secondary stress'}</td><td class="o">${v}</td></tr>`).join('')
+    + Object.entries(IPA_MARKS).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${{ '̃': 'nasal', '̥': 'voiceless', '̩': 'syllabic' }[v]}</td><td class="o">${('a' + v).normalize('NFC')}</td></tr>`).join('')
+    + `<tr><td>${IPA_CYCLE_KEY}</td><td>cycle variants: e= ɛ, e== ə, r= ɾ, r== ɻ, ?= ʔ, t= θ</td><td></td></tr>`;
+  $('#cheat').innerHTML =
+    `<h4>Conlang keys</h4><table${on('conlang')}>${ortho}</table>
+     <p>Type the letter, then the key. Backspace right after a change undoes it. ${DOTLESS_II ? 'In <i>ii</i>, the other i goes dotless.' : ''}</p>
+     <h4>IPA keys (inside /slashes/)</h4><table${on('ipa')}>${ipa}</table>
+     <p><b>Ctrl+;</b> cycles the typer: off, italics + IPA, everywhere.</p>`;
+}
+
+/* ---------- boot ---------- */
+buildPad();
+updateCheat('plain');
+setTyperMode(S.typerMode);
+(async () => {
+  if (!('showDirectoryPicker' in window)) return welcome('unsupported');
+  let h = null;
+  try { h = await idb.get('root'); } catch {}
+  if (!h) return welcome('first');
+  if ((await h.queryPermission({ mode: 'readwrite' })) === 'granted') return connect(h);
+  S.pendingRoot = h;
+  welcome('reconnect', h.name);
+})();
+</script>
+</body>
+</html>

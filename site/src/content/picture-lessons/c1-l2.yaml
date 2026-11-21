@@ -1,0 +1,80 @@
+# Chapter 1 · Lesson 2: choosing a flavor ("going ahead with…").
+# Flavor names first (drag, then type); then the first sentence pattern,
+# met as the shopkeeper (listen, then scoop) and used as the customer (say it).
+# Author's sketch: drafts/chapter-1-ice-cream-sketch.md. Art: src/lib/scene-art.ts.
+#
+# CANON STATUS: as in c1-l1. Flavor forms are from the author's sketch; four
+# differ from existing dictionary entries (vanilla, mint, coconut; see
+# planning/lessons-plan.md §14). *Ounahe eth* is not yet a corpus sentence.
+chapter: 1
+lesson: 2
+chapterTitle: "At the ice cream shop"
+title: "Choosing a flavor"
+blurb: "Nine flavors, one big decision, and your first sentence."
+cover: { set: counter, actors: [ { who: bear, at: 590, look: left }, { who: pup, at: 220, look: up-right, mood: think } ] }
+
+words:
+  - { id: vanilla,    kind: flavor, form: "bãuxiiä",    gloss: "vanilla",    root: "vanilla",    note: "Listen for the little catch in the throat." }
+  - { id: chocolate,  kind: flavor, form: "etyauklt",   gloss: "chocolate",  root: "chocolate",  note: "An extra sound slips in." }
+  - { id: coconut,    kind: flavor, form: "hohont",     gloss: "coconut",    root: "coconut" }
+  - { id: mint,       kind: flavor, form: "benh",       gloss: "mint",       root: "mint" }
+  - { id: strawberry, kind: flavor, form: "thrạweii",   gloss: "strawberry", root: "strawberry" }
+  - { id: pistachio,  kind: flavor, form: "bessạssyi",  gloss: "pistachio",  root: "pistachio" }
+  - { id: oreo,       kind: flavor, form: "ọriio",      gloss: "cookies & cream (Oreo)", root: "Oreo" }
+  - { id: mango,      kind: flavor, form: "bẹĩyo",      gloss: "mango",      root: "mango" }
+  - { id: hazelnut,   kind: flavor, form: "rheiznlt",   gloss: "hazelnut",   root: "hazelnut",   note: "Two sounds swap places." }
+  - { id: go-ahead,   form: "Ouhe!",  gloss: "go ahead!", root: "go ahead!" }
+  - { id: thanks,     form: "O!",     gloss: "thanks!",   root: "owe (you)!" }
+
+# The sentence pattern: frame + flavour. Learners type the whole thing.
+pattern:
+  frame: "Ounahe eth"
+  gloss: "(I'm) going ahead with …"
+  root: "going ahead with …"
+  note: "Ouhe means \"go ahead\". Ounahe is the same word, now saying what you're going ahead with."
+
+steps:
+  - { type: phase, icon: "🍦", label: "Flavors" }
+  - { type: flavor-meet, flavor: vanilla }
+  - { type: flavor-meet, flavor: chocolate }
+  - { type: flavor-meet, flavor: strawberry }
+  - { type: flavor-name, flavor: chocolate,  mode: drag, options: [chocolate, vanilla, strawberry] }
+  - { type: flavor-name, flavor: strawberry, mode: drag, options: [strawberry, chocolate, vanilla] }
+  - { type: flavor-name, flavor: vanilla,    mode: drag, options: [vanilla, strawberry, chocolate] }
+
+  - { type: flavor-meet, flavor: mint }
+  - { type: flavor-meet, flavor: pistachio }
+  - { type: flavor-meet, flavor: coconut }
+  - { type: flavor-name, flavor: pistachio, mode: drag, options: [pistachio, mint, coconut] }
+  - { type: flavor-name, flavor: mint,      mode: drag, options: [mint, pistachio, vanilla] }
+  - { type: flavor-name, flavor: coconut,   mode: drag, options: [coconut, vanilla, mint] }
+
+  - { type: flavor-meet, flavor: mango }
+  - { type: flavor-meet, flavor: hazelnut }
+  - { type: flavor-meet, flavor: oreo }
+  - { type: flavor-name, flavor: hazelnut, mode: drag, options: [hazelnut, chocolate, mango] }
+  - { type: flavor-name, flavor: oreo,     mode: drag, options: [oreo, coconut, hazelnut] }
+  - { type: flavor-name, flavor: mango,    mode: drag, options: [mango, strawberry, oreo] }
+
+  - { type: phase, icon: "⌨️", label: "Now type them" }
+  - { type: flavor-name, flavor: mint,       mode: type }
+  - { type: flavor-name, flavor: mango,      mode: type }
+  - { type: flavor-name, flavor: chocolate,  mode: type }
+  - { type: flavor-name, flavor: hazelnut,   mode: type }
+  - { type: flavor-name, flavor: strawberry, mode: type }
+
+  - { type: phase, icon: "🧑‍🍳", label: "You're the shopkeeper. Listen, then scoop." }
+  - { type: order-listen, customer: pup, flavor: pistachio, ponder: [mint, chocolate, mango] }
+  - { type: order-listen, customer: kit, flavor: mango,     ponder: [strawberry, vanilla, oreo] }
+  - { type: order-listen, customer: bun, flavor: hazelnut,  ponder: [coconut, chocolate, pistachio] }
+  - { type: order-listen, customer: pup, flavor: oreo,      ponder: [vanilla, mint, hazelnut] }
+
+  - { type: phase, icon: "🙋", label: "Now you're the customer. Say what you want." }
+  - { type: order-say, customer: kit, flavor: strawberry, ponder: [mango, mint],          mode: drag, distractors: [go-ahead, vanilla, mango] }
+  - { type: order-say, customer: kit, flavor: coconut,    ponder: [vanilla, hazelnut],    mode: drag, distractors: [thanks, oreo, chocolate] }
+  - { type: order-say, customer: bun, flavor: mint,       ponder: [pistachio, chocolate], mode: type }
+  - { type: order-say, customer: pup, flavor: chocolate,  ponder: [hazelnut, oreo],       mode: type }
+  - { type: order-say, customer: kit, flavor: vanilla,    ponder: [mango, coconut, oreo], mode: type }
+
+  - { type: phase, icon: "🌱", label: "Where the words come from" }
+  - { type: roots, words: [vanilla, chocolate, coconut, mint, strawberry, pistachio, oreo, mango, hazelnut], pattern: true }

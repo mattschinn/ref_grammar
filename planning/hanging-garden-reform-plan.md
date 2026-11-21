@@ -1,6 +1,6 @@
 # Hanging Garden spelling reform: roadmap
 
-**Status:** planning. Nothing in canon has changed yet.
+**Status:** **superseded 2026-11-21 by `planning/dimples-reform-plan.md`.** The author picked Dimples over Hanging Garden. Dimples keeps this plan's accent rule and most of its §2 rulings; the open tasks below continue there. Nothing of Hanging Garden reached canon.
 **Opened:** 2026-11-15
 **Source:** the *Seven Orthographies* comparison artifact (claude.ai, owner-only). The author picked **Hanging Garden** ("tiers inverted"). The artifact isn't in the repo, so Phase 1 starts by copying its spec into `drafts/`.
 
@@ -8,57 +8,32 @@
 
 ## 1. What Hanging Garden changes
 
-The rule a learner can say aloud: **marks above the letter are the body (nose, voice, tongue). Marks below the letter are the tune (pitch, stress).**
+**Canonical spec:** `drafts/hanging-garden-orthography.md`. It supersedes the summary first written here on 2026-11-15 from the artifact alone. The headline:
 
-| Feature | Current (`orthography.md` v3.12) | Hanging Garden |
-|---|---|---|
-| Pitch | acute `é` | dot below `ẹ` |
-| Stress (formal only) | grave `è` | macron below `e̱` |
-| Pitch and stress together (formal only) | circumflex `ê` | diaeresis below `e̤` |
-| Nasal | ogonek `ą ę ǫ ų`, tilde `ĩ ỹ w̃` | tilde everywhere: `ã ẽ õ ũ ĩ ỹ w̃` |
-| Voiceless sonorant / marked /s/ | acute `ń ḿ ŕ ś` | ring above `n̊ m̊ r̊ s̊` |
-| /ɻ/ | `rh` in onset, `rr` elsewhere | `ṙ` in every position |
-| Dotless `ı` in marked `ii` | required | not needed for tune marks, which sit below the dot |
-| `ä`, `oë`, `Vu`/`iiy` length, `tt`, `ss`, `þ ð`, `sh`, `th`, interpunct | — | unchanged |
+- **Above the letter, the body:** tilde for nasal on every vowel, ring for voiceless (`n̊ m̊ r̊ s̊`), dot for /ɻ/ (`ṙ` everywhere, replacing `rh`/`rr`).
+- **Below the letter, the tune:** a dot for a pitch accent, and an **ogonek for stress** where its position can't be predicted. The circumflex has no successor.
+- **Diphthong** `oö` (was `oë`). The dotless-`ı` rule is kept. `ä`, `Vu`/`iiy` length, `tt`, `ss`, `þ ð`, `sh`, `th` and the interpunct are unchanged.
+- **The ogonek changes meaning**, from nasal to stress. *bąıĩ* in the new spelling is "money", with a stressed `a`. In the current spelling `ą` is a nasal.
 
-What the artifact's renderer adds:
-
-- The `oë` diaeresis **stays** when the diphthong carries a tune mark. The two marks are now on opposite sides of the letter, so the mark doesn't have to give way.
-- The positional `s` rule (§2.2) is unchanged. Only the mark changes, from `ś` to `s̊`.
-- The clash case (§3.6) goes away: a short vowel can carry both pitch and nasality (`ẹ̃`), since the two marks sit on opposite sides.
-- A tune mark on a length digraph follows the current placement: pitch on the vowel letter, stress on the `u` (or on the second `i` of `iiy`).
-
-Sample correspondences, worked from the artifact's rules:
-
-| Gloss | Current | Hanging Garden |
-|---|---|---|
-| news / juice | *riųś* / *riuś* | *riũs̊* / *rius̊* |
-| hey / aha (formal) | *óhò* / *ohô* | *ọho̱* / *oho̤* |
-| carrot | *ŕéutt* | *r̊ẹutt* |
-| banana (formal headword) | *bąêų* | *bãe̤ũ* |
-| a report (formal) | *rhibôet* | *ṙibo̤ët* |
-| bridge | *baurrits* | *bauṙits* |
-| Emily (formal) | *émıiìy* | *ẹmii̱y* |
-| inside | *eńhii* | *en̊hii* |
-| an opinion | *bényǫ* | *bẹnyõ* |
-| Jennifer (formal) | *réųþẁ* | *rẹũþw̱* |
+Samples (casual): *riũs̊* "news", *ọho* "hey" / *oho* "aha", *r̊eutt* "carrot", *bãeų̃* "banana", *ṙiboöt* "a report", *ẹmiiy* "Emily", *hǫiiõ* "sodium", *þoṙeıįõ* "for ages".
 
 ---
 
 ## 2. Decisions
 
-**Ruled 2026-11-15** (full text in `drafts/hanging-garden-orthography.md` §4):
+**Ruled 2026-11-15 and 16** (full text in `drafts/hanging-garden-orthography.md` §4):
 - **Dotless `ı`:** kept as currently stated. This overrides the default in item 1 below.
-- **The /oe/ diphthong:** now written `oö`; plain `oe` is hiatus.
+- **The /oe/ diphthong:** now written `oö`, with allophonic rounding [oœ ~ oɛ]. Marks always go on the `o`, and plain `oe` is hiatus. `œ` and `oø` were considered and not adopted.
 - **`æ`:** not a letter. The two strays (*rhiauæ*, *eiiauæ*) become `ä`, and the typer's ligature key is retired.
 - **`rr`:** left free, with the /ɾː/ question kept [Open].
 - **Fold hierarchy:** kept only as a fallback.
 - **Clash case:** stays [Open].
-- **New rule:** the final accent is unmarked. Pitch takes a dot only when it falls on a non-final syllable, and formal register adds the stress bar only in that case. A final vowel string gets its accent written, to disambiguate. [Provisional]
+- **Accent rule** (draft §4.6, resting on `phonology.md` v4.13). A **pitch accent** (the high pitch left where stress moved away) always takes the dot below. **Stress** takes a mark only where it can't be predicted: in both registers when the word ends in two or more vowels, and in formal register when a pitch accent sits elsewhere. The circumflex has no successor. [Provisional]
+- **Stress takes the ogonek**, not the artifact's bar (2026-11-16). Nasality moves to the tilde, so the ogonek changes meaning, from nasal to stress (draft §4.7).
+- **Per-word stress rulings** for all the words ending in several vowels (draft §4.6 table). These include *réıì* (stress on `e`), *bǫëiio* (no pitch accent) and *rekriiâ* (pitch accent on the first syllable), and *þri·ei·iiǫ* is respelt *þorreiiǫ*.
 
 **Still open:**
-- Typer keys (item 5) and the standalone typer (item 6) still run on their defaults.
-- The list of words the vowel-string clause applies to needs the author's ruling (draft §4.6 table).
+- Typer keys (item 5, adjusted below for the ogonek) and the standalone typer (item 6) still run on their defaults.
 
 The original decision list, kept for reference:
 
@@ -68,9 +43,9 @@ The original decision list, kept for reference:
 4. **The clash-case question (§6).** The reform answers it, since `ẹ̃` is legal. **Default:** close it in the v4.0 versioning note.
 5. **Typer keys.** **Default:** keep each key's job, so existing muscle memory still works:
    - `` ` `` gives pitch on a vowel (`ẹ`) and devoicing on `n m r s` (`n̊`), as it did before.
-   - `4` gives stress (`e̱`).
-   - `^` gives pitch and stress together (`e̤`).
-   - `~` gives nasal on any vowel, `y` or `w`, and `J` becomes an alias for it.
+   - `4` gives stress, now the ogonek (`ę`). `J`, the hook-shaped key that typed the old nasal ogonek, becomes an alias for it.
+   - `^` is retired along with the circumflex.
+   - `~` gives nasal (the tilde) on any vowel, `y` or `w`.
    - `V` on `r` gives `ṙ`. `V` already means "turn this into another letter" (`þ ð`), and its háček job was retired with `š`.
    - `:` still gives the diaeresis: `ä`, and `ö` for the `oö` diphthong. The ligature key `3` (`æ œ`) is retired.
    - Stacking is allowed by default when the two marks land on opposite sides of the letter.
@@ -82,7 +57,7 @@ The original decision list, kept for reference:
 
 Counted on 2026-11-15 across 166 dictionary headings. (The count includes a few dated changelog headings.)
 
-- **Mark-for-mark conversion covers most of it.** Every acute becomes a dot below, grave becomes macron below, circumflex becomes diaeresis below, ogonek becomes tilde, a consonant acute becomes a ring, and `rh`/`rr` become `ṙ`. Because the conversion is mark-for-mark, each form keeps whatever register it had. No headword gains or loses a stress mark.
+- **Body marks convert mark for mark; tune marks have to be recomputed.** Ogonek becomes tilde, a consonant acute becomes a ring, `rh`/`rr` become `ṙ`, and `oë` becomes `oö`. Tune marks can't be mapped one to one, because the accent rule changed what gets written (draft §4.6). The converter needs a per-word **accent table**: where stress falls (from IPA), and whether a pitch accent survives (from a current acute that isn't on the stressed vowel). From the table it writes the marks the new rule calls for. Entries with no IPA, or where the acute and the IPA disagree, go on the manual-review list.
 - **A marked `o` + `e` is ambiguous without IPA.** §3.4 says a marked digraph can't be read as hiatus, but the lexicon has one of each: *rhibôet* /ɻiˈboeʔ/ is the diphthong (and gets `ë` back), while *nóeıìe* /noɛˈiɛ/ is hiatus (and stays `oe`). The converter has to check the IPA, and the §3.4 sentence needs fixing either way.
 - **25 entries have no IPA line.** Those get converted from the spelling alone and go on a list for manual review.
 - **The `ä` fold doesn't occur in the dictionary.** No headword with /æ/ lost its diaeresis. `examples.md` still needs checking.
@@ -137,7 +112,7 @@ Counted on 2026-11-15 across 166 dictionary headings. (The count includes a few 
 - [ ] Rekey `site/src/data/word-images.json` to the new headwords, and update the example key in `word-images/SKILL.md`.
 - [ ] Update the lessons (`u1-l1.yaml` and the lesson pages) and `index.mdx`.
 - [ ] Headword anchors will change, so rebuild and run `site/scripts/link-check.mjs`.
-- [ ] Font check: render the artifact's "hardest combinations" (`ẹ̃`, `ũ̱`, `ạ̈`, `n̊ m̊ r̊ s̊`, `w̱`, `y̱`) in the site's Brill webfont, light and dark.
+- [ ] Font check: render the artifact's "hardest combinations" (`ẹ̃`, `ǫ̃`, `ų̃`, `ạ̈`, `n̊ m̊ r̊ s̊`, `w̨`, `y̨`, and the precomposed `ą ę į ǫ ų`) in the site's Brill webfont, light and dark.
 
 ### Phase 5: PDF
 - [ ] Build `ref-grammar.pdf` and the dictionary PDF, and check the same stacks in Brill, Charis and EB Garamond. Add a font fallback in the preambles if any face places marks below badly.

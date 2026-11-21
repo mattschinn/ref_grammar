@@ -1,0 +1,110 @@
+# Chapter 1 · Lesson 1: hellos and thank-yous at the ice cream shop.
+# A picture lesson (Rosetta-style): scenes + speech bubbles, drag first, then type.
+# Author's sketch: drafts/chapter-1-ice-cream-sketch.md. Art: src/lib/scene-art.ts.
+#
+# CANON STATUS: these forms come from the author's lesson sketch and are not yet
+# dictionary/corpus entries. Several differ from the current dictionary (e.g. the
+# dictionary has *belkmlkm* for "welcome!"). Reconcile before recording audio;
+# see planning/lessons-plan.md §14.
+chapter: 1
+lesson: 1
+chapterTitle: "At the ice cream shop"
+title: "Hello, thank you, bye"
+blurb: "Hellos, thank-yous and see-you-laters on a summer afternoon."
+cover: { set: street, actors: [ { who: bun, at: 270, pose: wave, look: right }, { who: kit, at: 530, pose: wave, look: left, mood: joy } ] }
+
+words:
+  - { id: hello,       form: "Ohii!",       gloss: "hello!",                root: "hi!" }
+  - { id: thanks,      form: "O!",          gloss: "thanks!",               root: "owe (you)!" }
+  - { id: thanks-lots, form: "Ou bello!",   gloss: "thank you very much!",  root: "owe a buttload!" }
+  - { id: welcome,     form: "Relkmlkm!",   gloss: "welcome! / you're welcome!", root: "welcome!" }
+  - { id: go-ahead,    form: "Ouhe!",       gloss: "go ahead! / after you!", root: "go ahead!", note: "Remember this one. It comes back next lesson." }
+  - { id: bye,         form: "Hiia Nobex!", gloss: "bye! see you!",         root: "see ya in a bit!" }
+
+# Each moment is a little scene. Actors set the starting picture; each line can
+# change its speaker's pose/mood/look/holds, and those changes accumulate.
+moments:
+  street-hi:
+    set: street
+    actors:
+      - { who: bun, at: 270, look: right }
+      - { who: kit, at: 530, look: left }
+    lines:
+      - { who: bun, say: hello, pose: wave }
+      - { who: kit, say: hello, pose: wave, mood: joy }
+
+  door-welcome:
+    set: counter
+    actors:
+      - { who: bear, at: 590, look: left }
+      - { who: bun, at: 220, look: right }
+    lines:
+      - { who: bear, say: welcome, pose: wave, mood: joy }
+      - { who: bun, say: hello, pose: wave }
+
+  big-thanks:
+    set: counter
+    actors:
+      - { who: bear, at: 590, look: left, pose: offer }
+      - { who: bun, at: 220, look: right, pose: hold, holds: "cone:strawberry+mint+mango" }
+    lines:
+      - { who: bun, say: thanks-lots, mood: joy }
+      - { who: bear, say: welcome, pose: rest, mood: joy }
+
+  go-ahead:
+    set: counter
+    actors:
+      - { who: bear, at: 590, look: left }
+      - { who: pup, at: 105, look: up-right, mood: think }
+      - { who: kit, at: 250, look: up-right, mood: think }
+    lines:
+      - { who: kit, say: go-ahead, pose: after-you, look: left, mood: happy }
+      - { who: pup, say: thanks, look: right, mood: happy }
+
+  keeper-bye:
+    set: counter
+    actors:
+      - { who: bear, at: 590, look: left }
+      - { who: bun, at: 220, look: right, holds: "cone:strawberry+mint+mango" }
+    lines:
+      - { who: bun, say: bye, pose: wave }
+      - { who: bear, say: bye, pose: wave, mood: joy }
+
+  street-bye:
+    set: street
+    actors:
+      - { who: bun, at: 270, look: right, holds: "cone:strawberry+mint+mango" }
+      - { who: kit, at: 530, look: left, holds: "cone:mint" }
+    lines:
+      - { who: kit, say: bye, pose: wave }
+      - { who: bun, say: bye, pose: wave, mood: joy }
+
+steps:
+  - { type: phase, icon: "👀", label: "Look and listen" }
+  - { type: present, moment: street-hi }
+  - { type: present, moment: door-welcome }
+  - { type: present, moment: big-thanks }
+  - { type: present, moment: go-ahead }
+  - { type: present, moment: keeper-bye }
+  - { type: present, moment: street-bye }
+
+  - { type: phase, icon: "✋", label: "Drag the words into the bubbles" }
+  - { type: bubble, moment: street-hi,    blank: 0, mode: drag, options: [hello, bye, welcome] }
+  - { type: bubble, moment: door-welcome, blank: 0, mode: drag, options: [welcome, hello, go-ahead] }
+  - { type: bubble, moment: door-welcome, blank: 1, mode: drag, options: [hello, thanks, bye] }
+  - { type: bubble, moment: big-thanks,   blank: 0, mode: drag, options: [thanks-lots, welcome, go-ahead] }
+  - { type: bubble, moment: big-thanks,   blank: 1, mode: drag, options: [welcome, hello, thanks] }
+  - { type: bubble, moment: go-ahead,     blank: 0, mode: drag, options: [go-ahead, bye, thanks-lots] }
+  - { type: bubble, moment: go-ahead,     blank: 1, mode: drag, options: [thanks, welcome, hello] }
+  - { type: bubble, moment: street-bye,   blank: 0, mode: drag, options: [bye, hello, go-ahead] }
+
+  - { type: phase, icon: "⌨️", label: "Now type them" }
+  - { type: bubble, moment: street-hi,    blank: 1, mode: type }
+  - { type: bubble, moment: door-welcome, blank: 0, mode: type }
+  - { type: bubble, moment: go-ahead,     blank: 0, mode: type }
+  - { type: bubble, moment: big-thanks,   blank: 0, mode: type }
+  - { type: bubble, moment: go-ahead,     blank: 1, mode: type }
+  - { type: bubble, moment: keeper-bye,   blank: 1, mode: type }
+
+  - { type: phase, icon: "🌱", label: "Where the words come from" }
+  - { type: roots, words: [hello, thanks, thanks-lots, welcome, go-ahead, bye], spotlight: go-ahead }

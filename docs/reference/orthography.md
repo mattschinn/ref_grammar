@@ -1,6 +1,6 @@
 # Orthography
 
-**Version:** v3.12 (August 2026)
+**Version:** v3.13 (November 2026)
 **Predecessor:** v2.4 and earlier — see §7 (Versioning Notes).
 
 **Abstract.** The writing system is Latin script with load-bearing diacritics in the manner of Vietnamese: the marks are not decorative, and ignoring them collapses minimal pairs. Diacritics and digraphs encode vowel length, nasalization, consonant devoicing, gemination, pitch, stress, and pitch-stress coincidence. Several conventions deliberately invert what a GA-literate reader expects, including position-dependent letter values and doubled vowels marking hiatus rather than length. This document is the canonical reference for the grapheme inventory, the diacritic placement rules, and the open spelling questions.
@@ -297,7 +297,7 @@ When glide nasalization is fully predictable from an adjacent nasalized vowel (e
 Pitch and stress occupy different syllables in most words (see `phonology.md` §3.3–3.4 for the placement rules and the residue analysis) and are marked separately in the orthography. **Three diacritics on vowels** handle them:
 
 - **Acute (`´`) on a vowel** — pitch accent. Always written, in casual and formal register alike, because pitch placement is etymologically determined but not synchronically derivable from the surface form — it is lexical information, like English lexical stress (`phonology.md` §3.4).
-- **Grave (`` ` ``) on a vowel** — stress. Normally unwritten because stress is predictable (always final). Marked only in formal or pedagogical text.
+- **Grave (`` ` ``) on a vowel** — stress. Normally unwritten because stress is usually predictable (it falls in the word's final vowels; `phonology.md` §3.3). Marked only in formal or pedagogical text.
 - **Circumflex (`^`) on a vowel** — pitch + stress coincidence. Combines acute and grave when they would land on the same syllable. Formal register only.
 
 The acute-on-*consonant* devoicing convention (§2.3) is unaffected — pitch and devoicing live on different segment types and don't collide.
@@ -389,6 +389,10 @@ The richest minimal-pair territories are:
 ---
 
 ## 7. Versioning Notes
+
+### v3.13, November 2026 — §3.7 stress statement aligned with phonology v4.13
+
+§3.7's "always final" for stress now defers to `phonology.md` §3.3. Stress falls on one vowel of the word's final vowel run, not necessarily the last one. A holding edit only: the marking consequences (where a final vowel run makes stress unpredictable) belong to the Hanging Garden reform, v4.0 (`drafts/hanging-garden-orthography.md` §4.6).
 
 ### v3.12, August 2026 — §3.7's acoustic figures corrected
 

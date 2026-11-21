@@ -1,0 +1,49 @@
+---
+// Picture-lesson player (Chapter 1+): Rosetta-style scenes with speech
+// bubbles. Content: src/content/picture-lessons/*.yaml. Art: src/lib/scene-art.ts.
+// Runtime: src/lib/picture-engine.ts (one vanilla-TS island).
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { preparePictureLesson } from '../../../lib/picture-lessons';
+import { renderScene } from '../../../lib/scene-art';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('pictureLessons')).sort(
+    (a, b) => a.data.chapter - b.data.chapter || a.data.lesson - b.data.lesson
+  );
+  return all.map((l, i) => ({ params: { id: l.id }, props: { entry: l, nextEntry: all[i + 1] ?? null } }));
+}
+
+const { entry, nextEntry } = Astro.props;
+const d = entry.data;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const next = nextEntry
+  ? { href: `${base}lessons/chapter/${nextEntry.id}/`, title: `Lesson ${nextEntry.data.lesson}: ${nextEntry.data.title}` }
+  : undefined;
+const data = preparePictureLesson(entry.id, d, base, next);
+const title = `Chapter ${d.chapter} · Lesson ${d.lesson}: ${d.title}`;
+// static first frame, shown until the script takes over (and if it never does)
+const cover = renderScene(d.cover, { title: d.blurb, animate: false }).svg;
+---
+
+<StarlightPage frontmatter={{ title, tableOfContents: false, pagefind: false, prev: false, next: false }}>
+  <div class="pl-lesson">
+    <div class="pl-top">
+      <div class="pl-bar" role="progressbar" aria-label="Lesson progress"><span class="pl-bar-fill"></span></div>
+      <button class="pl-mute" aria-label="Sound on">🔊</button>
+    </div>
+    <div class="pl-stage">
+      <div class="pl-svg" set:html={cover} />
+      <div class="pl-overlay" aria-live="polite"></div>
+    </div>
+    <div class="pl-roots" hidden></div>
+    <div class="pl-below"><noscript>This lesson needs JavaScript.</noscript></div>
+    <script class="pl-data" type="application/json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+  </div>
+</StarlightPage>
+
+<script>
+  import { mount } from '../../../lib/picture-engine';
+  const root = document.querySelector<HTMLElement>('.pl-lesson');
+  if (root) mount(root);
+</script>

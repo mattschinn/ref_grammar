@@ -1,6 +1,6 @@
 # Language Reference: Working Sketch
 
-**Version:** v3.14 (September 2026)
+**Version:** v3.15 (November 2026)
 **Predecessor:** v2.7 and earlier — see §9 (Versioning Notes).
 
 A starting-point descriptive grammar for the conlang, an a priori language derived from General American English (GA) through a designed cascade of regular sound changes and grammaticalizations. Many features are still under analysis; this document captures current commitments and flags open questions. It is the top-level document of a set — see §8 for the full document hierarchy.
@@ -37,7 +37,7 @@ The project's design goals — the relationship it cultivates to GA, and what co
 
 > **Orientation abstract** — canonical content in `phonology.md`. This text is copied from that document's Abstract; edit it there, never here.
 >
-> The phonology derives from General American English through a designed cascade of regular sound changes, frozen at a synchronic stage. Its character: a small, reorganized consonant inventory; widespread vowel clusters and long vowels from intervocalic elision; permissive onsets against restricted codas; post-stress syllabic-consonant material housed in a prosodic appendix; and pitch dissociated from stress, analyzed as the residue of GA prominence after stress migrated to the word-final position. Suprasegmentals — pitch, length, nasalization, breathy voice — do as much expressive work as segments. This document is the canonical reference for the inventories, the syllable and metrical structure, the rule cascade with worked derivations, and the phonological open-questions backlog.
+> The phonology derives from General American English through a designed cascade of regular sound changes, frozen at a synchronic stage. Its character: a small, reorganized consonant inventory; widespread vowel clusters and long vowels from intervocalic elision; permissive onsets against restricted codas; post-stress syllabic-consonant material housed in a prosodic appendix; and pitch dissociated from stress, analyzed as the residue of GA prominence where stress migrated into the word's final vowels. Suprasegmentals — pitch, length, nasalization, breathy voice — do as much expressive work as segments. This document is the canonical reference for the inventories, the syllable and metrical structure, the rule cascade with worked derivations, and the phonological open-questions backlog.
 
 <!-- assemble: orthography.md -->
 
@@ -268,6 +268,12 @@ Two constructions are settled enough to commit:
 **Existential and presentational clauses.** The language has a dedicated **existential particle** *pons* (< GA *(there is) upon us*) for "there is / there are," presenting a referent or asserting existence without an agent — comparable to French *il y a*, Spanish *hay*:
 
 <!-- example: E019 -->
+<!-- preview E019 · auto-generated from examples.md · do not edit -->
+> *pons rheĩ.*  
+> (there's u)pon-us rain.  
+> EXIST rain  
+> "There is rain."  
+<!-- /preview -->
 <!-- preview E019 · auto-generated from examples.md · do not edit -->
 > *pons rheĩ.*  
 > (there's u)pon-us rain.  
@@ -643,6 +649,10 @@ This is more apparatus than current dictionary entries carry, and most of it can
 ---
 
 ## 9. Versioning Notes
+
+### v3.15, November 2026 — §2 orientation abstract regenerated
+
+**§2 orientation abstract** regenerated to match `phonology.md` v4.13: "after stress migrated to the word-final position" → "where stress migrated into the word's final vowels". The change follows the final-vowel-run refinement of stress placement (`phonology.md` §3.3).
 
 ### v3.14, September 2026 — §6 *Rochester* row corrected
 

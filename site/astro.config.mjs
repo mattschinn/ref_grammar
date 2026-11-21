@@ -35,6 +35,7 @@ export default defineConfig({
 				'./src/styles/diacritic-typer.css',
 				'./src/styles/diacritic-popup.css',
 				'./src/styles/lessons.css',
+				'./src/styles/picture-lessons.css',
 				'./src/styles/explore.css',
 				'./src/styles/home.css',
 			],
@@ -46,7 +47,7 @@ export default defineConfig({
 			],
 			sidebar: [
 				{ label: 'Wander', items: [{ label: 'A word at a time', link: '/explore/' }] },
-				{ label: 'Learn', items: [{ label: 'Lessons — Course 1', link: '/lessons/' }] },
+				{ label: 'Learn', items: [{ label: 'Lessons', link: '/lessons/' }, { label: 'Ch. 1: The ice cream shop', link: '/lessons/chapter/c1-l1/' }] },
 				{ label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },
 				{ label: 'Dictionary', items: [{ autogenerate: { directory: 'dictionary' } }] },
 				{ label: 'Quick reference', items: [{ autogenerate: { directory: 'quickref' } }] },
