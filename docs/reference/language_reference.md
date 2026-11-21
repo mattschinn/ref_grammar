@@ -1,6 +1,6 @@
 # Language Reference: Working Sketch
 
-**Version:** v3.15 (November 2026)
+**Version:** v3.16 (November 2026)
 **Predecessor:** v2.7 and earlier — see §9 (Versioning Notes).
 
 A starting-point descriptive grammar for the conlang, an a priori language derived from General American English (GA) through a designed cascade of regular sound changes and grammaticalizations. Many features are still under analysis; this document captures current commitments and flags open questions. It is the top-level document of a set — see §8 for the full document hierarchy.
@@ -43,7 +43,7 @@ The project's design goals — the relationship it cultivates to GA, and what co
 
 > **Orientation abstract** — canonical content in `orthography.md`. This text is copied from that document's Abstract; edit it there, never here.
 >
-> The writing system is Latin script with load-bearing diacritics in the manner of Vietnamese: the marks are not decorative, and ignoring them collapses minimal pairs. Diacritics and digraphs encode vowel length, nasalization, consonant devoicing, gemination, pitch, stress, and pitch-stress coincidence. Several conventions deliberately invert what a GA-literate reader expects, including position-dependent letter values and doubled vowels marking hiatus rather than length. This document is the canonical reference for the grapheme inventory, the diacritic placement rules, and the open spelling questions.
+> The writing system is Latin script with load-bearing diacritics in the manner of Vietnamese: the marks are not decorative, and ignoring them collapses minimal pairs. The marks follow one plan. The tune of a word — its pitch accent and its stress — is written above the letter, with the acute. Nasality is written below it, with the ogonek. Voicelessness, the dental fricatives, the glottal stop, length and gemination are spelled with letters. Several conventions deliberately invert what a GA-literate reader expects, including `s` read as [z], `x` as a glottal stop, and doubled vowels marking hiatus rather than length. This document is the canonical reference for the grapheme inventory, the diacritic placement rules, and the open spelling questions.
 
 ## 3. Morphology
 
@@ -649,6 +649,10 @@ This is more apparatus than current dictionary entries carry, and most of it can
 ---
 
 ## 9. Versioning Notes
+
+### v3.16, November 2026 — §2 orthography abstract regenerated
+
+**§2 orientation abstract** for `orthography.md` regenerated to match its v4.0, the Dimples spelling reform: the tune (pitch accent and stress) is written above the letter with the acute, nasality below it with the ogonek, and voicelessness, the dentals, the glottal stop and length with letters. This document's own examples stay in the v3 spelling until the respell (`planning/dimples-reform-plan.md`, Phase 3).
 
 ### v3.15, November 2026 — §2 orientation abstract regenerated
 

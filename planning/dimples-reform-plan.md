@@ -1,6 +1,6 @@
 # Dimples spelling reform: roadmap
 
-**Status:** spec drafted and amended by the author's rulings (`drafts/dimples-orthography.md` §5). The prerequisite phonology edit is done (`phonology.md` v4.14, smile prothesis). Three questions remain (draft §6), none blocking Phase 1; orthography integration follows.
+**Status:** **Phase 1 done** (2026-11-21): `orthography.md` v4.0 describes Dimples, and `language_reference.md` v3.16 carries the regenerated abstract. Every other document still uses the v3 spelling. Next: Phase 2, the converter. Three questions remain (draft §6).
 **Opened:** 2026-11-21
 **Source:** the *Four Orthographies* explorer artifact (claude.ai, owner-only; local copy `tools/orthography-explorer/index.html`, untracked). The author picked **Dimples** after reading it in running text.
 **Supersedes:** `planning/hanging-garden-reform-plan.md`. Its Phase 0 and the prerequisite phonology edits (`phonology.md` v4.13) carry over; nothing of Hanging Garden reached canon.
@@ -81,11 +81,13 @@ From the explorer's 226-word table (dictionary headwords plus `examples.md` word
 - [ ] Settle the three open questions in §2. Update the draft and this plan to match.
 
 ### Phase 1: Spec (`orthography.md` v4.0)
-- [ ] Integrate `drafts/dimples-orthography.md` with the `ref-grammar-section-draft-and-integrate` and `writing-style` skills, per the draft's §8 checklist.
-- [ ] A v4.0 versioning note with the full **old → new correspondence table**. Lead with what keeps its meaning.
-- [ ] This is also inventory round Pass 3. Mark it done in `inventory-reanalysis-handoff.md` §7.
-- [ ] `language_reference.md` §2.3 summary and orientation abstract; `terminology-registry.md` mark names.
-- [ ] Archive both drafts to `drafts/integrated/` with a date prefix. Hanging Garden goes too, since its §4 rulings are part of what was integrated.
+- [x] Integrate `drafts/dimples-orthography.md` into `orthography.md` v4.0 (2026-11-21).
+- [x] A v4.0 versioning note with the full **old → new correspondence table**, leading with what keeps its meaning.
+- [x] This is also inventory round Pass 3, noted in `inventory-reanalysis-handoff.md` §7.
+- [x] `language_reference.md` orientation abstract regenerated (v3.16).
+- [ ] `terminology-registry.md`: the *Pitch residue* definition still says loudness "migrated to the final vowel"; give it the final-vowel-run wording. (The registry has no mark-name entries, so none need changing.)
+- [ ] `phonology.md` pointers to the old spelling: §2.1 says the voiceless sonorants are marked "with an acute on the consonant" and states word-final sibilant voicing as lexical (now [Open] in `orthography.md` §6); §4.4.8's trap-square output should read /ɛː/. Do these in the Phase 3 phonology respell.
+- [ ] Archive both drafts to `drafts/integrated/` with a date prefix, **at the end of Phase 3**. The Dimples draft is still the converter's spec (its §5.7 per-word table and §6 open items), and canon notes point at its current path. Hanging Garden goes too.
 
 ### Phase 2: Tools that make the respelling mechanical
 - [ ] **Converter** (`tools/respell-dimples.mjs`), working from a known-forms table, never free regex over prose. Same guards as the Hanging Garden plan: leave IPA, GA reconstructions, English italics and §"Versioning Notes" untouched. Test it against the explorer's 226-word table.

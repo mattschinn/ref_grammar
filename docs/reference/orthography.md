@@ -1,9 +1,9 @@
 # Orthography
 
-**Version:** v3.13 (November 2026)
-**Predecessor:** v2.4 and earlier — see §7 (Versioning Notes).
+**Version:** v4.0 (November 2026)
+**Predecessor:** v3.13 and earlier — see §7 (Versioning Notes), whose v4.0 entry holds the old → new correspondence table.
 
-**Abstract.** The writing system is Latin script with load-bearing diacritics in the manner of Vietnamese: the marks are not decorative, and ignoring them collapses minimal pairs. Diacritics and digraphs encode vowel length, nasalization, consonant devoicing, gemination, pitch, stress, and pitch-stress coincidence. Several conventions deliberately invert what a GA-literate reader expects, including position-dependent letter values and doubled vowels marking hiatus rather than length. This document is the canonical reference for the grapheme inventory, the diacritic placement rules, and the open spelling questions.
+**Abstract.** The writing system is Latin script with load-bearing diacritics in the manner of Vietnamese: the marks are not decorative, and ignoring them collapses minimal pairs. The marks follow one plan. The tune of a word — its pitch accent and its stress — is written above the letter, with the acute. Nasality is written below it, with the ogonek. Voicelessness, the dental fricatives, the glottal stop, length and gemination are spelled with letters. Several conventions deliberately invert what a GA-literate reader expects, including `s` read as [z], `x` as a glottal stop, and doubled vowels marking hiatus rather than length. This document is the canonical reference for the grapheme inventory, the diacritic placement rules, and the open spelling questions.
 
 Status tags ( **[Settled]** / **[Provisional]** / **[Open]** ) and the reading conventions for forms and IPA are explained in `language_reference.md`, "How to read this document set." Terminology follows `terminology-registry.md`.
 
@@ -11,24 +11,28 @@ Status tags ( **[Settled]** / **[Provisional]** / **[Open]** ) and the reading c
 
 ## 1. Design Principles
 
-The orthography encodes:
+**Each side of the letter has one job.** **[Settled — author ruling 2026-11-21]**
 
-- Vowel **length**, via `Vu` digraphs whose `u` traces the historical smoothed schwa. The `iiy` digraph is a special case for /iː/ (see §3.2).
+- **Above the letter: the tune.** The acute marks a pitch accent, or a stress whose position can't be predicted (§3.7). The other marks above are fixed parts of three letters: the diaeresis of `ä` and `oö`, and the dot of `ṙ`.
+- **Below the letter: the nose.** The ogonek marks a nasal vowel or glide (§3.6).
 
-  *On the IPA convention for long vowels:* where the length digraph supplies a *distinct vowel quality* in its second graph (as in `iie` /iɛ/, see §3.3), the IPA does not carry an additional length mark — the second-quality vowel is what makes the digraph bimoraic. Where the digraph's second graph reflects historical schwa or glide that has been absorbed into pure length (`Vu`, `iiy`), the IPA carries `ː`. The orthographic length pattern, not a uniform IPA convention, is what identifies a digraph as bimoraic.
+A letter carries at most one mark on each side, so a stressed nasal vowel has an acute above and an ogonek below (*bąeą́* "banana").
 
-- Vowel **nasalization**, with the diacritic placement reflecting the segment that historically carried the nasal feature.
-- Consonant **devoicing**, via acute accent on sonorants and on `s`.
-- Consonant **gemination**, via doubled letters (`ss`, `nn`, `pp`).
-- **Pitch accent**, via acute on a vowel.
-- **Stress**, via grave on a vowel — normally unwritten because predictable, marked in formal/pedagogical text.
-- **Pitch–stress coincidence**, via circumflex (formal register).
+**Everything else is spelled with letters:**
+
+- Vowel **length**, with length digraphs (`au ea iu ou`) and `iiy` (§3.2).
+- Consonant **voicelessness**, with `h` digraphs: `nh mh rh` (§2.3).
+- The **dental fricatives**, `th` /θ/ and `dh` /ð/.
+- The **glottal stop**, `x` (§2.7).
+- **Gemination**, with doubled consonants (`ss`, `nn`, `pp`; §2.4).
 - **Breathy voice**, via `VhV`. The feature is allophonic, not phonemic. **[Settled]** The `VhV` notation is stable; the proposed `VhU` variant for disambiguating medial /h/ from breathy voice is not adopted.
+
+`h` is the system's digraph-former: `sh th dh nh mh rh`.
 
 Three structural choices invert what a GA-literate reader would expect, and are worth flagging up front:
 
-1. **`s` represents /z/ in non-onset position; in onset, `s` represents /s/.** This is consistent with the conlang's history: GA /s/ debuccalized to /h/, and onset /s/ in the conlang derives only from GA /st/ (which gave conlang /ts/ in some environments and /s/ in others). The voiceless reading in onset is therefore predictable, and `ś` (the explicit-devoiced spelling) is reserved for non-onset position where the contrast with /z/ is real. See §2.2.
-2. **Digraphs do real phonemic work.** `rh` is the only way to write /ɻ/, distinct from bare `r` /ɾ/. `Vu` digraphs (and `iiy`) are the only way to write long vowels — single-letter doubling does *not* mark vowel length. (Single-letter doubling on consonants *does* mark gemination — see §2.4.)
+1. **`s` is usually [z].** The language has one sibilant (`phonology.md` §2.1), written `s`. It is [s] next to a voiceless consonant and [z] next to voiced sounds, and the spelling does not mark the difference. See §2.2.
+2. **Digraphs do real phonemic work.** `rh` is the voiceless tap /ɾ̥/, not a retroflex; `th` and `dh` are the dental fricatives; `ea` is the long /ɛː/. Length digraphs (and `iiy`) are the only way to write long vowels — single-letter doubling does *not* mark vowel length. (Single-letter doubling on consonants *does* mark gemination — see §2.4.)
 3. **Doubled vowels mark hiatus, not length.** `aa` is /a.a/, `oo` is /o.o/, `ee` is /e.e/. The one apparent exception is `ii`, which represents the gliding short /i/ inherited from the GA "long-e" /ɪi/ quality — historically a sequence, synchronically a single syllable. See §3.3.
 
 ---
@@ -39,43 +43,53 @@ Three structural choices invert what a GA-literate reader would expect, and are 
 
 | Grapheme | IPA | Notes |
 |---|---|---|
-| `s` | /s/ in onset, /z/ elsewhere | See §2.2. |
-| `ś` | /s/ | Used in non-onset position to mark devoicing of underlying /z/. Not used in onset (where `s` is already /s/). |
-| `š` | /ʃ/ | Caron. |
-| `r` | /ɾ/ | Alveolar tap — by far the more common rhotic. |
-| `rh` | /ɻ/ | Retroflex approximant, **onset position**. Digraph. Non-onset /ɻ/ is written `rr` — see §2.6. |
-| `sh` | /ʃ/ | Digraph (the hacek `š` is retired — user ruling, 2026-06-12). With `rh` and `th`, `h` is the system's digraph-former. |
-| `þ` | /θ/ | Thorn. |
-| `ð` | /ð/ | Eth. |
+| `s` | /z/: [s] or [z] | The one sibilant. See §2.2. |
+| `sh` | /ʃ/ | Digraph. |
+| `r` | /ɾ/ | Alveolar tap, between and beside vowels. Inside a consonant cluster, `r` is /ɻ/ (§2.6). |
+| `rh` | /ɾ̥/ | Voiceless tap. See §2.3. |
+| `ṙ` | /ɻ/ | Retroflex approximant. See §2.6. |
+| `th` | /θ/ | |
+| `dh` | /ð/ | Marginal; its phonemic status is [Open] (`phonology.md` §2.1). |
+| `nh`, `mh` | /n̥/, /m̥/ | Voiceless nasals. See §2.3. |
+| `t` | /t/ | Aspirated or not; aspiration is unwritten. |
+| `x` | /ʔ/ | Glottal stop. See §2.7. |
+| `qu` | /kʷ/ | Rounded velar stop (*quo*, *réquii* "victory"). Word-final `kw` is a different sequence: [k] plus a syllabic /w̩/ (*barnkw*; §2.5). |
+| `k` | [k] | The [k] allophone of /h/, written where it surfaces: in codas and clusters (*meikx*, *kli*). |
+| `l` | [l] | The [l] allophone of /ɾ/ next to a consonant (*kli*, *splix*). |
 | `y` | /j/ | Palatal approximant. Not a vowel. |
-| `w` | /w/ | Labio-velar approximant. Occurs almost exclusively in consonant clusters; most GA /w/ either merged with `rh` /ɻ/ or elided. |
+| `w` | /w/ | Labio-velar approximant. Occurs almost exclusively in consonant clusters. |
 
-Other consonants (`b`, `t`, `k`, `l`, `h`, `n`, `m`, etc.) take their expected IPA values. Recall from `phonology.md` that `k` and `l` occur only in clusters, and `h` is the regular reflex of GA /s/ in most positions. Aspiration on voiceless stops is allophonic (English-style: aspirate in stressed onsets) and is not represented orthographically.
+Other consonants (`b`, `p`, `h`, `n`, `m`) take their expected IPA values. The allophony behind `k`, `l` and `h` is described in `phonology.md` §2.1. Aspiration on voiceless stops is allophonic (English-style: aspirate in stressed onsets) and is not represented orthographically.
 
-### 2.2 The `s` / `ś` / `ss` system
+### 2.2 The sibilant: `s` and `ss`
 
-The interaction of the `s` graphemes is one of the orthography's more subtle points. Four rules govern it:
+**`s` spells the sibilant in every position.** **[Provisional — author ruling 2026-11-21]** Its voicing is not written:
 
-**Onset `s` is /s/.** Onset `s` derives only from the GA /st/ → /s/ pathway (GA /s/ having debuccalized to /h/ in onset elsewhere). There is no underlying /z/ in onset, so onset `s` is unambiguously /s/. The `ś` grapheme is therefore not used in onset position; the explicit-devoicing mark adds no information.
+- **Next to a voiceless consonant** — `p`, `t`, `k`, including the `ts` cluster — `s` is [s]: *beasp* /bɛːsp/, *benskyi* /bɛnˈski/, *bessts* /ˈbɛsːts/, *splix*. A word-initial `s` always stands in such a cluster.
+- **Next to voiced sounds**, `s` is [z]: *baurziį* "to enter", *ṙishisben* "which is when".
+- **At the end of a word**, `s` may be [s] or [z]. The spelling does not record which. *riųs* "news" ends in [s] before a pause but [z] before a vowel (*news is*). *boös* "voice" ends in [s] and *noös* "noise" in [z], but both write `s`. Whether final voicing is a fixed property of the word is [Open] (§6).
 
-**Non-onset `s` is /z/.** Intervocalic and final `s` represents /z/ by default. To mark a voiceless /s/ in these positions, write `ś`. There is **no general word-final devoicing**: a word-final `s` is /z/ like any other non-onset `s`, and a form whose final sibilant is a true /s/ is spelled `ś` (e.g. *rhemmêś* /ɻɛˈmːɛs/, *rhéulyèś* /ɻɛːlˈjɛs/), never bare `s`.
+**Doubled `ss` is /sː/ (geminate).** This applies regardless of position. The geminate is voiceless throughout. *beassou* /ˌbɛːˈsːoː/ "to fall asleep" and *ṙiiysseannou* /ɻiːsːɛːnːoː/ "to be different" both show the geminate at the syllable boundary preceding stress. Word-final GA /st/ also gives the geminate: *toss* (< *toast*), *ouss* (< *August*).
 
-**Adjacent to a voiceless obstruent, `s` is /s/.** When a non-onset `s` is immediately adjacent to a voiceless obstruent — `p`, `t`, `k`, including the `ts` affricate — it surfaces as /s/, not /z/, and is written bare `s` (not `ś`): the voiceless value is predictable from the cluster, so the explicit-devoicing mark adds no information, exactly as in onset. Examples: *beusp* /bɛːsp/, *benskyi* /bɛnˈski/, *bessts* /ˈbɛsːts/, *ritsstw* /ˈritsstw̩/. This generalizes the onset rule's logic — `ś` is reserved for the genuinely contrastive non-onset position, which excludes voiceless clusters. (This clause supersedes the earlier word-initial-only formulation; it was confirmed by `spell2ipa.py` validation against the dictionary's cluster forms.)
+**`s` before `sh`** takes an interpunct where `ssh` would misread as `ss` + `h`: *nóus·she* "in a nutshell" (§3.5).
 
-**Doubled `ss` is /sː/ (geminate).** This applies regardless of position. The geminate is voiceless throughout. *beussou* /ˌbɛːˈsːoː/ "to fall asleep" and *rhiiysseunnou* /ɻiːsːɛːnːoː/ "to be different" both show the geminate at the syllable boundary preceding stress. A formal-register variant `śś` is licensed but not standard; in casual writing, `ss` is canonical for the geminate.
+### 2.3 Voiceless sonorants: `nh`, `mh`, `rh`
 
-### 2.3 The devoicing diacritic
+The voiceless sonorants are spelled as `h` digraphs:
 
-An **acute accent on a consonant** marks devoicing. This applies productively to the sonorants and to `s` in non-onset position:
+| Grapheme | IPA | Example |
+|---|---|---|
+| `nh` | /n̥/ | *enhhii* /ɛˈn̥hi/ "inside" |
+| `mh` | /m̥/ | *emhiiy* /ɛˈm̥iː/ "a smile" |
+| `rh` | /ɾ̥/ | *rhe* /ˈɾ̥ɛ/ "today", *rheax* "carrot", *barhaumss* "to promise" |
 
-| Grapheme | IPA |
-|---|---|
-| `ń` | /n̥/ |
-| `ḿ` | /m̥/ |
-| `ŕ` | /ɾ̥/ |
-| `ś` | /s/ (i.e., devoiced /z/, in non-onset position) |
+**A word-initial voiceless nasal has a prothetic /ɛ/ before it**, written `e`: *emhiiy* (`phonology.md` §4.4.10, smile prothesis). So the digraphs `enh` and `emh` begin words, and no word begins with `nh` or `mh`. **[Provisional]**
 
-Voiceless sonorants generally surface as reflexes of elided coda obstruents, or from the M1 / C-Coal mechanism in onset (see `phonology.md` §4.4.4). Acute is the consistent way to write that devoicing wherever it occurs.
+**A following /h/** is written after the digraph: *enhhii* is `e` + `nh` + `hii`.
+
+The voiceless sonorants are phonemes (`phonology.md` §2.1). They arose as reflexes of elided coda obstruents and of GA /kr-/ and /sm-/ onsets.
+
+**Before `x`** the voiced and voiceless nasals don't contrast, so a nasal there is written plain: *benx* "mint" is [bɛnʔ] or [bɛn̥ʔ]. **[Provisional — author ruling 2026-11-21]**
 
 ### 2.4 Gemination: doubled consonants
 
@@ -87,13 +101,11 @@ Voiceless sonorants generally surface as reflexes of elided coda obstruents, or 
 | `nn` | /nː/ |
 | `pp` | /pː/ |
 
-Geminates arise from two diachronic feeds (see `phonology.md` §2.1): phonologization of GA ambisyllabic consonants in stressed-second-syllable environments (*beussou*), and cluster collapse such as /nd/ → /nː/ by regressive assimilation (*rhiiysseunnou*). `pp` /pː/ is currently **unattested** — its former witness *epplii* was reanalyzed as *eplii* (plain /pl/ onset) on 2026-06-23 — and stands as the predicted labial completion of the doubling convention (`phonology.md` §4.4.6, labial gemination).
+Geminates arise from two diachronic feeds (see `phonology.md` §2.1): phonologization of GA ambisyllabic consonants in stressed-second-syllable environments (*beassou*), and cluster collapse such as /nd/ → /nː/ by regressive assimilation (*ṙiiysseannou*). `pp` /pː/ is currently **unattested** and stands as the predicted labial completion of the doubling convention (`phonology.md` §4.4.6, labial gemination).
 
-The convention generalizes: any future-attested geminate /Cː/ is spelled `CC`. This is independent of the `Vu` length convention for vowels, which uses an explicit second letter rather than doubling.
+The convention generalizes: any future-attested geminate /Cː/ is spelled `CC`. This is independent of the length digraphs for vowels, which use an explicit second letter rather than doubling. With /ɻ/ written `ṙ` and /ʔ/ written `x`, neither `rr` nor `tt` has another job, so either would spell its geminate if one were attested. Both are currently unattested (§6).
 
-Two letter-pairs are **carved out** of the geminate convention: `rr` spells non-onset /ɻ/ (§2.6), not a geminate tap — should /ɾː/ ever be attested, it will need another spelling (§6); and `tt` spells the glottal stop (§2.7), not /tː/.
-
-**Labialized geminate /kʷː/.** A special case: the labialized geminate /kʷː/ (attested in *nocquıî* < *not quite*) has two candidate spellings. **`cqu`** treats the combination as `c` (first /k/) + `qu` (/k/ + labial /w/); **`kkw`** treats it as doubled `kk` (geminate) + `w` (labial). Both are valid; neither is yet canonical. **[Open: standardize one spelling — see §6.]**
+**Labialized geminate /kʷː/.** A special case: the labialized geminate /kʷː/ (attested in *nocquii* < *not quite*) has two candidate spellings. **`cqu`** treats the combination as `c` (first /k/) + `qu` (/kʷ/); **`kkw`** treats it as doubled `kk` (geminate) + `w` (labial). Both are valid; neither is yet canonical. **[Open: standardize one spelling — see §6.]**
 
 ### 2.5 Approximants and syllabicity
 
@@ -101,31 +113,29 @@ Per `phonology.md` §3.5, complex consonant clusters — including syllabic ones
 
 Phonetically, a syllabic /j/ in such a position can be near-indistinguishable from an unstressed /i/, and a syllabic /w/ from an unstressed /o/. *Phonemically* they remain consonants: their distribution is governed by consonantal phonotactics (occurring in cluster positions, after the stressed nucleus), not by the vowel-distribution rules. The parallel is to Proto-Indo-European, whose approximants likewise had vowel-like syllabic realizations that complemented a minimal vowel inventory while remaining phonemically consonantal.
 
-### 2.6 Positional spelling of the rhotics
+A stressed syllabic consonant carries the acute: `ẃ` (formal *réąthẃ* "Jennifer").
 
-The rhotic letters divide by phoneme and position. **[Settled — user proposal 2026-06-10, ratified 2026-06-12]**
+### 2.6 The rhotics
+
+The three rhotics are spelled by phoneme. **[Settled — author ruling 2026-11-21]**
 
 | Grapheme | IPA | Position |
 |---|---|---|
-| `r` | /ɾ/ | the alveolar tap, all positions |
-| `ŕ` | /ɾ̥/ | the devoiced tap (§2.3) |
-| `rh` | /ɻ/ | onset |
-| `rr` | /ɻ/ | everywhere else (coda, intervocalic) |
+| `r` | /ɾ/ | the alveolar tap, beside vowels |
+| `rh` | /ɾ̥/ | the voiceless tap (§2.3) |
+| `ṙ` | /ɻ/ | the retroflex, in every position: *bauṙits* "bridge", *ṙiboöx* "a report" |
 
-The linking *r* of suffixed forms (`phonology.md` §4.4.3) is non-onset by definition and writes `rr`: *bemmorret*. Where a tap abuts a syllabic tap and the letter sequence would mislead, the interpunct disambiguates per §3.5: `r·r` (*rhi·iiniir·ros*). `rr` is not a geminate spelling (§2.4).
+**Inside a consonant cluster, bare `r` is /ɻ/.** The tap never occurs in a cluster (`phonology.md` §2.1), so a cluster `r` can't be read as the tap, and the dot adds nothing: *barnkw*, *baurziį*.
 
-### 2.7 The glottal stop
+The linking *r* of suffixed forms (`phonology.md` §4.4.3) is non-onset by definition and writes `ṙ`: *bemmoṙet*. Where a tap abuts a syllabic tap and the letter sequence would mislead, the interpunct disambiguates per §3.5: `r·r` (*ṙi·iiniir·ros*).
 
-Two spellings by position:
+### 2.7 The glottal stop: `x`
 
-- **The glottal stop is never written with the IPA character.** `ʔ` is transcription notation only — not a letter of the alphabet (user ruling, 2026-06-12). The v3 sample table's *ŕéuʔ* spellings were notation leaking into the orthographic column, corrected below.
-- **`tt` is /ʔ/ in all non-initial positions** — intervocalic (*notto* /noʔo/ < *note though*: coda glottaling plus though-elision) and word-final (*meiktt* /mɛiʔ/-class concord forms). **[Settled — user decisions 2026-06-12]** The doubled letter typically preserves an etymological *t* while the pronunciation is the glottal.
+**`x` spells /ʔ/ in every position** — between vowels (*noxo* /noʔo/ < *note though*), at the end of a word (*meikx* /ˈmeikʔ/ "to arrive", *rheax* "carrot"), and before a consonant (*hoxnxnts* "countenance"). **[Settled — author ruling, inventory round, confirmed 2026-11-21]** `ʔ` itself is transcription notation only, never a letter.
 
-`tt` is therefore carved out of the geminate convention (§2.4). Geminate /tː/ and /t/+/ʔ/ clusters are not expected to occur; should a rare case arise, the interpunct disambiguates per §3.5 — `t·t` for the geminate, `tt·t` or `t·tt` for clusters. The ambiguity is tolerated as practically negligible. Pre-consonantal /ʔ/ (the *hoʔnʔnts* type, where the transcription character still stands in for an undecided spelling) is **[Open]** (§6).
+**The /t/ ~ /ʔ/ alternation is written.** A stem-final /t/ is /ʔ/ at the end of a word and /t/ before a suffix vowel (`phonology.md` §2.1), and the spelling follows the sound: *reax* "to bring" ~ *reato*. The perfective suffix keeps `t` under agglutination. **[Provisional — the perfect forms are to be revisited]**
 
-**`th` = /tʰ/.** Aspiration is generally unwritten, with one registered exception: the digraph `th` spells /tʰ/ (*thių*), motivated by the graphic three-way contrast `t` (plain) / `tt` (glottal) / `th` (aspirated). Whether `th` should generalize to *all* aspirated /t/ — making aspiration systematically written — is a larger change, **[Open]** in §6 (user leaning toward it, deferred). **[Provisional]**
-
-**Expressive-class spellings.** In the ideophone class (`ideophones.md` §7), a single *t* may spell a glottal stop (*rhitmmtm*) — the regular `tt` = /ʔ/ convention is a core-lexicon rule the expressive class is exempt from (`phonology.md` §3.1). The onomatopoeia-object marker is written *-ðs* (the existing graphemes `ð` /ð/ + `s`; < GA *this*). **[Provisional]**
+**Expressive-class spellings.** The ideophone class (`ideophones.md` §7) writes /ʔ/ with `x` too (*ṙixmmxm*). *bet bät* /ˈbɛt ˈbæt/ keep `t` for a real [t], exempt from coda glottaling (pending confirmation). The onomatopoeia-object marker is written *-dhs* (< GA *this*). **[Provisional]**
 
 ---
 
@@ -140,45 +150,46 @@ Two spellings by position:
 | `e` | /ɛ/ | |
 | `a` | /ɑ/ | |
 | `o` | /o/ | |
-| `ä` | /æ/ | Residual /æ/ — did not fully collapse into /eː/. Diaeresis spelling (v3.1; formerly the ligature `æ`). |
+| `ä` | /æ/ | Residual /æ/. |
 
-Note that bare `u` does **not** occur as a grapheme: it appears only as the second element of a length digraph (§3.2). And `y`, despite the visual resemblance to an `i`-ish letter, is the consonant /j/ (§2.1), not a vowel.
+Note that bare `u` does **not** occur as a grapheme: it appears only as the second element of a length digraph (§3.2) and in `qu`. And `y`, despite the visual resemblance to an `i`-ish letter, is the consonant /j/ (§2.1), not a vowel.
 
-**The fold hierarchy.** No letter carries two diacritics; when marks compete, the lower-ranked one **folds** (is dropped) and remains recoverable from the lexical spelling. The precedence: **ogonek > pitch/quantity mark > diaeresis**. So a pitch mark displaces a diaeresis (`ä` + acute → `á`), and an ogonek displaces a pitch mark (*bényǫ*: the final *ǫ* carries stress and an implied grave — the grave folds under the nasal hook). **[Settled — user decisions 2026-06-12]**
+**One mark per side.** A letter carries at most one mark above and one below (`ą́`, `ǫ́`). The only letter whose upper mark could compete with a tune mark is `ä`. If it ever carries a pitch accent or a written stress, the acute wins and the diaeresis **folds** (is dropped), recoverable from the lexical spelling: `ä` + acute → `á`. No attested form needs the fold. **[Settled — author ruling 2026-11-15, kept as a fallback]**
 
-### 3.2 Long vowels: `Vu` digraphs and `iiy`
+### 3.2 Long vowels: length digraphs and `iiy`
 
-Long vowels are written with explicit-second-letter digraphs, never by doubling. There are two graphemic patterns: `Vu` for the long vowels whose source is smoothed-schwa (or related vocalic reanalysis), and `iiy` for /iː/. Of the `Vu` digraphs, **`au` is the exception**: it surfaces **short** /ɑ/, not long (it keeps the digraph spelling for its smoothed-`a`+ə source; see the table and Versioning Notes v3.7).
+Long vowels are written with explicit-second-letter digraphs, never by doubling. There are two graphemic patterns: the **length digraphs** `au ea iu ou`, for long vowels whose source is a smoothed schwa (or related vocalic reanalysis), and `iiy` for /iː/. Of the length digraphs, **`au` is the exception**: it surfaces **short** /ɑ/, not long (it keeps the digraph spelling for its smoothed-`a`+ə source).
 
-#### The `Vu` digraphs
+#### The length digraphs
 
 | Grapheme | IPA | Source |
 |---|---|---|
-| `au` | /ɑ/ | smoothed `a` + ə (surfaces **short**, unlike the other `Vu` digraphs — see Versioning Notes v3.7) |
-| `eu` | /ɛː/ | smoothed `e` + ə (and: /æ/-before-nasal via tense-/æ/-with-preserved-duration; see below) |
+| `au` | /ɑ/ | smoothed `a` + ə (surfaces **short**) |
+| `ea` | /ɛː/ | smoothed `e` + ə; /æ/-before-nasal; trap-square /æ, er/ (see below) |
 | `iu` | /ɨː/ (phonemically /ɪː/) | GA /u/ unrounded and fronted; historical laxness reanalyzed *as length itself*, leaving the long vowel where the back vowel had been |
 | `ou` | /oː/ | smoothed `o` + ə (and: /au, or/ → /oː/) |
 
-The `u` traces the historical smoothed schwa from intervocalic consonant elision (see `phonology.md` §4.1).
+The second letter traces the historical smoothed schwa from intervocalic consonant elision (see `phonology.md` §4.1): `u` in `au iu ou`, `a` in `ea`.
 
 The `iu` case is the most theoretically interesting: there is no phonemic /ɨ/ in the conlang. The lax-back-vowel quality of GA /u/ was reinterpreted as length on the lax-front /ɪ/ axis, so what surfaces phonetically as /ɨː/ patterns phonemically as /ɪː/ — i.e., the long counterpart of /ɪ/ rather than its own phoneme.
 
-The `eu` digraph has **two diachronic feeds** that both surface as /ɛː/:
+The `ea` digraph has **three diachronic feeds**, all surfacing as /ɛː/:
 
-1. Smoothed schwa: GA /ɛ/ + adjacent /ə/ smooths into long /ɛː/.
-2. /æ/-before-nasal: GA pre-nasal /æ/ raises in quality toward /ɛ/ but preserves the tense-lax distinction via greater duration. The conlang reanalyzes that durational difference as length, yielding long /ɛː/ where lax /ɛ/ would have been short. *rhiiysseunnou* /ɻiːsːɛːnːoː/ (< *really stand out*) shows this pathway.
+1. Smoothed schwa: GA /ɛ/ + adjacent /ə/ smooths into long /ɛː/ (*beassou*).
+2. /æ/-before-nasal: GA pre-nasal /æ/ raises in quality toward /ɛ/ but preserves the tense-lax distinction via greater duration. The conlang reanalyzes that durational difference as length. *ṙiiysseannou* /ɻiːsːɛːnːoː/ (< *really stand out*) shows this pathway.
+3. Trap-square: GA /æ, er/ (`phonology.md` §4.4.8), as in *rheax* "carrot". Its transcription /eː/ is a narrower notation of the same vowel.
 
-The orthographic digraph is unified across both feeds — the spelling `eu` doesn't distinguish them, and the surface /ɛː/ is the same.
+The spelling `ea` doesn't distinguish the feeds, and the surface /ɛː/ is the same. The `ou` digraph also has two feeds: smoothed schwa and the /au, or/ → /oː/ merger. Same unification principle.
 
-The `ou` digraph also has two feeds: smoothed schwa and the /au, or/ → /oː/ merger. Same unification principle.
+*On the IPA convention for long vowels:* where the length digraph supplies a *distinct vowel quality* in its second graph (as in `iie` /iɛ/, see §3.3), the IPA does not carry an additional length mark — the second-quality vowel is what makes the digraph bimoraic. Where the second graph reflects historical schwa or glide that has been absorbed into pure length (`au ea iu ou`, `iiy`), the IPA carries `ː`. The orthographic length pattern, not a uniform IPA convention, is what identifies a digraph as bimoraic.
 
 #### The `iiy` digraph for /iː/
 
-**/iː/ is a phoneme** of the conlang, spelled `iiy`. It arises principally from /ɪji/-smoothing — the pathway in which /ɫ/ between high front vowels glides to /j/, and the resulting /ɪji/ sequence smooths into /iː/. *Emily* /ɛˈmiː/ (< /ˈɛməli/) and *rhiiynii* /ɻiːni/ "to need" (< *really need*, with the bleached *really*-prefix carrying the long /iː/) both show this pathway.
+**/iː/ is a phoneme** of the conlang, spelled `iiy`. It arises principally from /ɪji/-smoothing — the pathway in which /ɫ/ between high front vowels glides to /j/, and the resulting /ɪji/ sequence smooths into /iː/. *Emily* /ɛˈmiː/ (< /ˈɛməli/) and *ṙiiynii* /ɻiːni/ "to need" (< *really need*, with the bleached *really*-prefix carrying the long /iː/) both show this pathway.
 
 The `iiy` shape captures the etymology orthographically: `ii` is the gliding short tense /i/ (from GA "long-e" quality, see §3.3), and the trailing `y` reflects the historical glide that produced the length. Phonemically, `iiy` is a unitary /iː/, not a sequence — but the spelling preserves the visible trace of how the long vowel was formed.
 
-A working rule of thumb: **`iiy` for /iː/ where there is an etymologically-justified glide source.** Where /iː/ might arise by other pathways without a glide source, the spelling convention is **[Open]** — possibilities include `iiy` extended by analogy, or bare `ii` for glide-source-less /iː/. This will be locked when more derivations attest the alternatives. To date, all attested /iː/ in the lexicon come from the /ɪji/-smoothing pathway and are spelled `iiy`.
+A working rule of thumb: **`iiy` for /iː/ where there is an etymologically-justified glide source.** Where /iː/ might arise by other pathways without a glide source, the spelling convention is **[Open]** — possibilities include `iiy` extended by analogy, or bare `ii` for glide-source-less /iː/. To date, all attested /iː/ in the lexicon come from the /ɪji/-smoothing pathway and are spelled `iiy`.
 
 ### 3.3 Doubled vowels: hiatus, plus the special case of `ii`
 
@@ -194,165 +205,167 @@ The apparent exception is `ii`, which is *not* a hiatus form. It represents the 
 
 **Genuine /i.i/ hiatus** is therefore written `iyi`, with `y` /j/ inserted to give the syllable boundary a real consonantal segment to live on. The `y` is not a vowel here — it is the regular palatal approximant doing what it normally does between vowels.
 
-**/i.a/ hiatus** is written `iia`: the first syllable is the gliding /i/ (`ii`), and `a` follows directly. A further pattern, **`iie` /iɛ/**, attests a third row in the analysis: `ii` plus `e` marks neither hiatus nor a short diphthong, but a *bimoraic long diphthong* — a length pattern parallel to `Vu` and `iiy`, in which the second graph (`e`) supplies a distinct vowel quality rather than smoothing into pure length. The full contrast:
+**/i.a/ hiatus** is written `iia`: the first syllable is the gliding /i/ (`ii`), and `a` follows directly. A further pattern, **`iie` /iɛ/**, is a *bimoraic long diphthong* — a length pattern parallel to the length digraphs and `iiy`, in which the second graph (`e`) supplies a distinct vowel quality rather than smoothing into pure length. The full contrast:
 
 | Grapheme | IPA | Type | Morae |
 |---|---|---|---|
 | `ia` | /ia/ | diphthong, monosyllabic | 1 |
 | `iia` | /i.a/ | hiatus, disyllabic | 2 (separate syllables) |
 | `iie` | /iɛ/ | long diphthong, monosyllabic | 2 (single nucleus) |
-| `ea` | /e.a/ | hiatus, disyllabic | 2 (separate syllables) |
+| `ea` | /ɛː/ | long vowel, monosyllabic (§3.2) | 2 (single nucleus) |
 
-The `iie` pattern is the first attestation of a **diphthongal long vowel** — a single bimoraic nucleus whose two morae carry different vowel qualities. Diachronically it parallels the `Vu` digraphs: a base vowel (here /i/) absorbs a following schwa as length, except that fronting under the influence of the preceding /i/ raises the schwa to /ɛ/ rather than smoothing it into pure length. The orthography records the etymology in the second graph.
+A **mora** is the unit of syllable weight — roughly one beat of vowel. The `iie` pattern is a **diphthongal long vowel** — a single bimoraic nucleus whose two morae carry different vowel qualities. Diachronically it parallels the length digraphs: a base vowel (here /i/) absorbs a following schwa as length, except that fronting under the influence of the preceding /i/ raises the schwa to /ɛ/ rather than smoothing it into pure length. The orthography records the etymology in the second graph.
 
-This generalizes the long-vowel system: long vowels in the conlang are **bimoraic nuclei**, of which there are two surface types — *monophthongal long vowels* (`Vu`, `iiy`, with a length mark in IPA) and *diphthongal long vowels* (`iie`, where the second graph's vowel quality marks the second mora and no IPA length mark is used).
-
-The contrast with the existing `ei` /ei/ diphthong (§3.4) is preserved and classifiable: `ei` is a **monomoraic** diphthong (with /j/ as a consonantal glide), while `iie` is a **bimoraic** diphthong (with /ɛ/ as a vocalic second mora). The conlang has two diphthong classes distinguished by mora count.
+This generalizes the long-vowel system: long vowels in the conlang are **bimoraic nuclei**, of which there are two surface types — *monophthongal long vowels* (the length digraphs and `iiy`, with a length mark in IPA) and *diphthongal long vowels* (`iie` and `oö`, where the second graph's vowel quality marks the second mora and no IPA length mark is used).
 
 By analogy, additional diphthongal long-vowel digraphs are predictable but currently unattested — `iio` /io/ would be the parallel form for an /i/-initial bimoraic nucleus with /o/-quality second mora. Whether such forms occur is **[Open]**, but the convention generalizes if they do.
 
-The form `ea` reflects a sound rule rather than just an orthographic convention: historical /ɪ.a/ does not occur, having lowered to /e.a/. The orthography records the surface form. A consequence: the spelling `ia` is unambiguously the diphthong, never a hiatus form.
+**The /e.a/ hiatus.** Historical /ɪ.a/ lowered to /e.a/ rather than surviving (`phonology.md`), so the spelling `ia` is unambiguously the diphthong. Since `ea` is the long vowel, a stressed /e.a/ hiatus is written with its acute: *eá* /ɛ.ˈɑ/ "at all", the polarity particle. A one-vowel final run never takes a stress mark (§3.7), so the acute alone shows that `e` and `a` are two vowels here. An unstressed /e.a/ hiatus is unattested; it would take the interpunct, `e·a` (§3.5). **[Provisional]**
 
-### 3.4 The diphthongs: `ei` and `oë`
+### 3.4 The diphthongs: `ei` and `oö`
 
 The diphthong /ei/ is written `ei`. Phonemically /ey/ (with `y` /j/ as the glide), it is a single syllable.
 
-This grapheme is distinct from the length digraph `eu` /ɛː/ (§3.2): `e` followed by `i` is the diphthong, `e` followed by `u` is length. The contrast is real and the spelling distinguishes them cleanly.
+This grapheme is distinct from the length digraph `ea` /ɛː/ (§3.2): `e` followed by `i` is the diphthong, `e` followed by `a` is length. The contrast is real and the spelling distinguishes them cleanly.
 
-The diphthong /oe/ is written **`oë`** — the diaeresis on the second element marks the pair as a single nucleus. **[Settled — user decision 2026-06-12; formerly the ligature `œ`, now retired.]** This resolves the long-standing *boeś* question: plain `oe` is unambiguously **hiatus** /o.ɛ/ on the mixed-pair pattern of `ea` (§3.3), `oë` is unambiguously the diphthong, and the ligature drops out of the system. The headword *boeś* respells *boëś* (diphthong), pending the dictionary sweep (§6).
+The diphthong /oe/ is written **`oö`**. Its second element has allophonic rounding, coloured by the first, **[oœ ~ oɛ]** (`phonology.md` §2.2), so the `ö` spells what the ear hears. Plain `oe` is **hiatus** /o.ɛ/. **[Settled — author ruling 2026-11-15]**
+
+**Every mark goes on the `o`.** Stress always falls on the first element, so tune marks and the nasal mark land on the `o`, never on the `ö`: *bǫöiió* "morning joe", *ṙiboöx* "a report". The `ö` never takes a mark, so its diaeresis never competes with one, and a marked `o` + `e` is still hiatus: *ṙiboöx* (diphthong) against *nóeiíe* /noɛˈiɛ/ "no idea" (hiatus). For stress placement, `oö` counts as one vowel (§3.7).
+
+`oö` beside `oo` is a one-mark contrast. `oo` (hiatus /o.o/) is rare, and its one dictionary instance, *béo·ó*, is split by an interpunct anyway.
 
 Two regular feeds supply /oe/: **choice smoothing** (GA /ɔɪ/) and **report gliding** (GA /ɔr/; `phonology.md` §4.4.8). Classification: /oe/ patterns as the second **diphthongal long vowel** alongside `iie` /iɛ/ (§3.3) — a bimoraic nucleus with two vowel qualities, which both of its sources (a GA diphthong; a vowel-plus-coda-rhotic sequence) supply naturally. **[Provisional — mora class to be confirmed against stress and meter]**
-
-Under the fold hierarchy (§3.1), a pitch or quantity mark anywhere on the digraph **supplants the diaeresis** — the marked digraph cannot be read as hiatus, so the diaeresis's work is done (the same logic as dotless `ı` in marked `ii`): *rhibôet*, with the circumflex on the diphthong's head mora. A mark on the second mora is written on plain `e`.
 
 ### 3.5 The interpunct as optional disambiguator
 
 In pedagogical or formal-register text, an interpunct may be inserted to disambiguate. Its three uses: **[Provisional — unified policy, v3.1]**
 
-- **Vowel hiatus:** `a·a` for /a.a/, `o·o` for /o.o/, `ii·a` for /i.a/.
-- **Morpheme and compound junctions:** *not·ho* (< *note how*), *piknib·orrô* (stem and incorporated suffix), and the junction compounds of the *nocquıî* family.
-- **Consonant-letter sequences** that would otherwise misread: `r·r` for a tap adjoining a syllabic tap (*rhi·iiniir·ros*; §2.6).
+- **Vowel hiatus:** `a·a` for /a.a/, `o·o` for /o.o/, `ii·a` for /i.a/, `e·a` for /e.a/.
+- **Morpheme and compound junctions:** *riųs·wiis* "news-wise" and the junction compounds of the *nocquii* family.
+- **Consonant-letter sequences** that would otherwise misread: `r·r` for a tap adjoining a syllabic tap (*ṙi·iiniir·ros*; §2.6), and `s·sh` where `ssh` would read as `ss` + `h`.
 
-The interpunct is a register marker rather than a phonological one. Casual writing omits it; learning materials, dictionaries, and formal documents include it where ambiguity might otherwise arise.
+The interpunct is a register marker rather than a phonological one. Casual writing omits it; learning materials, dictionaries, and formal documents include it where ambiguity might otherwise arise. *nóus·she* "in a nutshell" writes it in every register.
 
 ### 3.6 Nasalization
 
-Nasalization is marked, but the diacritic differs by segment — historical accident of which marks were in use when which forms were first transcribed.
-
-**Tilde** is used on the close-front segments and on the approximants:
+**The ogonek marks nasality, on every vowel and both glides.** **[Settled — author ruling 2026-11-21]**
 
 | Grapheme | IPA | Notes |
 |---|---|---|
-| `ĩ` | /ĩ/ | Nasalized short tense /i/. |
-| `ỹ` | /j̃/ | Nasalized palatal approximant. Phonotactically capable of syllabic realization (see §2.5); occurrences are expected to be rare. |
-| `w̃` | /w̃/ | Nasalized labio-velar approximant. Even rarer than `ỹ`. |
+| `ą` | /ɑ̃/ | |
+| `ę` | /ɛ̃/ | |
+| `į` | /ĩ/ | Nasalized short tense /i/. The lax /ɪ/ does not nasalize, so `į` is always /ĩ/. The ogonek leaves the dot of the `i` in place. |
+| `ǫ` | /õ/ | |
+| `y̨` | /j̃/ | Nasalized palatal approximant. Rare. |
+| `w̨` | /w̃/ | Nasalized labio-velar approximant. Rarer still. |
 
-A note on the absence of `į`: the lax /ɪ/ does not nasalize, so no ogonek-on-`i` form occurs.
-
-**Ogonek** is used on the open and mid vowels:
-
-| Grapheme | IPA |
-|---|---|
-| `ą` | /ɑ̃/ |
-| `ę` | /ɛ̃/ |
-| `ǫ` | /õ/ |
-
-For long vowels (`Vu` digraphs), the ogonek lands on the `u`, which is etymologically apt — the `u` is the smoothed schwa, and historical nasalization rode on schwa-adjacent elided consonants:
+**On a length digraph, the ogonek lands on the second letter.** For `au iu ou` that is the `u`, which is etymologically apt: the `u` is the smoothed schwa, and historical nasalization rode on schwa-adjacent elided consonants. For `ea` it is the `a`, for the same reason.
 
 | Grapheme | IPA |
 |---|---|
 | `aų` | /ɑ̃ː/ |
-| `eų` | /ɛ̃ː/ |
+| `eą` | /ɛ̃ː/ |
 | `ių` | /ɨ̃ː/ (phonemically /ɪ̃ː/) |
 | `oų` | /õː/ |
 
-**A near-minimal pair** shows nasalization carrying lexical contrast on its own: *riųś* "news" (nasalized *ių* /ɨ̃ː/) versus *riuś* "juice" (oral *iu*) — distinguished by the ogonek alone.
+On `ii`, the ogonek lands on the second `i`: *báiį* "money".
 
-#### Placement principle: V₁ pitch / V₂ nasalization
+**A near-minimal pair** shows nasalization carrying lexical contrast on its own: *riųs* "news" (nasalized *ių* /ɨ̃ː/) versus *rius* "juice" (oral *iu*) — distinguished by the ogonek alone.
 
-Nasalization in the conlang nearly always arises from a historical **V₁nV₂** sequence: /n/ elides and the nasal feature transfers to the surrounding vowels (see `phonology.md` §4.4.5 S1). In the typical case, V₁ is also the historical-GA-stress syllable (the one carrying pitch under §3.7), and V₂ is the post-elision residue — they're already different vowels. The orthographic convention exploits this:
+#### Placement: tune and nose on different vowels
 
-- **Pitch acute on V₁** (the historical-stress vowel).
-- **Nasalization on V₂** (the rightward partner of the original /VnV/ pair).
+Nasalization in the conlang nearly always arises from a historical **V₁nV₂** sequence: /n/ elides and the nasal feature transfers to the surrounding vowels (see `phonology.md` §4.4.5 S1). In the typical case, V₁ is the historical-GA-stress vowel, which carries the pitch accent if there is one (§3.7), and V₂ is the post-elision residue. So the acute usually lands on V₁ and the ogonek on V₂. For long vowels, V₂ *is* the second letter of the digraph, so the ogonek-on-the-second-letter convention falls out as a natural consequence.
 
-For long vowels written `Vu`, V₂ *is* the `u`, so the existing ogonek-on-`u` convention falls out as a natural consequence. No diacritic stacking is required in the typical case.
+Because the tune sits above the letter and the nose below, one vowel can carry both where needed: a stressed long nasal takes both on the second letter (*bąeą́* "banana", formal *bényǫ́* "an opinion").
 
 #### The clash case
 
-A genuine clash arises only when a **short vowel** carries both pitch and nasalization, with no V₂ to host the nasal mark. This is rare and may not actually arise in attested forms. The fallback:
-
-- Pitch acute is always written.
-- Nasalization is either left **implicit** (recoverable from etymology and context) or marked etymologically with `Vn` — writing the historical /n/ as if it had not elided, letting the consonant serve as orthographic carrier for the nasal feature.
-
-So a hypothetical clash form gets either `é` (implicit nasalization) or `én` (explicit etymological-spelling nasalization), never `ę́`. The choice between the two is a register question, parallel to the interpunct.
-
-Stacked diacritics are not the working policy. They might still arise as Unicode renderings of certain combinations, but they are not part of the everyday orthography.
+A **short vowel** carrying both a pitch accent and nasality, with no V₂ to host the nasal mark, can be written `ę́`, one mark on each side. Whether such forms occur, and whether `ę́` should replace the older fallbacks — nasality left **implicit** (`é`), or marked etymologically with `Vn` (`én`), writing the historical /n/ — is **[Open]** (§6).
 
 #### Predictable nasalization left unmarked
 
-When glide nasalization is fully predictable from an adjacent nasalized vowel (e.g., a nasalized vowel immediately preceding or following /j/ or /w/), the glide's nasalization is left orthographically unmarked. The diacritically simpler form (bare `y` or `w`) is canonical; the nasalized form (`ỹ`, `w̃`) is licensed in hyperprecise transcription but is not standard. Example: *ęy* /ẽj̃/ is written `ęy`, not `ęỹ` — the nasalization of /j̃/ is recoverable from the nasalized `ę`.
+When glide nasalization is fully predictable from an adjacent nasalized vowel (e.g., a nasalized vowel immediately preceding or following /j/ or /w/), the glide's nasalization is left orthographically unmarked. The diacritically simpler form (bare `y` or `w`) is canonical; the nasalized form (`y̨`, `w̨`) is licensed in hyperprecise transcription but is not standard. Example: *ęy* /ẽj̃/ is written `ęy`, not `ęy̨`.
 
-### 3.7 Pitch and stress
+### 3.7 Pitch accent and stress
 
-Pitch and stress occupy different syllables in most words (see `phonology.md` §3.3–3.4 for the placement rules and the residue analysis) and are marked separately in the orthography. **Three diacritics on vowels** handle them:
+A word can have two prominent syllables (`phonology.md` §3.3–3.4):
 
-- **Acute (`´`) on a vowel** — pitch accent. Always written, in casual and formal register alike, because pitch placement is etymologically determined but not synchronically derivable from the surface form — it is lexical information, like English lexical stress (`phonology.md` §3.4).
-- **Grave (`` ` ``) on a vowel** — stress. Normally unwritten because stress is usually predictable (it falls in the word's final vowels; `phonology.md` §3.3). Marked only in formal or pedagogical text.
-- **Circumflex (`^`) on a vowel** — pitch + stress coincidence. Combines acute and grave when they would land on the same syllable. Formal register only.
+- The **stressed** syllable is the loud one. It falls on one vowel of the word's **final vowel run**: the vowels after its last consonant, where each length digraph or diphthong (`au ea iu ou`, `ii`, `iiy`, `ei`, `iie`, `oö`) counts as one vowel.
+- Stress **stayed** if it is still on the vowel that carried GA primary stress. That vowel is then also high-pitched, and the word has one prominent syllable.
+- Stress **moved** if the GA primary vowel lies outside the final run. That vowel keeps a **pitch accent**: high pitch, no stress. The word then has two prominent syllables.
 
-The acute-on-*consonant* devoicing convention (§2.3) is unaffected — pitch and devoicing live on different segment types and don't collide.
+**One mark, the acute, writes both.** **[Provisional — author rulings 2026-11-15/16 and 2026-11-21]** The rule writes the tune only where a reader couldn't predict it:
 
-#### The `ii`-digraph diacritic rule
+1. **A pitch accent is always written**, in casual and formal register alike. It occurs only where stress moved, so it is lexical information — etymologically determined but not synchronically derivable from the surface form, like English lexical stress (`phonology.md` §3.4).
+2. **Stress is written** only where its position can't be predicted:
+   - **when the final run has two or more vowels**, in both registers, because any of them could carry stress;
+   - **when there is a pitch accent elsewhere in the word**, in formal register only, to show where the loud syllable is.
+3. **Otherwise nothing is written.** A one-vowel final run whose stress stayed carries no tune mark.
 
-When a stress or pitch diacritic lands on one element of the `ii` digraph, the *other* element is written without its dot as **`ı`** (dotless i). This reduces visual clutter and makes clear which element bears the mark. The convention applies to any diacritic on `ii`: grave for stress, acute for pitch, or circumflex for coincidence.
+| | Casual | Formal |
+|---|---|---|
+| one-vowel run, stress stayed | — | — |
+| one-vowel run, stress moved | acute on the pitch accent | acute on the pitch accent, and on the stressed vowel |
+| multi-vowel run | acute on the stressed vowel, plus one on any pitch accent | same |
 
-Examples: in *béntsıìy*, the stress grave lands on the second `i` of `iiy` → written `ì`; the first `i` becomes `ı`. In a form where pitch lands on the first `i`, the acute makes it `í` and the second `i` becomes `ı`.
+Every word either keeps its stress on the GA primary vowel or leaves a pitch accent there, so an unmarked word is one whose stress stayed.
+
+#### Reading the acute
+
+The reader tells a pitch accent from a written stress by position:
+
+1. **One acute in the final vowel run** is stress.
+2. **One acute before the final vowel run** is a pitch accent.
+3. **Two acutes:** the first is the pitch accent, the second is stress.
+
+A pitch accent occurs only where stress moved, and stress moves only when the GA primary vowel lies outside the final run. So a single acute before the run can't be stress, and a single acute inside it can't be a pitch accent. The words whose pitch accent falls inside the run, such as *nóeiíe* "no idea" (from the phrase's second GA stress, *NO*), always carry two acutes, and rule 3 reads them.
 
 #### Placement on digraphs and syllabic consonants
 
-- **`Vu` length digraph:** grave (stress) lands on the `u`, parallel to ogonek-on-`u` for long nasals. Acute (pitch) lands on the `V` if pitch is on this syllable.
-- **`iiy` for /iː/:** grave lands on the second `i` of `ii` (making the first `i` dotless `ı` per the rule above). The trailing `y` is never marked — it is a semivowel recording the lengthened realization, not a vowel. Acute on the first `i` if pitch is on this syllable.
-- **Syllabic consonants in stressed position:** grave borne by the consonant in pedagogical text (e.g., `ẁ` for stressed syllabic /w̩/).
+- **Length digraph:** a pitch accent lands on the first letter, stress on the second, parallel to the ogonek: formal *réąthẃ* "Jennifer" (pitch accent), *bąeą́* "banana" (stress).
+- **`ii` and `iiy`:** a pitch accent lands on the first `i`, stress on the second. The trailing `y` of `iiy` is never marked — it is a semivowel recording the lengthened realization, not a vowel. Both letters keep their dots: the acute replaces the dot of the `i` it sits on, and the other `i` is written normally (*béntsiíy* "later", formal; *thiíaii* "finally").
+- **`oö`:** every mark on the `o` (§3.4).
+- **Syllabic consonants in stressed position:** the acute is borne by the consonant (`ẃ`).
 
 #### Worked examples
 
-| GA etymon | Conlang IPA | Casual orthography | Formal orthography | Pitch | Stress |
-|---|---|---|---|---|---|
-| *Emma* | /ɛma/ | `éma` | `émà` | /ɛ/ | /a/ |
-| *Emily* | /ɛmiː/ | `émiiy` | `émıiìy` | /ɛ/ | /iː/ |
-| *Betty* | /bɛi/ | `béi` | `béì` | /ɛ/ | /i/ |
-| *Jennifer* | /rɛ̃ːθw̩/ | `réųþw` | `réųþẁ` | /ɛ̃ː/ | syllabic /w̩/ |
-| *carrot* | /r̥eːʔ/ | `ŕéutt` | `ŕêutt` | /eː/ | /eː/ (coincide) |
-| *barn* | /beːn/ | `béun` | `bêun` | /eː/ | /eː/ (coincide) |
+| Gloss (GA source) | Stress | Casual | Formal | What is written |
+|---|---|---|---|---|
+| Emma (*Emma*) | moved | `éma` | `émá` | pitch accent on `e`; formal adds stress on `a` |
+| Emily (*Emily*) | moved | `émiiy` | `émiíy` | pitch accent on `e`; formal adds stress on `iiy` |
+| Jennifer (*Jennifer*) | moved | `réąthw` | `réąthẃ` | pitch accent on `eą`; formal adds stress on syllabic `w` |
+| hey (*OH hey*) | moved | `óho` | `óhó` | pitch accent on the first `o` |
+| aha; I see (*oh I SEE*) | stayed | `oho` | `oho` | nothing |
+| carrot (*carrot*) | stayed | `rheax` | `rheax` | nothing |
+| money (*MOney*) | stayed | `báiį` | `báiį` | stress, in a two-vowel run |
+| banana (*baNAna*) | stayed | `bąeą́` | `bąeą́` | stress, in a two-vowel run |
+| no idea (*NO iDEa*) | stayed | `nóeiíe` | `nóeiíe` | pitch accent and stress, both in the run |
+| yak, chat (*YAkitty-YAK*) | moved | `rékriiá` | `rékriiá` | pitch accent; stress in a two-vowel run |
 
-Monosyllables have pitch and stress on the only available vowel — circumflex in formal register, plain acute in casual.
+The pair *óho* "hey" (< *OH hey*) and *oho* "aha" (< *oh I see*) is **acoustically attested**. Across the repetitions that survive content verification, the F0 centroid moves later by 6.0 percentage points from *óho* to *oho* — the predicted direction, in 4 of 4 usable blocks. The mean normalised contours carry it more plainly than the summary statistic does: *oho* rises from 84 Hz to a late peak of 115 Hz and falls back to 80, while *óho* stays within 84–98 Hz with no comparable excursion. The supporting pair *hóhonix* / *hoho* moves the same way (+10.0 pp, Cohen's *d* +1.15). (See `planning/audio-pipeline-plan.md` §7 for the measurement history.)
 
-Multisyllables typically dissociate, with pitch on the historical-GA-stress syllable and stress on the new final position. The worked instance is *óhò* "hey" (< *OH hey*) against *ohô* "aha" (< *oh I see*): *óhò* carries pitch on the first vowel (acute *ó*, the historical GA stress) and stress on the final (grave *ò*), while in *ohô* the two coincide on the final (*ô*). This pair is **acoustically attested**: across the repetitions that survive content verification, the F0 centroid moves later by 6.0 percentage points from *óhò* to *ohô* — the predicted direction, in 4 of 4 usable blocks. The mean normalised contours carry it more plainly than the summary statistic does: *ohô* rises from 84 Hz to a late peak of 115 Hz and falls back to 80, while *óhò* stays within 84–98 Hz with no comparable excursion. The supporting pair *hóhonìt* / *hohô* moves the same way (+10.0 pp, Cohen's *d* +1.15). (Figures corrected 2026-08-17; the 16.3 / 9.1 Hz decline values previously cited here were measured on a corrupted extraction and are withdrawn — see `planning/audio-pipeline-plan.md` §7. The attestation survives the correction; only the numbers change.)
+**Which GA element carried the accent is the load-bearing fact,** and it is the one an etymology line most easily gets wrong. *noé* "no way" carries no pitch accent: the ordinary realization of its source is *no WAY!*, which leaves nothing on the first syllable to inherit, and the recorded production shows no first-syllable pitch peak. Where an etymon's GA accent placement is uncertain, say so in the entry rather than inferring it from the conlang spelling — the spelling is the thing being derived.
 
-**Which GA element carried the accent is the load-bearing fact,** and it is the one an etymology line most easily gets wrong. The *noê* entry formerly stood as a *noê* / *nóè* pair on the strength of a **NO** way! reading of its source; the ordinary realization is *no WAY!*, leaving nothing on the first syllable for the conlang to inherit, and the recorded production shows no first-syllable pitch peak. The two headwords were merged (`dictionary.md` §*noê*, August 2026). Where an etymon's GA accent placement is uncertain, say so in the entry rather than inferring it from the conlang spelling — the spelling is the thing being derived.
-
-[Open: whether pitch on the *final* (stressed) vowel is stable. Recorded final-stressed words vary between a low final, retaining the pitch of the originally unstressed GA syllable, and a high final; the words with first-syllable pitch do not vary this way. If the variation is real, the circumflex's "coincidence" reading describes only the high-pitch realization and the low one is unmarked. See `phonology.md` §5.4.]
+[Open: whether a stressed final vowel is reliably high. Recorded final-stressed words vary between a low final, retaining the pitch of the originally unstressed GA syllable, and a high final; the words with an earlier pitch accent do not vary this way. The spelling does not record prosodic pitch, so the marking rule is unaffected either way. See `phonology.md` §5.4.]
 
 ---
 
 ## 4. Quick Reference Table
 
-| Diacritic / device | On consonants | On vowels |
+| Device | On consonants | On vowels |
 |---|---|---|
-| Acute (`´`) | Devoicing: `ń ḿ ŕ ś` | Pitch: any vowel |
-| Grave (`` ` ``) | — | Stress: any vowel (formal/pedagogical only; predictable so usually unwritten) |
-| Circumflex (`^`) | — | Pitch + stress coincidence (formal only) |
-| Caron (`ˇ`) | `š` /ʃ/ | — |
-| Tilde (`˜`) | `ỹ w̃` (nasalized approximants, rare) | Nasalization on close-front: `ĩ` |
-| Ogonek (`˛`) | — | Nasalization on open/mid: `ą ę ǫ`; on `u` of length digraphs for long nasals: `aų eų ių oų` |
+| Acute (`´`) above | Stress on a syllabic consonant: `ẃ` | Pitch accent; stress where unpredictable (§3.7) |
+| Ogonek (`˛`) below | Nasal glides `y̨ w̨` (rare) | Nasal: `ą ę į ǫ`; on the second letter of a length digraph: `aų eą ių oų` |
+| Diaeresis (`¨`) above | — | `ä` /æ/; the diphthong `oö` |
+| Dot (`˙`) above | `ṙ` /ɻ/ | — |
+| `h` digraphs | `sh` /ʃ/, `th` /θ/, `dh` /ð/; voiceless `nh mh rh` | — |
+| `x` | /ʔ/ | — |
 | Doubling | Gemination: `ss` `nn` `pp` | Hiatus: `aa ee oo` (and special: `ii` for gliding /i/) |
-| `Vu` digraph | — | Length: `eu iu ou` (`au` = short /ɑ/ — historical `Vu` digraph that did not lengthen) |
+| Length digraphs | — | `ea iu ou` long; `au` short /ɑ/ |
 | `iiy` digraph | — | Length: /iː/ from /ɪji/-smoothing |
 | `ei` digraph | — | Diphthong /ei/ |
 | `h` between vowels | — | Breathy voice: `VhV` |
-| Interpunct (`·`) | — | Optional disambiguator: hiatus, junctions, consonant sequences (formal register) |
-| Digraph | `rh` /ɻ/ | — |
-| Special letters | `þ ð` | `ä` (plus the digraph `oë`, §3.4) |
+| Interpunct (`·`) | `r·r`, `s·sh` | Optional disambiguator: hiatus, junctions (formal register) |
 
 ---
 
@@ -362,15 +375,14 @@ Because diacritics and digraphs are load-bearing, learning materials must drill 
 
 The richest minimal-pair territories are:
 
-- `s` vs. `ś` (/z/ vs. /s/) in non-onset position
 - `s` (single) vs. `ss` (geminate) — singleton vs. geminate
-- `r` vs. `rh` (/ɾ/ vs. /ɻ/)
-- `i` vs. `ĩ`, `a` vs. `ą`, etc. (oral vs. nasal)
-- `a` / `au`: both now surface /ɑ/ (the historical length contrast is **retracted** — `au` is short, v3.7); the long /ɑː/ counterpart is deferred to a future `aa` [Open]
-- `ia` vs. `iia` vs. `ea` (diphthong vs. /i/-initial hiatus vs. lowered /ɪ/-initial hiatus)
-- `ei` vs. `eu` (diphthong /ei/ vs. length /ɛː/)
+- `r` vs. `rh` vs. `ṙ` (/ɾ/ vs. /ɾ̥/ vs. /ɻ/)
+- `i` vs. `į`, `a` vs. `ą`, etc. (oral vs. nasal): *rius* "juice" vs. *riųs* "news"
+- `a` / `au`: both surface /ɑ/ (`au` is short); the long /ɑː/ counterpart is deferred to a future `aa` [Open]
+- `ia` vs. `iia` vs. `eá` (diphthong vs. /i/-initial hiatus vs. stressed /e.a/ hiatus)
+- `ei` vs. `ea` (diphthong /ei/ vs. length /ɛː/)
 - `ii` vs. `iiy` (short tense /i/ vs. long /iː/)
-- Pitch-placement contrasts on otherwise homographic forms (acute on V₁ vs. acute on V₂, etc.)
+- Pitch-accent contrasts on otherwise homographic forms: *óho* "hey" vs. *oho* "aha"
 
 ---
 
@@ -378,17 +390,64 @@ The richest minimal-pair territories are:
 
 - **Spelling convention for /iː/ outside the etymological-glide environment.** Working rule is `iiy` where there's a glide source; the convention for /iː/ from other pathways (if any are attested) is undecided. Bare `ii` for non-glide-source /iː/, or extension of `iiy` by analogy?
 - **Standardization of /kʷː/ spelling.** Both `cqu` and `kkw` are valid (see §2.4). Which becomes canonical is open.
-- **Whether the interpunct will eventually become obligatory** in any context, or remain a register feature.
-- **Treatment of `ä` in environments where it borders on /eː/** — whether the orthography preserves the etymological `ä` or follows the surface form.
-- **Pre-consonantal /ʔ/ spelling** — `tt` covers intervocalic and final position; the *hoʔnʔnts* type (glottal before a consonant) has no spelling yet, and that headword awaits one.
-- **A spelling for /ɾː/** if ever attested (`rr` is carved out of §2.4).
-- **Generalizing `th` /tʰ/** to all aspirated /t/ (overwriting plain `t` where aspirated) — would make aspiration systematically written; user leaning yes, deferred as a large change (§2.7).
-- **Mora class of `oë`** — confirm the diphthongal-long-vowel classification (§3.4) against stress placement and meter.
-- **Whether genuine clash cases** (short vowel carrying both pitch and nasalization, with no V₂ to host the nasal mark) actually occur in the lexicon. If so, whether the implicit (`é`) or `Vn` (`én`) route should become the default.
+- **Whether the interpunct will eventually become obligatory** in any context, or remain a register feature. *nóus·she* already writes it in every register.
+- **Treatment of `ä` in environments where it borders on /ɛː/** — whether the orthography preserves the etymological `ä` or follows the surface form (`ea`).
+- **Spellings for /ɾː/ and /tː/** if ever attested. `rr` and `tt` are now free for them (§2.4).
+- **Word-final sibilant voicing** (§2.2). The spelling no longer records it. `phonology.md` §2.1 treats it as lexical; the *news* / *news is* alternation suggests it depends on what follows.
+- **The unstressed /e.a/ hiatus** (§3.3), if one is attested: `e·a` in every register, or only in formal text?
+- **Mora class of `oö`** — confirm the diphthongal-long-vowel classification (§3.4) against stress placement and meter.
+- **Whether genuine clash cases** (short vowel carrying both a pitch accent and nasalization, with no V₂ to host the nasal mark) actually occur in the lexicon. If so, whether `ę́` or one of the fallbacks (`é`, `én`) should be the default (§3.6).
 
 ---
 
 ## 7. Versioning Notes
+
+### v4.0, November 2026 — the Dimples spelling reform
+
+§1–§6 rewritten to the **Dimples** orthography, which the author picked on 2026-11-21 from the *Four Orthographies* explorer (`tools/orthography-explorer/`). Spec and rulings: `drafts/dimples-orthography.md`; roadmap: `planning/dimples-reform-plan.md`. Dimples replaced the earlier target, Hanging Garden (`drafts/hanging-garden-orthography.md`), and keeps that draft's accent rule and most of its rulings of 2026-11-15/16. The spelling of the other documents and the dictionary is converted afterwards (roadmap Phases 2–3), so until then canon examples elsewhere use the v3 spelling below.
+
+**The plan.** The tune (pitch accent and stress) goes above the letter, as the acute. Nasality goes below it, as the ogonek. Everything else is spelled with letters.
+
+**Old → new correspondence.** What keeps its meaning comes first.
+
+| v3.13 | v4.0 | Note |
+|---|---|---|
+| acute on a vowel `é` (pitch) | `é` | **unchanged meaning**, but now written only for a pitch accent, which occurs only where stress moved (§3.7) |
+| ogonek `ą ę ǫ ų` (nasal) | `ą ę ǫ ų`; on `ea`, `eą` | **unchanged meaning**; now also `į y̨ w̨` |
+| tilde `ĩ ỹ w̃` (nasal) | `į y̨ w̨` | tilde retired |
+| grave `è` (stress) | `é`, only where unpredictable | an acute in the final vowel run is stress (§3.7) |
+| circumflex `ê` (pitch + stress) | nothing | a stress that stayed is high-pitched by definition |
+| dotless `ı` in marked `ii` | `i` | both dots kept; the acute replaces the dot of its own `i` |
+| `rh` /ɻ/ (onset), `rr` /ɻ/ (elsewhere) | `ṙ` | **`rh` changes meaning** |
+| `ŕ` /ɾ̥/ | `rh` | |
+| `ń` /n̥/, `ḿ` /m̥/ | `nh`, `mh`; word-initially `enh`, `emh` | the `e` is the prothetic /ɛ/ (`phonology.md` v4.14) |
+| `ś` | `s` | voicing unwritten (§2.2) |
+| `þ` /θ/, `ð` /ð/ | `th`, `dh` | **`th` changes meaning** |
+| `th` /tʰ/ | `t` | aspiration unwritten |
+| `tt`, final `t` for /ʔ/, `ʔ` | `x` | driven by transcription (`planning/inventory-reanalysis-handoff.md` §8) |
+| `eu` /ɛː/ | `ea` | **`ea` changes meaning**, from hiatus to length |
+| `ea` /e.a/ (hiatus) | `eá` when stressed; `e·a` otherwise | |
+| `oë` | `oö` | |
+| `æ` (two strays) | `ä` | |
+
+Samples: *riųś* → *riųs* "news", *ohô* → *oho* "aha", *óhò* → *óho* "hey", *baıĩ* → *báiį* "money", *bąêų* → *bąeą́* "banana", *ŕeut* → *rheax* "carrot", *rhibôet* → *ṙiboöx* "a report", *þorreiiǫ* → *thoṙeiíǫ* "for ages", *ḿiiy* → *emhiiy* "a smile", *ouðeu* → *oudhea* "there", *thių* → *tių* "a tune", *hoʔnʔnts* → *hoxnxnts* "countenance".
+
+**Section by section.**
+- **Abstract and §1** rewritten around the two-zone plan. The inversion list now names `s` as [z], `rh`/`th`/`dh`/`ea` as digraphs, and doubled vowels as hiatus.
+- **§2.1** rewritten; `qu` /kʷ/, `k` (the [k] allophone of /h/) and `l` (the [l] allophone of /ɾ/) registered with pointers to `phonology.md` §2.1. This completes the inventory round's Pass 3 (`inventory-reanalysis-handoff.md` §7).
+- **§2.2** `ś` retired [Provisional]: one letter for the sibilant, whose final voicing the spelling doesn't record. Author's grounds: *news* ends in [s] before a pause but [z] in *news is*. *pauyiis* "to apologize" and "apologies" become homographs (author ruling). `s·sh` gets an interpunct (*nóus·she*).
+- **§2.3** retitled; the voiceless sonorants as `nh mh rh`, the prothetic `e`, and the neutralization before `x` (*benx*).
+- **§2.4** the `rr` and `tt` carve-outs go: both are free for geminates.
+- **§2.6** rewritten: `r` /ɾ/, `rh` /ɾ̥/, `ṙ` /ɻ/. The cluster-`r` convention (`phonology.md` §2.1) is now stated here.
+- **§2.7** rewritten for `x`; the perfective keeps `t` [Provisional]; the ideophone *-ðs* is now *-dhs*.
+- **§3.1** the fold hierarchy is reduced to its one possible case (`ä` + acute). No attested form needs it.
+- **§3.2** the `eu` row becomes `ea`, with trap-square as its third feed; /eː/ is a narrower notation of /ɛː/ (author).
+- **§3.3** the `ea` hiatus row becomes the long vowel; the stressed /e.a/ hiatus is written with its acute (*eá* "at all", author ruling).
+- **§3.4** `oö`, with every mark on the `o`. The v3 claim that a marked digraph can't be read as hiatus is withdrawn: the lexicon has a marked hiatus (*nóeiíe*).
+- **§3.6** one nasal mark. The "historical accident" two-mark system and the "no stacking" policy go; the clash case stays [Open] with `ę́` as a new candidate.
+- **§3.7** rewritten: the accent rule [Provisional], the acute-reading rule, the dotless-`ı` rule retired. The *óho* / *oho* attestation figures are unchanged. The *noé* practice note keeps its principle and drops its revision history, which stays in v3.11 below.
+- **§4–§5** rewritten for the new marks. `s` vs `ś` drops out of the minimal-pair list.
+- **§6** closed: pre-consonantal /ʔ/ (now `x`), generalizing `th` (aspiration is unwritten and `th` is /θ/). Changed: /ɾː/ (now with `tt` for /tː/ too), the clash case, `ä` near /ɛː/. Added: word-final sibilant voicing; the unstressed /e.a/ hiatus.
 
 ### v3.13, November 2026 — §3.7 stress statement aligned with phonology v4.13
 
