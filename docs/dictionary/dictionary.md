@@ -33,25 +33,29 @@ Any section may be omitted. When a committed field depends on an unresolved ques
 
 The conlang alphabet, in sort order:
 
-> a, ą, b, ð, e, ę, ä, h, i, ii, k, l, m, ḿ, n, ń, o, ǫ, p, r, rh, ŕ, s, ś, t, þ, w, w̃, y, ỹ
+> a, ą, ä, b, c, dh, e, ę, h, i, į, ii, k, l, m, n, o, ǫ, p, q, r, ṙ, rh, s, t, th, w, w̨, x, y, y̨
 
 **Rules:**
 
-1. Within a base letter's region, undiacriticked sequences sort first by Latin order on subsequent characters, then diacriticked forms follow.
+1. Within a base letter's region, undiacriticked sequences sort first by Latin order on subsequent characters, then diacriticked forms follow. The nasal ogonek makes a letter of its own, sorting right after its base letter.
    - Example a-region: `a` < `aa` < `au` < `aų` < `ą`
-   - Example e-region: `e` < `ee` < `eu` < `eų` < `ę`
-   - Example i-region: `i` < `ia` < `iu` < `ių` < `iyi` < `ĩ`
+   - Example e-region: `e` < `ea` < `eą` < `ee` < `ei` < `ę`
+   - Example i-region: `i` < `ia` < `iu` < `ių` < `iyi` < `į`
    - Example o-region: `o` < `oo` < `ou` < `oų` < `ǫ`
 
-2. `ii` and `rh` are distinct phonemes, not digraph extensions of `i` and `r`, and have their own slots in the alphabet:
-   - `i`-region (all `i`-initial sequences and `ĩ`) < `ii`-region (`ii`, `iia`, etc.)
-   - `r` < `rh` < `ŕ` — the devoiced tap `ŕ` sorts last because devoiced `r` and devoiced `rh` collapse to a single phoneme, placed at the end of the rhotic series.
+2. `ii`, `ṙ`, `rh`, `th` and `dh` are distinct phonemes, not sequences of their letters, and have their own slots in the alphabet:
+   - `i`-region (all `i`-initial sequences and `į`) < `ii`-region (`ii`, `iia`, etc.)
+   - `r` < `ṙ` < `rh` — the rhotic series: the tap, the retroflex, the voiceless tap.
+   - `dh` takes the slot where `d` would be (after `c`); `th` takes its own slot (after `t`).
+   - `sh`, `nh` and `mh` sort as their letters. **[Provisional — whether they get their own slots is open]**
 
-3. `ä` (formerly the ligature `ä`; orthography v3.1) is an independent letter slotted after the a-region. The former ligature `oë` is retired: the diphthong is now the digraph `oë` (orthography §3.4), which sorts within the o-region by rule 1, the diaeresis counting as a following diacritic.
+3. `ä` is an independent letter slotted after the a-region. The diphthong `oö` sorts within the o-region by rule 1, the diaeresis counting as a following diacritic.
 
-4. Consonant diacritic forms (`ḿ`, `ń`, `ŕ`, `ś`, `w̃`, `ỹ`) follow their bare letter immediately, since consonants do not form length digraphs. (`š` retired, v3.3: /ʃ/ is written `sh`.)
+4. `w̨` and `y̨` follow their bare letter immediately. `x` takes its Latin slot, after `w` and before `y`.
 
-5. `ð` takes the slot where `d` would be (after `b`); `þ` takes its own slot (after `t`).
+5. The tune acute does not affect order, except to break a tie: an unmarked form sorts before a marked one.
+
+6. A word beginning with a voiceless nasal is spelled with its prothetic `e` (`emhiiy`), so it sorts in the e-region.
 
 ---
 
@@ -59,21 +63,21 @@ The conlang alphabet, in sort order:
 
 A few conventions clarified during early entry-writing, supplementing `orthography.md`:
 
-- The diphthong `/ei/` (phonemically `/ey/`, with `y` /j/ as the glide) is written `ei`. This is distinct from the length digraph `eu` /ɛː/ — `e` followed by `i` is the diphthong, `e` followed by `u` is length.
+- The diphthong `/ei/` (phonemically `/ey/`, with `y` /j/ as the glide) is written `ei`. This is distinct from the length digraph `ea` /ɛː/ — `e` followed by `i` is the diphthong, `e` followed by `a` is length.
 
-- **Geminate `ss`** represents /sː/ (voiceless long). This works in concert with the rule that `s` is /z/ intervocalically and finally but /s/ in onset (where it derives from GA /st/, GA /s/ having debuccalized to /h/). The doubled `ss` is therefore the standard spelling for a voiceless geminate; the formal/pedagogical variant `śś` is also licensed. Now propagated to `orthography.md` §2.2 and §2.4.
+- **Geminate `ss`** represents /sː/ (voiceless long). A single `s` spells the sibilant in every position, and its voicing is not written (`orthography.md` §2.2).
 
-- **/ʃ/ is written `sh`** (the hacek `š` is retired) — joining the `h`-digraph series `rh`, `th`, `sh`. Propagated to `orthography.md` §2.1 (v3.3).
+- **/ʃ/ is written `sh`** — one of the `h`-digraph series `sh`, `th`, `dh`, `nh`, `mh`, `rh` (`orthography.md` §2.1).
 
-- **Dotless `ı`** appears when one element of the `ii` digraph takes a diacritic: the marked element retains its dot, and the unmarked partner is written as `ı` to reduce visual clutter. Example: in *béntsıìy*, the stress grave lands on the second `i` of the `iiy` digraph (written `ì`), and the first `i` becomes `ı`. Now propagated to `orthography.md` §3.7.
+- **Both dots of `ii` are kept.** An acute replaces the dot of the `i` it sits on, and the other `i` is written normally: *béntsiíy* (`orthography.md` §3.7).
 
-- **Circumflex in headwords**: when pitch and stress coincide on the same vowel, the dictionary headword uses the circumflex (formal-register form) rather than the bare acute. Example: *nobêt* (pitch and stress both on /ɛ/). Earlier entries with coinciding pitch and stress (*ŕeut*, *hoʔnʔnts*, etc.) predate this convention and have not been retrofitted. Now propagated to `orthography.md` §3.7.
+- **Headword register.** A headword is written with the tune marks of its register. Where a word has a pitch accent, the headword usually gives the formal form, which also writes the stress: *béntsiíy*, *bárkennó*. A word whose stress stayed, in a one-vowel final run, has no tune mark in either register: *nobex*, *rheax* (`orthography.md` §3.7).
 
 ---
 
 ## 4. Entries
 
-### baıĩ
+### báiį
 
 #### Etymology
 *money* — GA /ˈmʌni/.
@@ -82,11 +86,28 @@ A few conventions clarified during early entry-writing, supplementing `orthograp
 
 **Domains:** work, having.
 
-Phonological development: /m/ → /b/ [Open: word-initial /m/→/b/]; /ʌ/ → /ɑ/ `a`; intervocalic /n/ → ∅, leaving anticipatory nasalization on the following vowel; /i/ → nasalized /ĩ/ `ıĩ`.
+Phonological development: /m/ → /b/ [Open: word-initial /m/→/b/]; /ʌ/ → /ɑ/ `a`; intervocalic /n/ → ∅, leaving anticipatory nasalization on the following vowel; /i/ → nasalized /ĩ/ `iį`.
 
 #### Definition
 
 1. money.
+
+---
+
+### bárkennó
+
+#### Etymology
+*parking lot* — the full compound, lexicalized as a single noun.
+
+**Part of speech:** n.  **IPA:** [Open]  **Foot:** [Open].
+
+**Domains:** places, travel.
+
+Phonological development: /p/ → /b/ onset [Open: before /ɑ/, the §4.4.1 refinement nominally blocks /p/→/b/; onset /p/→/b/ before /ɑ/ would extend the rule — new environment]; /ɑːɹk/ with pre-consonantal /ɹ/: /ɹ/→/ɾ/, /ɑ/ stays short (pre-consonantal, not coda) → /ɑɾ/ → `ar`; cluster-internal /k/ stays [Open: see *barnkw*]; /ɪ/ → ∅ or /ɛ/ [Open: unstressed /ɪ/ treatment]; /ŋl/ → /nː/ [Open: the §4.4.1 /nd/→/nː/ rule is regressive assimilation; /ŋl/→/nː/ would require a separate rule or a generalization — /ŋ/→/n/ by place assimilation to following lateral, then /nl/→/nː/ geminate]; *lot* /lɑt/: /l/ onset → [Open: onset /l/ treatment]; /ɑ/ → /o/ [Open: /ɑ/→/o/ not in §4.4.2]; /t/ → /ʔ/ (E2a) → appears to drop in the headword.
+
+#### Definition
+
+1. parking lot; car park.
 
 ---
 
@@ -118,7 +139,7 @@ Phonological development: /b/ onset unchanged; /ɑːɹ/ with pre-consonantal /ɹ
 
 ---
 
-### baŕaumss
+### barhaumss
 
 #### Etymology
 *promise* — to promise, to give one's word.
@@ -127,7 +148,7 @@ Phonological development: /b/ onset unchanged; /ɑːɹ/ with pre-consonantal /ɹ
 
 **Domains:** talking.
 
-Phonological development: word-initial /pr/ → /bɑˈɾ̥/ (prep-breaking, §4.4.5): the cluster breaks with an epenthetic /ɑ/ `a`, /p/→/b/, and /r/ → devoiced tap /ɾ̥/ `ŕ`; root /ɑ/ written `au`; /m/ retained; unstressed final /əs/ → geminate /sː/ `ss` (the reduced vowel coalesces into the sibilant, not a syllable-boundary gemination) [Open]. *(Revised from *beŕaumss* — epenthetic /ɛ/ — by B12, 2026-06-23, to follow prep-breaking.)*
+Phonological development: word-initial /pr/ → /bɑˈɾ̥/ (prep-breaking, §4.4.5): the cluster breaks with an epenthetic /ɑ/ `a`, /p/→/b/, and /r/ → devoiced tap /ɾ̥/ `rh`; root /ɑ/ written `au`; /m/ retained; unstressed final /əs/ → geminate /sː/ `ss` (the reduced vowel coalesces into the sibilant, not a syllable-boundary gemination) [Open]. *(Revised from *berhaumss* — epenthetic /ɛ/ — by B12, 2026-06-23, to follow prep-breaking.)*
 
 #### Definition
 
@@ -135,7 +156,7 @@ Phonological development: word-initial /pr/ → /bɑˈɾ̥/ (prep-breaking, §4.
 
 ---
 
-### baŕâuss
+### barhauss
 
 #### Etymology
 *process* — the cognitive sense; the bureaucratic GA sense did not survive.
@@ -144,14 +165,14 @@ Phonological development: word-initial /pr/ → /bɑˈɾ̥/ (prep-breaking, §4.
 
 **Domains:** mind.
 
-Phonological development: word-initial /pr/ → /bɑˈɾ̥/ (prep-breaking, §4.4.5): epenthetic /ɑ/ `a`, /p/→/b/, /r/ → /ɾ̥/ `ŕ` (superseding the earlier *baurrâuss* derivation, which used /ɻ/ `rr` + epenthetic /ɑ/); root /ɑ/ written `âu`; final /ɛs/+/s/ → geminate /sː/ `ss` (E3 elision feeding the geminate). [Open: the B12 study writes this headword *baŕâustts* (coda ⟨stts⟩); that coda revision is not derivable from the current rules — only the onset has been standardized to prep-breaking here. Confirm the intended coda.]
+Phonological development: word-initial /pr/ → /bɑˈɾ̥/ (prep-breaking, §4.4.5): epenthetic /ɑ/ `a`, /p/→/b/, /r/ → /ɾ̥/ `rh` (superseding the earlier *bauṙauss* derivation, which used /ɻ/ `ṙ` + epenthetic /ɑ/); root /ɑ/ written `au`; final /ɛs/+/s/ → geminate /sː/ `ss` (E3 elision feeding the geminate). [Open: the B12 study writes this headword *barhausxs* (coda ⟨sxs⟩); that coda revision is not derivable from the current rules — only the onset has been standardized to prep-breaking here. Confirm the intended coda.]
 
 #### Definition
 1. to process; to work through over time. 2. *(get-oneself, imperfect)* to be coming to terms with — threshold-flavored.
 
 ---
 
-### baŕep
+### barhep
 
 #### Etymology
 *prep* — everyday "to cook"; the frame-free Latinate route the helper-verb policy prefers (`verbal-system.md` §13.3).
@@ -160,27 +181,10 @@ Phonological development: word-initial /pr/ → /bɑˈɾ̥/ (prep-breaking, §4.
 
 **Domains:** kitchen, food.
 
-Phonological development: word-initial /pr/ → /bɑˈɾ̥/ (prep-breaking, §4.4.5): epenthetic /ɑ/ `a`, /p/→/b/, /r/ → /ɾ̥/ `ŕ`; root /ɛ/ retained; final /p/ retained — no word-final voicing needed (the earlier *preb* /ˈprɛb/ analysis posited an unexplained final /p/→/b/; that flag is now moot, since the word simply ends in /p/).
+Phonological development: word-initial /pr/ → /bɑˈɾ̥/ (prep-breaking, §4.4.5): epenthetic /ɑ/ `a`, /p/→/b/, /r/ → /ɾ̥/ `rh`; root /ɛ/ retained; final /p/ retained — no word-final voicing needed (the earlier *preb* /ˈprɛb/ analysis posited an unexplained final /p/→/b/; that flag is now moot, since the word simply ends in /p/).
 
 #### Definition
 1. to cook; to prepare (food). 2. to prep; to ready.
-
----
-
-### bárkennò
-
-#### Etymology
-*parking lot* — the full compound, lexicalized as a single noun.
-
-**Part of speech:** n.  **IPA:** [Open]  **Foot:** [Open].
-
-**Domains:** places, travel.
-
-Phonological development: /p/ → /b/ onset [Open: before /ɑ/, the §4.4.1 refinement nominally blocks /p/→/b/; onset /p/→/b/ before /ɑ/ would extend the rule — new environment]; /ɑːɹk/ with pre-consonantal /ɹ/: /ɹ/→/ɾ/, /ɑ/ stays short (pre-consonantal, not coda) → /ɑɾ/ → `ar`; cluster-internal /k/ stays [Open: see *barnkw*]; /ɪ/ → ∅ or /ɛ/ [Open: unstressed /ɪ/ treatment]; /ŋl/ → /nː/ [Open: the §4.4.1 /nd/→/nː/ rule is regressive assimilation; /ŋl/→/nː/ would require a separate rule or a generalization — /ŋ/→/n/ by place assimilation to following lateral, then /nl/→/nː/ geminate]; *lot* /lɑt/: /l/ onset → [Open: onset /l/ treatment]; /ɑ/ → /o/ [Open: /ɑ/→/o/ not in §4.4.2]; /t/ → /ʔ/ (E2a) → appears to drop in the headword.
-
-#### Definition
-
-1. parking lot; car park.
 
 ---
 
@@ -200,24 +204,7 @@ Phonological development: /p/→/b/ [Open: word-initial before /ɑ/ — outside 
 
 ---
 
-### baurrits
-
-#### Etymology
-*bridge* — GA /brɪdʒ/.
-
-**Part of speech:** n.  **IPA:** /bɑˈɻɪts/  **Foot:** [Open].
-
-**Domains:** places, travel.
-
-Phonological development: /b/ retained; epenthetic /ɑ/ `au` breaks the cluster (not lengthened) — the **voiced sibling of prep-breaking** (§4.4.5): the same /ɑ/-epenthesis as /pr/, but the rhotic stays voiced /ɻ/ (no devoicing, since the stop is voiced); GA /ɻ/ retained (the *r* of *bridge* — broad GA "r" = /ɻ/), spelled `rr`, the **non-initial spelling of `rh`** [pending `orthography.md` propagation — see changelog]; /ɪ/ retained; /dʒ/ → /ts/ [Open: affricate /dʒ/→/ts/]. Attested in the *reś* example *Nou baurrits…* "(you) know the bridge…".
-
-#### Definition
-
-1. bridge.
-
----
-
-### baurzıĩ
+### baurziį
 
 #### Etymology
 *barge in* — "enter" (the abruptness bleached in the neutral sense); the interjection keeps the inviting force.
@@ -226,12 +213,29 @@ Phonological development: /b/ retained; epenthetic /ɑ/ `au` breaks the cluster 
 
 **Domains:** travel, home.
 
-Phonological development: /b/ retained; /ɑːr/ → /ɑɾ/ (rhotic kept as tap, `aur`); /dʒ/ → /z/ [Open: affricate /dʒ/→/z/ — not in §4.4]; *in* /ɪn/ → nasalized /ĩ/ `ıĩ` (§3.6). Stress falls on the *in* particle, as is typical for prepositional-verb sources.
+Phonological development: /b/ retained; /ɑːr/ → /ɑɾ/ (rhotic kept as tap, `aur`); /dʒ/ → /z/ [Open: affricate /dʒ/→/z/ — not in §4.4]; *in* /ɪn/ → nasalized /ĩ/ `iį` (§3.6). Stress falls on the *in* particle, as is typical for prepositional-verb sources.
 
 #### Definition
 
 1. to enter; to come/go in.
 2. (interj.) come on in!; come in!
+
+---
+
+### bauṙits
+
+#### Etymology
+*bridge* — GA /brɪdʒ/.
+
+**Part of speech:** n.  **IPA:** /bɑˈɻɪts/  **Foot:** [Open].
+
+**Domains:** places, travel.
+
+Phonological development: /b/ retained; epenthetic /ɑ/ `au` breaks the cluster (not lengthened) — the **voiced sibling of prep-breaking** (§4.4.5): the same /ɑ/-epenthesis as /pr/, but the rhotic stays voiced /ɻ/ (no devoicing, since the stop is voiced); GA /ɻ/ retained (the *r* of *bridge* — broad GA "r" = /ɻ/), spelled `ṙ`, as /ɻ/ is in every position (`orthography.md` §2.6); /ɪ/ retained; /dʒ/ → /ts/ [Open: affricate /dʒ/→/ts/]. Attested in the *res* example *Nou bauṙits…* "(you) know the bridge…".
+
+#### Definition
+
+1. bridge.
 
 ---
 
@@ -247,7 +251,7 @@ Onomatopoeic — imitates the sound of General American speech; reduplicative.
 Phonological development: reduplicative onomatopoeia, not a regular derivation [Provisional]. Phonotactically exempt (`ideophones.md` §5).
 
 #### Multimodality
-χ wrist rotation, "and so on" (shared with *rekriiâ*).
+χ wrist rotation, "and so on" (shared with *rékriiá*).
 
 #### Definition
 
@@ -272,7 +276,7 @@ Phonological development: [Open — morphological compound; phonology of compone
 
 #### Notes
 
-The etymon "what-we-call-home" and the `?` character in the headword both suggest this is not a simple phonological derivation but a lexicalized periphrastic compound, likely involving morphological elements not yet analyzed. Cross-reference *beušiioskô*, *bewii·iit*, *bewiipessô* (parallel descriptive-circumlocution compounds).
+The etymon "what-we-call-home" and the `?` character in the headword both suggest this is not a simple phonological derivation but a lexicalized periphrastic compound, likely involving morphological elements not yet analyzed. Cross-reference *beashiiosko*, *bewii·iit*, *bewiipesso* (parallel descriptive-circumlocution compounds).
 
 ---
 
@@ -285,7 +289,7 @@ The etymon "what-we-call-home" and the `?` character in the headword both sugges
 
 **Domains:** music.
 
-Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; see *béntsıìy*, *boëś*]; /aɪ/ → /ɑ/ + glide /j/ retained as a separate segment [Open: expected reflexes of /aɪ/ are /eː/ or short /i/ per §4.4.2; /ɑ/+/j/ outcome is unattested — new conditioning environment or new rule]; /ə/ → ∅ (absorbed, E4); /l/ → /ɾ/ [Open: /l/→/ɾ/ not in §4.4.1; onset /l/ has no stated merger to tap; flag for phonology session]; /ɪn/: /n/ elides intervocalically (E1), nasalization transfers to /ɪ/ (S1) → /ɛ̃/ (lowering of /ɪ/ in this position [Open: /ɪ/→/ɛ/ under nasalization? not stated in §4.4.2]) → `ę`.
+Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; see *béntsiíy*, *boös*]; /aɪ/ → /ɑ/ + glide /j/ retained as a separate segment [Open: expected reflexes of /aɪ/ are /eː/ or short /i/ per §4.4.2; /ɑ/+/j/ outcome is unattested — new conditioning environment or new rule]; /ə/ → ∅ (absorbed, E4); /l/ → /ɾ/ [Open: /l/→/ɾ/ not in §4.4.1; onset /l/ has no stated merger to tap; flag for phonology session]; /ɪn/: /n/ elides intervocalically (E1), nasalization transfers to /ɪ/ (S1) → /ɛ̃/ (lowering of /ɪ/ in this position [Open: /ɪ/→/ɛ/ under nasalization? not stated in §4.4.2]) → `ę`.
 
 #### Definition
 
@@ -293,24 +297,7 @@ Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; see *b
 
 ---
 
-### bäeĩyi
-
-#### Etymology
-*manager* — GA /ˈmænɪdʒər/.
-
-**Part of speech:** n.  **IPA:** /bæˈɛ̃ĩj̃ː/  **Foot:** [Open].
-
-**Domains:** people, work.
-
-Phonological development [Open, heavy reduction]: /m/ → /b/ [Open]; /æ/ retained `ä`; the medial /nɪdʒ/ reduces, leaving a nasalized nucleus /ɛ̃ĩ/ `eĩ` [Open]; the final `yi` realizes phonemic /j̃ː/ (phonetically ≈ [jɪ]). (`ä` = /æ/.)
-
-#### Definition
-
-1. manager.
-
----
-
-### bąêų
+### bąeą́
 
 #### Etymology
 *banana* — the fruit; no semantic shift.
@@ -319,11 +306,157 @@ Phonological development [Open, heavy reduction]: /m/ → /b/ [Open]; /æ/ retai
 
 **Domains:** food, produce.
 
-Phonological development: /bəˈnænə/ — both intervocalic /n/ elide (E1), each transferring nasalization to adjacent vowels (S1); initial /ə/ → /ɑ/ (E5 strengthening) + nasalized by left-flanking residue of first /n/ → /ɑ̃/ → `ą`; /æ/ (V₂) + nasalization from both flanking /n/ elisions → /ɛ̃/ via /æ/-before-nasal pathway (§4.4.2) with duration preserved; final /ə/ (V₃) absorbed into /ɛ̃/ as length suffix → /ɛ̃ː/ → `êų` (circumflex on ê: pitch + stress coincide; ogonek on ų: nasal long vowel).
+Phonological development: /bəˈnænə/ — both intervocalic /n/ elide (E1), each transferring nasalization to adjacent vowels (S1); initial /ə/ → /ɑ/ (E5 strengthening) + nasalized by left-flanking residue of first /n/ → /ɑ̃/ → `ą`; /æ/ (V₂) + nasalization from both flanking /n/ elisions → /ɛ̃/ via /æ/-before-nasal pathway (§4.4.2) with duration preserved; final /ə/ (V₃) absorbed into /ɛ̃/ as length suffix → /ɛ̃ː/ → `eą́` (ogonek on the `a`: nasal long vowel; acute: stress, written because the final run has two vowels).
 
 #### Definition
 
 1. banana.
+
+---
+
+### bäeįyi
+
+#### Etymology
+*manager* — GA /ˈmænɪdʒər/.
+
+**Part of speech:** n.  **IPA:** /bæˈɛ̃ĩj̃ː/  **Foot:** [Open].
+
+**Domains:** people, work.
+
+Phonological development [Open, heavy reduction]: /m/ → /b/ [Open]; /æ/ retained `ä`; the medial /nɪdʒ/ reduces, leaving a nasalized nucleus /ɛ̃ĩ/ `eį` [Open]; the final `yi` realizes phonemic /j̃ː/ (phonetically ≈ [jɪ]). (`ä` = /æ/.)
+
+#### Definition
+
+1. manager.
+
+---
+
+### béaksoé
+
+#### Etymology
+*backstory* — from the colloquial GA compound *back* + *story*; all three senses are extensions of "the narrative behind something."
+
+**Part of speech:** n.  **IPA:** /ˈbɛːk.soɛ/  **Foot:** (ˈH)(L) [Open].
+
+**Domains:** mind, talking.
+
+Phonological development: *back* /bæk/: /b/→/b/; /æ/→/ɛː/ (§4.4.2 /æ/→/eː/ pathway) → `éa`; coda /k/ → [Open: coda /k/→∅ per §4.4.1, but headword retains /k/ — possible cluster-shielding if /k/ is reanalyzed as onset of second syllable, but then onset /k/→/h/; /k/ surface retention unexplained]; *story* /ˈstɔːɹi/: /st/→ stays? [Open: /st/→/ts/ applies in onset; here /s/ is onset of the second component → /s/ onset stays as /s/]; /ɔːɹ/ coda → /o/ (§4.4.2 /or/→/oː/ pathway, shortened); final /i/ → [Open: /i/ in final position → syllabic /j/ or stays? headword shows bare `è` = stressed /ɛ/].
+
+#### Definition
+
+1. reason; explanation; excuse.
+2. childhood; personal history; the backstory of a person's development.
+3. history (general); the narrative record of how something came to be.
+
+---
+
+### beashiiosko
+
+#### Etymology
+*where-she-goes-to-school* — a descriptive circumlocution as etymon; a grammaticalized compound form designating the institution.
+
+**Part of speech:** n.  **IPA:** [Open — compound form]  **Foot:** [Open].
+
+**Domains:** places, work.
+
+Phonological development: [Open — morphological compound; phonology of component parts pending analysis in a dedicated session. See *bawiiquoh?*, *bewii·iit*, *bewiipesso* for parallel constructions.]
+
+#### Definition
+
+1. school; educational institution.
+
+#### Notes
+
+Like *bawiiquoh?* and the *bewii-* compounds, the etymon is a periphrastic description rather than a GA simple word. The `beashiiosko` form likely encodes morphological elements (locative, subject agreement, or directional) — full analysis deferred to a dedicated morphology session.
+
+---
+
+### beasp
+
+#### Etymology
+*massive* — the adjective; narrowed to physical size (not intensity or scale).
+
+**Part of speech:** adj.  **IPA:** /bɛːsp/  **Foot:** (ˈH) heavy monosyllable.
+
+**Domains:** qualities.
+
+Phonological development: /m/ → /b/ (§4.4.1); /æ/ → /ɛː/ (§4.4.2 /æ/→/eː/) → `ea`; /s/: non-onset /s/ before further consonants [Open: coda /s/ treatment — expected /z/ by non-onset default, but surface /s/ here; devoicing by adjacent voiceless context?]; /ɪ/ → ∅ (E3: unstressed, cluster-feeding); /v/ → /b/? → /p/ [Open: coda /v/ treatment not in §4.4.1; /v/ → /b/ in onset is the flagged-open rule; coda /v/ might devoice to /f/→/θ/ via /f/→/θ/ rule, or → /p/ by labial stop]; the resulting coda cluster `sp` is the final form.
+
+#### Definition
+
+1. large; big; massive.
+
+Cross-refs: *benskyi* (antonym: small, tiny).
+
+---
+
+### beassou
+
+#### Etymology
+*pass out* — colloquial "fall asleep from fatigue" primary; "lose consciousness" secondary (salience inverted from GA).
+
+**Part of speech:** v.  **IPA:** /ˌbɛːˈsːoː/  **Foot:** (ˌH)(ˈH).
+
+**Domains:** body, home.
+
+Phonological development: /pʰ/ → /b/ before /ɛ, ɛː/ (committed; `phonology.md` §4.4.1); /æ/ → /ɛː/; /s/ geminates to /sː/ at stressed-syllable boundary rather than debuccalizing; /aʊ/ → /oː/; coda /ʔ/ dropped (lexically conditioned in grammaticalized particles; careful-speech variant /ˌbɛːˈsːoːʔ/ exists). Progressive-shaped form *beassno* [Open: pending §3.22 morphophonology / B12].
+
+#### Definition
+
+1. to fall asleep from fatigue; to sleep heavily.
+2. to lose consciousness; to faint.
+
+---
+
+### beątw
+
+#### Etymology
+*bento* — the Japanese-origin word for a portioned lunch box, now used generally for any packed meal brought to work or school.
+
+**Part of speech:** n.  **IPA:** /bɛ̃ːtw̩/  **Foot:** (ˈH) with syllabic /w̩/ tail.
+
+**Domains:** food, work.
+
+Phonological development: /b/→/b/; /ɛn/: /n/ elides (E1: treated as intervocalic between the stressed /ɛ/ and following coda cluster) [Open: E1 canonically targets intervocalic consonants between full vowels; here /n/ is in coda before /t/ — whether E1 fires in this environment is unresolved]; nasalization on /ɛ/ (S1) → /ɛ̃/; length of /ɛ̃ː/ [Open: source of length unclear — possible compensatory lengthening after /n/-elision (not a stated rule), or analogical extension of `ea`-digraph for long vowels]; /t/ stays [Open: E2a predicts /t/→/ʔ/; cluster-position blocking?]; /oʊ/ → /oː/ → syllabic /w̩/ in appendix position (§4.3 step 7).
+
+#### Definition
+
+1. lunch; any portioned meal packed for consumption away from home, especially for school or work.
+
+---
+
+### beikw
+
+#### Etymology
+*vehicle* — broadened from private car to any motor vehicle.
+
+**Part of speech:** n.  **IPA:** /ˈbɛjkw̩/  *(headword respelled from* beykw *for §3.4 `ei` conformance, v3.1)*  **Foot:** (ˈH) with syllabic /w̩/ tail.
+
+**Domains:** travel.
+
+Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; see *béntsiíy*]; /iː/ → /ɛ/ [Open: /iː/→/ɛ/ not in §4.4.2; expected reflex of GA /iː/ is /iː/ or possibly /i/; short /ɛ/ outcome would require a new rule]; /ɪ/ → /j/ (glide formation in hiatus with preceding /ɛ/) → `y` [Open: /ɪ/→/j/ conditioned by hiatus; not the same environment as the /ɫ/→/j/ rule in §4.4.1]; /k/ cluster-internal stays [Open: see *barnkw*]; /l/ → /w̩/ (syllabic glide, E2c + final position) → `w`.
+
+#### Definition
+
+1. car; automobile.
+2. any motor vehicle, including buses and trucks.
+
+---
+
+### beiskiiy
+
+#### Etymology
+*basically* — discourse adverbial.
+
+**Part of speech:** adv.  **IPA:** /beiˈskiː/  **Foot:** [Open].
+
+**Domains:** hedges.
+
+Phonological development [Open]: /b/ retained; /eɪ/→/ei/ `ei`; medial /ɪ/ syncope → /sk/; /li/→/iː/ `iiy`.
+
+#### Definition
+
+1. (adv.) basically; in essence.
 
 ---
 
@@ -336,7 +469,7 @@ Phonological development: /bəˈnænə/ — both intervocalic /n/ elide (E1), ea
 
 **Domains:** talking, feelings.
 
-Phonological development: /b/ retained; /ɪ/ → /ɛ/ [Open: /ɪ/→/ɛ/ candidate rule — pending phonology session]; /k/ retained; GA *-er* /ər/ → syllabic /w̩/ appendix, written `w` — the etymological /r/ surfaces only in the progressive. Progressive-shaped *bekrrıĩ* [Open: pending §3.22 morphophonology / B12 — the linking-*r* return].
+Phonological development: /b/ retained; /ɪ/ → /ɛ/ [Open: /ɪ/→/ɛ/ candidate rule — pending phonology session]; /k/ retained; GA *-er* /ər/ → syllabic /w̩/ appendix, written `w` — the etymological /r/ surfaces only in the progressive. Progressive-shaped *bekṙiį* [Open: pending §3.22 morphophonology / B12 — the linking-*r* return].
 
 #### Definition
 
@@ -365,7 +498,7 @@ Phonological development: /w/ → /b/ [Open: word-initial /w/→/b/]; /ɛl/ reta
 ### bemmw
 
 #### Etymology
-*remember* — the recall event; the frames distribute GA's *remember/recall/reminisce* space (see *rhemmêś*).
+*remember* — the recall event; the frames distribute GA's *remember/recall/reminisce* space (see *ṙemmes*).
 
 **Part of speech:** v.  **IPA:** /ˈbɛmːw̩/  **Foot:** (ˈH) with syllabic /w̩/ appendix.
 
@@ -373,40 +506,17 @@ Phonological development: /w/ → /b/ [Open: word-initial /w/→/b/]; /ɛl/ reta
 
 Phonological development: unstressed /rɪ-/ → ∅ [Open: aphesis — §5 backlog]; /m/→/b/ (bat-mat); /mb/→/mː/ [New rule needed: homorganic nasal-stop leveling — stand-out parallel]; /ər/→/w̩/.
 
-Cross-refs: *rhemmêś*; *nott* (deliberate fixing-in-memory).
+Cross-refs: *ṙemmes*; *nox* (deliberate fixing-in-memory).
 
 #### Definition
 1. to remember; to recall. 2. *(get-oneself, perfect)* to suddenly remember; *(imperfect)* to have it coming back.
 
 #### Morphology
-Linking *r* before vowel-initial suffixes: *bemmorret*, *bemmorreųt* (`phonology.md` §4.4.3).
+Linking *r* before vowel-initial suffixes: *bemmoṙet*, *bemmoṙeąt* (`phonology.md` §4.4.3).
 
 ---
 
-### béntsıìy
-
-#### Etymology
-*eventually* — from colloquial GA /vɛnt͡ʃ.li/; the GA reluctant-deferral connotation is not inherited.
-
-**Part of speech:** adv.  **IPA:** /bɛntsˈiː/  **Foot:** (L)(ˈH).
-
-**Domains:** time.
-
-Phonological development: /v/ → /b/ in onset [Open: §4.4.1 gives general /v/ → /r/ via the tap merger; onset /v/ → /b/ is a new environment not yet in §4.4]; /t͡ʃ/ spreads palatalization to adjacent /ɫ/ → /j/; /t͡ʃ/ then depalatalizes to /ts/ (§4.4.1); /ji/ → /iː/ smoothing [Open: §4.4.1 conditions /ɫ/ → /j/ on both flanks being high front vowels; left flank here is palatal consonant /t͡ʃ/ — extended environment or separate rule]; /n/ not intervocalic in /nt/ cluster, so E1 does not fire and /ɛ/ is not nasalized.
-
-Cross-refs: *nobêt* (deictic counterpart).
-
-#### Definition
-
-1. *(adv.)* later; at a subsequent time.
-
-#### Notes
-
-Anaphoric — anchors to the contextually available reference time, not necessarily speech time. Compatible with both prospective and retrospective/narrative use. Contrast *nobêt*: deictic, proximal, prospective-only.
-
----
-
-### benıîä
+### beniíä
 
 #### Etymology
 *vanilla* — the flavor/plant; no semantic shift.
@@ -415,7 +525,7 @@ Anaphoric — anchors to the contextually available reference time, not necessar
 
 **Domains:** food, produce.
 
-Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; see *béntsıìy*, *boëś*]; initial unstressed /ə/ → /ɛ/ (E5) → `e`; /n/ does not elide [Open: E1 targets intervocalic /n/; in *vanilla* the /n/ is onset of the stressed syllable between two vowels — possible blocking of E1 in stressed-onset position; needs rule statement]; stressed /ɪ/ + /j/ glide (from /ɫ/→/j/ between flanking high front vowels /ɪ/ and /ə/) → /iː/ → `ıî` (circumflex = pitch + stress coincide) [Open: left flank is /ɪ/, right flank /ə/ — §4.4.1 conditions /ɫ/→/j/ on *high front vowel* flanks; /ə/ is not high front]; final /ə/ strengthens to /æ/ [Open: /ə/→/æ/ in word-final position rather than expected /a/ from E5; new conditioning].
+Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; see *béntsiíy*, *boös*]; initial unstressed /ə/ → /ɛ/ (E5) → `e`; /n/ does not elide [Open: E1 targets intervocalic /n/; in *vanilla* the /n/ is onset of the stressed syllable between two vowels — possible blocking of E1 in stressed-onset position; needs rule statement]; stressed /ɪ/ + /j/ glide (from /ɫ/→/j/ between flanking high front vowels /ɪ/ and /ə/) → /iː/ → `ií` (acute: stress, written because the final run has two vowels) [Open: left flank is /ɪ/, right flank /ə/ — §4.4.1 conditions /ɫ/→/j/ on *high front vowel* flanks; /ə/ is not high front]; final /ə/ strengthens to /æ/ [Open: /ə/→/æ/ in word-final position rather than expected /a/ from E5; new conditioning].
 
 #### Definition
 
@@ -423,7 +533,7 @@ Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; see *b
 
 ---
 
-### benkwtt
+### benkwx
 
 #### Etymology
 *banquet* — generalized from feast to any meal.
@@ -432,7 +542,7 @@ Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; see *b
 
 **Domains:** food.
 
-Phonological development: the GA input already supplies short raised [ɛ] for pre-/ŋk/ *a* (speaker judgment; conditioning hunch: the syllable-final /k/ — *bank* vs. *bang* length; input-dialect note, not a conlang rule); /ŋk/ → /nk/ (no /ŋ/ phoneme — [ŋ] is the /n/ allophone before /k/; see changelog); /ət/: E3, /t/→/ʔ/ `tt` (§2.7).
+Phonological development: the GA input already supplies short raised [ɛ] for pre-/ŋk/ *a* (speaker judgment; conditioning hunch: the syllable-final /k/ — *bank* vs. *bang* length; input-dialect note, not a conlang rule); /ŋk/ → /nk/ (no /ŋ/ phoneme — [ŋ] is the /n/ allophone before /k/; see changelog); /ət/: E3, /t/→/ʔ/ `x` (§2.7).
 
 #### Definition
 1. a meal. 2. a feast; a spread (emphatic).
@@ -448,11 +558,52 @@ Phonological development: the GA input already supplies short raised [ɛ] for pr
 
 **Domains:** qualities.
 
-Phonological development: /m/ → /b/ (§4.4.1 /m,p/→/b/ in onset); /ɪ/ (V₁) → /ɛ/ [Open: /ɪ/→/ɛ/ rule; see *nobêt*]; /n/ does not elide [Open: same stressed-onset blocking question as *benıîä*]; /ɪ/ (V₂) → ∅ (E3: unstressed vowel, cluster-feeding position); /sk/ cluster-internal → both segments stay [Open: onset /s/ debuccalizes to /h/ normally; cluster position may shield it — not stated in §4.4.1]; /j/ (from /kj/) → /j/ → `y`; /uːl/: /uː/ → /ɪ/ (§4.4.2 back-vowel fronting, short reflex), /l/ → ∅ (E2c coda-singleton elision) → /ɪ/ → `i`.
+Phonological development: /m/ → /b/ (§4.4.1 /m,p/→/b/ in onset); /ɪ/ (V₁) → /ɛ/ [Open: /ɪ/→/ɛ/ rule; see *nobex*]; /n/ does not elide [Open: same stressed-onset blocking question as *beniíä*]; /ɪ/ (V₂) → ∅ (E3: unstressed vowel, cluster-feeding position); /sk/ cluster-internal → both segments stay [Open: onset /s/ debuccalizes to /h/ normally; cluster position may shield it — not stated in §4.4.1]; /j/ (from /kj/) → /j/ → `y`; /uːl/: /uː/ → /ɪ/ (§4.4.2 back-vowel fronting, short reflex), /l/ → ∅ (E2c coda-singleton elision) → /ɪ/ → `i`.
 
 #### Definition
 
 1. small; tiny; minuscule.
+
+---
+
+### béntsiíy
+
+#### Etymology
+*eventually* — from colloquial GA /vɛnt͡ʃ.li/; the GA reluctant-deferral connotation is not inherited.
+
+**Part of speech:** adv.  **IPA:** /bɛntsˈiː/  **Foot:** (L)(ˈH).
+
+**Domains:** time.
+
+Phonological development: /v/ → /b/ in onset [Open: §4.4.1 gives general /v/ → /r/ via the tap merger; onset /v/ → /b/ is a new environment not yet in §4.4]; /t͡ʃ/ spreads palatalization to adjacent /ɫ/ → /j/; /t͡ʃ/ then depalatalizes to /ts/ (§4.4.1); /ji/ → /iː/ smoothing [Open: §4.4.1 conditions /ɫ/ → /j/ on both flanks being high front vowels; left flank here is palatal consonant /t͡ʃ/ — extended environment or separate rule]; /n/ not intervocalic in /nt/ cluster, so E1 does not fire and /ɛ/ is not nasalized.
+
+Cross-refs: *nobex* (deictic counterpart).
+
+#### Definition
+
+1. *(adv.)* later; at a subsequent time.
+
+#### Notes
+
+Anaphoric — anchors to the contextually available reference time, not necessarily speech time. Compatible with both prospective and retrospective/narrative use. Contrast *nobex*: deictic, proximal, prospective-only.
+
+---
+
+### benx
+
+#### Etymology
+*mint* — the herb, flavor, and candy type; no semantic shift.
+
+**Part of speech:** n.  **IPA:** /bɛn̥t/  **Foot:** (ˈH) heavy monosyllable.
+
+**Domains:** food, produce.
+
+Phonological development: /m/ → /b/ (§4.4.1); /ɪ/ → /ɛ/ [Open: /ɪ/→/ɛ/ rule]; coda /nt/ cluster: /t/ devoices /n/ → /n̥/ → `enh`; /t/ remains word-final [Open: E2a predicts coda /t/→/ʔ/; retention of surface /t/ here is unexpected — possible blocking in coda-cluster position, or the devoiced /n̥/ feeds a different coda treatment].
+
+#### Definition
+
+1. mint (the herb).
+2. mint flavor; anything mint-flavored.
 
 ---
 
@@ -465,32 +616,14 @@ Phonological development: /m/ → /b/ (§4.4.1 /m,p/→/b/ in onset); /ɪ/ (V₁
 
 **Domains:** mind, talking.
 
-Phonological development: initial /ə/ → ∅ [Open: aphesis]; /p/→/b/ (pass-out, medial at the etymon stage); /ɪ/→/ɛ/ [Open: lowering]; /jən/→/jõ/ (§3.6). Pitch: high on *é* (etymon stress); the final *ǫ* carries stress and an implied grave — the pitch mark folds under the ogonek (orthography §3.1 fold hierarchy).
+Phonological development: initial /ə/ → ∅ [Open: aphesis]; /p/→/b/ (pass-out, medial at the etymon stage); /ɪ/→/ɛ/ [Open: lowering]; /jən/→/jõ/ (§3.6). Pitch accent on *é* (etymon stress); the final *ǫ* carries the stress, written with an acute only in formal register (*bényǫ́*; `orthography.md` §3.7).
 
 #### Definition
 1. an opinion; a view.
 
 ---
 
-### beńt
-
-#### Etymology
-*mint* — the herb, flavor, and candy type; no semantic shift.
-
-**Part of speech:** n.  **IPA:** /bɛn̥t/  **Foot:** (ˈH) heavy monosyllable.
-
-**Domains:** food, produce.
-
-Phonological development: /m/ → /b/ (§4.4.1); /ɪ/ → /ɛ/ [Open: /ɪ/→/ɛ/ rule]; coda /nt/ cluster: /t/ devoices /n/ → /n̥/ → `ń`; /t/ remains word-final [Open: E2a predicts coda /t/→/ʔ/; retention of surface /t/ here is unexpected — possible blocking in coda-cluster position, or the devoiced /n̥/ feeds a different coda treatment].
-
-#### Definition
-
-1. mint (the herb).
-2. mint flavor; anything mint-flavored.
-
----
-
-### béo·ò
+### béo·ó
 
 #### Etymology
 *bit ago* — the temporal phrase "a little bit before (now)"; narrowed to the short interval just preceding speech time.
@@ -499,13 +632,13 @@ Phonological development: /m/ → /b/ (§4.4.1); /ɪ/ → /ɛ/ [Open: /ɪ/→/ɛ
 
 **Domains:** time.
 
-Phonological development: *bit* /bɪt/: /b/→/b/; /ɪ/→/ɛ/ [Open: /ɪ/→/ɛ/ rule]; /t/→/ʔ/ (E2a) → lexical drop [Open: /ʔ/-drop here is not in a grammaticalized particle; if the /ʔ/ is simply silent, or if it merges with the following vowel onset, needs rule statement]; initial /ə/ of *ago* → /o/ [Open: /ə/→/o/ not fully stated in §4.4.2; see *nobêt* for a parallel]; /ɡ/ elides (E1: intervocalic tap-merger consonant) → hiatus; /oʊ/ → /o/; resulting /o.o/ hiatus retained → `o·ò` (interpunct marks hiatus; grave on final `ò` = stress in formal register). Pitch on /bɛ/ (GA primary stress on *bit*); stress on final /o/.
+Phonological development: *bit* /bɪt/: /b/→/b/; /ɪ/→/ɛ/ [Open: /ɪ/→/ɛ/ rule]; /t/→/ʔ/ (E2a) → lexical drop [Open: /ʔ/-drop here is not in a grammaticalized particle; if the /ʔ/ is simply silent, or if it merges with the following vowel onset, needs rule statement]; initial /ə/ of *ago* → /o/ [Open: /ə/→/o/ not fully stated in §4.4.2; see *nobex* for a parallel]; /ɡ/ elides (E1: intervocalic tap-merger consonant) → hiatus; /oʊ/ → /o/; resulting /o.o/ hiatus retained → `o·ó` (interpunct marks hiatus; acute on the final `ó` = stress, written because the final run has several vowels). Pitch on /bɛ/ (GA primary stress on *bit*); stress on final /o/.
 
 #### Definition
 
 1. *(adv.)* a little bit before (this moment); just a short time ago.
 
-Cross-refs: *rıírǫ* (general "approximately; around"); *récquıìś* (also; likewise — different temporal reference direction).
+Cross-refs: *ríirǫ* (general "approximately; around"); *récquiís* (also; likewise — different temporal reference direction).
 
 ---
 
@@ -539,101 +672,7 @@ Phonological development: *pitter-patter* compressed to two beats *bet bät*; ex
 
 #### Definition
 
-1. (onomatopoeia) the sound of pattering — light rapid footfalls or rain; "pitter-patter." Enters a clause as an onomatopoeia-object via *-ðs* (`ideophones.md` §4). Canonical class home: `ideophones.md`.
-
----
-
-### béuksoè
-
-#### Etymology
-*backstory* — from the colloquial GA compound *back* + *story*; all three senses are extensions of "the narrative behind something."
-
-**Part of speech:** n.  **IPA:** /ˈbɛːk.soɛ/  **Foot:** (ˈH)(L) [Open].
-
-**Domains:** mind, talking.
-
-Phonological development: *back* /bæk/: /b/→/b/; /æ/→/ɛː/ (§4.4.2 /æ/→/eː/ pathway) → `éu`; coda /k/ → [Open: coda /k/→∅ per §4.4.1, but headword retains /k/ — possible cluster-shielding if /k/ is reanalyzed as onset of second syllable, but then onset /k/→/h/; /k/ surface retention unexplained]; *story* /ˈstɔːɹi/: /st/→ stays? [Open: /st/→/ts/ applies in onset; here /s/ is onset of the second component → /s/ onset stays as /s/]; /ɔːɹ/ coda → /o/ (§4.4.2 /or/→/oː/ pathway, shortened); final /i/ → [Open: /i/ in final position → syllabic /j/ or stays? headword shows bare `è` = stressed /ɛ/].
-
-#### Definition
-
-1. reason; explanation; excuse.
-2. childhood; personal history; the backstory of a person's development.
-3. history (general); the narrative record of how something came to be.
-
----
-
-### beušiioskô
-
-#### Etymology
-*where-she-goes-to-school* — a descriptive circumlocution as etymon; a grammaticalized compound form designating the institution.
-
-**Part of speech:** n.  **IPA:** [Open — compound form]  **Foot:** [Open].
-
-**Domains:** places, work.
-
-Phonological development: [Open — morphological compound; phonology of component parts pending analysis in a dedicated session. See *bawiiquoh?*, *bewii·iit*, *bewiipessô* for parallel constructions.]
-
-#### Definition
-
-1. school; educational institution.
-
-#### Notes
-
-Like *bawiiquoh?* and the *bewii-* compounds, the etymon is a periphrastic description rather than a GA simple word. The `beušiioskô` form likely encodes morphological elements (locative, subject agreement, or directional) — full analysis deferred to a dedicated morphology session.
-
----
-
-### beusp
-
-#### Etymology
-*massive* — the adjective; narrowed to physical size (not intensity or scale).
-
-**Part of speech:** adj.  **IPA:** /bɛːsp/  **Foot:** (ˈH) heavy monosyllable.
-
-**Domains:** qualities.
-
-Phonological development: /m/ → /b/ (§4.4.1); /æ/ → /ɛː/ (§4.4.2 /æ/→/eː/) → `eu`; /s/: non-onset /s/ before further consonants [Open: coda /s/ treatment — expected /z/ by non-onset default, but surface /s/ here; devoicing by adjacent voiceless context?]; /ɪ/ → ∅ (E3: unstressed, cluster-feeding); /v/ → /b/? → /p/ [Open: coda /v/ treatment not in §4.4.1; /v/ → /b/ in onset is the flagged-open rule; coda /v/ might devoice to /f/→/θ/ via /f/→/θ/ rule, or → /p/ by labial stop]; the resulting coda cluster `sp` is the final form.
-
-#### Definition
-
-1. large; big; massive.
-
-Cross-refs: *benskyi* (antonym: small, tiny).
-
----
-
-### beussou
-
-#### Etymology
-*pass out* — colloquial "fall asleep from fatigue" primary; "lose consciousness" secondary (salience inverted from GA).
-
-**Part of speech:** v.  **IPA:** /ˌbɛːˈsːoː/  **Foot:** (ˌH)(ˈH).
-
-**Domains:** body, home.
-
-Phonological development: /pʰ/ → /b/ before /ɛ, ɛː/ (committed; `phonology.md` §4.4.1); /æ/ → /ɛː/; /s/ geminates to /sː/ at stressed-syllable boundary rather than debuccalizing; /aʊ/ → /oː/; coda /ʔ/ dropped (lexically conditioned in grammaticalized particles; careful-speech variant /ˌbɛːˈsːoːʔ/ exists). Progressive-shaped form *beussno* [Open: pending §3.22 morphophonology / B12].
-
-#### Definition
-
-1. to fall asleep from fatigue; to sleep heavily.
-2. to lose consciousness; to faint.
-
----
-
-### beųtw
-
-#### Etymology
-*bento* — the Japanese-origin word for a portioned lunch box, now used generally for any packed meal brought to work or school.
-
-**Part of speech:** n.  **IPA:** /bɛ̃ːtw̩/  **Foot:** (ˈH) with syllabic /w̩/ tail.
-
-**Domains:** food, work.
-
-Phonological development: /b/→/b/; /ɛn/: /n/ elides (E1: treated as intervocalic between the stressed /ɛ/ and following coda cluster) [Open: E1 canonically targets intervocalic consonants between full vowels; here /n/ is in coda before /t/ — whether E1 fires in this environment is unresolved]; nasalization on /ɛ/ (S1) → /ɛ̃/; length of /ɛ̃ː/ [Open: source of length unclear — possible compensatory lengthening after /n/-elision (not a stated rule), or analogical extension of `eu`-digraph for long vowels]; /t/ stays [Open: E2a predicts /t/→/ʔ/; cluster-position blocking?]; /oʊ/ → /oː/ → syllabic /w̩/ in appendix position (§4.3 step 7).
-
-#### Definition
-
-1. lunch; any portioned meal packed for consumption away from home, especially for school or work.
+1. (onomatopoeia) the sound of pattering — light rapid footfalls or rain; "pitter-patter." Enters a clause as an onomatopoeia-object via *-dhs* (`ideophones.md` §4). Canonical class home: `ideophones.md`.
 
 ---
 
@@ -646,7 +685,7 @@ Phonological development: /b/→/b/; /ɛn/: /n/ elides (E1: treated as intervoca
 
 **Domains:** kitchen, home.
 
-Phonological development: [Open — morphological compound; pending analysis. See *bawiiquoh?*, *beušiioskô*, *bewiipessô* for parallel constructions.]
+Phonological development: [Open — morphological compound; pending analysis. See *bawiiquoh?*, *beashiiosko*, *bewiipesso* for parallel constructions.]
 
 #### Definition
 
@@ -654,18 +693,18 @@ Phonological development: [Open — morphological compound; pending analysis. Se
 
 ---
 
-### bewiipessô
+### bewiipesso
 
 #### Etymology
-*where-we-pass-out* — descriptive circumlocution based on *beussou* (to fall asleep from fatigue); grammaticalized compound.
+*where-we-pass-out* — descriptive circumlocution based on *beassou* (to fall asleep from fatigue); grammaticalized compound.
 
 **Part of speech:** n.  **IPA:** [Open — compound form]  **Foot:** [Open].
 
 **Domains:** home.
 
-Phonological development: [Open — morphological compound; the `bewii-` element likely encodes a locative or directional morpheme; `-pessô` contains *beussou*-stem material. Pending dedicated morphology session.]
+Phonological development: [Open — morphological compound; the `bewii-` element likely encodes a locative or directional morpheme; `-pesso` contains *beassou*-stem material. Pending dedicated morphology session.]
 
-Cross-refs: *beussou* (to fall asleep; stem of the `-pessô` component); *bewii·iit*, *bawiiquoh?*, *beušiioskô* (parallel compounds).
+Cross-refs: *beassou* (to fall asleep; stem of the `-pesso` component); *bewii·iit*, *bawiiquoh?*, *beashiiosko* (parallel compounds).
 
 #### Definition
 
@@ -673,42 +712,7 @@ Cross-refs: *beussou* (to fall asleep; stem of the `-pessô` component); *bewii�
 
 ---
 
-### beikw
-
-#### Etymology
-*vehicle* — broadened from private car to any motor vehicle.
-
-**Part of speech:** n.  **IPA:** /ˈbɛjkw̩/  *(headword respelled from* beykw *for §3.4 `ei` conformance, v3.1)*  **Foot:** (ˈH) with syllabic /w̩/ tail.
-
-**Domains:** travel.
-
-Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; see *béntsıìy*]; /iː/ → /ɛ/ [Open: /iː/→/ɛ/ not in §4.4.2; expected reflex of GA /iː/ is /iː/ or possibly /i/; short /ɛ/ outcome would require a new rule]; /ɪ/ → /j/ (glide formation in hiatus with preceding /ɛ/) → `y` [Open: /ɪ/→/j/ conditioned by hiatus; not the same environment as the /ɫ/→/j/ rule in §4.4.1]; /k/ cluster-internal stays [Open: see *barnkw*]; /l/ → /w̩/ (syllabic glide, E2c + final position) → `w`.
-
-#### Definition
-
-1. car; automobile.
-2. any motor vehicle, including buses and trucks.
-
----
-
-### beiskiiy
-
-#### Etymology
-*basically* — discourse adverbial.
-
-**Part of speech:** adv.  **IPA:** /beiˈskiː/  **Foot:** [Open].
-
-**Domains:** hedges.
-
-Phonological development [Open]: /b/ retained; /eɪ/→/ei/ `ei`; medial /ɪ/ syncope → /sk/; /li/→/iː/ `iiy`.
-
-#### Definition
-
-1. (adv.) basically; in essence.
-
----
-
-### bęiink
+### bęiínk
 
 #### Etymology
 *panic* — the verb, with semantic extension to worry and apprehension.
@@ -717,7 +721,7 @@ Phonological development [Open]: /b/ retained; /eɪ/→/ei/ `ei`; medial /ɪ/ sy
 
 **Domains:** feelings.
 
-Phonological development: /p/ → /b/ (§4.4.1); /æ/ + following /n/ → /ɛ̃/ (/æ/-before-nasal pathway §4.4.2, short reflex) [Open: §4.4.2 predicts /ɛː/ long; short /ɛ̃/ here suggests the length component is blocked when /n/ stays as onset rather than eliding]; /n/ stays as onset of second syllable (E1 blocked — /n/ is onset of unstressed syllable adjacent to a stressed vowel, same blocking environment as *benıîä* and *benskyi*); /ɪ/ → /i/ (tense short) [Open: /ɪ/→/i/ tense promotion not in §4.4.2]; /k/ in coda stays [Open: coda /k/→∅ expected per §4.4.1; retention unexplained].
+Phonological development: /p/ → /b/ (§4.4.1); /æ/ + following /n/ → /ɛ̃/ (/æ/-before-nasal pathway §4.4.2, short reflex) [Open: §4.4.2 predicts /ɛː/ long; short /ɛ̃/ here suggests the length component is blocked when /n/ stays as onset rather than eliding]; /n/ stays as onset of second syllable (E1 blocked — /n/ is onset of unstressed syllable adjacent to a stressed vowel, same blocking environment as *beniíä* and *benskyi*); /ɪ/ → /i/ (tense short) [Open: /ɪ/→/i/ tense promotion not in §4.4.2]; /k/ in coda stays [Open: coda /k/→∅ expected per §4.4.1; retention unexplained].
 
 #### Definition
 
@@ -727,26 +731,7 @@ Phonological development: /p/ → /b/ (§4.4.1); /æ/ + following /n/ → /ɛ̃/
 
 ---
 
-### boëś
-
-#### Etymology
-*voice* — the noun; semantic range matches GA closely.
-
-**Part of speech:** n.  **IPA:** /boes/  **Foot:** (ˈH) heavy monosyllable (diphthong nucleus).
-
-**Domains:** sounds, body.
-
-Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; same flag as *béntsıìy*; contrast *reųś*, *réquıì* where /v/ → /r/ — possible conditioning by following vowel quality]; /ɔɪ/ → /oe/ (diphthong; same pathway as *boë* ← *boy*) [Open: orthographic note — established grapheme for /oe/ is the ligature `oë`; `boeś` written without ligature may represent hiatus /bo.ɛs/ rather than the diphthong /boes/ — user confirmation needed]; final /s/ → /s/ (devoiced, written `ś`: GA /s/ was voiceless; non-onset default is /z/, so devoicing mark required to preserve voicelessness).
-
-#### Definition
-
-1. voice (the acoustic signal produced by the vocal tract).
-
-Cross-refs: *boë* (same /ɔɪ/→/oe/ derivation from *boy*).
-
----
-
-### boë
+### boö
 
 #### Etymology
 *boy* — the noun; no semantic shift.
@@ -755,17 +740,36 @@ Cross-refs: *boë* (same /ɔɪ/→/oe/ derivation from *boy*).
 
 **Domains:** people.
 
-Phonological development: /b/→/b/; /ɔɪ/→/oe/ (diphthong → `oë`) [Open: /ɔɪ/→/oe/ not explicitly stated in §4.4.2, which lists /ai/→/eː/~/i/ but not /ɔɪ/; this is a likely new rule or sub-case needed]; no coda consonant.
+Phonological development: /b/→/b/; /ɔɪ/→/oe/ (diphthong → `oö`) [Open: /ɔɪ/→/oe/ not explicitly stated in §4.4.2, which lists /ai/→/eː/~/i/ but not /ɔɪ/; this is a likely new rule or sub-case needed]; no coda consonant.
 
 #### Definition
 
 1. boy; male child or young man.
 
-Cross-refs: *boëś* (same /ɔɪ/→/oe/ derivation from *voice*).
+Cross-refs: *boös* (same /ɔɪ/→/oe/ derivation from *voice*).
 
 ---
 
-### bǫëiio
+### boös
+
+#### Etymology
+*voice* — the noun; semantic range matches GA closely.
+
+**Part of speech:** n.  **IPA:** /boes/  **Foot:** (ˈH) heavy monosyllable (diphthong nucleus).
+
+**Domains:** sounds, body.
+
+Phonological development: /v/ → /b/ onset [Open: /v/→/b/ environment; same flag as *béntsiíy*; contrast *reąs*, *réquií* where /v/ → /r/ — possible conditioning by following vowel quality]; /ɔɪ/ → /oe/ (diphthong; same pathway as *boö* ← *boy*) [Open: orthographic note — established grapheme for /oe/ is `oö`; `boeś` written without the diaeresis may represent hiatus /bo.ɛs/ rather than the diphthong /boes/ — user confirmation needed]; final /s/ → /s/ (devoiced, written `s`: GA /s/ was voiceless; non-onset default is /z/, so devoicing mark required to preserve voicelessness).
+
+#### Definition
+
+1. voice (the acoustic signal produced by the vocal tract).
+
+Cross-refs: *boö* (same /ɔɪ/→/oe/ derivation from *boy*).
+
+---
+
+### bǫöiió
 
 #### Etymology
 *morning joe* — colloquial for coffee (esp. morning coffee).
@@ -782,7 +786,7 @@ Phonological development [Open, compound]: *morning* → *bǫ* /bõ/ (/m/ → /b
 
 ---
 
-### -ðs
+### -dhs
 
 #### Etymology
 *this* — the onomatopoeia-object marker (clitic): introduces a sound-word as the thing perceived (`ideophones.md` §4).
@@ -795,7 +799,7 @@ Phonological development: *this* /ðɪs/ → /-ðs/ (vowel syncope; /ð/ + /s/).
 
 #### Definition
 
-1. (marker) introduces an onomatopoeia/ideophone as a perceived object: *…riprprp -ðs* "…the drip-drip-drip." (`ideophones.md` §4.)
+1. (marker) introduces an onomatopoeia/ideophone as a perceived object: *…riprprp -dhs* "…the drip-drip-drip." (`ideophones.md` §4.)
 
 ---
 
@@ -808,7 +812,7 @@ Phonological development: *this* /ðɪs/ → /-ðs/ (vowel syncope; /ð/ + /s/).
 
 **Domains:** food, kitchen.
 
-Phonological development: /ɛ/ → /ɛ/ (unchanged); coda /g/ → ∅ [Open: §4.4.1 specifies coda /k/→∅; coda /g/ (voiced counterpart) is not listed — analogous loss assumed; or /g/ elides via E1 if treated as being between a vowel and silence, but that environment is non-standard]. Pitch and stress coincide on the only vowel; casual orthography = bare `e`; formal = `ê`.
+Phonological development: /ɛ/ → /ɛ/ (unchanged); coda /g/ → ∅ [Open: §4.4.1 specifies coda /k/→∅; coda /g/ (voiced counterpart) is not listed — analogous loss assumed; or /g/ elides via E1 if treated as being between a vowel and silence, but that environment is non-standard]. Pitch and stress coincide on the only vowel, so no tune mark is written in either register (`orthography.md` §3.7).
 
 #### Definition
 
@@ -816,7 +820,24 @@ Phonological development: /ɛ/ → /ɛ/ (unchanged); coda /g/ → ∅ [Open: §4
 
 ---
 
-### eiem
+### éaskrií
+
+#### Etymology
+*icecream* — the compound noun; no semantic shift.
+
+**Part of speech:** n.  **IPA:** /ɛːˈskɾi/  **Foot:** (H)(ˈL).
+
+**Domains:** food.
+
+Phonological development: *ice* /aɪs/: /aɪ/ → /ɛː/ (§4.4.2 /ai/→/eː/ pathway) → `éa`; pitch stays on this syllable (GA primary stress on *ice*). At the *ice-cream* juncture, the /s/ of *ice* meets the /kr/ onset of *cream* → resulting cluster /skɾ/ [Open: onset /k/ normally debuccalizes to /h/; in the cluster /sk/, the /k/ is shielded — or /kr/→/ɾ̥/ (§4.4.1) collapses the cluster differently; exact path unclear]. *cream* /kriːm/: /r/ → /ɾ/ (tap); /iː/ → /i/ short (secondary stress, final vocalic position in conlang) → `iì` (dotless `i` = first element of `ii` with following diacritic; grave `ì` = stress); /m/ in coda → ∅ [Open: coda /m/ treatment not in §4.4].
+
+#### Definition
+
+1. ice cream.
+
+---
+
+### éiem
 
 #### Etymology
 *A.M.* — the initialism (morning).
@@ -833,7 +854,23 @@ Phonological development: spelled-out initialism — letter-names *A* /eɪ/ + *M
 
 ---
 
-### emmáwwè
+### emhiiy
+
+#### Etymology
+*smile*.
+
+**Part of speech:** n.; v.  **IPA:** /ɛˈm̥iː/  **Foot:** [Open] (was (ˈH) before the prothetic /ɛ/).
+
+**Domains:** feelings, body.
+
+Phonological development: /sm/→/m̥/ (s-breathing collapsing into nasal devoicing, §2.3); /aɪ/→/iː/ (price splinter, long reflex; offglide → `iiy`); coda /l/ → ∅; prothetic /ɛ/ before the initial voiceless nasal (smile prothesis, `phonology.md` §4.4.10). The spelling is unchanged until the Dimples respell, which writes the /ɛ/ (*emhiiy*).
+
+#### Definition
+**Noun:** 1. a smile. **Verb:** 1. to smile — stimulus-promotion hosts the involuntary reading (`verbal-system.md` §6).
+
+---
+
+### emmáwwé
 
 #### Etymology
 *in what way* — the interrogative phrase, lexicalized as a single adverb.
@@ -842,7 +879,7 @@ Phonological development: spelled-out initialism — letter-names *A* /eɪ/ + *M
 
 **Domains:** little-words.
 
-Phonological development: [Open — the reduction of a three-word phrase /ɪn.wʌt.weɪ/ to a single phonological word involves several steps not individually attested: initial /ɪn/ + adjacent /w/ of *what* → /m/ (possible labial assimilation of /n/ before /w/) → /mː/ (gemination of boundary /m/); /wʌt/: /ʌ/→/ɑ/ (§4.4.2 /u,ʊ,ʌ/→/ɨ/ pathway; short /ɑ/ reflex), /t/→/ʔ/→drops; /weɪ/: /w/→/wː/ (gemination at boundary?) → /wː/ → `ww`; /eɪ/→/ɛ/ → `è`. Most steps are unattested; this entry records the headword as given with the full derivation flagged for a dedicated session.]
+Phonological development: [Open — the reduction of a three-word phrase /ɪn.wʌt.weɪ/ to a single phonological word involves several steps not individually attested: initial /ɪn/ + adjacent /w/ of *what* → /m/ (possible labial assimilation of /n/ before /w/) → /mː/ (gemination of boundary /m/); /wʌt/: /ʌ/→/ɑ/ (§4.4.2 /u,ʊ,ʌ/→/ɨ/ pathway; short /ɑ/ reflex), /t/→/ʔ/→drops; /weɪ/: /w/→/wː/ (gemination at boundary?) → /wː/ → `ww`; /eɪ/→/ɛ/ → `é` (stress, formal register). Most steps are unattested; this entry records the headword as given with the full derivation flagged for a dedicated session.]
 
 #### Definition
 
@@ -850,7 +887,7 @@ Phonological development: [Open — the reduction of a three-word phrase /ɪn.w�
 
 ---
 
-### eńhii
+### enhhii
 
 #### Etymology
 Adverb "inside; internally." [Etymon [Open].]
@@ -859,7 +896,7 @@ Adverb "inside; internally." [Etymon [Open].]
 
 **Domains:** places, home.
 
-Phonological development [Open: etymon/derivation pending]; `ń` = devoiced /n̥/; `h` = breathy.
+Phonological development [Open: etymon/derivation pending]; `enh` = devoiced /n̥/; `h` = breathy.
 
 #### Definition
 
@@ -878,30 +915,13 @@ Phonological development [Open: etymon/derivation pending]; `ń` = devoiced /n̥
 
 Phonological development: initial unstressed /ə/ → /ɛ/ (the apply onset, E5; committed, `phonology.md` §4.4.9); /pl/ onset cluster retained (no geminate); /aɪ/ → short /i/ (the price splinter) [Open: conditioning — see `phonology.md` §5.1 data-gathering bucket].
 
-Cross-refs: *rhiiy* (morpheme entry for the `rhiiy-` prefix); *rhiiysseunnou*, *rhiiynii* (parallel `rhiiy-` prefix in alternative form *rhiiyeplii*).
+Cross-refs: *ṙiiy* (morpheme entry for the `ṙiiy-` prefix); *ṙiiysseannou*, *ṙiiynii* (parallel `ṙiiy-` prefix in alternative form *ṙiiyeplii*).
 
 #### Definition
 
 1. to put, place, or spread something on something else (paint, ointment, a label).
-2. to put effort into a task; to try with real effort. Sense 2 admits the alternative form *rhiiyeplii* (with the `rhiiy-` intensifier prefix, still transparent here — unlike its fully-bleached form in *rhiiysseunnou* and *rhiiynii*).
+2. to put effort into a task; to try with real effort. Sense 2 admits the alternative form *ṙiiyeplii* (with the `ṙiiy-` intensifier prefix, still transparent here — unlike its fully-bleached form in *ṙiiysseannou* and *ṙiiynii*).
 3. to apply for (a job, position, program).
-
----
-
-### éuskrıì
-
-#### Etymology
-*icecream* — the compound noun; no semantic shift.
-
-**Part of speech:** n.  **IPA:** /ɛːˈskɾi/  **Foot:** (H)(ˈL).
-
-**Domains:** food.
-
-Phonological development: *ice* /aɪs/: /aɪ/ → /ɛː/ (§4.4.2 /ai/→/eː/ pathway) → `éu`; pitch stays on this syllable (GA primary stress on *ice*). At the *ice-cream* juncture, the /s/ of *ice* meets the /kr/ onset of *cream* → resulting cluster /skɾ/ [Open: onset /k/ normally debuccalizes to /h/; in the cluster /sk/, the /k/ is shielded — or /kr/→/ɾ̥/ (§4.4.1) collapses the cluster differently; exact path unclear]. *cream* /kriːm/: /r/ → /ɾ/ (tap); /iː/ → /i/ short (secondary stress, final vocalic position in conlang) → `ıì` (dotless `ı` = first element of `ii` with following diacritic; grave `ì` = stress); /m/ in coda → ∅ [Open: coda /m/ treatment not in §4.4].
-
-#### Definition
-
-1. ice cream.
 
 ---
 
@@ -914,9 +934,9 @@ Phonological development: *ice* /aɪs/: /aɪ/ → /ɛː/ (§4.4.2 /ai/→/eː/ p
 
 **Domains:** little-words.
 
-Phonological development: intervocalic /n/ elides, leaving nasalization on the flanking vowels (E1, S1); smooths to a single nasalized /ej/ diphthong [Open: smoothing conditioned by function-word status — a lexical word such as *penny* would remain disyllabic; conditioning rule not yet in §4]. Glide nasalization predictable from the nasalized vowel; left unmarked (headword *ęy*, not *ęỹ*).
+Phonological development: intervocalic /n/ elides, leaving nasalization on the flanking vowels (E1, S1); smooths to a single nasalized /ej/ diphthong [Open: smoothing conditioned by function-word status — a lexical word such as *penny* would remain disyllabic; conditioning rule not yet in §4]. Glide nasalization predictable from the nasalized vowel; left unmarked (headword *ęy*, not *ęy̨*).
 
-Cross-refs: *skwkw* (sole licensor); *rhiiy* (parallel reinforcer, in the *nocquıî* paradigm).
+Cross-refs: *skwkw* (sole licensor); *ṙiiy* (parallel reinforcer, in the *nocquii* paradigm).
 
 #### Definition
 
@@ -926,7 +946,7 @@ Cross-refs: *skwkw* (sole licensor); *rhiiy* (parallel reinforcer, in the *nocqu
 
 Doubly restricted: licensed only in negative contexts (NPI behavior) and, within those, only by verbal *skwkw*. Does not survive the adverbial/substitutional uses of *skwkw* (*on my way to the bar skwkw ęy gym* is unnatural). The concord is paradigm-internal, not a property of *skwkw* wherever it appears.
 
-In nested negation, *ęy* sits locally with the lexical verb (post-*skwkw*), while the outer marker's reinforcer (*rhiiy*, for *nocquıî*) sits clause-finally — the two reinforcers occupy different structural positions and do not compete. — *nocquıî go ahead and skwkw ęy V rhiiy.*
+In nested negation, *ęy* sits locally with the lexical verb (post-*skwkw*), while the outer marker's reinforcer (*ṙiiy*, for *nocquii*) sits clause-finally — the two reinforcers occupy different structural positions and do not compete. — *nocquii go ahead and skwkw ęy V rhiiy.*
 
 [Open: *ęy* may have other NPI distributions (questions, conditionals, comparatives) not yet described.]
 
@@ -948,7 +968,7 @@ Phonological development: /k/→/h/ (k-breathing); /ɪ/→/i/ [Open: tensing]; /
 
 ---
 
-### hohô
+### hoho
 
 #### Etymology
 *how so* — a rhetorical question reduced to a fixed interrogative particle. The GA rhetorical "how so?" (requesting explanation or justification) has lexicalized as a general why-question word.
@@ -957,7 +977,7 @@ Phonological development: /k/→/h/ (k-breathing); /ɪ/→/i/ [Open: tensing]; /
 
 **Domains:** little-words.
 
-Phonological development: *how* /haʊ/: onset /h/→/h/; /aʊ/→/o/ (§4.4.2); *so* /soʊ/: onset /s/→/h/ (debuccalization); /oʊ/→/o/; circumflex on final `ô` = pitch + stress coincide (GA stress and conlang final stress both on the second syllable). The internal `h` (written between the two `o` vowels) marks the boundary; if read as a hiatus-delimiter it is silent; if phonologically active it marks breathy voice on the adjacent vowel (see `orthography.md` §1).
+Phonological development: *how* /haʊ/: onset /h/→/h/; /aʊ/→/o/ (§4.4.2); *so* /soʊ/: onset /s/→/h/ (debuccalization); /oʊ/→/o/; stress stayed on the final `o` (GA stress and conlang final stress both on the second syllable), so no tune mark is written. The internal `h` (written between the two `o` vowels) marks the boundary; if read as a hiatus-delimiter it is silent; if phonologically active it marks breathy voice on the adjacent vowel (see `orthography.md` §1).
 
 #### Definition
 
@@ -965,7 +985,24 @@ Phonological development: *how* /haʊ/: onset /h/→/h/; /aʊ/→/o/ (§4.4.2); 
 
 ---
 
-### hoiiǫ
+### hóhoníx
+
+#### Etymology
+*coconut* — the fruit; no semantic shift.
+
+**Part of speech:** n.  **IPA:** /ˈhohoˌnɪʔ/  **Foot:** (ˈH)(L)(L) [Open: foot structure of three-syllable output].
+
+**Domains:** food, produce.
+
+Phonological development: onset /k/→/h/ twice (§4.4.1, both syllables); /oʊ/→/o/ (§4.4.2) for both /koʊ/ syllables; medial /ə/ → /o/ [Open: E3 predicts /ə/→∅, which would give cluster /hn/; the surface /o/ between the second /h/ and /n/ requires /ə/→/o/ rather than elision — same open rule as *nobex* but without the /n/-conditioning; possibly a more general /ə/→/o/ rule in unstressed open-syllable position before a nasal]; /n/ stays (onset of the secondary-stressed syllable, same stress-onset blocking environment as *beniíä* etc.); /ʌ/→/ɪ/ (§4.4.2); coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; written ⟨x⟩).
+
+#### Definition
+
+1. coconut (the fruit, and coconut as a flavor).
+
+---
+
+### hóiiǫ
 
 #### Etymology
 *sodium* — narrowed from the chemical element to the everyday substance.
@@ -982,7 +1019,24 @@ Phonological development: /s/ → /h/ (debuccalization); intervocalic /d/ elided
 
 ---
 
-### hoʔnʔnts
+### hoö hos
+
+#### Etymology
+*soy sauce* — the condiment; no semantic shift.
+
+**Part of speech:** n. (two-word headword).  **IPA:** /hoe ˈhos/  **Foot:** (ˈH)(ˈH) [two phonological words].
+
+**Domains:** kitchen, food.
+
+Phonological development: *soy* /sɔɪ/: onset /s/→/h/ (debuccalization); /ɔɪ/→/oe/ (diphthong; same pathway as *boö* ← *boy*) → `hoö`; *sauce* /sɔːs/: onset /s/→/h/ (debuccalization); /ɔː/→/o/ (§4.4.2 /au,or/→/o/); coda /s/: GA source was voiceless /s/, written `s`; stress falls on the second phonological word (`hos`).
+
+#### Definition
+
+1. soy sauce.
+
+---
+
+### hoxnxnts
 
 #### Etymology
 *countenance* — narrowed to the concrete body-part term; facial expression, demeanor, and composure senses not inherited.
@@ -1003,40 +1057,6 @@ A showcase for syllabic-consonant phonology: three nuclei follow the stressed vo
 
 ---
 
-### hóhonìt
-
-#### Etymology
-*coconut* — the fruit; no semantic shift.
-
-**Part of speech:** n.  **IPA:** /ˈhohoˌnɪʔ/  **Foot:** (ˈH)(L)(L) [Open: foot structure of three-syllable output].
-
-**Domains:** food, produce.
-
-Phonological development: onset /k/→/h/ twice (§4.4.1, both syllables); /oʊ/→/o/ (§4.4.2) for both /koʊ/ syllables; medial /ə/ → /o/ [Open: E3 predicts /ə/→∅, which would give cluster /hn/; the surface /o/ between the second /h/ and /n/ requires /ə/→/o/ rather than elision — same open rule as *nobêt* but without the /n/-conditioning; possibly a more general /ə/→/o/ rule in unstressed open-syllable position before a nasal]; /n/ stays (onset of the secondary-stressed syllable, same stress-onset blocking environment as *benıîä* etc.); /ʌ/→/ɪ/ (§4.4.2); coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell).
-
-#### Definition
-
-1. coconut (the fruit, and coconut as a flavor).
-
----
-
-### hoë hoś
-
-#### Etymology
-*soy sauce* — the condiment; no semantic shift.
-
-**Part of speech:** n. (two-word headword).  **IPA:** /hoe ˈhos/  **Foot:** (ˈH)(ˈH) [two phonological words].
-
-**Domains:** kitchen, food.
-
-Phonological development: *soy* /sɔɪ/: onset /s/→/h/ (debuccalization); /ɔɪ/→/oe/ (diphthong; same pathway as *boë* ← *boy*) → `hoë`; *sauce* /sɔːs/: onset /s/→/h/ (debuccalization); /ɔː/→/o/ (§4.4.2 /au,or/→/o/); coda /s/: GA source was voiceless /s/ → non-onset default is /z/, so devoiced mark required → `ś`; circumflex on `ô`... actually the headword is `hoś` (no circumflex): the formal-register circumflex is absent in the casual form; stress falls on the second phonological word (`hoś`).
-
-#### Definition
-
-1. soy sauce.
-
----
-
 ### kli
 
 #### Etymology
@@ -1052,7 +1072,7 @@ Phonological development: /kl/ onset shielded; coda /k/ → ∅ (coda k-loss).
 1. (impersonal) to click; to suddenly make sense — *it clicked (for me)*.
 
 #### Morphology
-Past *klkt* (< *clicked*; `verbal-system.md` §4.2.2, coda-class paradigm): the etymological /k/ resurfaces before the suffix — a latent-coda alternation parallel to linking *r* (see changelog). Progressive *klihıĩ*, where the resurfaced consonant stands before a vowel and is [h] (`phonology.md` §2.1). *(Formerly given here as *klikt*; corrected 2026-09-27, author ruling.)*
+Past *klkt* (< *clicked*; `verbal-system.md` §4.2.2, coda-class paradigm): the etymological /k/ resurfaces before the suffix — a latent-coda alternation parallel to linking *r* (see changelog). Progressive *klihiį*, where the resurfaced consonant stands before a vowel and is [h] (`phonology.md` §2.1). *(Formerly given here as *klikt*; corrected 2026-09-27, author ruling.)*
 
 ---
 
@@ -1073,7 +1093,7 @@ Phonological development: *cue* /kjuː/ → /kji/ (`ky` /kj/; /uː/→/i/ `ii`).
 
 ---
 
-### meiktt
+### meikx
 
 #### Etymology
 *make it* — the fused phrase; senses split on subject animacy.
@@ -1082,13 +1102,13 @@ Phonological development: *cue* /kjuː/ → /kji/ (`ky` /kj/; /uː/→/i/ `ii`).
 
 **Domains:** travel, time.
 
-Phonological development: /eɪ/→`ei`; /k/ cluster-internal; *it*: E3, /t/→/ʔ/ `tt` (§2.7).
+Phonological development: /eɪ/→`ei`; /k/ cluster-internal; *it*: E3, /t/→/ʔ/ `x` (§2.7).
 
 #### Definition
 1. (animate) to arrive; to make it. 2. (inanimate) to become ready; to come together.
 
 #### Morphology
-Irregular concord *meirtt* /ˈmeiɾʔ/ — the preserved GA past *made it*, /d/→/ɾ/ by ordinary soft-six tapping: inherited irregularity (`verbal-system.md` §4.2.1), regular from its own etymon.
+Irregular concord *meirx* /ˈmeiɾʔ/ — the preserved GA past *made it*, /d/→/ɾ/ by ordinary soft-six tapping: inherited irregularity (`verbal-system.md` §4.2.1), regular from its own etymon.
 
 ---
 
@@ -1109,23 +1129,7 @@ Phonological development [Open]: from Fr. *m'aidez* /mɛˈde/; /m/ retained; vow
 
 ---
 
-### ḿiiy
-
-#### Etymology
-*smile*.
-
-**Part of speech:** n.; v.  **IPA:** /ɛˈm̥iː/  **Foot:** [Open] (was (ˈH) before the prothetic /ɛ/).
-
-**Domains:** feelings, body.
-
-Phonological development: /sm/→/m̥/ (s-breathing collapsing into nasal devoicing, §2.3); /aɪ/→/iː/ (price splinter, long reflex; offglide → `iiy`); coda /l/ → ∅; prothetic /ɛ/ before the initial voiceless nasal (smile prothesis, `phonology.md` §4.4.10). The spelling is unchanged until the Dimples respell, which writes the /ɛ/ (*emhiiy*).
-
-#### Definition
-**Noun:** 1. a smile. **Verb:** 1. to smile — stimulus-promotion hosts the involuntary reading (`verbal-system.md` §6).
-
----
-
-### nobêt
+### nobex
 
 #### Etymology
 *(i)n a bit* — from colloquial GA /nəbɪt/ (initial /ɪ/ of "in" already elided in GA liaison).
@@ -1136,7 +1140,7 @@ Phonological development: /sm/→/m̥/ (s-breathing collapsing into nasal devoic
 
 Phonological development: /ɪ/ of "in" elided at GA stage (colloquial liaison; not a conlang rule); /ə/ of "a" → /o/ in nasal environment [Open: /ə/ → /o/ rounding after /n/ not in §4.4.2; new rule needed]; /ɪ/ of "bit" → /ɛ/ after /b/ [Open: this lowering not in §4.4.2; new rule needed]; /t/ → /ʔ/ (E2a).
 
-Cross-refs: *béntsıìy* (anaphoric counterpart).
+Cross-refs: *béntsiíy* (anaphoric counterpart).
 
 #### Definition
 
@@ -1144,14 +1148,14 @@ Cross-refs: *béntsıìy* (anaphoric counterpart).
 
 #### Notes
 
-Deictic — anchored to speech time (t₀); prospective, denoting a short interval following the moment of utterance. Carries a commitment implicature in promissory contexts. Use in third-person narrative is restricted to informal deictic-shift contexts, parallel to GA "in a bit". Contrast *béntsıìy*: anaphoric, duration-neutral, narrative-compatible.
+Deictic — anchored to speech time (t₀); prospective, denoting a short interval following the moment of utterance. Carries a commitment implicature in promissory contexts. Use in third-person narrative is restricted to informal deictic-shift contexts, parallel to GA "in a bit". Contrast *béntsiíy*: anaphoric, duration-neutral, narrative-compatible.
 
 ---
 
 ### noblę
 
 #### Etymology
-*the blank* — used in the read-the-room idiom (with *þilnn*). Irregular sound changes.
+*the blank* — used in the read-the-room idiom (with *thilnn*). Irregular sound changes.
 
 **Part of speech:** n.  **IPA:** /noˈblɛ̃/  **Foot:** [Open].
 
@@ -1161,11 +1165,11 @@ Phonological development [Open, irregular]: *the* → /no/ [Open]; *blank* /blæ
 
 #### Definition
 
-1. the unspoken situation; the implicit context — the "blank" one reads. Chiefly in the read-the-room idiom with *þilnn* (sense 3; cross-ref).
+1. the unspoken situation; the implicit context — the "blank" one reads. Chiefly in the read-the-room idiom with *thilnn* (sense 3; cross-ref).
 
 ---
 
-### nocquıî
+### nocquii
 
 #### Etymology
 *not quite* — adverbial phrase "approximately; falling short of," colloquial GA /nɑʔ kwaɪʔ/ (from /nɑt kwaɪt/ with coda glottalization). Lexicalized as a single unit before grammaticalizing as the get-oneself negative marker. The approximative-from-below semantics is inherited and underlies both the high-scope frustrative reading and the low-scope attenuative reading. Also productive as a derivational element forming "a small lack" compounds (see Morphology).
@@ -1174,16 +1178,16 @@ Phonological development [Open, irregular]: *the* → /no/ [Open]; *blank* /blæ
 
 **Domains:** little-words.
 
-Phonological development: /ɑ/ → /o/ (raising-and-rounding, word-initially and after /n/) [Open: new rule, not in §4]; /aɪ/ → /i/; /ʔk/ → geminate /kʷː/ (coda glottal of *not* assimilates to and geminates the following /k/, which labializes from the /w/ of *quite*) [Open: /ʔk/-gemination rule not in §4]; final coda /ʔ/ (from *quite*'s /t/) drops [Open: coda /ʔ/ drop condition at compound junctions]; the final /i/ from /aɪ/ carries stress and pitch (circumflex in headword). Spelling: `cqu` for /kʷː/ — now recorded in `orthography.md` §2.4; standardization (`cqu` vs. `kkw`) remains [Open] there (§6).
+Phonological development: /ɑ/ → /o/ (raising-and-rounding, word-initially and after /n/) [Open: new rule, not in §4]; /aɪ/ → /i/; /ʔk/ → geminate /kʷː/ (coda glottal of *not* assimilates to and geminates the following /k/, which labializes from the /w/ of *quite*) [Open: /ʔk/-gemination rule not in §4]; final coda /ʔ/ (from *quite*'s /t/) drops [Open: coda /ʔ/ drop condition at compound junctions]; the final /i/ from /aɪ/ carries stress and pitch (stress stayed, so the headword *nocquii* has no tune mark). Spelling: `cqu` for /kʷː/ — now recorded in `orthography.md` §2.4; standardization (`cqu` vs. `kkw`) remains [Open] there (§6).
 
-Cross-refs: *skwkw* (paradigmatic opposite on the polarity axis, go-ahead side); *rhiiy* (concord reinforcer in the LVC, and the general negator); *ęy* (parallel reinforcer in the *skwkw* paradigm).
+Cross-refs: *skwkw* (paradigmatic opposite on the polarity axis, go-ahead side); *ṙiiy* (concord reinforcer in the LVC, and the general negator); *ęy* (parallel reinforcer in the *skwkw* paradigm).
 
 #### Definition
 
-1. *(aux., LVC.NVOL.NEG)* the get-oneself negative cell of the frame (light verb complex); marks falling-short, typically with a frustrative reading (a trajectory toward V, often involuntary, that fails to reach V, with the not-reaching foregrounded and often regretful). — *I do nocquıî get myself tuning them out.* "I couldn't manage to tune them out and ended up watching anyway."
-2. *(low-scope attenuative)* under a go-ahead frame, modifies the lexical verb: "only partway; only a little." — *I go ahead and nocquıî tune them out.* "I deliberately tune them out only a little bit."
-3. *(adv., temporal proximative)* before; not yet at. — *on my way to the gym when it's nocquıî Thursday* "…before Thursday."
-4. *(adv., substitutional apologetic)* rather than; instead of — softened, with an unintentional or mildly apologetic flavor (contrast the deliberate substitutional *skwkw* sense 2). — *on my way to the bar nocquıî the gym* "…the bar, rather than the gym."
+1. *(aux., LVC.NVOL.NEG)* the get-oneself negative cell of the frame (light verb complex); marks falling-short, typically with a frustrative reading (a trajectory toward V, often involuntary, that fails to reach V, with the not-reaching foregrounded and often regretful). — *I do nocquii get myself tuning them out.* "I couldn't manage to tune them out and ended up watching anyway."
+2. *(low-scope attenuative)* under a go-ahead frame, modifies the lexical verb: "only partway; only a little." — *I go ahead and nocquii tune them out.* "I deliberately tune them out only a little bit."
+3. *(adv., temporal proximative)* before; not yet at. — *on my way to the gym when it's nocquii Thursday* "…before Thursday."
+4. *(adv., substitutional apologetic)* rather than; instead of — softened, with an unintentional or mildly apologetic flavor (contrast the deliberate substitutional *skwkw* sense 2). — *on my way to the bar nocquii the gym* "…the bar, rather than the gym."
 
 #### Morphology
 
@@ -1196,13 +1200,13 @@ Cross-refs: *skwkw* (paradigmatic opposite on the polarity axis, go-ahead side);
 
 #### Notes
 
-Pairs with the reinforcer *rhiiy* (sense 1): an optional emphatic concord particle sitting clause-finally, licensed only by *nocquıî* within the LVC and not surviving the adverbial uses (senses 3–4). — *I'm not quite getting myself to pass out rhiiy.*
+Pairs with the reinforcer *ṙiiy* (sense 1): an optional emphatic concord particle sitting clause-finally, licensed only by *nocquii* within the LVC and not surviving the adverbial uses (senses 3–4). — *I'm not quite getting myself to pass out rhiiy.*
 
 The frustrative reading (sense 1) is compositional — falling-short semantics + the get-oneself frame + the action's natural endpoint — not separately encoded.
 
 Has both high scope (sense 1) and low scope (sense 2), in contrast to *skwkw* (high-scope only). The split follows from the degree-of-approximation core, which can target a whole event or the realization-level within an event.
 
-[Open: glossing convention for nested negation. Open: distribution across the four readings (happenstance, effortful self-benefit, threshold, backdrop) — whether even, or favoring some; and whether the effortful self-benefit reading admits *nocquıî* at all. For `verbal-system.md` §9.]
+[Open: glossing convention for nested negation. Open: distribution across the four readings (happenstance, effortful self-benefit, threshold, backdrop) — whether even, or favoring some; and whether the effortful self-benefit reading admits *nocquii* at all. For `verbal-system.md` §9.]
 
 ---
 
@@ -1215,9 +1219,9 @@ Has both high scope (sense 1) and low scope (sense 2), in contrast to *skwkw* (h
 
 **Domains:** drink.
 
-Phonological development: *nocquii-* + vowel-initial base. [Open: the *nocquıî* Morphology section specifies a linker *-e-* before vowel- or rhotic-initial bases, predicting *nocquiieayo*; headword *nocquiiayo* has no linker — reconcile combining-form rule.]
+Phonological development: *nocquii-* + vowel-initial base. [Open: the *nocquii* Morphology section specifies a linker *-e-* before vowel- or rhotic-initial bases, predicting *nocquiieayo*; headword *nocquiiayo* has no linker — reconcile combining-form rule.]
 
-Cross-refs: *nocquıî* (deriving prefix); *ayo* "joe; coffee" (base, not yet an entry); *nocquiie-ŕóųzǫ*, *nocquiissprıĩ* (parallel *nocquii-* compounds).
+Cross-refs: *nocquii* (deriving prefix); *ayo* "joe; coffee" (base, not yet an entry); *nocquiie-rhóųzǫ*, *nocquiisspriį* (parallel *nocquii-* compounds).
 
 #### Definition
 
@@ -1225,18 +1229,18 @@ Cross-refs: *nocquıî* (deriving prefix); *ayo* "joe; coffee" (base, not yet an
 
 ---
 
-### nocquiie-ŕóųzǫ
+### nocquiie-rhóųzǫ
 
 #### Etymology
-*nocquii-* "a small lack" + *ŕóųzǫ* "chromosome" (base not yet an entry; GA source and derivation [Open]). Named for the chromosomal difference characteristic of the condition.
+*nocquii-* "a small lack" + *rhóųzǫ* "chromosome" (base not yet an entry; GA source and derivation [Open]). Named for the chromosomal difference characteristic of the condition.
 
 **Part of speech:** n.  **IPA:** [Open].  **Foot:** [Open].
 
 **Domains:** people, health.
 
-Phonological development: *nocquii-* + rhotic-initial base takes the linker *-e-* (see *nocquıî* Morphology). Base derivation [Open].
+Phonological development: *nocquii-* + rhotic-initial base takes the linker *-e-* (see *nocquii* Morphology). Base derivation [Open].
 
-Cross-refs: *nocquıî* (deriving prefix); *nocquiiayo*, *nocquiissprıĩ* (parallel *nocquii-* compounds).
+Cross-refs: *nocquii* (deriving prefix); *nocquiiayo*, *nocquiisspriį* (parallel *nocquii-* compounds).
 
 #### Definition
 
@@ -1244,10 +1248,10 @@ Cross-refs: *nocquıî* (deriving prefix); *nocquiiayo*, *nocquiissprıĩ* (para
 
 ---
 
-### nocquiissprıĩ
+### nocquiisspriį
 
 #### Etymology
-*nocquii-* "a small lack" + *sprıĩ* "spring" (base not yet an entry; GA *spring* → derivation [Open]; nasalized vowel from /ŋ/). The period after February that is nominally spring but still feels like winter.
+*nocquii-* "a small lack" + *spriį* "spring" (base not yet an entry; GA *spring* → derivation [Open]; nasalized vowel from /ŋ/). The period after February that is nominally spring but still feels like winter.
 
 **Part of speech:** n.  **IPA:** [Open].  **Foot:** [Open].
 
@@ -1255,7 +1259,7 @@ Cross-refs: *nocquıî* (deriving prefix); *nocquiiayo*, *nocquiissprıĩ* (para
 
 Phonological development: at the *nocquii-* + *spr-* junction, the dropped coda /ʔ/ geminates the following /s/ → /sː/ (spelled *ss*); final nasalization from *spring*'s /ŋ/ transferred to vowel. Base derivation [Open].
 
-Cross-refs: *nocquıî* (deriving prefix); *nocquiiayo*, *nocquiie-ŕóųzǫ* (parallel *nocquii-* compounds).
+Cross-refs: *nocquii* (deriving prefix); *nocquiiayo*, *nocquiie-rhóųzǫ* (parallel *nocquii-* compounds).
 
 #### Definition
 
@@ -1263,7 +1267,7 @@ Cross-refs: *nocquıî* (deriving prefix); *nocquiiayo*, *nocquiie-ŕóųzǫ* (p
 
 ---
 
-### noê
+### noé
 
 #### Etymology
 
@@ -1293,7 +1297,7 @@ Position and turn shape disambiguate: sense 1 is clause-final and phrase-interna
 #### Notes
 
 **Merged from a former pair (August 2026).** This entry previously stood as two headwords,
-*noê* "in a way" and *nóè* "no way," described as a pitch-accent minimal pair in which
+*noé* "in a way" and *nóè* "no way," described as a pitch-accent minimal pair in which
 *nóè* kept "a residual high pitch on *no* (GA primary stress)." That derivation rested on a
 **NO** way! reading of the GA source. The ordinary realization is *no WAY!*, which leaves
 *no* unstressed — so there was never a first-syllable prominence for the conlang to inherit,
@@ -1315,12 +1319,12 @@ number and does not rotate with reading order. On corrected audio the difference
 with a standard deviation of 150 ms. Nothing was encoded on it, so nothing here changes.
 
 [Open: whether the final syllable's pitch is variable in this and other final-stressed
-words — see `phonology.md` §5.4 and `orthography.md` §3.7. If it is, the circumflex's
-"coincidence" reading holds only for the high-pitch realization.]
+words — see `phonology.md` §5.4 and `orthography.md` §3.7. The spelling does not record
+prosodic pitch, so the answer does not change how the word is written.]
 
 ---
 
-### nóeıìe
+### nóeiíe
 
 #### Etymology
 *no idea* — GA /noʊ aɪˈdiə/, colloquial response particle reduced to a single phonological word.
@@ -1337,7 +1341,24 @@ Phonological development: /n/→/n/; /oʊ/→/o/; /aɪ/→/ɛ/ [Open: /aɪ/→/�
 
 ---
 
-### noë
+### nokw
+
+#### Etymology
+*not quite* — the reduced negator; a clipped form of *nocquii* (< *not quite*). See *nocquii*.
+
+**Part of speech:** aux./adv.  **IPA:** /noˈkw̩/  **Foot:** [Open].
+
+**Domains:** little-words.
+
+Phonological development [Open]: reduction of *nocquii* /nokʷːi/ → /nokw̩/ (final vowel → syllabic /w̩/; degemination).
+
+#### Definition
+
+1. (aux./adv.) not quite; not really — reduced negator. Cf. *nocquii*.
+
+---
+
+### noö
 
 #### Etymology
 *annoy* — GA /əˈnɔɪ/.
@@ -1348,7 +1369,7 @@ Phonological development: /n/→/n/; /oʊ/→/o/; /aɪ/→/ɛ/ [Open: /aɪ/→/�
 
 Phonological development: initial /ə/→∅ (E3); /n/→/n/; /ɔɪ/→/oe/ (choice smoothing, `phonology.md` §4.4.8).
 
-Cross-refs: *boë* (parallel /ɔɪ/→/oe/).
+Cross-refs: *boö* (parallel /ɔɪ/→/oe/).
 
 #### Definition
 
@@ -1356,81 +1377,43 @@ Cross-refs: *boë* (parallel /ɔɪ/→/oe/).
 
 ---
 
-### noës
+### noös
 
 #### Etymology
 *noise*.
 
-**Part of speech:** n.  **IPA:** /ˈnoez/  **Foot:** (ˈH) [Open: tied to the `oë` mora question].
+**Part of speech:** n.  **IPA:** /ˈnoez/  **Foot:** (ˈH) [Open: tied to the `oö` mora question].
 
 **Domains:** sounds.
 
 Phonological development: /ɔɪ/→/oe/ (choice smoothing); final /z/ — non-onset `s` = /z/.
 
-Cross-refs: *noë* "to annoy" — near-homophone pair (/noe/ ~ /noez/).
+Cross-refs: *noö* "to annoy" — near-homophone pair (/noe/ ~ /noez/).
 
 #### Definition
 1. noise; an (unidentified or unwanted) sound.
 
 ---
 
-### nokw
+### nous
 
 #### Etymology
-*not quite* — the reduced negator; a clipped form of *nocquii* (< *not quite*). See *nocquıî*.
-
-**Part of speech:** aux./adv.  **IPA:** /noˈkw̩/  **Foot:** [Open].
-
-**Domains:** little-words.
-
-Phonological development [Open]: reduction of *nocquii* /nokʷːi/ → /nokw̩/ (final vowel → syllabic /w̩/; degemination).
-
-#### Definition
-
-1. (aux./adv.) not quite; not really — reduced negator. Cf. *nocquıî*.
-
----
-
-### nott
-
-#### Etymology
-*note* — convergent pair with *nouś* (< *notice*): two etyma converged in form and territory while remaining distinct lexemes (`terminology-registry.md`).
-
-**Part of speech:** v.  **IPA:** /ˈnoʔ/  **Foot:** (ˈL) [Open].
-
-**Domains:** mind.
-
-Phonological development: /oʊ/→/o/ (short reduction — content-verb attestation for §5.2); /t/→/ʔ/ (coda glottaling) `tt` (§2.7).
-
-Cross-refs: *nouś*; distinct from topic *no/nou* and matrix *no*; connective offspring *notto*, *not·ho* (`language_reference.md` §3.8).
-
-#### Definition
-1. to note; to attend to deliberately. 2. *(volitive perfect)* to commit to memory; to memorize — *beųheun nouret*. 3. to mind; to keep in mind.
-
-#### Morphology
-Concord *nounet* (progressive-shaped); *nouret* (past-derived, < *noted*, the *meirtt* pattern); *nou·et* (stem + definite-object *-et*).
-
----
-
-### nouś
-
-#### Etymology
-*notice* — the other half of the convergent pair (see *nott*).
+*notice* — the other half of the convergent pair (see *nox*).
 
 **Part of speech:** v.  **IPA:** /ˈnoːs/  **Foot:** (ˈH).
 
 **Domains:** mind.
 
-Phonological development: /oʊ/→/oː/ (regular long reflex — the pair diverges precisely here: *nott* took the short reduction); medial /t/ → ∅ [Open: flap elision]; /ɪs/→`ś`.
+Phonological development: /oʊ/→/oː/ (regular long reflex — the pair diverges precisely here: *nox* took the short reduction); medial /t/ → ∅ [Open: flap elision]; /ɪs/→`s`.
 
-Cross-refs: *nott*; *ouss* (August) is unrelated. Connective offspring *nousso* ×2 (`language_reference.md` §3.8).
+Cross-refs: *nox*; *ouss* (August) is unrelated. Connective offspring *nousso* ×2 (`language_reference.md` §3.8).
 
 #### Definition
 1. to notice; to perceive (any modality; visual by default). 2. *(get-oneself)* to happen to perceive; *(imperfect)* first-noticing.
 
 ---
 
-### nóuśshè
+### nóus·shé
 
 #### Etymology
 *in a nutshell* — grammaticalized as a summary matrix particle (MP.SUMM).
@@ -1439,11 +1422,32 @@ Cross-refs: *nott*; *ouss* (August) is unrelated. Connective offspring *nousso* 
 
 **Domains:** little-words, talking.
 
-Phonological development [Open]: *in a nutshell* heavily reduced; `óu` /oː/ (pitch unmarked in IPA); `ś` /s/; `sh` /ʃ/; `è` /ɛ/ (stress).
+Phonological development [Open]: *in a nutshell* heavily reduced; `óu` /oː/ (pitch accent, unmarked in IPA); `s` /s/; `·` between `s` and `sh` (`orthography.md` §2.2); `sh` /ʃ/; `é` /ɛ/ (stress, formal register).
 
 #### Definition
 
-1. (matrix particle) in a nutshell; to summarize. Tenseless. Cf. *reś* (`verbal-system.md` §11).
+1. (matrix particle) in a nutshell; to summarize. Tenseless. Cf. *res* (`verbal-system.md` §11).
+
+---
+
+### nox
+
+#### Etymology
+*note* — convergent pair with *nous* (< *notice*): two etyma converged in form and territory while remaining distinct lexemes (`terminology-registry.md`).
+
+**Part of speech:** v.  **IPA:** /ˈnoʔ/  **Foot:** (ˈL) [Open].
+
+**Domains:** mind.
+
+Phonological development: /oʊ/→/o/ (short reduction — content-verb attestation for §5.2); /t/→/ʔ/ (coda glottaling) `x` (§2.7).
+
+Cross-refs: *nous*; distinct from topic *no/nou* and matrix *no*; connective offspring *noxo*, *not·ho* (`language_reference.md` §3.8).
+
+#### Definition
+1. to note; to attend to deliberately. 2. *(volitive perfect)* to commit to memory; to memorize — *beąhen nouret*. 3. to mind; to keep in mind.
+
+#### Morphology
+Concord *nounet* (progressive-shaped); *nouret* (past-derived, < *noted*, the *meirx* pattern); *nou·et* (stem + definite-object *-et*).
 
 ---
 
@@ -1473,13 +1477,13 @@ Phonological development: *oh* /oʊ/ → /o/.
 
 **Domains:** talking.
 
-Phonological development: onset /ɡ/ → ∅ [Open: word-initial /ɡ/-drop — not in §4.4; cf. soft-six tapping, which targets *intervocalic* /ɡ/]; /oʊ/ → /o/ (monophthongization). Suppletive perfect *rhentt* < *went* /wɛnt/: /w/ → /ɻ/ (§4.4.1); /ɛ/ retained; coda /nt/ → /n/ + glottal /ʔ/, spelled *tt* (`orthography.md` §2.7) → /ˈɻɛnʔ/.
+Phonological development: onset /ɡ/ → ∅ [Open: word-initial /ɡ/-drop — not in §4.4; cf. soft-six tapping, which targets *intervocalic* /ɡ/]; /oʊ/ → /o/ (monophthongization). Suppletive perfect *ṙenx* < *went* /wɛnt/: /w/ → /ɻ/ (§4.4.1); /ɛ/ retained; coda /nt/ → /n/ + glottal /ʔ/, spelled *tt* (`orthography.md` §2.7) → /ˈɻɛnʔ/.
 
 Cross-refs: the three homophonous *o* lemmas are disambiguated by a parenthetical tag — article *o (art.)* [pending entry], this quotative verb *o (quot.)*, and quote-opener *o (interj.)* (< *oh*); quotation particle *quo* (`verbal-system.md` Quotation §).
 
 #### Definition
 
-1. (quotative) to say; to go (introducing reported speech or an ideophone). Perfect *rhentt*.
+1. (quotative) to say; to go (introducing reported speech or an ideophone). Perfect *ṙenx*.
 
 ---
 
@@ -1500,7 +1504,7 @@ Phonological development: *oh* /o/ + *hey* /hei/ `ei`.
 
 ---
 
-### ohô
+### oho
 
 #### Etymology
 *oh I see* — GA /oʊ aɪ siː/, colloquial acknowledgment phrase. Grammaticalized as a realization interjection.
@@ -1509,7 +1513,7 @@ Phonological development: *oh* /o/ + *hey* /hei/ `ei`.
 
 **Domains:** talking.
 
-Phonological development: /oʊ/→/o/; /aɪ/→∅ [Open: absorbed]; /s/→/h/ (§4.4.1 debuccalization); /iː/→/o/ [Open: /iː/→/o/ pathway not in §4.4.2]. Circumflex on `ô` = pitch+stress coincide.
+Phonological development: /oʊ/→/o/; /aɪ/→∅ [Open: absorbed]; /s/→/h/ (§4.4.1 debuccalization); /iː/→/o/ [Open: /iː/→/o/ pathway not in §4.4.2]. Stress stayed on the final vowel, so no tune mark is written.
 
 #### Definition
 
@@ -1517,7 +1521,7 @@ Phonological development: /oʊ/→/o/; /aɪ/→∅ [Open: absorbed]; /s/→/h/ (
 
 ---
 
-### óhò
+### óhó
 
 #### Etymology
 *oh hey* / *hey* — GA /heɪ/ or /oʊ ˈheɪ/, attention-getting interjection.
@@ -1537,18 +1541,18 @@ Phonological development: [Open: full derivation unclear — /h/ retention in on
 ### ospii
 
 #### Etymology
-*speak* — with prothetic /o/. In the combining form with *-wþ* (< *with*), the etymological /k/ is rescued: *ospokwþ* "speak with."
+*speak* — with prothetic /o/. In the combining form with *-wth* (< *with*), the etymological /k/ is rescued: *ospokwth* "speak with."
 
 **Part of speech:** v.  **IPA:** /oˈspi/  **Foot:** (ˈL)(L) [Open].
 
 **Domains:** talking.
 
-Phonological development: prothetic /o/ before the /sp/ cluster [Open: epenthetic-/o/ prothesis]; /sp/ retained (s cluster-protection, §4.4.1); /i/ retained; coda /k/ → ∅ (coda purge, Stratum 5) — it returns under inflection (the fossil resurrection, §4.4.14). Combining form *ospokwþ*: coda /k/ + /w/ of *with* → /kʷ/ (labial rescue, §4.4.11 morphophonological extension [Settled] — the velar special case of the fossil resurrection); /θ/ `þ` from *with*; nucleus /i/ → /o/ [Open: vowel alternation in the combining form]. (Progressive *ospiihıĩ*: with no /w/-suffix the same /k/ instead breathes to /h/, §4.4.14.)
+Phonological development: prothetic /o/ before the /sp/ cluster [Open: epenthetic-/o/ prothesis]; /sp/ retained (s cluster-protection, §4.4.1); /i/ retained; coda /k/ → ∅ (coda purge, Stratum 5) — it returns under inflection (the fossil resurrection, §4.4.14). Combining form *ospokwth*: coda /k/ + /w/ of *with* → /kʷ/ (labial rescue, §4.4.11 morphophonological extension [Settled] — the velar special case of the fossil resurrection); /θ/ `th` from *with*; nucleus /i/ → /o/ [Open: vowel alternation in the combining form]. (Progressive *ospiihiį*: with no /w/-suffix the same /k/ instead breathes to /h/, §4.4.14.)
 
 #### Definition
 
 1. to speak; to talk.
-2. (combining form *ospokwþ*) to speak with; to converse with.
+2. (combining form *ospokwth*) to speak with; to converse with.
 
 ---
 
@@ -1568,7 +1572,7 @@ Phonological development: prothetic /o/ (squeaky prothesis); GA /skw/ intact as 
 
 ---
 
-### ossıî
+### ossii
 
 #### Etymology
 *outside* — the outdoors; the exterior.
@@ -1584,7 +1588,7 @@ Phonological development: /aʊ/→/o/ (mouth merger); /ts/ → /sː/ at the seam
 
 ---
 
-### ouðeu
+### oudhea
 
 #### Etymology
 *over there* — distal locative deictic "there."
@@ -1593,11 +1597,11 @@ Phonological development: /aʊ/→/o/ (mouth merger); /ts/ → /sː/ at the seam
 
 **Domains:** places, little-words.
 
-Phonological development: *over* → `ou` /oː/ (/v/→∅; /ər/ smoothed); *there* → `ðeu` /ðɛː/ (/ð/ retained; /ɛr/→/ɛː/ `eu`).
+Phonological development: *over* → `ou` /oː/ (/v/→∅; /ər/ smoothed); *there* → `dhea` /ðɛː/ (/ð/ retained; /ɛr/→/ɛː/ `ea`).
 
 #### Definition
 
-1. (adv.) there; over there (distal). Cf. *rheiiem* "here."
+1. (adv.) there; over there (distal). Cf. *ṙeiiém* "here."
 
 ---
 
@@ -1633,14 +1637,14 @@ Phonological development: /oʊn/ → coda /n/ collapses into nasalization (§3.6
 1. to own; to have (neutral, non-constructional) — division of labor with `verbal-system.md` §13.1.
 
 #### Morphology
-Imperfect *ǫıĩ* /õĩː/ "owning": the GA *-ing* surfaces as nasalized /ĩː/ (`ıĩ` = `ii` + tilde, dotless-`ı` convention) — the first attested *-ing* reflex; see changelog.
+Imperfect *ǫiį* /õĩː/ "owning": the GA *-ing* surfaces as nasalized /ĩː/ (`iį` = `ii` with the ogonek on the second `i`) — the first attested *-ing* reflex; see changelog.
 
 ---
 
 ### pauyiis
 
 #### Etymology
-*apologize* — to apologize, to say sorry. Cf. the interjection *pauyiiś* "apologies" (< *apologies*).
+*apologize* — to apologize, to say sorry. Cf. the interjection *pauyiis* "apologies" (< *apologies*).
 
 **Part of speech:** v.  **IPA:** /pɑˈjiz/  **Foot:** (H)(ˈL) [Open].
 
@@ -1654,7 +1658,7 @@ Phonological development: heavy reduction of /əˈpɑːlədʒaɪz/. Initial /ə/
 
 ---
 
-### pauyiiś
+### pauyiis
 
 #### Etymology
 *apologies* — the interjection "(my) apologies." Cf. the verb *pauyiis* "to apologize."
@@ -1663,11 +1667,49 @@ Phonological development: heavy reduction of /əˈpɑːlədʒaɪz/. Initial /ə/
 
 **Domains:** talking.
 
-Phonological development: as *pauyiis* (< *apologize*), with final `ś` /s/ for the interjection *apologies*.
+Phonological development: as *pauyiis* (< *apologize*), with final `s` /s/ for the interjection *apologies*.
 
 #### Definition
 
 1. (interj.) apologies!; my apologies. Cf. *pauyiis* (v.).
+
+---
+
+### pikwp
+
+#### Etymology
+*pick up* — fused phrase; inherits GA *pick up*'s polysemy. Formerly headworded *pikkp* /ˈpikːp/ (respelled 2026-09-27, author ruling).
+
+**Part of speech:** v.  **IPA:** /ˈpikw̩p/  **Foot:** [Open: to be redone after the respelling].
+
+**Domains:** having, home.
+
+Phonological development: word-initial /p/ resists voicing; /ɪ/→/i/ [Open: tensing]; *up*: /ʌ/ → syllabic /w̩/ before the labial /p/, written ⟨w⟩ after ⟨k⟩ as in *barnkw*, *nokw* (⟨kw⟩ in a coda = /k/ + syllabic /w̩/) [Open: the vowel's rounding by the following /p/ — cf. the labial transfer in *skwkw*]. The former analysis — appendix /ɨ/-deletion plus a fusion-boundary geminate /kːp/ — is withdrawn with the respelling; the lexicon no longer has a plain geminate [kː].
+
+#### Definition
+1. to pick up; to grab and lift. 2. to pick up (information); to learn in passing. 3. to pick up; to tidy.
+
+#### Morphology
+Compound-incorporating forms *pikboṙo*, *piknib·oṙo* (with *-oṙo*; `verbal-system.md` §4.2.2). Concord [Open: surface form].
+
+---
+
+### piquo
+
+#### Etymology
+*pick out* — GA /pɪk ˈaʊt/, phrasal verb. *Out* particle grammaticalized with /ʔ/-drop (cf. *ṙiiysseannou*).
+
+**Part of speech:** v.  **IPA:** /pɪˈkʷoː/  **Foot:** (L)(ˈH).
+
+**Domains:** having.
+
+Phonological development: /p/→/p/ (blocked before /ɪ/); /ɪ/→/ɪ/; coda /k/ labializes absorbing *out*'s /aʊ/ → /kʷ/ [Open: same mechanism as *piiquóä*]; /aʊ/→/oː/; coda /t/→/ʔ/ (E2a) → drops (grammaticalized *out* /ʔ/-drop, §4.4.3 E2d). Stress stayed on the final vowel, so no tune mark is written.
+
+Cross-refs: *ṙiiysseannou* (parallel grammaticalized *out* /ʔ/-drop).
+
+#### Definition
+
+1. to pick out; to select; to choose.
 
 ---
 
@@ -1705,45 +1747,7 @@ Phonological development: /p/→/p/ (blocked before /i/, §4.4.1 /p/→/b/ rule)
 
 ---
 
-### pikwp
-
-#### Etymology
-*pick up* — fused phrase; inherits GA *pick up*'s polysemy. Formerly headworded *pikkp* /ˈpikːp/ (respelled 2026-09-27, author ruling).
-
-**Part of speech:** v.  **IPA:** /ˈpikw̩p/  **Foot:** [Open: to be redone after the respelling].
-
-**Domains:** having, home.
-
-Phonological development: word-initial /p/ resists voicing; /ɪ/→/i/ [Open: tensing]; *up*: /ʌ/ → syllabic /w̩/ before the labial /p/, written ⟨w⟩ after ⟨k⟩ as in *barnkw*, *nokw* (⟨kw⟩ in a coda = /k/ + syllabic /w̩/) [Open: the vowel's rounding by the following /p/ — cf. the labial transfer in *skwkw*]. The former analysis — appendix /ɨ/-deletion plus a fusion-boundary geminate /kːp/ — is withdrawn with the respelling; the lexicon no longer has a plain geminate [kː].
-
-#### Definition
-1. to pick up; to grab and lift. 2. to pick up (information); to learn in passing. 3. to pick up; to tidy.
-
-#### Morphology
-Compound-incorporating forms *pikborrô*, *piknib·orrô* (with *-orrô*; `verbal-system.md` §4.2.2). Concord [Open: surface form].
-
----
-
-### piquô
-
-#### Etymology
-*pick out* — GA /pɪk ˈaʊt/, phrasal verb. *Out* particle grammaticalized with /ʔ/-drop (cf. *rhiiysseunnou*).
-
-**Part of speech:** v.  **IPA:** /pɪˈkʷoː/  **Foot:** (L)(ˈH).
-
-**Domains:** having.
-
-Phonological development: /p/→/p/ (blocked before /ɪ/); /ɪ/→/ɪ/; coda /k/ labializes absorbing *out*'s /aʊ/ → /kʷ/ [Open: same mechanism as *piiquóä*]; /aʊ/→/oː/; coda /t/→/ʔ/ (E2a) → drops (grammaticalized *out* /ʔ/-drop, §4.4.3 E2d). Circumflex on `ô` = pitch+stress coincide.
-
-Cross-refs: *rhiiysseunnou* (parallel grammaticalized *out* /ʔ/-drop).
-
-#### Definition
-
-1. to pick out; to select; to choose.
-
----
-
-### ponś
+### pons
 
 #### Etymology
 *upon us* — grammaticalized as an existential/presentational particle.
@@ -1752,7 +1756,7 @@ Cross-refs: *rhiiysseunnou* (parallel grammaticalized *out* /ʔ/-drop).
 
 **Domains:** little-words.
 
-Phonological development: *upon us* /əˌpɑn ˈʌs/ → /pons/ (initial /ə/ lost; /ʌs/ → coda /s/; final /s/ voiceless, written `ś`).
+Phonological development: *upon us* /əˌpɑn ˈʌs/ → /pons/ (initial /ə/ lost; /ʌs/ → coda /s/; final /s/ voiceless, written `s`).
 
 #### Definition
 
@@ -1760,7 +1764,7 @@ Phonological development: *upon us* /əˌpɑn ˈʌs/ → /pons/ (initial /ə/ lo
 
 ---
 
-### pot
+### pox
 
 #### Etymology
 *pout* — GA /paʊt/.
@@ -1781,7 +1785,7 @@ Phonological development: /p/→/p/; /aʊ/→/o/ (§4.4.2 /au, or/→/o/); coda 
 ### quo
 
 #### Etymology
-*quote* — the quotation particle. Merges with *reś* → *resquo* (layering a personal/quoted source onto indirect evidence; `verbal-system.md` §12).
+*quote* — the quotation particle. Merges with *res* → *resquo* (layering a personal/quoted source onto indirect evidence; `verbal-system.md` §12).
 
 **Part of speech:** part.  **IPA:** /ˈkʷo/  **Foot:** [Open].
 
@@ -1791,11 +1795,45 @@ Phonological development: *quote* /kwoʊt/ → /kʷo/ (`qu` /kʷ/; /oʊ/→/o/; 
 
 #### Definition
 
-1. (quotation particle) marks a quotation/quoted source. Merger form *resquo* (*reś* + *quo*). Cf. *o (interj.)*, *o (quot.)*.
+1. (quotation particle) marks a quotation/quoted source. Merger form *resquo* (*res* + *quo*). Cf. *o (interj.)*, *o (quot.)*.
 
 ---
 
-### récquıìś
+### reax
+
+#### Etymology
+*get it* — caused motion "bring, take, fetch." The extended form *reato* incorporates the *it* object; a further extension *reaxo* "get it to" (geminate /tː/ from *it* + *to*) also lives under this lemma, **not** as a separate headword (B12 elicitation, 2026-06-23).
+
+**Part of speech:** v.  **IPA:** /ˈɾɛːʔ/ (extended *reato* /ɾɛːˈto/)  **Foot:** (ˈH) / (H)(ˈL) [Open].
+
+**Domains:** having, travel.
+
+Phonological development: /ɡ/ → /ɾ/ (soft-six tapping → onset; written `r`); /ɛ/ → /ɛː/ `ea` [Open: lengthening]; coda /t/ → /ʔ/ in the bare form (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell); the /t/ surfaces as an onset in *reato* and as geminate /tː/ in *reaxo*; in *reato*, the *it* object surfaces as a final /o/ [Open: object incorporation].
+
+#### Definition
+
+1. to bring; to take; to fetch (caused motion). Extended form *reato* "get it / bring it."
+
+---
+
+### reąs
+
+#### Etymology
+*Venus* — GA /ˈviːnəs/, proper noun.
+
+**Part of speech:** proper n.  **IPA:** /ˈɾɛ̃ːs/  **Foot:** (ˈH).
+
+**Domains:** nature.
+
+Phonological development: /v/→/ɾ/ [Open: /v/ before front vowel /iː/ → tap merger; see /v/ conditioning]; /iː/→/ɛː/ [Open: /iː/→/ɛː/ pathway not in §4.4.2]; /n/→∅ (E1) + S1 nasalizes adjacent vowel → /ɛ̃ː/ (written `eą`); /ə/→∅ (E4); coda /s/→/z/ (non-onset) → devoiced → `s`.
+
+#### Definition
+
+1. Venus (the planet).
+
+---
+
+### récquiís
 
 #### Etymology
 *likewise* — GA /ˈlaɪkˌwaɪz/.
@@ -1804,7 +1842,7 @@ Phonological development: *quote* /kwoʊt/ → /kʷo/ (`qu` /kʷ/; /oʊ/→/o/; 
 
 **Domains:** hedges.
 
-Phonological development: /l/→/ɻ/ [Open: /ɫ/→/ɻ/ candidate rule — dark-l vocalization; see pending phonology session]; /aɪ/→/ɛ/ [Open: /aɪ/→/ɛ/ short reflex]; coda /k/ + *wise* onset /w/ → geminate /kʷː/ [Open: labialization and gemination mechanism]; /aɪ/ of *wise* → /ɪ/ [Open]; coda /z/→/s/ — **lexical** devoicing idiosyncratic to this item, *not* the general word-final rule (which retains /z/; `orthography.md` §2.2), hence spelled `ś`.
+Phonological development: /l/→/ɻ/ [Open: /ɫ/→/ɻ/ candidate rule — dark-l vocalization; see pending phonology session]; /aɪ/→/ɛ/ [Open: /aɪ/→/ɛ/ short reflex]; coda /k/ + *wise* onset /w/ → geminate /kʷː/ [Open: labialization and gemination mechanism]; /aɪ/ of *wise* → /ɪ/ [Open]; coda /z/→/s/ — **lexical** devoicing idiosyncratic to this item, *not* the general word-final rule (which retains /z/; `orthography.md` §2.2), hence spelled `s`.
 
 #### Definition
 
@@ -1812,7 +1850,7 @@ Phonological development: /l/→/ɻ/ [Open: /ɫ/→/ɻ/ candidate rule — dark-
 
 ---
 
-### réıì
+### réii
 
 #### Etymology
 *dairy* — GA /ˈdeɪri/.
@@ -1830,58 +1868,24 @@ Phonological development: /d/→/ɾ/ (tap merger, §4.4.1); /eɪ/→/ɛ/ [Open: 
 
 ---
 
-### rekriiâ
+### rékriiá
 
 #### Etymology
 *yakitty-yak* — GA /ˈjækɪtiˌjæk/, expressive reduplication for idle/dialect chatter; the GA exonym *Rickety Yak* is this word. Supersedes the earlier headword *rékriiyä* in form (§2.6 of `phase4-triage-saying-2026-06.md`).
 
-**Part of speech:** ideophone (IDEO); verbalizes with concord — *rekriiâkm* "chatting" (v.).  **IPA:** /ɾɛkɾiˈɑ́/ (verbalized *rekriiâkm* /ɾɛkɾiˈɑ́km/)  **Foot:** [Open] (ultimate-syllable stress — an ideophone-class licence, `ideophones.md`).
+**Part of speech:** ideophone (IDEO); verbalizes with concord — *rékriiákm* "chatting" (v.).  **IPA:** /ɾɛkɾiˈɑ́/ (verbalized *rékriiákm* /ɾɛkɾiˈɑ́km/)  **Foot:** [Open] (ultimate-syllable stress — an ideophone-class licence, `ideophones.md`).
 
 **Domains:** sounds, talking.
 
-Phonological development: first /j/ → /ɻ/ (§4.4.1) → R-Assim → /ɾ/, written `r`; /æ/ → /ɛ/ [Open: /æ/→/ɛ/ without preceding nasal — distinct from the established nasal pathway] `e`; /k/ retained in cluster; /ɪ/ → ∅ (E3); /t/ → /ɾ/ (tap merger), written `r`; /i/ → `ii`; the second-foot /jæk/ reduces to a final /ɑ/ `â` — second /j/ → ∅, /æ/ → /ɑ/, coda /k/ → ∅ (coda purge) — the word carrying ideophone ultimate stress + pitch (circumflex `â`).
+Phonological development: first /j/ → /ɻ/ (§4.4.1) → R-Assim → /ɾ/, written `r`; /æ/ → /ɛ/ [Open: /æ/→/ɛ/ without preceding nasal — distinct from the established nasal pathway] `e`; /k/ retained in cluster; /ɪ/ → ∅ (E3); /t/ → /ɾ/ (tap merger), written `r`; /i/ → `ii`; the second-foot /jæk/ reduces to a final /ɑ/ `á` — second /j/ → ∅, /æ/ → /ɑ/, coda /k/ → ∅ (coda purge) — the word carrying ideophone ultimate stress (acute `á`), with a pitch accent on the first syllable (author ruling 2026-11-15/16).
 
 #### Multimodality
 Conventionally co-produced with a **wrist-rotation gesture** glossable as "and so on" (shared with *bauwouwou*). See `ideophones.md` §6.
 
 #### Definition
 
-1. (ideophone) speaking in dialect; idle/rambling speech; "and so on." Obligatory ideophone after the quotative verb *o* (*… o, rekriiâ*).
-2. (verbalized *rekriiâkm*) to chatter; to talk incessantly and idly; to ramble; to go on and on.
-
----
-
-### réquıì
-
-#### Etymology
-*victory* — GA /ˈvɪktəri/. Formerly headworded *rékwıì* (respelled 2026-09-27, author ruling: ⟨qu⟩ spells /kʷ/ at the start of a syllable).
-
-**Part of speech:** n.  **IPA:** /ɾɛˈkʷi/  **Foot:** (L)(ˈL) [Open: /kʷ/ onset weight].
-
-**Domains:** play, feelings.
-
-Phonological development: /v/→/ɾ/ [Open: /v/ before front vowel /ɪ/ → tap merger rather than /b/; see /v/ conditioning open question]; /ɪ/→/ɛ/ [Open: /ɪ/→/ɛ/ after onset — rule not in §4]; /kt/ cluster → /kʷ/ [Open: /k/+/t/ → labialized /kʷ/ mechanism]; /ə/→∅ (E3); final /i/ retained.
-
-#### Definition
-
-1. victory; win; success.
-
----
-
-### rérèyt
-
-#### Etymology
-*narrate* — GA /nəˈɹeɪt/.
-
-**Part of speech:** v.  **IPA:** /ɾɛˈɾɛjʔ/  **Foot:** (L)(ˈH).
-
-**Domains:** talking.
-
-Phonological development: /n/→/ɾ/ (tap merger, §4.4.1); /ə/→/ɛ/ (initial unstressed /ə/→/ɛ/, §4.4.2); /ɹ/→/ɻ/→R-Assim→/ɾ/ (since /ɾ/ from /n/ present); /eɪ/→/ɛj/ [Open: /eɪ/→/ɛj/ near-preservation, not full /ɛː/ shift]; coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell).
-
-#### Definition
-
-1. to narrate; to tell (a story); to recount.
+1. (ideophone) speaking in dialect; idle/rambling speech; "and so on." Obligatory ideophone after the quotative verb *o* (*… o, rékriiá*).
+2. (verbalized *rékriiákm*) to chatter; to talk incessantly and idly; to ramble; to go on and on.
 
 ---
 
@@ -1901,7 +1905,41 @@ Phonological development: /d/→/ɾ/ (soft six); /ɪ/→/ɛ/ [Open: lowering, wi
 
 ---
 
-### reś
+### réquií
+
+#### Etymology
+*victory* — GA /ˈvɪktəri/. Formerly headworded *rékwıì* (respelled 2026-09-27, author ruling: ⟨qu⟩ spells /kʷ/ at the start of a syllable).
+
+**Part of speech:** n.  **IPA:** /ɾɛˈkʷi/  **Foot:** (L)(ˈL) [Open: /kʷ/ onset weight].
+
+**Domains:** play, feelings.
+
+Phonological development: /v/→/ɾ/ [Open: /v/ before front vowel /ɪ/ → tap merger rather than /b/; see /v/ conditioning open question]; /ɪ/→/ɛ/ [Open: /ɪ/→/ɛ/ after onset — rule not in §4]; /kt/ cluster → /kʷ/ [Open: /k/+/t/ → labialized /kʷ/ mechanism]; /ə/→∅ (E3); final /i/ retained.
+
+#### Definition
+
+1. victory; win; success.
+
+---
+
+### réréyx
+
+#### Etymology
+*narrate* — GA /nəˈɹeɪt/.
+
+**Part of speech:** v.  **IPA:** /ɾɛˈɾɛjʔ/  **Foot:** (L)(ˈH).
+
+**Domains:** talking.
+
+Phonological development: /n/→/ɾ/ (tap merger, §4.4.1); /ə/→/ɛ/ (initial unstressed /ə/→/ɛ/, §4.4.2); /ɹ/→/ɻ/→R-Assim→/ɾ/ (since /ɾ/ from /n/ present); /eɪ/→/ɛj/ [Open: /eɪ/→/ɛj/ near-preservation, not full /ɛː/ shift]; coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell).
+
+#### Definition
+
+1. to narrate; to tell (a story); to recount.
+
+---
+
+### res
 
 #### Etymology
 *I guess* — grammaticalized as the general indirect-evidential matrix particle (MP.GUESS); **supersedes *piies***. Tense-invariant (GA *I guess* / *I guessed* converge).
@@ -1910,45 +1948,11 @@ Phonological development: /d/→/ɾ/ (soft six); /ɪ/→/ɛ/ [Open: lowering, wi
 
 **Domains:** little-words, hedges.
 
-Phonological development: *I guess* /aɪ ɡɛs/ → /ɾɛs/ (/aɪ/ reduced/lost; /ɡ/→/ɾ/ tap onset; /ɛ/ retained; final /s/ `ś`).
+Phonological development: *I guess* /aɪ ɡɛs/ → /ɾɛs/ (/aɪ/ reduced/lost; /ɡ/→/ɾ/ tap onset; /ɛ/ retained; final /s/ `s`).
 
 #### Definition
 
 1. (matrix particle) indirect-evidential: covers hearsay and inference; "I guess; apparently; supposedly." Tenseless. Personal/quoted source layered via *quo* → *resquo*. Supersedes *piies* (`verbal-system.md` §11).
-
----
-
-### reut
-
-#### Etymology
-*get it* — caused motion "bring, take, fetch." The extended form *reuto* incorporates the *it* object; a further extension *reutto* "get it to" (geminate /tː/ from *it* + *to*) also lives under this lemma, **not** as a separate headword (B12 elicitation, 2026-06-23).
-
-**Part of speech:** v.  **IPA:** /ˈɾɛːʔ/ (extended *reuto* /ɾɛːˈto/)  **Foot:** (ˈH) / (H)(ˈL) [Open].
-
-**Domains:** having, travel.
-
-Phonological development: /ɡ/ → /ɾ/ (soft-six tapping → onset; written `r`); /ɛ/ → /ɛː/ `eu` [Open: lengthening]; coda /t/ → /ʔ/ in the bare form (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell); the /t/ surfaces as an onset in *reuto* and as geminate /tː/ in *reutto*; in *reuto*, the *it* object surfaces as a final /o/ [Open: object incorporation].
-
-#### Definition
-
-1. to bring; to take; to fetch (caused motion). Extended form *reuto* "get it / bring it."
-
----
-
-### reųś
-
-#### Etymology
-*Venus* — GA /ˈviːnəs/, proper noun.
-
-**Part of speech:** proper n.  **IPA:** /ˈɾɛ̃ːs/  **Foot:** (ˈH).
-
-**Domains:** nature.
-
-Phonological development: /v/→/ɾ/ [Open: /v/ before front vowel /iː/ → tap merger; see /v/ conditioning]; /iː/→/ɛː/ [Open: /iː/→/ɛː/ pathway not in §4.4.2]; /n/→∅ (E1) + S1 nasalizes adjacent vowel → /ɛ̃ː/ (written `eų`); /ə/→∅ (E4); coda /s/→/z/ (non-onset) → devoiced → `ś`.
-
-#### Definition
-
-1. Venus (the planet).
 
 ---
 
@@ -1983,11 +1987,65 @@ Phonological development: /g/→/ɾ/ (soft six); /v/→/b/ (labial funnel) — f
 1. to give (deliberately; volition foregrounded) — preferred over the transfer extension with topic-marked definite objects (`verbal-system.md` §13.2).
 
 #### Morphology
-Past stem *reib* /ˈɾeib/ < *gave* — the strong verb survives, regular from its own past etymon (the *meirtt* pattern).
+Past stem *reib* /ˈɾeib/ < *gave* — the strong verb survives, regular from its own past etymon (the *meirx* pattern).
 
 ---
 
-### rıírǫ
+### riprprp
+
+#### Etymology
+*drip drip drip* — onomatopoeic reduplication.
+
+**Part of speech:** ideophone (IDEO), onomatopoeia.  **IPA:** /ˈɾɪpɾpɾp/  **Foot:** [Open].  **[IPA Provisional.]**
+
+**Domains:** sounds.
+
+Phonological development: *drip* → /ɾɪp/ reduplicated to /pɾpɾp/ — clusters the core lexicon does not permit (phonotactic licence, `ideophones.md` §5) [Provisional].
+
+#### Definition
+
+1. (onomatopoeia) the sound of dripping; "drip-drip-drip." Enters a clause as an onomatopoeia-object via *-dhs* (`ideophones.md` §4). Canonical class home: `ideophones.md`.
+
+---
+
+### rius
+
+#### Etymology
+*juice* — literal, plus the energy idiom.
+
+**Part of speech:** n.  **IPA:** /ˈɾɪːs/  **Foot:** (ˈH) [Open].
+
+**Domains:** drink.
+
+Phonological development: /dʒ/→/ɾ/ (soft six); /uː/→/ɪː/ `iu` (the long-GOOSE reflex; length digraph) [New rule needed: long /uː/→/ɪː/ beside the short goose-foot-strut /ɨ/ merger — length-conditioned split]; final `s`.
+
+Cross-refs: *riųs* "news" (nasalized minimal pair).
+
+#### Definition
+1. juice. 2. energy; vitality — chiefly *oo rius* "out of juice" (`verbal-system.md` §6.4).
+
+---
+
+### riųs
+
+#### Etymology
+*news* — GA /nuːz/. Nasalized counterpart of *rius* "juice"; the two form a minimal pair distinguished only by nasalization (`orthography.md` §3.6). The spelling *riįs* is a **misspelling**, not a variant.
+
+**Part of speech:** n.  **IPA:** /ˈɾɪ̃ːs/  **Foot:** (ˈH) [Open].
+
+**Domains:** talking.
+
+Phonological development: onset /n/ → /ɾ/ (soft-six tapping → onset — the tap being the dialect's phonemicized rhotic), leaving anticipatory nasalization on the vowel; /uː/ → /ɪː/ `iu`, nasalized → /ɪ̃ː/ `ių`; final /z/ → /s/ (devoiced), written `s`.
+
+Cross-refs: *rius* "juice" (oral minimal pair).
+
+#### Definition
+
+1. news.
+
+---
+
+### ríirǫ
 
 #### Etymology
 *right around* — GA /ɹaɪt əˈɹaʊnd/, directional approximative phrase.
@@ -2005,113 +2063,25 @@ Phonological development: /ɹ/→/ɻ/→R-Assim→/ɾ/ (two rhotics present); /a
 
 ---
 
-### rhitmmtm
+### ṙéalyés
 
 #### Etymology
-*nuh-uh* — the GA dismissive interjection. Irregular/expressive path.
+*wild guess* — GA /waɪld ɡɛs/, idiomatic: a total shot in the dark.
 
-**Part of speech:** ideophone (IDEO).  **IPA:** /ɻɪʔˈm̩ːʔm̩/  **Foot:** [Open] (stress on the geminate syllabic *m̩ː*).  **[IPA Provisional.]**
+**Part of speech:** interj.  **IPA:** /ɻɛːlˈjɛs/  **Foot:** [Open].
 
-**Domains:** sounds, talking.
+**Domains:** talking, hedges.
 
-Phonological development: the *t*'s surface as glottal stops /ʔ/, and stress falls on a geminate syllabic /m̩ː/ — both phonotactic-class licences (`ideophones.md` §5; `phonology.md` exemption flag). Expressive, not a regular derivation [Provisional].
+Phonological development: /w/→/ɻ/ (§4.4.1); /aɪ/→/ɛː/ (§4.4.2 /ai/→/eː/; written `ea`); /l/ in coda of *wild* retained in cluster /ld/ [Open: E2c targets singleton /l/ only; cluster /l/ exempt — cf. *ṙilth*]; /d/→∅ (E2b); /ɡ/→/ɾ/ (tap merger) → intervocalic → E1 elides; /ɛ/→/ɛ/ (stressed); /s/ falls to coda after /ɡ/-elision → non-onset /s/→/z/→devoiced → `s`.
 
 #### Definition
 
-1. (ideophone) refusal; negation; disagreement; "nuh-uh." (No conventional gesture.) Canonical class home: `ideophones.md`.
+1. *(interj.)* wild guess; shot in the dark; I'm just guessing.
+2. *(interj., stronger)* absolutely no idea; I'm making this up entirely.
 
 ---
 
-### rhitsstw
-
-#### Etymology
-*Rochester* — toponym.
-
-**Part of speech:** proper n.  **IPA:** /ˈɹɪtsstw̩/  **Foot:** (ˈH) with appendix /w̩/ tail.
-
-**Domains:** places.
-
-Phonological development: /tʃ/ → /ts/; E3 schwa elision; /ɻ/ → syllabic /w̩/ in final position.
-
-
-#### Definition
-
-1. Rochester (the city).
-
----
-
-### riprprp
-
-#### Etymology
-*drip drip drip* — onomatopoeic reduplication.
-
-**Part of speech:** ideophone (IDEO), onomatopoeia.  **IPA:** /ˈɾɪpɾpɾp/  **Foot:** [Open].  **[IPA Provisional.]**
-
-**Domains:** sounds.
-
-Phonological development: *drip* → /ɾɪp/ reduplicated to /pɾpɾp/ — clusters the core lexicon does not permit (phonotactic licence, `ideophones.md` §5) [Provisional].
-
-#### Definition
-
-1. (onomatopoeia) the sound of dripping; "drip-drip-drip." Enters a clause as an onomatopoeia-object via *-ðs* (`ideophones.md` §4). Canonical class home: `ideophones.md`.
-
----
-
-### riuś
-
-#### Etymology
-*juice* — literal, plus the energy idiom.
-
-**Part of speech:** n.  **IPA:** /ˈɾɪːs/  **Foot:** (ˈH) [Open].
-
-**Domains:** drink.
-
-Phonological development: /dʒ/→/ɾ/ (soft six); /uː/→/ɪː/ `iu` (the long-GOOSE reflex; Vu digraph) [New rule needed: long /uː/→/ɪː/ beside the short goose-foot-strut /ɨ/ merger — length-conditioned split]; final `ś`.
-
-Cross-refs: *riųś* "news" (nasalized minimal pair).
-
-#### Definition
-1. juice. 2. energy; vitality — chiefly *oo riuś* "out of juice" (`verbal-system.md` §6.4).
-
----
-
-### riųś
-
-#### Etymology
-*news* — GA /nuːz/. Nasalized counterpart of *riuś* "juice"; the two form a minimal pair distinguished only by nasalization (`orthography.md` §3.6). The spelling *rıĩs* is a **misspelling**, not a variant.
-
-**Part of speech:** n.  **IPA:** /ˈɾɪ̃ːs/  **Foot:** (ˈH) [Open].
-
-**Domains:** talking.
-
-Phonological development: onset /n/ → /ɾ/ (soft-six tapping → onset — the tap being the dialect's phonemicized rhotic), leaving anticipatory nasalization on the vowel; /uː/ → /ɪː/ `iu`, nasalized → /ɪ̃ː/ `ių`; final /z/ → /s/ (devoiced), written `ś`.
-
-Cross-refs: *riuś* "juice" (oral minimal pair).
-
-#### Definition
-
-1. news.
-
----
-
-### rheiiem
-
-#### Etymology
-*where I am* — proximal locative deictic "here."
-
-**Part of speech:** adv.  **IPA:** /ɻeiɪˈɛm/  **Foot:** [Open].
-
-**Domains:** places, little-words.
-
-Phonological development [Open]: *where* → `rhei` (/w/→/ɻ/ `rh`; /ɛr/→/ei/); *I am* → `iem` /ɪɛm/.
-
-#### Definition
-
-1. (adv.) here; where I am (proximal). Cf. *ouðeu* "there."
-
----
-
-### rheĩ
+### ṙeį
 
 #### Etymology
 *rain* — GA /reɪn/.
@@ -2120,7 +2090,7 @@ Phonological development [Open]: *where* → `rhei` (/w/→/ɻ/ `rh`; /ɛr/→/e
 
 **Domains:** weather, nature.
 
-Phonological development: GA rhotic /ɻ/ retained (broad GA "r" = /ɻ/ — no change; written `rh`); /eɪ/ → /ɛĩ/ `eĩ` (nasalized in anticipation of the coda /n/); coda /n/ → ∅ leaving nasalization. Progressive-shaped *rheinn* /ˈɻeinː/ "(it's) raining" **[Open: pending §3.22 / B12]**.
+Phonological development: GA rhotic /ɻ/ retained (broad GA "r" = /ɻ/ — no change; written `ṙ`); /eɪ/ → /ɛĩ/ `eį` (nasalized in anticipation of the coda /n/); coda /n/ → ∅ leaving nasalization. Progressive-shaped *ṙeinn* /ˈɻeinː/ "(it's) raining" **[Open: pending §3.22 / B12]**.
 
 #### Definition
 
@@ -2128,7 +2098,24 @@ Phonological development: GA rhotic /ɻ/ retained (broad GA "r" = /ɻ/ — no ch
 
 ---
 
-### rhemmemmêm
+### ṙeiiém
+
+#### Etymology
+*where I am* — proximal locative deictic "here."
+
+**Part of speech:** adv.  **IPA:** /ɻeiɪˈɛm/  **Foot:** [Open].
+
+**Domains:** places, little-words.
+
+Phonological development [Open]: *where* → `ṙei` (/w/→/ɻ/ `ṙ`; /ɛr/→/ei/); *I am* → `iem` /ɪɛm/.
+
+#### Definition
+
+1. (adv.) here; where I am (proximal). Cf. *oudhea* "there."
+
+---
+
+### ṙemmemmem
 
 #### Etymology
 *boom boom boom* — onomatopoeic; a fully reduplicated three-beat form.
@@ -2148,7 +2135,7 @@ Phonological development: expressive/onomatopoeic, not a regular derivation; thr
 
 ---
 
-### rhemmêś
+### ṙemmes
 
 #### Etymology
 *reminisce* — nostalgic dwelling, distinct from *bemmw*'s recall event.
@@ -2157,7 +2144,7 @@ Phonological development: expressive/onomatopoeic, not a regular derivation; thr
 
 **Domains:** mind, feelings.
 
-Phonological development: GA rhotic /ɻ/ retained `rh`; medial /m/ geminated (ambisyllabic phonologization); /nɪs/→/ɛs/ [Open: medial /n/ loss]; final `ś`.
+Phonological development: GA rhotic /ɻ/ retained `ṙ`; medial /m/ geminated (ambisyllabic phonologization); /nɪs/→/ɛs/ [Open: medial /n/ loss]; final `s`.
 
 Cross-refs: *bemmw*.
 
@@ -2166,25 +2153,7 @@ Cross-refs: *bemmw*.
 
 ---
 
-### rhéulyèś
-
-#### Etymology
-*wild guess* — GA /waɪld ɡɛs/, idiomatic: a total shot in the dark.
-
-**Part of speech:** interj.  **IPA:** /ɻɛːlˈjɛs/  **Foot:** [Open].
-
-**Domains:** talking, hedges.
-
-Phonological development: /w/→/ɻ/ (§4.4.1); /aɪ/→/ɛː/ (§4.4.2 /ai/→/eː/; written `eu`); /l/ in coda of *wild* retained in cluster /ld/ [Open: E2c targets singleton /l/ only; cluster /l/ exempt — cf. *rhilþ*]; /d/→∅ (E2b); /ɡ/→/ɾ/ (tap merger) → intervocalic → E1 elides; /ɛ/→/ɛ/ (stressed); /s/ falls to coda after /ɡ/-elision → non-onset /s/→/z/→devoiced → `ś`.
-
-#### Definition
-
-1. *(interj.)* wild guess; shot in the dark; I'm just guessing.
-2. *(interj., stronger)* absolutely no idea; I'm making this up entirely.
-
----
-
-### rhibôet
+### ṙiboöx
 
 #### Etymology
 *report* — the written or delivered account.
@@ -2193,187 +2162,32 @@ Phonological development: /w/→/ɻ/ (§4.4.1); /aɪ/→/ɛː/ (§4.4.2 /ai/→/
 
 **Domains:** work, talking.
 
-Phonological development: GA rhotic /ɻ/ retained `rh`; /p/→/b/ (pass-out voicing, word-medial — the v4.1 restatement's anchor); /ɔr/→/oe/ (report gliding — the rule's namesake) `oë`; coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell).
+Phonological development: GA rhotic /ɻ/ retained `ṙ`; /p/→/b/ (pass-out voicing, word-medial — the v4.1 restatement's anchor); /ɔr/→/oe/ (report gliding — the rule's namesake) `oö`; coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell).
 
 #### Definition
 1. a report; a written account.
 
 ---
 
-### rhiib
+### ṙiį
 
 #### Etymology
-*drive* — to drive (a vehicle).
+*ring* — the call sense (telephone idiom) and the finger ring.
 
-**Part of speech:** v.  **IPA:** /ˈɻib/  **Foot:** (ˈH) heavy monosyllable [Open].
-
-**Domains:** travel.
-
-Phonological development: /dr/ → /ɻ/ `rh` [Open: /dr/→/ɻ/ cluster reduction]; /aɪ/ → /i/ `ii` (short /aɪ/ reflex, §4.4.2 candidate); word-final /v/ → /b/ [Open: /v/→/b/ at coda — the /v/-conditioning candidate, pending phonology session]. Progressive-shaped *rhiimm* (the /v/ returning as /mː/) [Open: pending §3.22 morphophonology / B12].
-
-#### Definition
-
-1. to drive (a vehicle).
-
----
-
-### rhiiy
-
-A polyfunctional morpheme from GA *really*, spanning intensifier prefix → bleached lexical prefix → get-oneself negative reinforcer → general negator. The bound-prefix uses appear inside *rhiiynii*, *rhiiysseunnou*, and *rhiiyeplii* (under *eplii* sense 2); the free-word uses (reinforcer, general negator) are described here. Consolidated as a single lemma (same form /ɻiː/, same primary source).
-
-**Part of speech:** aux. (general negation); also aux. (NVOL.NEG concord reinforcer); also deriv./intensifier prefix `rhiiy-`.  **IPA:** /ɻiː/  **Foot:** [Open].
-
-**Domains:** little-words.
-
-Phonological development: GA /ˈɹɪl.i/ → /ɻiː/: dark velarized /ɫ/, sandwiched between front vowels, becomes /j/ (§4.4.1) and then elides, leaving a lengthened /iː/; onset /ɹ/ → /ɻ/ (§4.4.1). (Same derivation as the `rhiiy-` prefix attested in *rhiiynii*, *rhiiysseunnou*, *rhiiyeplii* — this entry consolidates that morpheme.)
-
-Cross-refs: *nocquıî* (host for the reinforcer reading, sense 2); *skwkw* (go-ahead-domain negator — complementary distribution by domain); *ęy* (parallel reinforcer, in the *skwkw* paradigm); *rhiiynii*, *rhiiysseunnou*, *eplii* (contain the bound-prefix uses, senses 3–4).
-
-#### Definition
-
-1. *(aux., general negation)* "no"; "not so." Volition-neutral propositional negation, used outside the LVC: phrasal denial, short answers, negation of non-verbal predicates. — *Rhiiy.* "No." / "Not so."
-   - Etymology: *not really* (colloquial GA general negator), grammaticalized via a Jespersen-cycle pathway — the *not* erodes, leaving bare *really* to carry negative force on its own.
-2. *(aux., NVOL.NEG concord reinforcer)* clause-final emphatic concord with *nocquıî* in the LVC; emphasizes the predicate's full realization, the standard the action falls short of. — *I'm not quite getting myself to pass out rhiiy.*
-   - Etymology: GA intensifier *really* "to a real degree."
-3. *(intensifier prefix `rhiiy-`)* still-transparent intensifier on a verb stem. — attested in *rhiiyeplii* "to apply oneself with real effort" (under *eplii* sense 2).
-   - Etymology: GA intensifier *really*.
-4. *(bleached lexical prefix `rhiiy-`)* fully bleached, no longer felt as an intensifier; part of a lexicalized stem. — attested in *rhiiynii* "to need/want" and *rhiiysseunnou* "to be different/excellent."
-   - Etymology: GA *really*, bleached.
-
-#### Notes
-
-Senses 1 and 2 are **the same morpheme, contextually disambiguated**, not homophones: inside the LVC with *nocquıî* upstream → reinforcer reading (sense 2); outside the LVC, or without *nocquıî* → negator reading (sense 1). The two play off a shared "realness" core — the reinforcer asserts the predicate's realness as the standard fallen short of; the negator denies the predicate's realness outright.
-
-Senses 3–4 are the bound-prefix uses, which show grammaticalization stratification across the lexicon: transparent in *rhiiyeplii* (sense 3), fully bleached in *rhiiynii* and *rhiiysseunnou* (sense 4).
-
-Does not enter the LVC as a polarity marker (only as the sense-2 reinforcer); verbal negation is handled by the dedicated volition-aware markers *skwkw* and *nocquıî*. Fills the standalone declarative-negation gap: *skwkw* standalone is prohibitive, *nocquıî* has no standalone use, so *rhiiy* is the language's assertional "no."
-
-[Open: whether negator-*rhiiy* itself attracts a new reinforcer over time (a Jespersen spiral). Deferred — long-horizon.]
-
----
-
-### rhilqui
-
-#### Etymology
-*real quick* — softener/mitigator.
-
-**Part of speech:** part. (softener).  **IPA:** /ɻɪlˈkʷɪ/  **Foot:** [Open].
-
-**Domains:** hedges, talking.
-
-Phonological development: *real* → `rhil` (/ɻ/ `rh`; /iəl/→/ɪl/); *quick* → `qui` /kʷɪ/ (`qu` /kʷ/; coda /k/→∅).
-
-#### Definition
-
-1. (softener) real quick; just briefly — mitigates an imposition.
-
----
-
-### rhilþ
-
-#### Etymology
-*wolf* — inherited directly; no semantic shift.
-
-**Part of speech:** n.  **IPA:** /ˈɻɪlθ/  **Foot:** [Open: depends on whether coda consonants contribute weight].
-
-**Domains:** nature.
-
-Phonological development: /w/ → /ɻ/ (§4.4.1 /w, j/ → /ɻ/); /ʊ/ → /ɪ/ (§4.4.2 back-vowel fronting); /f/ → /θ/ (§4.4.1); coda /l/ preserved in cluster /lθ/ (E2c targets singleton /l/; cluster environment exempt).
-
-#### Definition
-
-1. wolf (the animal).
-
----
-
-### rhiitsô
-
-#### Etymology
-*reach out* — initiating contact, medium-neutral.
-
-**Part of speech:** v.  **IPA:** /ɻiːˈtso/  **Foot:** (H)(ˈL) [Open].
+**Part of speech:** v.; n.  **IPA:** /ˈɻĩː/  **Foot:** (ˈH) [Open].
 
 **Domains:** talking.
 
-Phonological development: /riː/→`rhii`; /tʃ/→/ts/ (ch-funnelling — evaluated against the derived stress) [Open: fork ordering vs. stress shift — see changelog]; /aʊ/→/o/; final /t/ → ∅ (out-drop).
+Phonological development: GA rhotic /ɻ/ retained `ṙ`; word-final /ɪŋ/ → /ĩː/ — coda /ŋ/ nasalizes the vowel and elides (`iį` = `ii` with the ogonek on the second `i`; the word-final half of the /ŋ/ resolution — see changelog).
 
-Cross-refs: *rhıĩ* (channel pair; division of labor [Open]).
+Cross-refs: *ṙiitso*.
 
 #### Definition
-1. to reach out; to initiate contact.
-
-#### Morphology
-Concord *rhiitsto* (the circumflex belongs to the citation form's final vowel; the concord form's stress shifts [Open]).
+**Verb:** 1. to call; to ring (someone) up. **Noun:** 1. a ring (jewelry; for the finger).
 
 ---
 
-### rhiiynii
-
-#### Etymology
-*really need* — *really* bleached and lexicalized as the `rhiiy-` prefix; stem from *need*. The need/want polysemy collapses two GA concepts onto a single axis.
-
-**Part of speech:** v.  **IPA:** /ɻiːni/  **Foot:** [Open].
-
-**Domains:** having, feelings.
-
-Phonological development: /ɫ/ → /j/ between high front vowels; /ɪji/ → /iː/; coda /d/ → ∅ (E2, no compensatory lengthening).
-
-Cross-refs: *rhiiy* (morpheme entry for the `rhiiy-` prefix); *rhiiysseunnou* (parallel `rhiiy-` prefix, fully bleached); *eplii* (intensifier variant *rhiiyeplii*, where `rhiiy-` is still transparent).
-
-#### Definition
-
-1. to need.
-2. to want.
-
-#### Notes
-
-The prefix /ɻiː-/ (`rhiiy`) surfaces as long /iː/ from /ɪji/-smoothing; the stem /ni/ (`nii`) is short /i/ from coda /d/-deletion with no compensatory lengthening. The /iː/ vs. /i/ contrast within the same word is the orthographic working rule: `iiy` = long /iː/ (etymologically-justified glide source), `ii` = short tense /i/ [Open: to be confirmed when `orthography.md` §3.2 is revised to admit /iː/].
-
----
-
-### rhiiyshêush
-
-#### Etymology
-*really cherish* — really-glide intensive of *ŕeush*.
-
-**Part of speech:** v.  **IPA:** /ɻiːˈʃɛːʃ/ [Open]  **Foot:** [Open].
-
-**Domains:** feelings.
-
-Phonological development: *really* → /ɻiː/ (really glide); intensive-internal onset surfaces as /ʃ/, not the tap [Open: neither fork branch fits the unstressed internal position]; spelling `sh` (/ʃ/ = `sh`, orthography §2.1, v3.3).
-
-#### Definition
-1. to cherish intensely; to treasure.
-
----
-
-### rhiiysseunnou
-
-#### Etymology
-*really stand out* — *really* bleached and lexicalized as the `rhiiy-` prefix; *stand out* also lexicalized as a phrasal verb in GA. Treated as a single verb in the conlang.
-
-**Part of speech:** v.  **IPA:** /ɻiːsːɛːnːoː/  **Foot:** [Open].
-
-**Domains:** qualities.
-
-Phonological development: /æ/-tense (pre-nasal in GA, with preserved duration) → /ɛː/ via length reanalysis; /ɫ/ → /j/ between high front vowels; /ɪji/ → /iː/; /st/ → /sː/ at stressed-syllable boundary; /nd/ → /nː/ in coda (regressive assimilation; committed, `phonology.md` §4.4.1); /aʊ/ → /oː/; /t/ → /ʔ/ in coda; coda /ʔ/ dropped (lexically conditioned in grammaticalized *out*).
-
-Cross-refs: *beussou* (parallel /st/ → /sː/, parallel coda /ʔ/-drop in *out*-particle); *rhiiy* (morpheme entry for the `rhiiy-` prefix); *rhiiynii*, *eplii* (parallel `rhiiy-` prefix).
-
-#### Definition
-
-1. to be different; to stand apart; to be distinctive.
-2. to be excellent; to excel.
-
-#### Notes
-
-The `rhiiy-` prefix is fully bleached here and in *rhiiynii* — not felt as an intensifier, only as part of the lexicalized stem. Contrast *rhiiyeplii* (under *eplii* sense 2), where the same prefix is still transparent. This stratification (bleached vs. transparent) across the lexicon reflects grammaticalization at different stages.
-
-The `eu` digraph unifies two diachronic sources: (1) the smoothed-schwa pathway for /ɛː/ in `orthography.md` §3.2, and (2) the /æ/-with-preserved-duration pathway attested here. Both surface as `eu`.
-
----
-
-### rhikriutt
+### ṙikriux
 
 #### Etymology
 *recruit* — "to be hiring; to recruit." Predominantly used in the progressive ("they're recruiting").
@@ -2382,7 +2196,7 @@ The `eu` digraph unifies two diachronic sources: (1) the smoothed-schwa pathway 
 
 **Domains:** work.
 
-Phonological development: GA rhotic /ɻ/ retained `rh`; /ɪ/ retained; /kr/ retained as /kɾ/; /uː/ → /ɪː/ `iu`; coda /t/ → /ʔ/ (coda glottaling, §4.4.11), written `tt` — anchored, not elided (B12 elicitation, 2026-06-23). Under inflection the etymological /t/ re-exposes (the fossil resurrection, §4.4.14): progressive *rhikriuıĩ* (the /t/ taps and elides before /‑ıĩ/), preterite *rhikriuri* (the /t/ surfaces as the intervocalic tap of /‑ɾi/).
+Phonological development: GA rhotic /ɻ/ retained `ṙ`; /ɪ/ retained; /kr/ retained as /kɾ/; /uː/ → /ɪː/ `iu`; coda /t/ → /ʔ/ (coda glottaling, §4.4.11), written `x` — anchored, not elided (B12 elicitation, 2026-06-23). Under inflection the etymological /t/ re-exposes (the fossil resurrection, §4.4.14): progressive *ṙikriuiį* (the /t/ taps and elides before /‑ıĩ/), preterite *ṙikriuri* (the /t/ surfaces as the intervocalic tap of /‑ɾi/).
 
 #### Definition
 
@@ -2390,7 +2204,7 @@ Phonological development: GA rhotic /ɻ/ retained `rh`; /ɪ/ retained; /kr/ reta
 
 ---
 
-### rhiksse
+### ṙiksse
 
 #### Etymology
 *you could say* — discourse adverbial/hedge.
@@ -2407,10 +2221,44 @@ Phonological development [Open]: heavy reduction of *you could say*; `ss` /sː/ 
 
 ---
 
-### rhink
+### ṙilqui
 
 #### Etymology
-*drink* — the noun; the verb territory belongs to the possession construction (*rimmaseu rhink*).
+*real quick* — softener/mitigator.
+
+**Part of speech:** part. (softener).  **IPA:** /ɻɪlˈkʷɪ/  **Foot:** [Open].
+
+**Domains:** hedges, talking.
+
+Phonological development: *real* → `ṙil` (/ɻ/ `ṙ`; /iəl/→/ɪl/); *quick* → `qui` /kʷɪ/ (`qu` /kʷ/; coda /k/→∅).
+
+#### Definition
+
+1. (softener) real quick; just briefly — mitigates an imposition.
+
+---
+
+### ṙilth
+
+#### Etymology
+*wolf* — inherited directly; no semantic shift.
+
+**Part of speech:** n.  **IPA:** /ˈɻɪlθ/  **Foot:** [Open: depends on whether coda consonants contribute weight].
+
+**Domains:** nature.
+
+Phonological development: /w/ → /ɻ/ (§4.4.1 /w, j/ → /ɻ/); /ʊ/ → /ɪ/ (§4.4.2 back-vowel fronting); /f/ → /θ/ (§4.4.1); coda /l/ preserved in cluster /lθ/ (E2c targets singleton /l/; cluster environment exempt).
+
+#### Definition
+
+1. wolf (the animal).
+
+---
+
+### ṙink
+
+#### Etymology
+*drink* — the noun; the verb territory belongs to the possession construction (*rimmasea ṙink*).
 
 **Part of speech:** n.  **IPA:** /ˈɻɪnk/  **Foot:** (ˈH) [Open].
 
@@ -2423,7 +2271,7 @@ Phonological development: /dɻ/→/ɻ/ [Open: /d/-loss in the cluster — rhotic
 
 ---
 
-### rhinnw
+### ṙinnw
 
 #### Etymology
 *wonder* — a **frame-split** verb: in the get-oneself frame it reads "ask, inquire"; in the go-ahead frame, "doubt, question" (`verbal-system.md` §4.2 frames).
@@ -2432,7 +2280,7 @@ Phonological development: /dɻ/→/ɻ/ [Open: /d/-loss in the cluster — rhotic
 
 **Domains:** talking, mind.
 
-Phonological development: /w/ → /ɻ/ `rh` (§4.4.1); /ʌ/ → /ɪ/ [Open: /ʌ/→/ɪ/ — not in §4.4]; /nd/ → geminate /nː/ [Open: /nd/→/nː/]; GA *-er* /ər/ → syllabic /w̩/ (the GA *-er* → syllabic-*w* appendix, written `w`).
+Phonological development: /w/ → /ɻ/ `ṙ` (§4.4.1); /ʌ/ → /ɪ/ [Open: /ʌ/→/ɪ/ — not in §4.4]; /nd/ → geminate /nː/ [Open: /nd/→/nː/]; GA *-er* /ər/ → syllabic /w̩/ (the GA *-er* → syllabic-*w* appendix, written `w`).
 
 #### Definition
 
@@ -2441,7 +2289,7 @@ Phonological development: /w/ → /ɻ/ `rh` (§4.4.1); /ʌ/ → /ɪ/ [Open: /ʌ/
 
 ---
 
-### rhishisben
+### ṙishisben
 
 #### Etymology
 *which is when / which has been* — a clause linker from the convergence of two GA relative phrases.
@@ -2458,7 +2306,25 @@ Phonological development [Open]: convergence/merger of *which is when* and *whic
 
 ---
 
-### rhiþoupii
+### ṙitsstw
+
+#### Etymology
+*Rochester* — toponym.
+
+**Part of speech:** proper n.  **IPA:** /ˈɹɪtsstw̩/  **Foot:** (ˈH) with appendix /w̩/ tail.
+
+**Domains:** places.
+
+Phonological development: /tʃ/ → /ts/; E3 schwa elision; /ɻ/ → syllabic /w̩/ in final position.
+
+
+#### Definition
+
+1. Rochester (the city).
+
+---
+
+### ṙithoupii
 
 #### Etymology
 *without a peep* — adverb "without a peep; silently."
@@ -2467,7 +2333,7 @@ Phonological development [Open]: convergence/merger of *which is when* and *whic
 
 **Domains:** sounds, hedges.
 
-Phonological development [Open]: *without* → `rhiþou` (/w/→/ɻ/ `rh`; /ð/→/θ/ `þ`; /aʊt/→`ou` /oː/); *a peep* → `pii` /pi/.
+Phonological development [Open]: *without* → `ṙithou` (/w/→/ɻ/ `ṙ`; /ð/→/θ/ `th`; /aʊt/→`ou` /oː/); *a peep* → `pii` /pi/.
 
 #### Definition
 
@@ -2475,7 +2341,7 @@ Phonological development [Open]: *without* → `rhiþou` (/w/→/ɻ/ `rh`; /ð/�
 
 ---
 
-### rhiušp
+### ṙiushp
 
 #### Etymology
 *worship* — GA /ˈwɜːrʃɪp/.
@@ -2492,7 +2358,7 @@ Phonological development: /w/→/ɻ/ (§4.4.1); /ɜːr/ (rhotacized mid vowel) �
 
 ---
 
-### rhiwıĩ
+### ṙiwiį
 
 #### Etymology
 *rewind* — GA /ˌriːˈwaɪnd/. Two POS consolidated: interjection and adverb/temporal.
@@ -2501,7 +2367,7 @@ Phonological development: /w/→/ɻ/ (§4.4.1); /ɜːr/ (rhotacized mid vowel) �
 
 **Domains:** talking, time.
 
-Phonological development: /ɹ/→/ɻ/ (§4.4.1); /iː/→/ɪ/ [Open: /iː/→/ɪ/ shortening/laxing]; /w/→/w/ retained as plain onset; /aɪ/→/i/ [Open: /aɪ/→/i/ short reflex]; /n/→∅ (E1) + S1 nasalizes → /ĩ/ (written `ıĩ` per ii-diacritic rule — tilde on second element makes first dotless `ı`); /d/→∅ (E2b).
+Phonological development: /ɹ/→/ɻ/ (§4.4.1); /iː/→/ɪ/ [Open: /iː/→/ɪ/ shortening/laxing]; /w/→/w/ retained as plain onset; /aɪ/→/i/ [Open: /aɪ/→/i/ short reflex]; /n/→∅ (E1) + S1 nasalizes → /į/ (written `iį`, the ogonek on the second `i`); /d/→∅ (E2b).
 
 #### Definition
 
@@ -2510,25 +2376,163 @@ Phonological development: /ɹ/→/ɻ/ (§4.4.1); /iː/→/ɪ/ [Open: /iː/→/ɪ
 
 ---
 
-### rhıĩ
+### ṙixmmxm
 
 #### Etymology
-*ring* — the call sense (telephone idiom) and the finger ring.
+*nuh-uh* — the GA dismissive interjection. Irregular/expressive path.
 
-**Part of speech:** v.; n.  **IPA:** /ˈɻĩː/  **Foot:** (ˈH) [Open].
+**Part of speech:** ideophone (IDEO).  **IPA:** /ɻɪʔˈm̩ːʔm̩/  **Foot:** [Open] (stress on the geminate syllabic *m̩ː*).  **[IPA Provisional.]**
 
-**Domains:** talking.
+**Domains:** sounds, talking.
 
-Phonological development: GA rhotic /ɻ/ retained `rh`; word-final /ɪŋ/ → /ĩː/ — coda /ŋ/ nasalizes the vowel and elides (`ıĩ` = `ii` + tilde, dotless-`ı` convention; the word-final half of the /ŋ/ resolution — see changelog).
-
-Cross-refs: *rhiitsô*.
+Phonological development: the *t*'s surface as glottal stops /ʔ/, and stress falls on a geminate syllabic /m̩ː/ — both phonotactic-class licences (`ideophones.md` §5; `phonology.md` exemption flag). Expressive, not a regular derivation [Provisional].
 
 #### Definition
-**Verb:** 1. to call; to ring (someone) up. **Noun:** 1. a ring (jewelry; for the finger).
+
+1. (ideophone) refusal; negation; disagreement; "nuh-uh." (No conventional gesture.) Canonical class home: `ideophones.md`.
 
 ---
 
-### ŕe
+### ṙiib
+
+#### Etymology
+*drive* — to drive (a vehicle).
+
+**Part of speech:** v.  **IPA:** /ˈɻib/  **Foot:** (ˈH) heavy monosyllable [Open].
+
+**Domains:** travel.
+
+Phonological development: /dr/ → /ɻ/ `ṙ` [Open: /dr/→/ɻ/ cluster reduction]; /aɪ/ → /i/ `ii` (short /aɪ/ reflex, §4.4.2 candidate); word-final /v/ → /b/ [Open: /v/→/b/ at coda — the /v/-conditioning candidate, pending phonology session]. Progressive-shaped *ṙiimm* (the /v/ returning as /mː/) [Open: pending §3.22 morphophonology / B12].
+
+#### Definition
+
+1. to drive (a vehicle).
+
+---
+
+### ṙiitso
+
+#### Etymology
+*reach out* — initiating contact, medium-neutral.
+
+**Part of speech:** v.  **IPA:** /ɻiːˈtso/  **Foot:** (H)(ˈL) [Open].
+
+**Domains:** talking.
+
+Phonological development: /riː/→`ṙii`; /tʃ/→/ts/ (ch-funnelling — evaluated against the derived stress) [Open: fork ordering vs. stress shift — see changelog]; /aʊ/→/o/; final /t/ → ∅ (out-drop).
+
+Cross-refs: *ṙiį* (channel pair; division of labor [Open]).
+
+#### Definition
+1. to reach out; to initiate contact.
+
+#### Morphology
+Concord *ṙiitsto* (the concord form's stress shifts [Open]).
+
+---
+
+### ṙiiy
+
+A polyfunctional morpheme from GA *really*, spanning intensifier prefix → bleached lexical prefix → get-oneself negative reinforcer → general negator. The bound-prefix uses appear inside *ṙiiynii*, *ṙiiysseannou*, and *ṙiiyeplii* (under *eplii* sense 2); the free-word uses (reinforcer, general negator) are described here. Consolidated as a single lemma (same form /ɻiː/, same primary source).
+
+**Part of speech:** aux. (general negation); also aux. (NVOL.NEG concord reinforcer); also deriv./intensifier prefix `ṙiiy-`.  **IPA:** /ɻiː/  **Foot:** [Open].
+
+**Domains:** little-words.
+
+Phonological development: GA /ˈɹɪl.i/ → /ɻiː/: dark velarized /ɫ/, sandwiched between front vowels, becomes /j/ (§4.4.1) and then elides, leaving a lengthened /iː/; onset /ɹ/ → /ɻ/ (§4.4.1). (Same derivation as the `ṙiiy-` prefix attested in *ṙiiynii*, *ṙiiysseannou*, *ṙiiyeplii* — this entry consolidates that morpheme.)
+
+Cross-refs: *nocquii* (host for the reinforcer reading, sense 2); *skwkw* (go-ahead-domain negator — complementary distribution by domain); *ęy* (parallel reinforcer, in the *skwkw* paradigm); *ṙiiynii*, *ṙiiysseannou*, *eplii* (contain the bound-prefix uses, senses 3–4).
+
+#### Definition
+
+1. *(aux., general negation)* "no"; "not so." Volition-neutral propositional negation, used outside the LVC: phrasal denial, short answers, negation of non-verbal predicates. — *Ṙiiy.* "No." / "Not so."
+   - Etymology: *not really* (colloquial GA general negator), grammaticalized via a Jespersen-cycle pathway — the *not* erodes, leaving bare *really* to carry negative force on its own.
+2. *(aux., NVOL.NEG concord reinforcer)* clause-final emphatic concord with *nocquii* in the LVC; emphasizes the predicate's full realization, the standard the action falls short of. — *I'm not quite getting myself to pass out rhiiy.*
+   - Etymology: GA intensifier *really* "to a real degree."
+3. *(intensifier prefix `ṙiiy-`)* still-transparent intensifier on a verb stem. — attested in *ṙiiyeplii* "to apply oneself with real effort" (under *eplii* sense 2).
+   - Etymology: GA intensifier *really*.
+4. *(bleached lexical prefix `ṙiiy-`)* fully bleached, no longer felt as an intensifier; part of a lexicalized stem. — attested in *ṙiiynii* "to need/want" and *ṙiiysseannou* "to be different/excellent."
+   - Etymology: GA *really*, bleached.
+
+#### Notes
+
+Senses 1 and 2 are **the same morpheme, contextually disambiguated**, not homophones: inside the LVC with *nocquii* upstream → reinforcer reading (sense 2); outside the LVC, or without *nocquii* → negator reading (sense 1). The two play off a shared "realness" core — the reinforcer asserts the predicate's realness as the standard fallen short of; the negator denies the predicate's realness outright.
+
+Senses 3–4 are the bound-prefix uses, which show grammaticalization stratification across the lexicon: transparent in *ṙiiyeplii* (sense 3), fully bleached in *ṙiiynii* and *ṙiiysseannou* (sense 4).
+
+Does not enter the LVC as a polarity marker (only as the sense-2 reinforcer); verbal negation is handled by the dedicated volition-aware markers *skwkw* and *nocquii*. Fills the standalone declarative-negation gap: *skwkw* standalone is prohibitive, *nocquii* has no standalone use, so *ṙiiy* is the language's assertional "no."
+
+[Open: whether negator-*ṙiiy* itself attracts a new reinforcer over time (a Jespersen spiral). Deferred — long-horizon.]
+
+---
+
+### ṙiiynii
+
+#### Etymology
+*really need* — *really* bleached and lexicalized as the `ṙiiy-` prefix; stem from *need*. The need/want polysemy collapses two GA concepts onto a single axis.
+
+**Part of speech:** v.  **IPA:** /ɻiːni/  **Foot:** [Open].
+
+**Domains:** having, feelings.
+
+Phonological development: /ɫ/ → /j/ between high front vowels; /ɪji/ → /iː/; coda /d/ → ∅ (E2, no compensatory lengthening).
+
+Cross-refs: *ṙiiy* (morpheme entry for the `ṙiiy-` prefix); *ṙiiysseannou* (parallel `ṙiiy-` prefix, fully bleached); *eplii* (intensifier variant *ṙiiyeplii*, where `ṙiiy-` is still transparent).
+
+#### Definition
+
+1. to need.
+2. to want.
+
+#### Notes
+
+The prefix /ɻiː-/ (`ṙiiy`) surfaces as long /iː/ from /ɪji/-smoothing; the stem /ni/ (`nii`) is short /i/ from coda /d/-deletion with no compensatory lengthening. The /iː/ vs. /i/ contrast within the same word is the orthographic working rule: `iiy` = long /iː/ (etymologically-justified glide source), `ii` = short tense /i/ [Open: to be confirmed when `orthography.md` §3.2 is revised to admit /iː/].
+
+---
+
+### ṙiiysheash
+
+#### Etymology
+*really cherish* — really-glide intensive of *rheash*.
+
+**Part of speech:** v.  **IPA:** /ɻiːˈʃɛːʃ/ [Open]  **Foot:** [Open].
+
+**Domains:** feelings.
+
+Phonological development: *really* → /ɻiː/ (really glide); intensive-internal onset surfaces as /ʃ/, not the tap [Open: neither fork branch fits the unstressed internal position]; spelling `sh` (/ʃ/ = `sh`, orthography §2.1, v3.3).
+
+#### Definition
+1. to cherish intensely; to treasure.
+
+---
+
+### ṙiiysseannou
+
+#### Etymology
+*really stand out* — *really* bleached and lexicalized as the `ṙiiy-` prefix; *stand out* also lexicalized as a phrasal verb in GA. Treated as a single verb in the conlang.
+
+**Part of speech:** v.  **IPA:** /ɻiːsːɛːnːoː/  **Foot:** [Open].
+
+**Domains:** qualities.
+
+Phonological development: /æ/-tense (pre-nasal in GA, with preserved duration) → /ɛː/ via length reanalysis; /ɫ/ → /j/ between high front vowels; /ɪji/ → /iː/; /st/ → /sː/ at stressed-syllable boundary; /nd/ → /nː/ in coda (regressive assimilation; committed, `phonology.md` §4.4.1); /aʊ/ → /oː/; /t/ → /ʔ/ in coda; coda /ʔ/ dropped (lexically conditioned in grammaticalized *out*).
+
+Cross-refs: *beassou* (parallel /st/ → /sː/, parallel coda /ʔ/-drop in *out*-particle); *ṙiiy* (morpheme entry for the `ṙiiy-` prefix); *ṙiiynii*, *eplii* (parallel `ṙiiy-` prefix).
+
+#### Definition
+
+1. to be different; to stand apart; to be distinctive.
+2. to be excellent; to excel.
+
+#### Notes
+
+The `ṙiiy-` prefix is fully bleached here and in *ṙiiynii* — not felt as an intensifier, only as part of the lexicalized stem. Contrast *ṙiiyeplii* (under *eplii* sense 2), where the same prefix is still transparent. This stratification (bleached vs. transparent) across the lexicon reflects grammaticalization at different stages.
+
+The `ea` digraph unifies two diachronic sources: (1) the smoothed-schwa pathway for /ɛː/ in `orthography.md` §3.2, and (2) the /æ/-with-preserved-duration pathway attested here. Both surface as `ea`.
+
+---
+
+### rhe
 
 #### Etymology
 *today* — from colloquial GA [tʰɾeɪ] (reduced from [tʰəˈdeɪ] via schwa elision and tap-realization). Sense 2 grammaticalizes the GA emphatic use ("done today" = "right now") as a distinct interjectional sense.
@@ -2539,36 +2543,20 @@ Cross-refs: *rhiitsô*.
 
 Phonological development: /h/ + tap coalescence → /ɾ̥/ (M1 devoicing mechanism generalized to onset, without metathesis); two irregular shifts specific to this high-frequency colloquial form: /t/ → /h/ in onset cluster (not a regular rule); /eɪ/ → short /ɛ/ (clipping, not a regular rule).
 
-Cross-refs: *ŕeut* (parallel /ɾ̥/ onset, from M1 metathesis rather than coalescence).
+Cross-refs: *rheax* (parallel /ɾ̥/ onset, from M1 metathesis rather than coalescence).
 
 #### Definition
 
-1. *(adv.)* today. — <!-- example: E001 --><!-- preview E001 · auto-generated from examples.md · do not edit -->*Bémmo oų rĩbii·hii ŕe. Oų riis·hii o noê.* "It's a little more chillier today, in a pleasant kind of way."<!-- /preview -->
+1. *(adv.)* today. — <!-- example: E001 --><!-- preview E001 · auto-generated from examples.md · do not edit -->*Bémmo oų rįbii·hii rhe. Oų riis·hii o noé.* "It's a little more chillier today, in a pleasant kind of way."<!-- /preview -->
 2. *(interj.)* hurry!; right now!; immediately!
 
 #### Notes
 
-The two irregular shifts — /t/ → /h/ and /eɪ/ → short /ɛ/ — are one-offs licensed by this form's high frequency and rapid-speech origin, not regular rules. The convergence of irregularities in one form is the design point: high-frequency colloquial words bleed off the regular cascade, and *ŕe* is the canonical example.
+The two irregular shifts — /t/ → /h/ and /eɪ/ → short /ɛ/ — are one-offs licensed by this form's high frequency and rapid-speech origin, not regular rules. The convergence of irregularities in one form is the design point: high-frequency colloquial words bleed off the regular cascade, and *rhe* is the canonical example.
 
 ---
 
-### ŕequôþw
-
-#### Etymology
-*check off* — completing, finishing.
-
-**Part of speech:** v.  **IPA:** /ɾ̥ɛˈkʷoθw̩/ [Open]  **Foot:** [Open].
-
-**Domains:** work.
-
-Phonological development: /tʃ/→/ɾ̥/ (cherish tapping, at the GA stress stage) [Open: fork ordering — see changelog]; /k/ → /kʷ/ `qu` before the rounded vowel (transcription /kw/ → /kʷ/ 2026-09-27, /kʷ/ promoted to a phoneme) [Open: `qu` distribution]; *off* → /oθw̩/ — fin-thin + labial rescue (the satellite *oþw*'s derivation, free-standing).
-
-#### Definition
-1. to finish; to complete; to check off.
-
----
-
-### ŕeush
+### rheash
 
 #### Etymology
 *cherish*.
@@ -2577,17 +2565,17 @@ Phonological development: /tʃ/→/ɾ̥/ (cherish tapping, at the GA stress stag
 
 **Domains:** feelings.
 
-Phonological development: /tʃ/→/ɾ̥/ (cherish tapping — the namesake); medial /r/ → ∅ (tap–rhotic dissimilation); /ɛ…ɪ/ → /ɛː/ `eu`; final /ʃ/ `sh` (orthography §2.1, v3.3).
+Phonological development: /tʃ/→/ɾ̥/ (cherish tapping — the namesake); medial /r/ → ∅ (tap–rhotic dissimilation); /ɛ…ɪ/ → /ɛː/ `ea`; final /ʃ/ `sh` (orthography §2.1, v3.3).
 
 #### Definition
-1. to cherish; to hold dear. 2. activity-coercion host for emotion predicates — *rimmase ŕeushiię·au* "got myself cherishing it all" (`verbal-system.md` §6).
+1. to cherish; to hold dear. 2. activity-coercion host for emotion predicates — *rimmase rheashiię·au* "got myself cherishing it all" (`verbal-system.md` §6).
 
 #### Morphology
-Intensive *rhiiyshêush*.
+Intensive *ṙiiysheash*.
 
 ---
 
-### ŕeut
+### rheax
 
 #### Etymology
 *carrot*.
@@ -2598,7 +2586,7 @@ Intensive *rhiiyshêush*.
 
 Phonological development: onset /k/ → /h/; coda /t/ → /ʔ/; M1 (rhotic metathesis: intervocalic /ɻ/ → onset, /h/ reanalyzed as devoicing feature → /ɾ̥/); smoothing of /æ + ə/ → /eː/.
 
-Cross-refs: *ŕe* (parallel /ɾ̥/ onset, from /h/ + tap coalescence rather than M1 metathesis).
+Cross-refs: *rhe* (parallel /ɾ̥/ onset, from /h/ + tap coalescence rather than M1 metathesis).
 
 #### Definition
 
@@ -2607,6 +2595,22 @@ Cross-refs: *ŕe* (parallel /ɾ̥/ onset, from /h/ + tap coalescence rather than
 #### Notes
 
 The canonical illustration of M1: GA onset /k/ debuccalizes to /h/, which becomes the devoicing feature on the metathesizing rhotic. Used as a worked example in `phonology.md` §4.5.
+
+---
+
+### rhequothw
+
+#### Etymology
+*check off* — completing, finishing.
+
+**Part of speech:** v.  **IPA:** /ɾ̥ɛˈkʷoθw̩/ [Open]  **Foot:** [Open].
+
+**Domains:** work.
+
+Phonological development: /tʃ/→/ɾ̥/ (cherish tapping, at the GA stress stage) [Open: fork ordering — see changelog]; /k/ → /kʷ/ `qu` before the rounded vowel (transcription /kw/ → /kʷ/ 2026-09-27, /kʷ/ promoted to a phoneme) [Open: `qu` distribution]; *off* → /oθw̩/ — fin-thin + labial rescue (the satellite *othw*'s derivation, free-standing).
+
+#### Definition
+1. to finish; to complete; to check off.
 
 ---
 
@@ -2621,7 +2625,7 @@ The canonical illustration of M1: GA onset /k/ debuccalizes to /h/, which become
 
 Phonological development: irregular, peculiar to this high-frequency form. Coda /p/ delabializes — but only after labializing the /k/ (the labial feature transfers from /p/ to /k/ before /p/ is lost). The vowel /ɪ/, squeezed between two /kʷ/ sequences, elides entirely, leaving a vowelless /skʷkʷ/ with the first /kʷ/ as syllable nucleus. [Open: irregular; not a proposed regular rule.]
 
-Cross-refs: *nocquıî* (paradigmatic opposite on the polarity axis, get-oneself side); *rhiiy* (general negator, complementary domain — outside the LVC); *ęy* (concord reinforcer, licensed only by this marker).
+Cross-refs: *nocquii* (paradigmatic opposite on the polarity axis, get-oneself side); *ṙiiy* (general negator, complementary domain — outside the LVC); *ęy* (concord reinforcer, licensed only by this marker).
 
 #### Definition
 
@@ -2631,7 +2635,7 @@ Cross-refs: *nocquıî* (paradigmatic opposite on the polarity axis, get-oneself
 
 #### Notes
 
-A showcase for vowelless syllabification: /skʷkʷ/ has no vocalic nucleus, the first /kʷ/ serving as the syllable's nucleus. Novel for the lexicon — other consonant-heavy forms (*hoʔnʔnts*, *rhitsstw*, *toutw*) retain at least one full vowel. [Open: foot structure and the metrical status of a syllabic obstruent.]
+A showcase for vowelless syllabification: /skʷkʷ/ has no vocalic nucleus, the first /kʷ/ serving as the syllable's nucleus. Novel for the lexicon — other consonant-heavy forms (*hoxnxnts*, *ṙitsstw*, *toutw*) retain at least one full vowel. [Open: foot structure and the metrical status of a syllabic obstruent.]
 
 Pairs with the reinforcer *ęy* (sense 1 only): optional emphatic floor-of-the-scale particle, licensed only by *skwkw* within the LVC, not surviving the adverbial/substitutional uses (sense 2). See *ęy*.
 
@@ -2639,11 +2643,11 @@ Does not stack with GO-AHEAD: *going ahead and skwkw V* collapses to the *skwkw*
 
 Layers with the positive get-oneself frame (GET-ONESELF) productively but narrowly: *getting myself to skwkw V* = "finding myself in the position of having to deliberately refuse V." Felicitous only in forced-choice contexts.
 
-[Open: glossing convention for nested negation — when *skwkw* appears under *nocquıî* or vice versa.]
+[Open: glossing convention for nested negation — when *skwkw* appears under *nocquii* or vice versa.]
 
 ---
 
-### split
+### splix
 
 #### Etymology
 *split* — colloquial "to leave"; transitive "to share."
@@ -2652,13 +2656,13 @@ Layers with the positive get-oneself frame (GET-ONESELF) productively but narrow
 
 **Domains:** travel.
 
-Phonological development: /spl/ shielded; coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell). The inflected forms keep /t/ where it is no longer a singleton coda (*splitn*, *splitnoþw*: before /n/); intervocalic *splitoþw* [Open: the fossil resurrection (`phonology.md` §4.4.14) predicts a tap there, cf. *rhikriuri*].
+Phonological development: /spl/ shielded; coda /t/ → /ʔ/ (coda glottaling, §4.4.11 — exceptionless for singleton coda /t/, author ruling 2026-09-25; formerly transcribed as a retained /t/; spelling keeps ⟨t⟩ pending the ⟨x⟩ respell). The inflected forms keep /t/ where it is no longer a singleton coda (*splitn*, *splitnothw*: before /n/); intervocalic *splitothw* [Open: the fossil resurrection (`phonology.md` §4.4.14) predicts a tap there, cf. *ṙikriuri*].
 
 #### Definition
 1. (intransitive) to leave; to depart (volitional in the bare stem). 2. (transitive) to split; to share (something, with someone).
 
 #### Morphology
-*spli·oþw* (passive-shaped + satellite: "drifted off"), *splitnoþw* (progressive-shaped + satellite), *splitoþw* (infinitive-shaped + satellite), *splitn* (concord). Bare *split* resists the happenstance reading; the satellite *oþw* or matrix *enniip* supplies it (`verbal-system.md` §11–§12).
+*spli·othw* (passive-shaped + satellite: "drifted off"), *splitnothw* (progressive-shaped + satellite), *splitothw* (infinitive-shaped + satellite), *splitn* (concord). Bare *splix* resists the happenstance reading; the satellite *othw* or matrix *enniip* supplies it (`verbal-system.md` §11–§12).
 
 ---
 
@@ -2679,7 +2683,7 @@ Phonological development: /s/ in cluster /sp/ retained (not debuccalized) [Open:
 
 ---
 
-### thių
+### tių
 
 #### Etymology
 *tune* — melody; a song. Source taken as yod-ful /tjuːn/ [assumption noted].
@@ -2688,7 +2692,7 @@ Phonological development: /s/ in cluster /sp/ retained (not debuccalized) [Open:
 
 **Domains:** music, sounds.
 
-Phonological development: onset /tʰ/ written `th` (orthography §2.1 note, v3.2 — graphic contrast with `t`, `tt`); /(j)uː/→/ɪː/ `iu`; coda /n/ → nasalization `ų`.
+Phonological development: onset /tʰ/ written `t` (aspiration is unwritten, `orthography.md` §2.1); /(j)uː/→/ɪː/ `iu`; coda /n/ → nasalization `ų`.
 
 #### Definition
 1. a tune; a melody; a song.
@@ -2723,7 +2727,7 @@ Phonological development: /t/→/t/; /oʊ/→/o/ [Open: /oʊ/→/o/ short reduct
 
 Phonological development: /oʊ/ → /oː/; intervocalic tap /ɾ/ elided (E1); coda /ɫ/ → ∅ (E2c; rule stated in `phonology.md` §4.4.3, full path conditions [Open] there); smoothing of /oː + ə/ → /oː/; final unstressed /u/ → syllabic /w̩/ (phonology §4.3 step 7).
 
-Cross-refs: *rhitsstw* (parallel appendix /w̩/).
+Cross-refs: *ṙitsstw* (parallel appendix /w̩/).
 
 #### Definition
 
@@ -2736,40 +2740,23 @@ Initial /t/ is aspirated [tʰ] in stressed onset — allophonic, not marked orth
 
 ---
 
-### twıítò
+### twíitó
 
 #### Etymology
-**Non-GA source** — from *Tweeto*, a deity invented by the author's niece; adopted for "bird" on the onomatopoetic connection. Second deliberate non-GA lexeme (with *rhémstwè*).
+**Non-GA source** — from *Tweeto*, a deity invented by the author's niece; adopted for "bird" on the onomatopoetic connection. Second deliberate non-GA lexeme (with *ṙémstwé*).
 
-**Part of speech:** n.  **IPA:** /ˈtwiːto/ [Open: pitch realization, í…ò as spelled]  **Foot:** [Open].
+**Part of speech:** n.  **IPA:** /ˈtwiːto/ [Open: pitch realization, í…o as spelled]  **Foot:** [Open].
 
 **Domains:** nature.
 
-Phonological development: not derived (nonce source); /tw/ onset and the dotless-`ı` spelling (`ii` + acute on the second element) are inventory-regular.
+Phonological development: not derived (nonce source); /tw/ onset and the `ii` spelling with an acute on the second element are inventory-regular.
 
 #### Definition
 1. a bird (generic).
 
 ---
 
-### þiiaii
-
-#### Etymology
-*finally* — interjection "finally!; at last."
-
-**Part of speech:** interj.  **IPA:** /ˈθi.a.i/  **Foot:** [Open].  **[IPA Prov.]**
-
-**Domains:** talking, feelings.
-
-Phonological development [Open]: heavy reduction of *finally* /ˈfaɪnəli/; /f/→/θ/ `þ`; vowel sequence `iiaii`.
-
-#### Definition
-
-1. (interj.) finally!; at last!
-
----
-
-### þilnn
+### thilnn
 
 #### Etymology
 *fill in* — "tell, inform" (fill someone in). Also "replace / substitute" (fill in for) and an intransitive "read the room" sense (with *niblę*).
@@ -2778,7 +2765,7 @@ Phonological development [Open]: heavy reduction of *finally* /ˈfaɪnəli/; /f/
 
 **Domains:** talking.
 
-Phonological development: /f/ → /θ/ `þ` [Open: /f/→/θ/ not in §4.4]; /ɪl/ retained (coda dark *l* in cluster context — cf. the cluster exemption, §4.4.4); *in* /ɪn/ → stressed syllabic geminate /nː/ [Open: syllabic-nasal gemination + stress assignment].
+Phonological development: /f/ → /θ/ `th` [Open: /f/→/θ/ not in §4.4]; /ɪl/ retained (coda dark *l* in cluster context — cf. the cluster exemption, §4.4.4); *in* /ɪn/ → stressed syllabic geminate /nː/ [Open: syllabic-nasal gemination + stress assignment].
 
 #### Morphology
 Direct object infixed; indirect object suffixed. [Open: infix/suffix templates — needs author spec.]
@@ -2791,7 +2778,24 @@ Direct object infixed; indirect object suffixed. [Open: infix/suffix templates �
 
 ---
 
-### þliu
+### thiíaii
+
+#### Etymology
+*finally* — interjection "finally!; at last."
+
+**Part of speech:** interj.  **IPA:** /ˈθi.a.i/  **Foot:** [Open].  **[IPA Prov.]**
+
+**Domains:** talking, feelings.
+
+Phonological development [Open]: heavy reduction of *finally* /ˈfaɪnəli/; /f/→/θ/ `th`; vowel sequence `iiaii`.
+
+#### Definition
+
+1. (interj.) finally!; at last!
+
+---
+
+### thliu
 
 #### Etymology
 *flu*.
@@ -2800,14 +2804,14 @@ Direct object infixed; indirect object suffixed. [Open: infix/suffix templates �
 
 **Domains:** health, body.
 
-Phonological development: /f/→/θ/ (fin-thin; companion *rhilþ*); /l/ in cluster (where /l/ lives); /uː/→/ɪː/ `iu` (long-GOOSE reflex — the regular path the *do* → *o* irregularity excepts; `phonology.md` §5.2).
+Phonological development: /f/→/θ/ (fin-thin; companion *ṙilth*); /l/ in cluster (where /l/ lives); /uː/→/ɪː/ `iu` (long-GOOSE reflex — the regular path the *do* → *o* irregularity excepts; `phonology.md` §5.2).
 
 #### Definition
-1. the flu; a flu-like illness — affliction reading in *rimmaseu þliu* (`verbal-system.md` §13.1).
+1. the flu; a flu-like illness — affliction reading in *rimmasea thliu* (`verbal-system.md` §13.1).
 
 ---
 
-### þokss
+### thokss
 
 #### Etymology
 *focus* — concentrated attention; supplies the think-cluster's most agentive member.
@@ -2816,25 +2820,25 @@ Phonological development: /f/→/θ/ (fin-thin; companion *rhilþ*); /l/ in clus
 
 **Domains:** mind, work.
 
-Phonological development: /f/→/θ/ (fin-thin); /oʊ/→/o/ (short reduction — with *nott*, content-verb data for §5.2); /kəs/: E3 → /ksː/ [Open: final `ss` value].
+Phonological development: /f/→/θ/ (fin-thin); /oʊ/→/o/ (short reduction — with *nox*, content-verb data for §5.2); /kəs/: E3 → /ksː/ [Open: final `ss` value].
 
-Cross-refs: *þott* (its suppletive deverbal).
+Cross-refs: *thox* (its suppletive deverbal).
 
 #### Definition
 1. to focus; to concentrate on.
 
 ---
 
-### þorreiiǫ
+### thoṙeiíǫ
 
 #### Etymology
-*for an eon* — adverb "for a long time" (idiomatic *for an eon*). Formerly headworded *þri·ei·iiǫ* /θɾi.ei.ˈiõ/; respelt by author ruling, 2026-11-15/16. Hanging Garden spelling *þoṙeıįõ* (`planning/hanging-garden-reform-plan.md`).
+*for an eon* — adverb "for a long time" (idiomatic *for an eon*). Formerly headworded *þri·ei·iiǫ* /θɾi.ei.ˈiõ/; respelt by author ruling, 2026-11-15/16. Its Dimples spelling *thoṙeiíǫ* dates from the 2026-11-21 respell (`planning/dimples-reform-plan.md`).
 
 **Part of speech:** adv.  **IPA:** /θoɻɛˈiõ/  **Foot:** [Open].  **[IPA Prov.]**
 
 **Domains:** time.
 
-Phonological development [Open]: *for* → `þorr` (/f/→/θ/ `þ`; /ɔ/→/o/; /r/→/ɻ/, written `rr` in non-onset position per `orthography.md` §2.6. Report gliding /ɔr/→/oe/ does not apply [Open: presumably because the /ɻ/ syllabifies with the following vowel]); *an* → `e` /ɛ/; *eon* → `iiǫ` (/iː/→/i/ `ii`; final /n/ lost with nasalization `ǫ`). Stress stays on `ii`, the GA primary-stress vowel of *eon* (`phonology.md` §3.3).
+Phonological development [Open]: *for* → `thoṙ` (/f/→/θ/ `th`; /ɔ/→/o/; /r/→/ɻ/, written `ṙ` in non-onset position per `orthography.md` §2.6. Report gliding /ɔr/→/oe/ does not apply [Open: presumably because the /ɻ/ syllabifies with the following vowel]); *an* → `e` /ɛ/; *eon* → `iiǫ` (/iː/→/i/ `ii`; final /n/ lost with nasalization `ǫ`). Stress stays on `ii`, the GA primary-stress vowel of *eon* (`phonology.md` §3.3).
 
 #### Definition
 
@@ -2842,21 +2846,21 @@ Phonological development [Open]: *for* → `þorr` (/f/→/θ/ `þ`; /ɔ/→/o/;
 
 ---
 
-### þott
+### thox
 
 #### Etymology
-*thought* — with the vowel **analogically leveled** toward *þokss*: the think-verb gap left *thought*'s reflex without a base, and it was adopted as the **suppletive deverbal of *þokss*** (orphaned-derivative adoption). The leveling is the unification evidence — speakers do not level vowels across words they treat as unrelated. First attested suppletion in the language (`terminology-registry.md`). Archaic/lectal variant *þautt* (pre-leveling) retained as speaker variation.
+*thought* — with the vowel **analogically leveled** toward *thokss*: the think-verb gap left *thought*'s reflex without a base, and it was adopted as the **suppletive deverbal of *thokss*** (orphaned-derivative adoption). The leveling is the unification evidence — speakers do not level vowels across words they treat as unrelated. First attested suppletion in the language (`terminology-registry.md`). Archaic/lectal variant *thaux* (pre-leveling) retained as speaker variation.
 
 **Part of speech:** n.  **IPA:** /ˈθoʔ/  **Foot:** (ˈL) with /ʔ/ appendix [Open].
 
 **Domains:** mind.
 
-Phonological development: native /θ/ `þ`; vowel by analogy to *þokss* (not sound change); /t/→/ʔ/ `tt` (§2.7). The sound-change path alone gives *þautt* (/ɔː/→/ɑ/, glottaling).
+Phonological development: native /θ/ `th`; vowel by analogy to *thokss* (not sound change); /t/→/ʔ/ `x` (§2.7). The sound-change path alone gives *thaux* (/ɔː/→/ɑ/, glottaling).
 
-Cross-refs: *þokss*.
+Cross-refs: *thokss*.
 
 #### Definition
-1. a thought; an idea. — REC-eligible as *þokss*'s recognitional nominal: *þ þottś* "the thinkings (you know the kind)" [predicted, unattested].
+1. a thought; an idea. — REC-eligible as *thokss*'s recognitional nominal: *th thoxs* "the thinkings (you know the kind)" [predicted, unattested].
 
 ---
 
@@ -2877,11 +2881,15 @@ Phonological development: *-wise* /waɪz/ → /-wiz/ (/aɪ/→/i/ `ii`; final /z
 
 ---
 
-
 ## 5. Changelog
 
 ### 2026-11-21
 
+- **Dimples respell** (`orthography.md` v4.0; `planning/dimples-reform-plan.md`). Every headword and every conlang form in §1 and §4 is respelt by `tools/respell-dimples.mjs`. Body letters convert one for one: `rh`/`rr` → `ṙ`, `ŕ ń ḿ` → `rh nh mh` (word-initially `enh emh`), `ś` → `s`, `þ ð` → `th dh`, `th` /tʰ/ → `t`, `tt` and the transcription-driven final `t` → `x`, `eu` → `ea`, `oë` → `oö`, the nasal tilde → the ogonek, `ı` → `i`, and the stray `š` → `sh`. Tune marks are recomputed by the v4.0 rule. Where a word's stress isn't recorded in its spelling, or the spelling disagreed with the author's 2026-11-15/16 rulings (*réıì*, *rekriiâ*), the stress comes from the explorer table (`tools/orthography-explorer/`). Per-word rulings: *ea* → *eá*, *nóuśshè* → *nóus·shé*, *hoʔnʔnts* → *hoxnxnts*, *pauyiiś* and *pauyiis* both *pauyiis*.
+- **§2 collation** rewritten for the new letters: `r` < `ṙ` < `rh` keeps the old `r` < `rh` < `ŕ` regions; `dh` and `th` take the slots of `ð` and `þ`; `x` sorts after `w`. Words with the prothetic `e` (*emhiiy*) move to the e-region. Whether `sh nh mh` get slots of their own is open. Entries re-sorted by `tools/sort-dictionary.mjs`.
+- **§3 notes** rewritten: `ea` against `ei`; `s` for every sibilant; the `h`-digraph series; both dots of `ii`; headword register (replacing the circumflex note).
+- **Entry text** that explained the old marks (circumflex coincidence, the grave, dotless `ı`, the fold under the ogonek) is rewritten for the acute and ogonek. Former headwords cited as history (*ouś*, *toś*, *rékwıì*, *þri·ei·iiǫ*, *rhémmen·bèm* …) keep their old spelling.
+- **For review:** the weak-pronoun forms *ṙiia*, *eiia*, *ṙiauä*, *eiiauä* and the inflected forms *noiį*, *poiį*, *ṙikriuiį*, *ǫiį*, *rheashiię·au* end in several vowels but have no recorded stress, so they carry no stress mark yet.
 - ***ḿiiy* IPA corrected** to /ɛˈm̥iː/ (was /ˈm̥iː/), by author statement: a prothetic /ɛ/ appears before a word-initial voiceless nasal (smile prothesis, `phonology.md` v4.14 §4.4.10). The Foot field is reopened. The spelling waits for the Dimples respell (`planning/dimples-reform-plan.md`), which writes it *emhiiy*.
 
 A running record of additions and changes to the dictionary, with dates and any open questions surfaced.

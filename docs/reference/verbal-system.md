@@ -1,6 +1,6 @@
 # The Verbal System
 
-**Version:** v2.15 (November 2026)
+**Version:** v2.16 (November 2026)
 **Status:** Sibling reference document, parallel to `phonology.md` and `orthography.md`. The language reference's §3.4 is a high-level summary that points here. Supersession history: §17.
 
 **Abstract.** The verbal system grammaticalizes the subject's relationship to the event: every framed verb commits to either the volitional go-ahead frame (the subject deliberately undertook the event) or the non-volitional get-oneself frame (the subject's relationship to the event is qualified in some other way). The go-ahead side is deliberately compact; the get-oneself side is richer, hosting four readings — happenstance, effortful self-benefit, threshold, and backdrop — selected jointly by frame aspect, concord shape, and the verb's own event structure. The frames do not stand alone: they combine with a pronominal system in which pronouns are aspect carriers, while the language's only tense lives in a small class of matrix particles that scaffold whole clauses with modal meaning. A possession construction derives having, getting, choosing, and giving from frame-plus-nominal combination, with the recognitional-iterative nominal as its deverbal special case; three stative-domain strategies carry the meanings the morphology cannot host. This document is the canonical reference for all of these systems; the verb-lexicon-building methodology lives in `language_reference.md` Appendix B.
@@ -18,7 +18,7 @@ The verbal system grammaticalizes the subject's relationship to the event. Every
 - The **volitional go-ahead** (shorthand: *go-ahead*) — the subject deliberately undertook the event. From GA *go ahead and-*.
 - The **non-volitional get-oneself** (shorthand: *get-oneself*) — the subject's relationship to the event is qualified in some way other than straightforward agency. From GA *get oneself-*.
 
-The contrast cuts the action space differently from GA. The attested verb *beussou* (< GA *pass out*) shows it at full power: in the go-ahead frame it means going to bed — a deliberate act — while in the get-oneself frame, on its happenstance reading, it means falling asleep — something that befell the subject. GA needs two different expressions for these; the conlang needs one verb and a choice of frame.
+The contrast cuts the action space differently from GA. The attested verb *beassou* (< GA *pass out*) shows it at full power: in the go-ahead frame it means going to bed — a deliberate act — while in the get-oneself frame, on its happenstance reading, it means falling asleep — something that befell the subject. GA needs two different expressions for these; the conlang needs one verb and a choice of frame.
 
 The two sides are asymmetric, and the asymmetry is principled. Deliberateness is a single semantic value, so the go-ahead side does one thing and has a compact paradigm: three frame aspect cells, one concord shape. Non-straightforward agency fans out into several distinct values, so the get-oneself side has a richer paradigm — four frame aspect cells crossed with two concord shapes, hosting four **readings**: **happenstance** (it simply befell the subject), **effortful self-benefit** (the subject brought it about on their own behalf, with effort), **threshold** (the subject is on the approach to a tipping point), and **backdrop** (the activity is the ongoing scene against which something else happens). The go-ahead is the unmarked default — "the subject just did it" — and the get-oneself paradigm carries everything else the language wants to say about how an event and its subject relate.
 
@@ -56,14 +56,14 @@ The GO-AHEAD frame agrees for animacy at the habitual cell only; all other cells
 
 | Frame aspect | Animacy restriction | GA source | Conlang form |
 |---|---|---|---|
-| Habitual | Animate (all persons/numbers) | *go ahead and* | *oheun* |
-| Habitual | Inanimate (3SG.INANIM only) | *goes ahead and* | *osoheun* |
-| Imperfect/progressive | — | *(I'm) going ahead and* | *ounoheun* |
-| Past | — | *went ahead and* | *beųheun* |
+| Habitual | Animate (all persons/numbers) | *go ahead and* | *ohean* |
+| Habitual | Inanimate (3SG.INANIM only) | *goes ahead and* | *osohean* |
+| Imperfect/progressive | — | *(I'm) going ahead and* | *ounohean* |
+| Past | — | *went ahead and* | *beąhen* |
 
-**[Open: animate habitual form — the table's *oheun* parallels *osoheun* exactly (the *goes* sibilant infixed), but a 2026-06-10 correction note reads *ouhen*; confirm one spelling before the next paradigm sweep]**
+**[Open: animate habitual form — the table's *ohean* parallels *osohean* exactly (the *goes* sibilant infixed), but a 2026-06-10 correction note reads *ouhen*; confirm one spelling before the next paradigm sweep]**
 
-The habitual cell covers both habitual and timeless/general statements. The imperfect form *ounoheun* is the bare gerund shape of the frame; in this construction the pronoun carries the +be fusion (§5.2). The past cell is the preterite *went ahead and*, not a grammatical perfect (which is structurally absent — §2.2).
+The habitual cell covers both habitual and timeless/general statements. The imperfect form *ounohean* is the bare gerund shape of the frame; in this construction the pronoun carries the +be fusion (§5.2). The past cell is the preterite *went ahead and*, not a grammatical perfect (which is structurally absent — §2.2).
 
 ---
 
@@ -98,7 +98,7 @@ The four readings are working labels; whether they form a unified semantic class
 - **Threshold** (THRESH). The subject is in the process of becoming such that the verb will happen — on the approach to a tipping point. The progressive frame supplies the becoming; the infinitive-shaped concord keeps the verb prospective. Hosted by PROGRESSIVE + infinitive-shaped concord.
 - **Backdrop** (BACK). The verb's ongoing activity is the discourse-relevant scene — the *I-was-V-ing-when-X* framing, with experiential or narrative coloring. Hosted by PERFECT + progressive-shaped concord.
 
-The self-benefit reading's dative-of-interest force can **flip malefactive** in a zero-sum reading, where another party's benefit registers as the subject's detriment. With *baurzıĩ* "barge in," the get-oneself frame gives the intrusion a mildly undesirable color — *…rhishisben ei retmseto baurzıĩ* "…when she barged in (on me)" — against the neutral go-ahead alternative *…rhishisben ei ouheun baurzıĩ*. A single attestation; whether the flip is productive is **[Provisional]**. `[Lexicon: baurzıĩ pending]`
+The self-benefit reading's dative-of-interest force can **flip malefactive** in a zero-sum reading, where another party's benefit registers as the subject's detriment. With *baurziį* "barge in," the get-oneself frame gives the intrusion a mildly undesirable color — *…ṙishisben ei retmseto baurziį* "…when she barged in (on me)" — against the neutral go-ahead alternative *…rhishisben ei ouheun baurziį*. A single attestation; whether the flip is productive is **[Provisional]**. `[Lexicon: baurziį pending]`
 
 ### 3.4 The two blocked cells
 
@@ -124,14 +124,14 @@ The GET-ONESELF frame agrees for full person and number across all cells. Three 
 | Person | Habitual | Imperfect/progressive | Past |
 |---|---|---|---|
 | 1SG | *remase* | *remmase* | *rimase* |
-| 2SG | *rešise* | *renyose* | *rišise* |
-| 3SG.ANIM | *retmśe* | *retmmśe* | *ritmśe* |
-| 3SG.INANIM | *reutse* | *retnntse* | *riutse* |
-| 1PL | *reaśeus* | *retnaśeus* | *riaśeus* |
-| 2PL | *rešiseus* | *renyoseus* | *rišiseus* |
-| 3PL.ANIM | *retmśeus* | *retmmśeus* | *ritmśeus* |
+| 2SG | *reshise* | *renyose* | *rishise* |
+| 3SG.ANIM | *retmse* | *retmmse* | *ritmse* |
+| 3SG.INANIM | *reatse* | *retnntse* | *riutse* |
+| 1PL | *reaseas* | *retnaseas* | *riaseas* |
+| 2PL | *reshiseas* | *renyoseas* | *rishiseas* |
+| 3PL.ANIM | *retmseas* | *retmmseas* | *ritmseas* |
 
-GA sources: habitual from *get [oneself]-*, imperfect/progressive from *getting [oneself]-*, past from *got [oneself]-*. The morphology is discussed further in §5.2, alongside the pronominal paradigm with which GET-ONESELF combines. Inanimate 3SG (the *reutse* series) is restricted to inanimate subjects. Animate 3SG and 3PL share a GA source (*get/got themselves*) and are distinguished by the *-eus* plural suffix. **[Settled]**
+GA sources: habitual from *get [oneself]-*, imperfect/progressive from *getting [oneself]-*, past from *got [oneself]-*. The morphology is discussed further in §5.2, alongside the pronominal paradigm with which GET-ONESELF combines. Inanimate 3SG (the *reatse* series) is restricted to inanimate subjects. Animate 3SG and 3PL share a GA source (*get/got themselves*) and are distinguished by the *-eas* plural suffix. **[Settled]**
 
 ---
 
@@ -149,7 +149,7 @@ Open questions about the frame's grammar:
 - **Agreement features** — what exactly is agreed with: subject, event, both? "Defective person/number agreement" — agreement that is real but does not distinguish every person/number combination — is the working description; the locus needs analysis. **[Open]**
 - **Argument structure** — can the frame take nominal complements directly, or always mediated by a preposition? See §13 (The possession construction) for the *with*-mediation facts. **[Open]**
 
-**Frame semantics with inanimate subjects [Provisional].** Casting an inanimate subject as an active framed verb is never neutral. The go-ahead frame reads inconvenience or fate ("it's going ahead and raining anyway"); the get-oneself frame reads unexpectedness ("it got itself to rain"). The unmarked option is impersonal — the language defaults inanimate predications to the existential particle *pons* "there is" (*pons rheĩ* "there is rain"; `language_reference.md`), reserving active framing for discourse effect. `[Placeholder: active-framing conlang forms pending elicitation]` Generalization beyond weather awaits data.
+**Frame semantics with inanimate subjects [Provisional].** Casting an inanimate subject as an active framed verb is never neutral. The go-ahead frame reads inconvenience or fate ("it's going ahead and raining anyway"); the get-oneself frame reads unexpectedness ("it got itself to rain"). The unmarked option is impersonal — the language defaults inanimate predications to the existential particle *pons* "there is" (*pons ṙeį* "there is rain"; `language_reference.md`), reserving active framing for discourse effect. `[Placeholder: active-framing conlang forms pending elicitation]` Generalization beyond weather awaits data.
 
 ### 4.2 Concord
 
@@ -163,118 +163,118 @@ A third shape is attested: the **passive-shaped concord**, patterned on the GA p
 
 <!-- example: E002 -->
 <!-- preview E002 · auto-generated from examples.md · do not edit -->
-> *Rimmase spli·oþw.*  
+> *Rimmase spli·othw.*  
 > (I)-got-myself split-off.  
 > 1SG.LVC.NVOL.PST split-CONCORD  
 > "I drifted off / I got split off (from the group)."  
 <!-- /preview -->
 <!-- preview E002 · auto-generated from examples.md · do not edit -->
-> *Rimmase spli·oþw.*  
+> *Rimmase spli·othw.*  
 > (I)-got-myself split-off.  
 > 1SG.LVC.NVOL.PST split-CONCORD  
 > "I drifted off / I got split off (from the group)."  
 <!-- /preview -->
 <!-- preview E002 · auto-generated from examples.md · do not edit -->
-> *Rimmase spli·oþw.*  
+> *Rimmase spli·othw.*  
 > 1SG.LVC.NVOL.PST split-CONCORD  
 > "I drifted off / I got split off (from the group)."  
 <!-- /preview -->
 
 The passive shape fills a gap the other two cannot: it delivers a completed event under the get-oneself frame without the threshold coloring of the infinitive shape and without the imperfect aspect of the progressive shape. The same stem across all three shapes:
 
-- *Rimmase spli·oþw* — passive-shaped: completed, happenstance. The natural rendering of "I drifted off."
-- *Rimmase splitnoþw* — progressive-shaped: imperfect; wrong aspect for a completed departure.
-- *Rimmaseto splitoþw* — infinitive-shaped: right aspect, but threshold-colored — the splitting off took effort.
+- *Rimmase spli·othw* — passive-shaped: completed, happenstance. The natural rendering of "I drifted off."
+- *Rimmase splitnothw* — progressive-shaped: imperfect; wrong aspect for a completed departure.
+- *Rimmaseto splitothw* — infinitive-shaped: right aspect, but threshold-colored — the splitting off took effort.
 
-> *Analytical note.* In the discovery example the passive shape is conflated with the separative satellite *oþw* (§13 Interactions; `terminology-registry.md`), because GA *split* has a zero-marked participle — all the visible material belongs to the satellite. Disambiguating the shape from the satellite needs a verb with overt participle morphology (a *got myself taken-* class form). **[Open: passive-shaped concord — confirm with an overt-participle stem]**
+> *Analytical note.* In the discovery example the passive shape is conflated with the separative satellite *othw* (§13 Interactions; `terminology-registry.md`), because GA *split* has a zero-marked participle — all the visible material belongs to the satellite. Disambiguating the shape from the satellite needs a verb with overt participle morphology (a *got myself taken-* class form). **[Open: passive-shaped concord — confirm with an overt-participle stem]**
 
 **Readings are compositional.** Translation data show that the reading a clause receives is not a property of a paradigm cell alone: it is the joint product of **frame aspect × concord shape × the stem's own event structure**, with the matrix particles (§11) available as a further scaffolding layer when the bare frame under-delivers. Three regularities recur:
 
-1. The threshold reading tracks **prospectivity**, surfacing wherever the infinitive shape meets an effortful stem — including past cells (*Rimmaseto splitoþw* above).
+1. The threshold reading tracks **prospectivity**, surfacing wherever the infinitive shape meets an effortful stem — including past cells (*Rimmaseto splitothw* above).
 2. Beginning-readings ("first noticing," onsets) are intrinsically **imperfect**: available only where the frame aspect supplies ongoing time, never from a perfective cell.
 3. Stems whose GA source is lexically volitional resist the happenstance reading bare, and take the get-oneself frame only with scaffolding — a satellite supplying a befall-able event shape, or a matrix particle supplying the happenstance from above (*Enniip remmaseto split* "I ended up leaving").
 
-The shape contrast shows on a fresh stem in the quotative *o* (§12): *Rimmaśeto o* "I finally said it" — infinitive-shaped, the effortful threshold reading, with the "finally" carried by the shape rather than a separate word — beside *Rimmaśe oę* "I was saying it (when…)" — progressive-shaped, speech caught mid-act (backdrop).
+The shape contrast shows on a fresh stem in the quotative *o* (§12): *Rimmaseto o* "I finally said it" — infinitive-shaped, the effortful threshold reading, with the "finally" carried by the shape rather than a separate word — beside *Rimmase oę* "I was saying it (when…)" — progressive-shaped, speech caught mid-act (backdrop).
 
 This is direct evidence on the concord term's standing question: the stem's event structure does grammatical work alongside the shape contrast. The term remains **[Provisional]** on exactly this point. **[Open: concord-affix surface inventory — unchanged; the compositional findings sharpen what the inventory must capture]**
 
 #### 4.2.1 Irregular concord
 
-A structurally significant class of verbs preserves GA irregular (strong-verb) morphology in the **preterite/perfect** slot where the regular derivation predicts the coronal increment: *meirtt* (from GA *made it*) where regular *meiktt* plus the infix is expected. Same stem, unexpected exponent — inherited irregularity, not suppletion (`terminology-registry.md`). The B12 elicitation (§4.2.2) shows this is not a handful but a structural class: *o* → *bentt* (went), *ospii* → *ospo* (spoke), *rhiib* → *rhob* (drove), *rib* → *reib* (gave), *split* → *split*, *meiktt* → *meirt* (made it). The regular coronal **/‑ɾi ~ ‑t/** is the productive default; strong forms are lexically listed and carried over wholesale from GA. (PROG, by contrast, is regular even on strong verbs — *rhob* but *rhiimm*.) `[Lexicon: meiktt / concord meirtt not yet entered]` **[Open: irregular-concord inventory — extend the strong-verb list as the dictionary grows]**
+A structurally significant class of verbs preserves GA irregular (strong-verb) morphology in the **preterite/perfect** slot where the regular derivation predicts the coronal increment: *meirx* (from GA *made it*) where regular *meikx* plus the infix is expected. Same stem, unexpected exponent — inherited irregularity, not suppletion (`terminology-registry.md`). The B12 elicitation (§4.2.2) shows this is not a handful but a structural class: *o* → *benx* (went), *ospii* → *ospo* (spoke), *ṙiib* → *ṙob* (drove), *rib* → *reib* (gave), *splix* → *splix*, *meikx* → *meirt* (made it). The regular coronal **/‑ɾi ~ ‑t/** is the productive default; strong forms are lexically listed and carried over wholesale from GA. (PROG, by contrast, is regular even on strong verbs — *ṙob* but *ṙiimm*.) `[Lexicon: meikx / concord meirx not yet entered]` **[Open: irregular-concord inventory — extend the strong-verb list as the dictionary grows]**
 
 #### 4.2.2 Concord morphophonology — the coda-class paradigm **[Settled]**
 
 The June 2026 **B12 elicitation** (battery: every verb lemma in `dictionary.md` plus the SAYING-round verbs) settles how the two principal concord increments dock onto the main verb. The single most important result: **the inflected surface form is predicted by the verb's GA source coda, not by its bare conlang citation form.** Two lemmas that fell together in the citation form split again under concord, and the split tracks the GA original. This supersedes the predictions of the B12 coda survey (held in `drafts/`), whose "a nasal increment docks onto the coda" model is here revised.
 
 **The two increments.**
-- **Progressive-shaped (PROG):** a vocalic suffix **/‑ıĩ/** ⟨ıĩ⟩ — GA *‑ing* /‑ɪŋ/ → colloquial *‑in'* → nasal vowel /ɪ̃/. (This is the surface form of the *‑in* placeholder of §4.2; the inventory the §4.2 flag asked for.)
+- **Progressive-shaped (PROG):** a vocalic suffix **/‑ıĩ/** ⟨iį⟩ — GA *‑ing* /‑ɪŋ/ → colloquial *‑in'* → nasal vowel /ɪ̃/. (This is the surface form of the *‑in* placeholder of §4.2; the inventory the §4.2 flag asked for.)
 - **Preterite / perfect / passive (PRET, the "‑ed family"):** a **coronal** — weak *‑ed* surfaces as a tap **/‑ɾi/** ⟨‑ri⟩ on vowel- and dental-final stems, and as plain **/‑t/** after sibilants and voiceless obstruents. A large class instead retains GA **strong-verb** morphology (§4.2.1).
 
-**The mechanism — fossil resurrection, then re-lenition.** Because both increments are syllable-initial, they **re-syllabify the verb's etymological coda as an onset.** Codas the cascade deleted or weakened word-finally — *recruit* /t/ → *rhikriutt*, *click* /k/ → *kli*, *drive* /v/ → *rhiib* /b/ — reappear before the increment; and, now standing in onset position, they **re-enter the stratum-1 onset lenitions** (`phonology.md` §4.4.1–§4.4.2). The resurrected /k/ of *click* therefore does not surface as [k] but breathes to /h/ (k-breathing): *kli* → **klihıĩ** /kliˈhɪ̃/. Inflection is a synchronic window onto the GA coda, run a second time through the cascade — which is exactly why citation form under-determines the inflected form. This rule is formalized at `phonology.md` §4.4.14 (the fossil resurrection); the PROG /‑ıĩ/ and PRET /‑ɾi ~ ‑t/ exponents are registered there too.
+**The mechanism — fossil resurrection, then re-lenition.** Because both increments are syllable-initial, they **re-syllabify the verb's etymological coda as an onset.** Codas the cascade deleted or weakened word-finally — *recruit* /t/ → *ṙikriux*, *click* /k/ → *kli*, *drive* /v/ → *ṙiib* /b/ — reappear before the increment; and, now standing in onset position, they **re-enter the stratum-1 onset lenitions** (`phonology.md` §4.4.1–§4.4.2). The resurrected /k/ of *click* therefore does not surface as [k] but breathes to /h/ (k-breathing): *kli* → **klihiį** /kliˈhɪ̃/. Inflection is a synchronic window onto the GA coda, run a second time through the cascade — which is exactly why citation form under-determines the inflected form. This rule is formalized at `phonology.md` §4.4.14 (the fossil resurrection); the PROG /‑ıĩ/ and PRET /‑ɾi ~ ‑t/ exponents are registered there too.
 
 **The coda-class paradigm.** PROG and PRET reflexes by conlang coda shape (representative members; the full battery is in the B12 study):
 
 | Coda class | Lemma (GA source) | PROG | PRET | Behavior |
 |---|---|---|---|---|
-| Ṽ nasal-vowel | *rheĩ* (rain), *ǫ* (own) | *rheĩy*, *ǫıĩ* | *rheinn*, *ǫnn* | glide PROG; PRET surfaces the latent nasal as coda *‑nn* |
-| V true-vowel | *eplii* (apply), *noë* (annoy) | *eplıĩy*, *noıĩ* | *eplii*, *noë* | bare /‑ıĩ/; PRET merges with citation (open coda, *‑d* elides) |
-| V masks GA /k/ | *kli* (click), *ospii* (speak) | *klihıĩ*, *ospiihıĩ* | *klkt*, *ospo* (str.) | /k/ resurfaces → **breathes to /h/** before PROG |
-| V masks GA /t/ | *rhikriutt* (recruit), *pot* (pout) | *rhikriuıĩ*, *poıĩ* | *rhikriuri*, *pori* | glottal/deleted /t/; PROG bare suffix, PRET tap **/‑ri/** |
-| Db voiced stop | *rhiib* (drive), *rib* (give) | *rhiimm*, *rimm* | *rhob*, *reib* (str.) | /b/ → geminate nasal **/mː/** under PROG, suffix absorbed |
-| Tp voiceless stop | *split* (split), *bęink* (panic) | *spliyıĩ*, *bęinkıĩ* | *split* (str.), *bęinkt* | stop kept; PROG suffix, PRET *‑t* (the ⟨y⟩ of *spliyıĩ* is an orthographic syllable-divider only) |
-| Glt glottal | *nott* (note) | *noıĩ* | *nouri* | glottal = eroded /t/; PROG bare, PRET tap **/‑ri/** |
-| S sibilant /s sː/ | *nouś* (notice), *pauyiis* (apologize) | *nouhıĩ*, *pauyiisıĩ* | *nouśt*, *pauyiist* | singleton /s/ **breathes to /h/** before PROG; geminate/cluster /sː/ resists (*þokssıĩ*); PRET *‑t* |
-| Sh /ʃ/ | *ŕeush* (cherish) | *ŕeushıĩ* | *ŕeusht* | /ʃ/ kept; PROG suffix, PRET *‑t* |
-| W /w̩/ (‑er) | *bekw* (bicker), *rhinnw* (wonder) | *bekrrıĩ*, *rhinzrrıĩ* | *bekw*, *rhinnw* | **linking-r returns** before PROG (→ /‑rːı̃/); PRET covert in citation, rhotic resurfaces intervocalically under further suffix (*bemmorret*) |
+| Ṽ nasal-vowel | *ṙeį* (rain), *ǫ* (own) | *ṙeįy*, *ǫiį* | *ṙeinn*, *ǫnn* | glide PROG; PRET surfaces the latent nasal as coda *‑nn* |
+| V true-vowel | *eplii* (apply), *noö* (annoy) | *epliįy*, *noiį* | *eplii*, *noö* | bare /‑ıĩ/; PRET merges with citation (open coda, *‑d* elides) |
+| V masks GA /k/ | *kli* (click), *ospii* (speak) | *klihiį*, *ospiihiį* | *klkt*, *ospo* (str.) | /k/ resurfaces → **breathes to /h/** before PROG |
+| V masks GA /t/ | *ṙikriux* (recruit), *pox* (pout) | *ṙikriuiį*, *poiį* | *ṙikriuri*, *pori* | glottal/deleted /t/; PROG bare suffix, PRET tap **/‑ri/** |
+| Db voiced stop | *ṙiib* (drive), *rib* (give) | *ṙiimm*, *rimm* | *ṙob*, *reib* (str.) | /b/ → geminate nasal **/mː/** under PROG, suffix absorbed |
+| Tp voiceless stop | *splix* (split), *bęink* (panic) | *spliyiį*, *bęinkiį* | *splix* (str.), *bęinkt* | stop kept; PROG suffix, PRET *‑t* (the ⟨y⟩ of *spliyiį* is an orthographic syllable-divider only) |
+| Glt glottal | *nox* (note) | *noiį* | *nouri* | glottal = eroded /t/; PROG bare, PRET tap **/‑ri/** |
+| S sibilant /s sː/ | *nous* (notice), *pauyiis* (apologize) | *nouhiį*, *pauyiisiį* | *noust*, *pauyiist* | singleton /s/ **breathes to /h/** before PROG; geminate/cluster /sː/ resists (*thokssiį*); PRET *‑t* |
+| Sh /ʃ/ | *rheash* (cherish) | *rheashiį* | *rheasht* | /ʃ/ kept; PROG suffix, PRET *‑t* |
+| W /w̩/ (‑er) | *bekw* (bicker), *ṙinnw* (wonder) | *bekṙiį*, *ṙinzṙiį* | *bekw*, *ṙinnw* | **linking-r returns** before PROG (→ /‑rːı̃/); PRET covert in citation, rhotic resurfaces intervocalically under further suffix (*bemmoṙet*) |
 | W /w̩/ (‑le) | *barnkw* (barnacle) | *barnklm* | *barnklt* | **lateral returns** — not rhotacism (resolves the survey's open ‑le question) |
 
 **Infixation — phrasal and object-incorporating stems.** Where the stem is a fused GA verb-plus-particle or verb-plus-object, the increment is **infixed at the root–particle seam**, not suffixed: PROG infixes the nasal **‑n‑**, PRET infixes the coronal **‑t‑**.
 
 | Stem (GA) | PROG (‑n‑ infix) | PRET (‑t‑ infix) |
 |---|---|---|
-| *piquô* (pick out) | *piknô* | — |
-| *beussou* (pass out) | *beussnou* | *beustou* |
-| *baurzıĩ* (barge in) | *baurznıĩ* | *baurztıĩ* |
-| *pikwp* (pick up) | *piknip* | *pikttp* |
+| *piquo* (pick out) | *pikno* | — |
+| *beassou* (pass out) | *beassnou* | *beastou* |
+| *baurziį* (barge in) | *baurzniį* | *baurztiį* |
+| *pikwp* (pick up) | *piknip* | *pikxp* |
 | *toutw* (total to) | *tolntw* | *toultw* |
-| *ŕequôþw* (check off) | *ŕeknôþw* | *ŕektôþw* |
-| *þilnn* (fill in) | *þilnenn* | *þilðnn* (coronal voices to ð in the voiced environment) |
-| *meiktt* (make **it**) | *meiknet* | *meirt* (str.) |
+| *rhequothw* (check off) | *rheknothw* | *rhektothw* |
+| *thilnn* (fill in) | *thilnenn* | *thildhnn* (coronal voices to dh in the voiced environment) |
+| *meikx* (make **it**) | *meiknet* | *meirt* (str.) |
 | *reut(to)* (get it / to) | *retnet(to)* | *riet(to)* (str.) |
 
-The object pronoun *it* hosts the infix exactly as an incorporated particle does — confirming the §4.2.1 *piknib·orrô* alternation as a fully productive rule, not a one-off. The same intervocalic coda-resurfacing seen in the suffixing classes (*bemmorret* < *bemmw*) operates here too.
+The object pronoun *it* hosts the infix exactly as an incorporated particle does — confirming the §4.2.1 *piknib·oṙo* alternation as a fully productive rule, not a one-off. The same intervocalic coda-resurfacing seen in the suffixing classes (*bemmoṙet* < *bemmw*) operates here too.
 
 **Open edges** (everything tabulated above is **[Settled]**; these remain **[Open]**):
-- **Db beyond labials** — /d g/ → /nː ŋː/ under PROG is predicted by symmetry but only labials (*rhiimm*, *rimm*) are attested.
+- **Db beyond labials** — /d g/ → /nː ŋː/ under PROG is predicted by symmetry but only labials (*ṙiimm*, *rimm*) are attested.
 - **‑le subclass** — *barnacle* is the sole ‑le datapoint; confirm lateral-return on a second ‑le verb.
-- ***baŕep*** (< *prep*) — the lemma is now settled (prep-breaking, `phonology.md` §4.4.5); it ends in /p/ (a voiceless-stop-shaped stem), not the Db it was tentatively filed under. Residual: its PROG was logged *baŕetm* (a /‑tm/ appendix form) where a /p/-final stem might instead predict the /‑ıĩ/ suffix — minor, left **[Open]**.
-- ***rhıĩ* (ring) PRET** — the B12 elicitation cell is corrupted (mis-paste); re-elicit.
-- **Sibilant PROG conditioning** — singleton /s/ breathes (*nouhıĩ*) but geminate/cluster /sː/ does not (*þokssıĩ*); pin the boundary.
+- ***barhep*** (< *prep*) — the lemma is now settled (prep-breaking, `phonology.md` §4.4.5); it ends in /p/ (a voiceless-stop-shaped stem), not the Db it was tentatively filed under. Residual: its PROG was logged *barhetm* (a /‑tm/ appendix form) where a /p/-final stem might instead predict the /‑ıĩ/ suffix — minor, left **[Open]**.
+- ***ṙiį* (ring) PRET** — the B12 elicitation cell is corrupted (mis-paste); re-elicit.
+- **Sibilant PROG conditioning** — singleton /s/ breathes (*nouhiį*) but geminate/cluster /sː/ does not (*thokssiį*); pin the boundary.
 
 #### 4.2.3 Ideophones as predicates
 
-An ideophone (§12; `ideophones.md`) is not confined to following the quotative verb — it can serve as the main predicate itself, taking a frame and concord exactly as a verb stem does. The dialect-speech ideophone *rekriiâ* verbalizes with concord *-km*:
+An ideophone (§12; `ideophones.md`) is not confined to following the quotative verb — it can serve as the main predicate itself, taking a frame and concord exactly as a verb stem does. The dialect-speech ideophone *rékriiá* verbalizes with concord *-km*:
 
 <!-- example: E003 | -gesture -->
 <!-- preview E003 · auto-generated from examples.md · do not edit -->
-> *Rhii riauśels rekriiâhii nopiiem.*  
+> *Ṙii riausels rékriiahii nopiiem.*  
 > We got-our-selves yicketty-yacking in-the-P.M.  
 > 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  
 > "We were chatting in the evening."  
 <!-- /preview -->
 <!-- preview E003 · auto-generated from examples.md · do not edit -->
-> *Rhii riauśels rekriiâhii nopiiem.*  
+> *Ṙii riausels rékriiahii nopiiem.*  
 > We got-our-selves yicketty-yacking in-the-P.M.  
 > 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  
 > "We were chatting in the evening."  
 <!-- /preview -->
 <!-- preview E003 · auto-generated from examples.md · do not edit -->
-> *Rhii riauset rekriiâkm nopiiem.*  
+> *Rhii riauset rékriiákm nopiiem.*  
 > 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  
 > "We were chatting in the evening."  
 <!-- /preview -->
 
-This is the productive bridge between the expressive layer and the verbal system; the class itself is described in `ideophones.md`. `[Lexicon: rekriiâ (ideophone), nopiiem "(in the) evening" (< *on the P.M.*) pending — dictionary batch D4]`
+This is the productive bridge between the expressive layer and the verbal system; the class itself is described in `ideophones.md`. `[Lexicon: rékriiá (ideophone), nopiiem "(in the) evening" (< *on the P.M.*) pending — dictionary batch D4]`
 
 ### 4.3 Worked example
 
@@ -283,7 +283,7 @@ This is the productive bridge between the expressive layer and the verbal system
 > 1SG    go.ahead.LVC.VOL.HAB    relax-CONCORD
 > "I deliberately relax (as a habit)"
 
-The frame *oheun* carries the volition and the frame aspect (habitual); the main verb carries the progressive-shaped concord. The pronoun and frame forms are attested (§2.4, §5.2); the main verb is a placeholder. For fuller assembled clauses, see §15 (A clause, assembled).
+The frame *ohean* carries the volition and the frame aspect (habitual); the main verb carries the progressive-shaped concord. The pronoun and frame forms are attested (§2.4, §5.2); the main verb is a placeholder. For fuller assembled clauses, see §15 (A clause, assembled).
 
 ---
 
@@ -311,10 +311,10 @@ Weak pronouns are the default subject expression. They are phonologically reduce
 | Person | Animate | Inanimate |
 |---|---|---|
 | 1SG | *e* | — |
-| 2SG | *rhi* | — |
+| 2SG | *ṙi* | — |
 | 3SG | *ey* | *et* |
-| 1PL | *rhii* | — |
-| 2PL | *rhia* | — |
+| 1PL | *ṙii* | — |
+| 2PL | *ṙia* | — |
 | 3PL | *eia* | — |
 
 The 1SG form is irregular for its GA source (weak pronouns are always unstressed). 
@@ -324,23 +324,23 @@ The 1SG form is irregular for its GA source (weak pronouns are always unstressed
 | Person | Animate | Inanimate |
 |---|---|---|
 | 1SG | *em* | — |
-| 2SG | *rhia* | — |
-| 3SG | *eiia* | *eś* |
-| 1PL | *rhiia* | — |
-| 2PL | *rhiauæ* | — |
-| 3PL | *eiiauæ* | — |
+| 2SG | *ṙia* | — |
+| 3SG | *eiia* | *es* |
+| 1PL | *ṙiia* | — |
+| 2PL | *ṙiauä* | — |
+| 3PL | *eiiauä* | — |
 
-In the imperfect construction, the pronoun takes the +be fusion and the frame appears in its bare gerund shape (*ounoheun* for GO-AHEAD; the person-marked GET-ONESELF form for the get-oneself frame).
+In the imperfect construction, the pronoun takes the +be fusion and the frame appears in its bare gerund shape (*ounohean* for GO-AHEAD; the person-marked GET-ONESELF form for the get-oneself frame).
 
 **Prospective/conditional (would):**
 
 | Person | Animate | Inanimate |
 |---|---|---|
 | 1SG | *ew* | — |
-| 2SG | *rhiw* | — |
+| 2SG | *ṙiw* | — |
 | 3SG | *eyt* | *ew* |
-| 1PL | *rhiit* | — |
-| 2PL | *rhiw* | syncretic 2SG |
+| 1PL | *ṙiit* | — |
+| 2PL | *ṙiw* | syncretic 2SG |
 | 3PL | *eyt* | syncretic 3SG.ANIM |
 
 **Ability modal (could):**
@@ -348,41 +348,41 @@ In the imperfect construction, the pronoun takes the +be fusion and the frame ap
 | Person | Animate | Inanimate |
 |---|---|---|
 | 1SG | *ekw* | — |
-| 2SG | *rhikw* | — |
+| 2SG | *ṙikw* | — |
 | 3SG | *eykw* | *ekw* |
-| 1PL | *rhiikw* | — |
-| 2PL | *rhikw* | syncretic 2SG |
+| 1PL | *ṙiikw* | — |
+| 2PL | *ṙikw* | syncretic 2SG |
 | 3PL | *eykw* | syncretic 3SG.ANIM |
 
 The modal fusions (would, could) are **restricted to pronouns** — they cannot be expressed analytically on the frame directly. Modal constructions therefore require a pronominal subject; there is no nominal-subject modal construction without a resumptive pronoun.
 
 #### 5.2.1 Negation — the not-quite fusions
 
-The negative fusions grammaticalize GA *don't/doesn't quite* (negative habitual) and *didn't quite* (negative perfective). The conlang forms fuse the pronoun, the *do/did* auxiliary, and the not-quite particle (*nocquıî*).
+The negative fusions grammaticalize GA *don't/doesn't quite* (negative habitual) and *didn't quite* (negative perfective). The conlang forms fuse the pronoun, the *do/did* auxiliary, and the not-quite particle (*nocquii*).
 
 **Negative habitual:**
 
 | Person | Animate | Inanimate |
 |---|---|---|
 | 1SG | *eonquii* | — |
-| 2SG | *rhionquii* | — |
-| 3SG | *eonquii* | *reusnquii* |
-| 1PL | *rhiionquii* | — |
-| 2PL | *rhionquii* | syncretic 2SG |
+| 2SG | *ṙionquii* | — |
+| 3SG | *eonquii* | *reasnquii* |
+| 1PL | *ṙiionquii* | — |
+| 2PL | *ṙionquii* | syncretic 2SG |
 | 3PL | *eonquii* | syncretic 3SG.ANIM |
 
 **Negative perfective:**
 
 | Person | Animate | Inanimate |
 |---|---|---|
-| 1SG | *reunnquii* | — |
+| 1SG | *reannquii* | — |
 | 2SG | *riennquii* | — |
-| 3SG | *reunnquii* | *reunnquii* |
-| 1PL | *rhiiennquii* | — |
+| 3SG | *reannquii* | *reannquii* |
+| 1PL | *ṙiiennquii* | — |
 | 2PL | *riennquii* | syncretic 2SG |
-| 3PL | *reunnquii* | syncretic 3SG.ANIM |
+| 3PL | *reannquii* | syncretic 3SG.ANIM |
 
-The *do/did* within the fusion carries aspect: *do* = habitual, *did* = perfective. 1SG, 3SG.ANIM, and 3PL share the same negative habitual form (*eonquii*) and the same negative perfective form (*reunnquii*). 3SG.INANIM has its own negative habitual (*reusnquii*) but merges with animate forms in the negative perfective. The negative fusions interact with the polarity dimension — see §10.
+The *do/did* within the fusion carries aspect: *do* = habitual, *did* = perfective. 1SG, 3SG.ANIM, and 3PL share the same negative habitual form (*eonquii*) and the same negative perfective form (*reannquii*). 3SG.INANIM has its own negative habitual (*reasnquii*) but merges with animate forms in the negative perfective. The negative fusions interact with the polarity dimension — see §10.
 
 #### 5.2.2 Defectiveness and syncretism
 
@@ -398,11 +398,11 @@ Strong pronouns are the emphatic counterpart to the weak clitic paradigm. They d
 |---|---|---|
 | 1SG | *on my end* | *bayen* |
 | 2SG | *on your end* | *yoen* |
-| 3SG.ANIM | *on their end* (sg) | *þeren* |
+| 3SG.ANIM | *on their end* (sg) | *theren* |
 | 3SG.INANIM | *on its end* | *nitsen* |
 | 1PL | *on our end* | *nauen* |
 | 2PL | *on y'all's end* | *yoen* — syncretic 2SG |
-| 3PL | *on their end* (pl) | *þeren* — syncretic 3SG.ANIM |
+| 3PL | *on their end* (pl) | *theren* — syncretic 3SG.ANIM |
 
 The GA source phrase had three pragmatic uses that survive as the strong pronoun's three readings:
 
@@ -429,44 +429,44 @@ A consequence for clause architecture: the pronominal paradigm is not peripheral
 
 Whether the weak pronoun can be omitted when its referent is inferrable is **[Open]** — see §5.6.
 
-**Right dislocation.** A topic can also be postposed after the clause, with definite coloring retained — but the two peripheries are asymmetrically marked. A left-dislocated topic carries a visibility particle; a right-dislocated topic strips it and is tagged instead with the strong-pronoun *on-X-end* phrase (§5.3). The visibility contrast is a left-periphery-only phenomenon. **[Provisional — wants worked conlang examples]** `[Placeholder: right-dislocation example pending — GA pattern: "they went ahead and split, Mark, on their end"]` The full information-structure description is the language reference's responsibility (`language_reference.md`, nominal and discourse sections).
+**Right dislocation.** A topic can also be postposed after the clause, with definite coloring retained — but the two peripheries are asymmetrically marked. A left-dislocated topic carries a visibility particle; a right-dislocated topic strips it and is tagged instead with the strong-pronoun *on-X-end* phrase (§5.3). The visibility contrast is a left-periphery-only phenomenon. **[Provisional — wants worked conlang examples]** `[Placeholder: right-dislocation example pending — GA pattern: "they went ahead and splix, Mark, on their end"]` The full information-structure description is the language reference's responsibility (`language_reference.md`, nominal and discourse sections).
 
-### 5.5 Interrogative: intonation and *ea* **[Provisional]**
+### 5.5 Interrogative: intonation and *eá* **[Provisional]**
 
 Interrogative constructions use the **same pronominal form as the indicative**, distinguished by intonation. **There is no do-inversion.**
 
-Yes/no questions add the particle *ea* (from GA *at all*) at the end of the clause:
+Yes/no questions add the particle *eá* (from GA *at all*) at the end of the clause:
 
-> *e oheun... ea?*
+> *e ohean... eá?*
 > 1SG go.ahead.LVC.VOL.HAB ... Q
 > "Am I going ahead and...?"
 
-*Ea* marks the proposition as presented for binary verification — *is it the case at all that X?* The "at all" source semantics are preserved: genuine yes/no verification, not rhetorical or presupposing framing.
+*Eá* marks the proposition as presented for binary verification — *is it the case at all that X?* The "at all" source semantics are preserved: genuine yes/no verification, not rhetorical or presupposing framing.
 
-*Ea* also marks **conditionals** — "if/whether … at all." The conditional brackets the clause with a fronted *ebıĩ* — the inverted "am I," the same subject-auxiliary inversion that forms a question — and a clause-final *ea*:
+*Eá* also marks **conditionals** — "if/whether … at all." The conditional brackets the clause with a fronted *ebiį* — the inverted "am I," the same subject-auxiliary inversion that forms a question — and a clause-final *eá*:
 
 <!-- example: E018 -->
 <!-- preview E018 · auto-generated from examples.md · do not edit -->
-> *…ebıĩ ounoheun meiknet ea.*  
+> *…ebiį ounohean meiknet eá.*  
 > am.I going-ahead-and making-it at-all.  
 > be.1SG LVC.VOL.IPFV come-CONCORD Q  
 > "…whether (I) was coming."  
 <!-- /preview -->
 <!-- preview E018 · auto-generated from examples.md · do not edit -->
-> *…ebıĩ ounoheun meiknet ea.*  
+> *…ebiį ounohean meiknet eá.*  
 > am.I going-ahead-and making-it at-all.  
 > be.1SG LVC.VOL.IPFV come-CONCORD Q  
 > "…whether (I) was coming."  
 <!-- /preview -->
 <!-- preview E018 · auto-generated from examples.md · do not edit -->
-> *…ebıĩ ounoheun meiknet ea.*  
+> *…ebiį ounohean meiknet eá.*  
 > be.1SG LVC.VOL.IPFV come-CONCORD Q  
 > "…whether (I) was coming."  
 <!-- /preview -->
 
-This is **formally identical to a yes/no question** (*ebıĩ ounoheun meiknet ea* "am I going to make it at all?"), distinguished only by intonation — the interrogative carries the rising contour, the conditional does not. It applies to matrix-scaffolded clauses as to any other (§11). **[Provisional]**
+This is **formally identical to a yes/no question** (*ebiį ounohean meiknet eá* "am I going to make it at all?"), distinguished only by intonation — the interrogative carries the rising contour, the conditional does not. It applies to matrix-scaffolded clauses as to any other (§11). **[Provisional]**
 
-**Clipped questions.** In the interrogative, recoverable material (the subject, the verb) may be dropped: *bǫëiio ea* "(want) coffee?" The same clipping is licensed inside quoted questions (§12.3).
+**Clipped questions.** In the interrogative, recoverable material (the subject, the verb) may be dropped: *bǫöiió eá* "(want) coffee?" The same clipping is licensed inside quoted questions (§12.3).
 
 Content questions (who, what, where, when, why) are formed differently and are not yet systematized. **[Open]**
 
@@ -520,7 +520,7 @@ The causative requires an action-host main verb, since *get X to V* selects for 
 
 ### 6.4 Idiom-level frame blocking
 
-At least one idiom blocks the volitional axis as a unit even though its parts do not. The negated-possession idiom *oo riuś* "out of juice" (≈ tired, depleted) accepts the get-oneself frame (*Rimmase oo riuś* "I got worn out"), the become-verb (*Beń oo riuś*), bare predication (*Au oo riuś a bauyen* "all out of juice, on my end"), and the imperfect (*Em oun oo riuś* "I'm running out of juice") — but not the go-ahead frame. Ordinary "on the X side" adjectival predication, by contrast, combines with both axes. Blocking at the idiom level rather than the verb level is a phenomenon class of its own. **[Open: collect further idiom-level blocks before generalizing]** `[Lexicon: riuś, oo not yet entered]`
+At least one idiom blocks the volitional axis as a unit even though its parts do not. The negated-possession idiom *oo rius* "out of juice" (≈ tired, depleted) accepts the get-oneself frame (*Rimmase oo rius* "I got worn out"), the become-verb (*Benh oo rius*), bare predication (*Au oo rius a bauyen* "all out of juice, on my end"), and the imperfect (*Em oun oo rius* "I'm running out of juice") — but not the go-ahead frame. Ordinary "on the X side" adjectival predication, by contrast, combines with both axes. Blocking at the idiom level rather than the verb level is a phenomenon class of its own. **[Open: collect further idiom-level blocks before generalizing]** `[Lexicon: rius, oo not yet entered]`
 
 ### 6.5 Open structural questions about the strategies
 
@@ -534,36 +534,36 @@ At least one idiom blocks the volitional axis as a unit even though its parts do
 
 A grammaticalized construction operating on **deverbal nominals** — a verb's action treated as a noun, the territory GA covers with the gerund (*the running*, *the eating*). It is one of the conlang's flagship grammatical innovations and is analyzed as the **deverbal special case of the possession construction** (§13): the frames engage the nominal exactly as they engage any noun, and what is special here is the nominal's own morphology and one piece of supporting syntax.
 
-**[Status: demoted from the verbal system.]** This construction is no longer analyzed as a verbal-system feature in its own right. Its shared-knowledge/habitual meaning is the **possession construction** (§13) applied to a deverbal nominal, and its *þ ~ y* / *o* exponents are **nominal/determiner morphology**; the canonical treatment — with the fossilized *þ/o* determiner doublet and its grammaticalization — is moving to `language_reference.md`'s nominal sections. This section is held as a pointer pending that migration. See §17 for the decision record.
+**[Status: demoted from the verbal system.]** This construction is no longer analyzed as a verbal-system feature in its own right. Its shared-knowledge/habitual meaning is the **possession construction** (§13) applied to a deverbal nominal, and its *th ~ y* / *o* exponents are **nominal/determiner morphology**; the canonical treatment — with the fossilized *th/o* determiner doublet and its grammaticalization — is moving to `language_reference.md`'s nominal sections. This section is held as a pointer pending that migration. See §17 for the decision record.
 
 ### 7.1 The two morphemes
 
-The construction stacks the **recognitional marker** (REC, *þ ~ y*, from GA *the*: shared-knowledge type reference) and optionally the **iterative marker** (ITER, *-ś*, from plural *-s*: repeated instances) on a deverbal nominal; attested together in *þ rishś* "the dishes (you know the chore)." Glossing pattern: REC-stem-ITER. The canonical morphological description — forms, stacking, and the morphology-scoped open questions — is `language_reference.md` §3.2.1; this document holds what the construction does with the frames.
+The construction stacks the **recognitional marker** (REC, *th ~ y*, from GA *the*: shared-knowledge type reference) and optionally the **iterative marker** (ITER, *-s*, from plural *-s*: repeated instances) on a deverbal nominal; attested together in *th rishs* "the dishes (you know the chore)." Glossing pattern: REC-stem-ITER. The canonical morphological description — forms, stacking, and the morphology-scoped open questions — is `language_reference.md` §3.2.1; this document holds what the construction does with the frames.
 
 ### 7.2 The frame meets the recognitional nominal
 
 <!-- example: E004 -->
 <!-- preview E004 · auto-generated from examples.md · do not edit -->
-> *Rimmase ię þrishś, o bayen, een een.*  
+> *Rimmase ię thrishs, o bayen, een een.*  
 > Got-myself doing the-dishes, on my-end, again and again.  
 > 1SG.LVC.NVOL.PST do.CONCORD REC dish-ITER on 1SG.end again again  
 > "I got (myself) doing the dishes, on my end, again and again."  
 <!-- /preview -->
 <!-- preview E004 · auto-generated from examples.md · do not edit -->
-> *Rimmase ię þrishś, o bayen, een een.*  
+> *Rimmase ię thrishs, o bayen, een een.*  
 > Got-myself doing the-dishes, on my-end, again and again.  
 > 1SG.LVC.NVOL.PST do.CONCORD REC dish-ITER on 1SG.end again again  
 > "I got (myself) doing the dishes, on my end, again and again."  
 <!-- /preview -->
 <!-- preview E004 · auto-generated from examples.md · do not edit -->
-> *Rimmase ię þ rishś, a bayen, een een.*  
+> *Rimmase ię th rishs, a bayen, een een.*  
 > 1SG.LVC.NVOL.PST do.CONCORD REC dish-ITER on 1SG.end again again  
 > "I got (myself) doing the dishes, on my end, again and again."  
 <!-- /preview -->
 
 The frame combinatorics — which frame, which frame aspect, what the combination means — are the possession construction's (§13), and the habitual reading is compositional: recognitional type + iteration + frame engagement. Two features distinguish the deverbal case from a plain noun in the same construction:
 
-1. **The recognitional exponent.** The deverbal nominal takes *þ ~ y* where a plain noun takes the merged article *o*.
+1. **The recognitional exponent.** The deverbal nominal takes *th ~ y* where a plain noun takes the merged article *o*.
 2. **Helper-verb support.** On the get-oneself side the deverbal nominal requires a helper verb (*ię* above, from GA *doing*); on the go-ahead side, the grammaticalized *with*. A plain noun combines bare on the get-oneself side. The helper-verb system is deliberately open — see §13.
 
 > *Analytical note.* This construction was previously analyzed as free-standing, with the *with*-mediation treated as its own complement pattern. The possession data reanalyzed it as a special case: the same frame-plus-nominal machinery covers plain nouns ("got myself a drink") and deverbal nominals ("got myself doing the dishes"), with the residue listed above blocking full reduction. The reasoning record lives in `phase4-triage-2026-06.md` §2.1 and the registry entry.
@@ -574,7 +574,7 @@ Glossing the *the*-morpheme as DEF would be etymologically accurate but function
 
 A consequence for the noun system: GA's definite article has not survived as a definite article. Definite reference, where needed, is conveyed through other means (the visibility particles, possessives, context); that system is the responsibility of the language reference's nominal sections (`language_reference.md` §3.2, §3.7), not this document.
 
-> *Origin.* GA *the* is an etymological doublet (→ article *o* and recognitional *þ ~ y*; the Latin *ille* parallel); as nominal-determiner history, its canonical home is now `language_reference.md` §3.2.2. The functional claim above — recognitional ≠ definite — is unaffected.
+> *Origin.* GA *the* is an etymological doublet (→ article *o* and recognitional *th ~ y*; the Latin *ille* parallel); as nominal-determiner history, its canonical home is now `language_reference.md` §3.2.2. The functional claim above — recognitional ≠ definite — is unaffected.
 
 ### 7.4 Open questions
 
@@ -590,7 +590,7 @@ This section is the descriptive home for the lexicon-side facts that bear on whi
 
 Verbs sit in one of three relationships to the volition system, a property of the verb's inherent semantics interacting with the go-ahead/get-oneself contrast.
 
-**Polysemy-resolving.** GA already lexicalized two semantically related events under one form, and the conlang's frame choice disambiguates. *beussou* (< *pass out*): go to bed (go-ahead) vs. fall asleep (get-oneself, happenstance). This category is small and found, not constructed — the verbs are inherited from GA's polysemy. Likely candidates: *fall, catch, drop, lose, take, get*.
+**Polysemy-resolving.** GA already lexicalized two semantically related events under one form, and the conlang's frame choice disambiguates. *beassou* (< *pass out*): go to bed (go-ahead) vs. fall asleep (get-oneself, happenstance). This category is small and found, not constructed — the verbs are inherited from GA's polysemy. Likely candidates: *fall, catch, drop, lose, take, get*.
 
 **Aspectual-shift.** The two frames do not name different events; the get-oneself reading shifts the aspectual profile of the same event. The go-ahead cell tends to be punctual, agentive, bounded; the get-oneself cell processual, stative-like, unbounded. *remember*: deliberate retrieval (go-ahead) vs. involuntary slide into a state of remembering (get-oneself, happenstance). Cognitive and perceptual verbs (*notice, realize, see, understand, learn, recognize*) are typical here.
 
@@ -602,7 +602,7 @@ The proportions matter: polysemy-resolving is small and closed; attitudinal is t
 
 Stative verbs (*know, want, have, be*) need a principled handling decision before entering the system — they do not sit in the go-ahead frame at all, and the get-oneself frame gives them only restricted access (happenstance, threshold, backdrop, but not self-benefit; §3.6).
 
-The three stative-domain strategies (§6) handle most of the territory the morphological paradigm cannot host. Many stative meanings will end up expressed via the strategies rather than by direct stative entries; the bare lexical stative (the *rhiiynii* class, "need/want") is reserved for the irreducibly internal cases. How statives that resist all three strategies are handled — suppletion, simply not framing, or some other mechanism — is **[Open]**.
+The three stative-domain strategies (§6) handle most of the territory the morphological paradigm cannot host. Many stative meanings will end up expressed via the strategies rather than by direct stative entries; the bare lexical stative (the *ṙiiynii* class, "need/want") is reserved for the irreducibly internal cases. How statives that resist all three strategies are handled — suppletion, simply not framing, or some other mechanism — is **[Open]**.
 
 ### 8.3 The deverbal nominal layer
 
@@ -670,7 +670,7 @@ The system has a **polarity** dimension (positive vs. negative) alongside voliti
 
 The negative meanings are not symmetrical: the go-ahead negative is a refusal (the subject declined), while the get-oneself negative is a shortfall (the subject didn't quite get there). On the pronominal side, the not-quite negative surfaces as the fused pronoun forms of §5.2.1.
 
-The not-quite negator has a **reduced form *nokw*** (< *nocquii*) in fast and reportative speech, attested under the matrix particles (*reś et quo nokw rin riiy* "guess it's not running"; merged *resquo*); a deliberate **volitional** negation alternative is *skip* (declining outright), distinct from the not-quite shortfall. How *nokw* interacts with the matrix particles (§11.7), with concord, and with the air-quote gesture that can accompany it (a multimodal cue; `ideophones.md`) remains open. **[Open]**
+The not-quite negator has a **reduced form *nokw*** (< *nocquii*) in fast and reportative speech, attested under the matrix particles (*res et quo nokw rin riiy* "guess it's not running"; merged *resquo*); a deliberate **volitional** negation alternative is *skip* (declining outright), distinct from the not-quite shortfall. How *nokw* interacts with the matrix particles (§11.7), with concord, and with the air-quote gesture that can accompany it (a multimodal cue; `ideophones.md`) remains open. **[Open]**
 
 ### 10.1 Nested negation
 
@@ -699,19 +699,19 @@ A small class of particles places a whole clause inside a modal or evidential fr
 
 <!-- example: E005 -->
 <!-- preview E005 · auto-generated from examples.md · do not edit -->
-> *Enniip ounoheun splitn.*  
+> *Enniip ounohean splitn.*  
 > Ended-up going-ahead-and splitting.  
 > MP.ENDUP.PST LVC.VOL.IPFV split-CONCORD  
 > "It ended up that (they) went ahead and left."  
 <!-- /preview -->
 <!-- preview E005 · auto-generated from examples.md · do not edit -->
-> *Enniip ounoheun splitn.*  
+> *Enniip ounohean splitn.*  
 > Ended-up going-ahead-and splitting.  
 > MP.ENDUP.PST LVC.VOL.IPFV split-CONCORD  
 > "It ended up that (they) went ahead and left."  
 <!-- /preview -->
 <!-- preview E005 · auto-generated from examples.md · do not edit -->
-> *Enniip ounoheun splitn.*  
+> *Enniip ounohean splitn.*  
 > MP.ENDUP.PST LVC.VOL.IPFV split-CONCORD  
 > "It ended up that (they) went ahead and left."  
 <!-- /preview -->
@@ -726,11 +726,11 @@ Two further facts matter. First, the class is the **home of the language's only 
 |---|---|---|---|---|
 | end-up particle | *enp* | *enniip* | *(it) end(ed) up …* | happenstance outcome |
 | know-that particle | *no* | *nii* | *(I) know/knew (that) …* | knowledge, awareness |
-| really-need particle | *rhi·iiniies* | *rhi·iiniir·ros* | *what I need(ed) is …* | desire; weak obligation |
-| guess particle | *reś* | — *(tenseless)* | *I guess …* | indirect evidence: hearsay or inference |
-| summary particle | *nóuśshè* | — *(tenseless)* | *in a nutshell …* | summation; "in short" |
+| really-need particle | *ṙi·iiniies* | *ṙi·iiniir·ros* | *what I need(ed) is …* | desire; weak obligation |
+| guess particle | *res* | — *(tenseless)* | *I guess …* | indirect evidence: hearsay or inference |
+| summary particle | *nóus·shé* | — *(tenseless)* | *in a nutshell …* | summation; "in short" |
 
-The really-need particle has a reduplicated intensive, *rhi·ii·rhii·niies*, from GA *what I **really** need is …*. The guess particle is tenseless because its source, GA *I guess*, has converged in form with *I guessed* — there is no surface contrast left to carry tense (§11.5). `[Lexicon: all five members pending dictionary entries]`
+The really-need particle has a reduplicated intensive, *ṙi·ii·ṙii·niies*, from GA *what I **really** need is …*. The guess particle is tenseless because its source, GA *I guess*, has converged in form with *I guessed* — there is no surface contrast left to carry tense (§11.5). `[Lexicon: all five members pending dictionary entries]`
 
 ### 11.2 Function
 
@@ -740,86 +740,86 @@ The really-need particle codes want and, more weakly, must:
 
 <!-- example: E006 -->
 <!-- preview E006 · auto-generated from examples.md · do not edit -->
-> *Rhi·iiniies ounahen splitn.*  
+> *Ṙi·iiniies ounahen splitn.*  
 > What-(I/you/we)-need-is going-ahead-and splitting.  
 > MP.NEED LVC.VOL.HAB split-CONCORD  
 > "What I need is to leave."  
 <!-- /preview -->
 <!-- preview E006 · auto-generated from examples.md · do not edit -->
-> *Rhi·iiniies ounahen splitn.*  
+> *Ṙi·iiniies ounahen splitn.*  
 > What-(I/you/we)-need-is going-ahead-and splitting.  
 > MP.NEED LVC.VOL.HAB split-CONCORD  
 > "What I need is to leave."  
 <!-- /preview -->
 <!-- preview E006 · auto-generated from examples.md · do not edit -->
-> *Rhi·iiniies ounahen splitn.*  
+> *Ṙi·iiniies ounahen splitn.*  
 > MP.NEED LVC.VOL.HAB split-CONCORD  
 > "What I need is to leave."  
 <!-- /preview -->
 
-The **guess particle** *reś* marks the clause as something the speaker holds at one remove — by hearsay or by inference, with no commitment to which (the source phrase *I guess* spans both, and so does the particle):
+The **guess particle** *res* marks the clause as something the speaker holds at one remove — by hearsay or by inference, with no commitment to which (the source phrase *I guess* spans both, and so does the particle):
 
 <!-- example: E007 -->
 <!-- preview E007 · auto-generated from examples.md · do not edit -->
-> *Reś beųheun split.*  
+> *Res beąhen splix.*  
 > (I)-guess (they)-went-ahead-and split.  
 > MP.GUESS LVC.VOL split  
 > "Apparently (they) left."  
 <!-- /preview -->
 <!-- preview E007 · auto-generated from examples.md · do not edit -->
-> *Reś beųheun split.*  
+> *Res beąhen splix.*  
 > (I)-guess (they)-went-ahead-and split.  
 > MP.GUESS LVC.VOL split  
 > "Apparently (they) left."  
 <!-- /preview -->
 <!-- preview E007 · auto-generated from examples.md · do not edit -->
-> *Reś beųheun split.*  
+> *Res beąhen splix.*  
 > MP.GUESS LVC.VOL split  
 > "Apparently (they) left."  
 <!-- /preview -->
 
-The **summary particle** *nóuśshè* caps a clause as a summation — "in short," the conversational *insomma*:
+The **summary particle** *nóus·shé* caps a clause as a summation — "in short," the conversational *insomma*:
 
 <!-- example: E008 -->
 <!-- preview E008 · auto-generated from examples.md · do not edit -->
-> *Nóuśshè beųheun split.*  
+> *Nóus·shé beąhen splix.*  
 > (I)n-a-nutshell (they)-went-ahead-and split.  
 > MP.SUMM LVC.VOL split  
 > "Long story short, (they) left."  
 <!-- /preview -->
 <!-- preview E008 · auto-generated from examples.md · do not edit -->
-> *Nóuśshè beųheun split.*  
+> *Nóus·shé beąhen splix.*  
 > (I)n-a-nutshell (they)-went-ahead-and split.  
 > MP.SUMM LVC.VOL split  
 > "Long story short, (they) left."  
 <!-- /preview -->
 <!-- preview E008 · auto-generated from examples.md · do not edit -->
-> *Nóuśshè beųheun split.*  
+> *Nóus·shé beąhen splix.*  
 > MP.SUMM LVC.VOL split  
 > "Long story short, (they) left."  
 <!-- /preview -->
 
-`[Placeholder: constructed example — *nóuśshè* is attested as a member (Translation Exercise #2); this particular clause has not been elicited and awaits confirmation.]` **[Provisional]**
+`[Placeholder: constructed example — *nóus·shé* is attested as a member (Translation Exercise #2); this particular clause has not been elicited and awaits confirmation.]` **[Provisional]**
 
 ### 11.3 Distribution
 
 - **Position.** The matrix particle precedes the clause it scaffolds; a topic precedes the matrix particle: **topic particle > matrix particle > clause**.
-- **Aspect government.** Each tensed particle lexically specifies whether the scaffolded clause keeps its own aspect. The end-up particle forces the imperfect — the clause surrenders its aspect (*Beųheun split* "went ahead and left," but *Enniip **ounoheun** splitn*, with the imperfect frame). The know-that particle imposes nothing: *No ei beųheun split* "I know that they went ahead and left." The government of the guess and summary particles is not yet surveyed (§11.7). **[Open]**
+- **Aspect government.** Each tensed particle lexically specifies whether the scaffolded clause keeps its own aspect. The end-up particle forces the imperfect — the clause surrenders its aspect (*Beąhen splix* "went ahead and left," but *Enniip **ounohean** splitn*, with the imperfect frame). The know-that particle imposes nothing: *No ei beąhen splix* "I know that they went ahead and left." The government of the guess and summary particles is not yet surveyed (§11.7). **[Open]**
 - **Person.** Unmarked throughout. Ambiguity is resolved, when needed, by a strong-pronoun *on-X-end* phrase (§5.3), with flexible placement.
-- **Stacking.** Matrix particles stack over each other and under topics, but parseability demands strong-pronoun buffering between the layers; speakers avoid depth beyond two. Attested at depth two: *Resquo enniip ounohen splitm oðerren* "I heard she ended up leaving," where the guess particle (merged with the quotation marker *quo*, see *Quotation*) scaffolds over the end-up particle, and the strong pronoun *oðerren* buffers the join. **[Provisional]**
-- **Questions.** The polarity-question particle *ea* applies to a scaffolded clause as to any other (§5.5). `[Placeholder: example pending]`
+- **Stacking.** Matrix particles stack over each other and under topics, but parseability demands strong-pronoun buffering between the layers; speakers avoid depth beyond two. Attested at depth two: *Resquo enniip ounohen splitm odheṙen* "I heard she ended up leaving," where the guess particle (merged with the quotation marker *quo*, see *Quotation*) scaffolds over the end-up particle, and the strong pronoun *odheṙen* buffers the join. **[Provisional]**
+- **Questions.** The polarity-question particle *eá* applies to a scaffolded clause as to any other (§5.5). `[Placeholder: example pending]`
 - **Negation.** Interaction with the negators of §10 is undecided; the reduced negator *nokw* and the merged *resquo* are the first data (§11.7). **[Open]**
 
 ### 11.4 Interactions
 
-- **With the visibility particles.** The know-that particle is homophonous with the know-particle but syntactically distinct: matrix *no* takes a noun phrase or a full clause and yields a complete sentence; the topic particle's clausal form *noho* instead raises a topic the listener expects elaborated. The two can co-occur (*No Báuyà, no Báuyà* — topic, then assertion).
+- **With the visibility particles.** The know-that particle is homophonous with the know-particle but syntactically distinct: matrix *no* takes a noun phrase or a full clause and yields a complete sentence; the topic particle's clausal form *noho* instead raises a topic the listener expects elaborated. The two can co-occur (*No Báuyá, no Báuyá* — topic, then assertion).
 - **With the frames.** The end-up particle supplies happenstance from above when the bare get-oneself frame under-delivers it (§4.2): *Enniip remmaseto split* "I ended up leaving."
-- **With the evidential division of labor.** Under the **guess particle**, the choice of visibility particle distinguishes perceptible from non-perceptible evidence: *Hiie ossii, reś aų nibii hii* "Look at the outside — it looks nippy" versus *Nou ossii, reś aų nibii hii* "You know the outside — it seems nippy." A personal or quoted source is added instead with the quotation marker *quo*, which fuses with *reś* → *resquo* (see *Quotation*).
+- **With the evidential division of labor.** Under the **guess particle**, the choice of visibility particle distinguishes perceptible from non-perceptible evidence: *Hiie ossii, res aų nibii hii* "Look at the outside — it looks nippy" versus *Nou ossii, res aų nibii hii* "You know the outside — it seems nippy." A personal or quoted source is added instead with the quotation marker *quo*, which fuses with *res* → *resquo* (see *Quotation*).
 - **With mood.** The really-need particle carries the desiderative territory §14 anticipates; the guess and know-that particles carry evidential territory.
 
 ### 11.5 Origin
 
-Most members fuse a GA matrix clause — finite verb included — into a single particle: *it ended up*, *I know that*, *what I need is*. That shared source is why the class is named for the *matrix* clause and why several members bear tense — the finite verb brought its past/non-past contrast along. But the source is a **correlate, not the membership criterion** (§11): the summary particle *nóuśshè* descends from the verbless adverbial *in a nutshell* yet behaves exactly like the others — clause-scoping and clause-initial — which is what shows the class to be held together by syntax rather than by etymology. The guess particle *reś* is the revealing intermediate case: it comes from a finite clause (*I guess*) but is tenseless, because *I guess* and *I guessed* erode to the same form, leaving no contrast to inherit.
+Most members fuse a GA matrix clause — finite verb included — into a single particle: *it ended up*, *I know that*, *what I need is*. That shared source is why the class is named for the *matrix* clause and why several members bear tense — the finite verb brought its past/non-past contrast along. But the source is a **correlate, not the membership criterion** (§11): the summary particle *nóus·shé* descends from the verbless adverbial *in a nutshell* yet behaves exactly like the others — clause-scoping and clause-initial — which is what shows the class to be held together by syntax rather than by etymology. The guess particle *res* is the revealing intermediate case: it comes from a finite clause (*I guess*) but is tenseless, because *I guess* and *I guessed* erode to the same form, leaving no contrast to inherit.
 
 The grammaticalization path is well-attested cross-linguistically. Latin American Spanish *dizque* (from *dice que* "says that") is a matrix verb fused with its complementizer into a hearsay particle — a close parallel to the guess particle, which covers the same hearsay-and-inference territory. The person syncretism follows from phonetic erosion at the pronominal slot: in *what I need is*, the GA pronouns */i, jɪ, ɛj, ɻi/* merge acoustically after /ɻ/ and before /iː/. The end-up particle's aspect government recalls the conjunct order of Algonquian languages such as Ojibwe, where a subordinating element selects a dedicated dependent verb form.
 
@@ -831,26 +831,26 @@ Composite tags: `MP.ENDUP`, `MP.KNOW`, `MP.NEED`, `MP.GUESS`, `MP.SUMM`, with `.
 
 Each probe below is a **designed test item, not attested data** — a sentence whose acceptability or reading would settle the question.
 
-- **Government class per particle.** Each matrix particle either forces an aspect on the clause it scaffolds (as the end-up particle forces the imperfect) or leaves the clause's own aspect intact (as the know-that particle does). Which behavior the really-need, guess, and summary particles show is unsurveyed. *Probe:* place a particle over the same clause in two aspects and see whether both survive — *Reś beųheun split* "guess she left" beside *Reś ounoheun splitn* "guess she's leaving"; if both stand with their aspect intact, *reś* governs nothing, unlike *enniip*, which forces the imperfect. **[Open]**
-- **Negation interaction.** How the negators of §10 combine with a matrix particle is undecided: whether a negator can scope the particle itself ("it is not the case that one gathers…") or only the clause beneath it, and how the reduced negator *nokw* and the merged *resquo* behave. *Probe:* negate inside and, if possible, outside the scaffold — *Reś nokw rin riiy* "guess it doesn't run" (negation under the particle) against any form that denies the gathering itself; whichever is grammatical fixes the scope. **[Open]**
-- **Stacking depth and ordering.** Matrix particles stack, buffered by strong pronouns (§11.3), but the maximum depth and whether the order is fixed are open. *Probe:* reverse an attested two-particle stack and push to three — beside attested *Resquo enniip … oðerren* "I heard she ended up leaving," test *enniip resquo …* for a meaning difference, and add a third particle to find where parseability breaks. **[Open]**
-- **The summary particle's distribution.** Whether *nóuśshè* governs the aspect of its clause, and whether (and where) it stacks — in particular whether "in short" must sit outermost, summarizing a clause another particle has already scaffolded. *Probe:* *Nóuśshè enniip …* "long story short, she ended up…" — test whether the summary particle can sit above the end-up particle while the end-up's imperfect government still reaches the verb. **[Open]**
+- **Government class per particle.** Each matrix particle either forces an aspect on the clause it scaffolds (as the end-up particle forces the imperfect) or leaves the clause's own aspect intact (as the know-that particle does). Which behavior the really-need, guess, and summary particles show is unsurveyed. *Probe:* place a particle over the same clause in two aspects and see whether both survive — *Res beąhen splix* "guess she left" beside *Res ounohean splitn* "guess she's leaving"; if both stand with their aspect intact, *res* governs nothing, unlike *enniip*, which forces the imperfect. **[Open]**
+- **Negation interaction.** How the negators of §10 combine with a matrix particle is undecided: whether a negator can scope the particle itself ("it is not the case that one gathers…") or only the clause beneath it, and how the reduced negator *nokw* and the merged *resquo* behave. *Probe:* negate inside and, if possible, outside the scaffold — *Res nokw rin riiy* "guess it doesn't run" (negation under the particle) against any form that denies the gathering itself; whichever is grammatical fixes the scope. **[Open]**
+- **Stacking depth and ordering.** Matrix particles stack, buffered by strong pronouns (§11.3), but the maximum depth and whether the order is fixed are open. *Probe:* reverse an attested two-particle stack and push to three — beside attested *Resquo enniip … odheṙen* "I heard she ended up leaving," test *enniip resquo …* for a meaning difference, and add a third particle to find where parseability breaks. **[Open]**
+- **The summary particle's distribution.** Whether *nóus·shé* governs the aspect of its clause, and whether (and where) it stacks — in particular whether "in short" must sit outermost, summarizing a clause another particle has already scaffolded. *Probe:* *Nóus·shé enniip …* "long story short, she ended up…" — test whether the summary particle can sit above the end-up particle while the end-up's imperfect government still reaches the verb. **[Open]**
 
 ---
 
 ## 12. Quotation
 
-The language has no lexical verb "say." Reported speech and thought both run on a single quotative verb, *o* (< GA *go*), which takes its content after it — either the quoted material itself or, when nothing is quoted, an obligatory ideophone that carries the manner. Bare *o* reports something said aloud; an unspoken thought is marked by the adverb *eńhii* "inside" (§12.2). Whether a quote is **direct** or **indirect** is signalled by particle choice, not by a complementizer.
+The language has no lexical verb "say." Reported speech and thought both run on a single quotative verb, *o* (< GA *go*), which takes its content after it — either the quoted material itself or, when nothing is quoted, an obligatory ideophone that carries the manner. Bare *o* reports something said aloud; an unspoken thought is marked by the adverb *enhhii* "inside" (§12.2). Whether a quote is **direct** or **indirect** is signalled by particle choice, not by a complementizer.
 
 <!-- example: E009 -->
 <!-- preview E009 · auto-generated from examples.md · do not edit -->
-> *Ei o noê.*  
+> *Ei o noé.*  
 > They go "No way."  
 > 3SG QUOT "no.way"  
 > "She was like, 'No way.'"  
 <!-- /preview -->
 <!-- preview E009 · auto-generated from examples.md · do not edit -->
-> *Ei o noê.*  
+> *Ei o noé.*  
 > They go "No way."  
 > 3SG QUOT "no.way"  
 > "She was like, 'No way.'"  
@@ -862,28 +862,28 @@ The construction has one verb and three optional markers:
 
 | Element | Form | GA source | Role |
 |---|---|---|---|
-| quotative verb | *o* (perfect *rhentt*) | *go* (*went*) | the "say/be-like" verb; intransitive |
+| quotative verb | *o* (perfect *ṙenx*) | *go* (*went*) | the "say/be-like" verb; intransitive |
 | source marker | *quo* | *quote* | marks a personal/quoted source |
 | opener | *o* | *oh* | opens a stretch of reported speech |
 | direct-question marker | *ohei* | *oh hey* | marks a quoted question |
 
-The perfect of the verb is suppletive-looking *rhentt* (< GA *went*), used for completed speech acts. `[Lexicon: o, quo, ohei, rhentt pending dictionary entries — batch D4]`
+The perfect of the verb is suppletive-looking *ṙenx* (< GA *went*), used for completed speech acts. `[Lexicon: o, quo, ohei, ṙenx pending dictionary entries — batch D4]`
 
 <!-- example: E010 | -gesture -->
 <!-- preview E010 · auto-generated from examples.md · do not edit -->
-> *Beunheumm rhentt, rhemmemmêm.*  
+> *Beanheamm ṙenx, ṙemmemmem.*  
 > Went-ahead-and went, boom, boom, boom.  
 > 1SG.VOL say.PRF, IDEO  
 > "I said it — boom, boom, boom."  
 <!-- /preview -->
 <!-- preview E010 · auto-generated from examples.md · do not edit -->
-> *Beunheumm rhentt, rhemmemmêm.*  
+> *Beanheamm ṙenx, ṙemmemmem.*  
 > Went-ahead-and went, boom, boom, boom.  
 > 1SG.VOL say.PRF, IDEO  
 > "I said it — boom, boom, boom."  
 <!-- /preview -->
 <!-- preview E010 · auto-generated from examples.md · do not edit -->
-> *Beunheumm rhentt, rhemmemmêm.*  
+> *Beanheamm ṙenx, ṙemmemmem.*  
 > 1SG.VOL say.PRF, IDEO  
 > "I said it — boom, boom, boom."  
 <!-- /preview -->
@@ -894,19 +894,19 @@ The perfect of the verb is suppletive-looking *rhentt* (< GA *went*), used for c
 
 <!-- example: E011 -->
 <!-- preview E011 · auto-generated from examples.md · do not edit -->
-> *Eia quo ounoheun meiknet.*  
+> *Eia quo ounohean meiknet.*  
 > They-are quote going-ahead-and making-it.  
 > 3SG QUO LVC.VOL.IPFV come-CONCORD  
 > "She said she'd come."  
 <!-- /preview -->
 <!-- preview E011 · auto-generated from examples.md · do not edit -->
-> *Eia quo ounoheun meiknet.*  
+> *Eia quo ounohean meiknet.*  
 > They-are quote going-ahead-and making-it.  
 > 3SG QUO LVC.VOL.IPFV come-CONCORD  
 > "She said she'd come."  
 <!-- /preview -->
 <!-- preview E011 · auto-generated from examples.md · do not edit -->
-> *Eia quo ounoheun meiknet.*  
+> *Eia quo ounohean meiknet.*  
 > 3SG QUO LVC.VOL.IPFV come-CONCORD  
 > "She said she'd come."  
 <!-- /preview -->
@@ -915,40 +915,40 @@ A **direct** quote is set off by a clause-initial *quo* plus the opener *o*, and
 
 <!-- example: E012 -->
 <!-- preview E012 · auto-generated from examples.md · do not edit -->
-> *Bentt oðerren quo, o mau ouhen meiktt.*  
+> *Benx odheṙen quo, o mau ouhen meikx.*  
 > (they)-went on-their-end quote, "Oh, Imma go-ahead-and make-it."  
 > say.PST 3SG.STR QUO, Q.OPEN 1SG LVC.VOL.HAB come-CONCORD  
 > "She was like, 'I'll come.'"  
 <!-- /preview -->
 <!-- preview E012 · auto-generated from examples.md · do not edit -->
-> *Bentt oðerren quo, o mau ouhen meiktt.*  
+> *Benx odheṙen quo, o mau ouhen meikx.*  
 > (they)-went on-their-end quote, "Oh, Imma go-ahead-and make-it."  
 > say.PST 3SG.STR QUO, Q.OPEN 1SG LVC.VOL.HAB come-CONCORD  
 > "She was like, 'I'll come.'"  
 <!-- /preview -->
 <!-- preview E012 · auto-generated from examples.md · do not edit -->
-> *Bentt oðerren quo, o mau ouhen meiktt.*  
+> *Benx odheṙen quo, o mau ouhen meikx.*  
 > say.PST 3SG.STR QUO, Q.OPEN 1SG LVC.VOL.HAB come-CONCORD  
 > "She was like, 'I'll come.'"  
 <!-- /preview -->
 
-**Inner thought: *eńhii*.** Bare *o* reports something said aloud: *E o, "þiiaii"* "I said, 'Finally'" (E042). An unspoken reaction takes the adverb *eńhii* "inside." Speakers usually put it first, which puts the weight on "inside" and sets the thought against what was said aloud:
+**Inner thought: *enhhii*.** Bare *o* reports something said aloud: *E o, "thiíaii"* "I said, 'Finally'" (E042). An unspoken reaction takes the adverb *enhhii* "inside." Speakers usually put it first, which puts the weight on "inside" and sets the thought against what was said aloud:
 
 <!-- example: E063 -->
 <!-- preview E063 · auto-generated from examples.md · do not edit -->
-> *Eńhii, e o, "þiiaii".*  
+> *Enhhii, e o, "thiíaii".*  
 > inside, I go, "finally"  
 > inside, 1SG QUOT "finally"  
 > "Inside, I was like, 'Finally!'"  
 <!-- /preview -->
 <!-- preview E063 · auto-generated from examples.md · do not edit -->
-> *Eńhii, e o, "þiiaii".*  
+> *Enhhii, e o, "thiíaii".*  
 > inside, I go, "finally"  
 > inside, 1SG QUOT "finally"  
 > "Inside, I was like, 'Finally!'"  
 <!-- /preview -->
 
-*eńhii* is not limited to the first person: *Ei o eńhii, þiiaii* "She was like, inside, 'finally.'" Its partner *rhiþoupii* (< GA *without a peep*) works differently: it says nothing was spoken, rather than placing the words inside someone's head (*Rhiþoupii, ei o, þiiaii*). **[Provisional]** *(Reported thought overlaps the territory of cognition verbs — to be treated when that domain is worked.)*
+*enhhii* is not limited to the first person: *Ei o enhhii, thiíaii* "She was like, inside, 'finally.'" Its partner *ṙithoupii* (< GA *without a peep*) works differently: it says nothing was spoken, rather than placing the words inside someone's head (*Ṙithoupii, ei o, thiíaii*). **[Provisional]** *(Reported thought overlaps the territory of cognition verbs — to be treated when that domain is worked.)*
 
 ### 12.3 Distribution
 
@@ -957,19 +957,19 @@ A **direct** quote is set off by a clause-initial *quo* plus the opener *o*, and
 
 <!-- example: E014 -->
 <!-- preview E014 · auto-generated from examples.md · do not edit -->
-> *Ei o, ohei meikntt ea.*  
+> *Ei o, ohei meiknx eá.*  
 > They go, "Oh hey, (you're)-making-it at all?"  
 > 3SG QUOT, Q.DIR come-CONCORD Q  
 > "She went, 'Coming?'"  
 <!-- /preview -->
 <!-- preview E014 · auto-generated from examples.md · do not edit -->
-> *Ei o, ohei meikntt ea.*  
+> *Ei o, ohei meiknx eá.*  
 > They go, "Oh hey, (you're)-making-it at all?"  
 > 3SG QUOT, Q.DIR come-CONCORD Q  
 > "She went, 'Coming?'"  
 <!-- /preview -->
 <!-- preview E014 · auto-generated from examples.md · do not edit -->
-> *Ei o, ohei meikntt ea.*  
+> *Ei o, ohei meiknx eá.*  
 > 3SG QUOT, Q.DIR come-CONCORD Q  
 > "She went, 'Coming?'"  
 <!-- /preview -->
@@ -977,14 +977,14 @@ A **direct** quote is set off by a clause-initial *quo* plus the opener *o*, and
 ### 12.4 Interactions
 
 - **Split TAM (confirmation).** The quotative confirms the language's division of labor: aspect is hosted on the weak pronoun (*ei*, *e*), while *o* stays the bare lexical verb — exactly the aspect-on-pronoun pattern of §5.2. The quotative carries no tense or aspect of its own.
-- **With the matrix particles.** After the guess particle, *quo* fuses with *reś* → *resquo*, layering a personal/quoted source onto indirect evidence (§11.3–§11.4): *Resquo enniip ounohen splitm oðerren* "I heard she ended up leaving."
-- **With the ideophone layer.** When *o* introduces no quoted content — the bare "say it / blurt it" use — the slot after it is filled obligatorily by an **ideophone** characterizing the manner of the act (as in §12.1's *rhemmemmêm*). The ideophone class, its phonotactics, and its co-speech gesture are described in `ideophones.md`.
-- **With the strong pronouns.** A left-dislocated strong pronoun (*bauyen*, *oðerren*) frames a quote as a conversational turn or sets up a direct report (§5.3).
+- **With the matrix particles.** After the guess particle, *quo* fuses with *res* → *resquo*, layering a personal/quoted source onto indirect evidence (§11.3–§11.4): *Resquo enniip ounohen splitm odheṙen* "I heard she ended up leaving."
+- **With the ideophone layer.** When *o* introduces no quoted content — the bare "say it / blurt it" use — the slot after it is filled obligatorily by an **ideophone** characterizing the manner of the act (as in §12.1's *ṙemmemmem*). The ideophone class, its phonotactics, and its co-speech gesture are described in `ideophones.md`.
+- **With the strong pronouns.** A left-dislocated strong pronoun (*bauyen*, *odheṙen*) frames a quote as a conversational turn or sets up a direct report (§5.3).
 - **The three *o*'s.** Quotative *o* (< *go*), the opener *o* (< *oh*), and the referential article *o* (< merged *the/a*) are distinct lexemes that have fallen together in form; context and position keep them apart.
 
 ### 12.5 Origin
 
-The construction is the conlang's reflex of the colloquial GA *be like / go* quotative. Of the GA competitors, ***go* won and *be all* did not survive**: the quotative verb is *o* (< *go*), with perfect *rhentt* (< *went*). The markers come from discourse routines frozen into particles — *quo* from *quote*, the opener *o* from *oh*, *ohei* from *oh hey*. That a language should build its reported-speech system out of *go* and *oh* rather than a verb of saying is itself the GA inheritance: the colloquial register, not the formal *say*, is what grammaticalized.
+The construction is the conlang's reflex of the colloquial GA *be like / go* quotative. Of the GA competitors, ***go* won and *be all* did not survive**: the quotative verb is *o* (< *go*), with perfect *ṙenx* (< *went*). The markers come from discourse routines frozen into particles — *quo* from *quote*, the opener *o* from *oh*, *ohei* from *oh hey*. That a language should build its reported-speech system out of *go* and *oh* rather than a verb of saying is itself the GA inheritance: the colloquial register, not the formal *say*, is what grammaticalized.
 
 ### 12.6 Glossing
 
@@ -993,7 +993,7 @@ Tags: `QUOT` (the verb *o*; perfect `QUOT.PRF` ~ *say.PRF*), `QUO` (*quo*), `Q.O
 ### 12.7 Open questions
 
 - The *talk/speak* register split — whether *ospii* (< *speak*) and the *o*-plus-ideophone strategy divide by formality — is unresolved on a weak diagnostic. **[Open — round 3]**
-- Whether fronting *eńhii* is the default for reported thought or a focus option, and how *eńhii*-marked thought relates to cognition verbs. **[Open]**
+- Whether fronting *enhhii* is the default for reported thought or a focus option, and how *enhhii*-marked thought relates to cognition verbs. **[Open]**
 - The fine semantics of *quo*-position (salience vs doubt). **[Open]**
 
 ---
@@ -1004,32 +1004,32 @@ The language has no everyday verb *have*. Possession, acquisition, choosing, and
 
 <!-- example: E015 -->
 <!-- preview E015 · auto-generated from examples.md · do not edit -->
-> *Rimmaseu beikw.*  
+> *Rimmasea beikw.*  
 > Got-myself-a vehicle.  
 > 1SG.LVC.NVOL.PST=ART vehicle  
 > "I have a vehicle."  
 <!-- /preview -->
 <!-- preview E015 · auto-generated from examples.md · do not edit -->
-> *Rimmaseu beikw.*  
+> *Rimmasea beikw.*  
 > Got-myself-a vehicle.  
 > 1SG.LVC.NVOL.PST=ART vehicle  
 > "I have a vehicle."  
 <!-- /preview -->
 <!-- preview E015 · auto-generated from examples.md · do not edit -->
-> *Rimmaseu beikw.*  
+> *Rimmasea beikw.*  
 > 1SG.LVC.NVOL.PST=ART vehicle  
 > "I have a vehicle."  
 <!-- /preview -->
 
-The final lengthened vowel of *rimmaseu* is the fused etymological article. `[Placeholder: gloss segmentation of the article fusion pending]`
+The final lengthened vowel of *rimmasea* is the fused etymological article. `[Placeholder: gloss segmentation of the article fusion pending]`
 
 ### 13.1 Forms and function
 
-- **get-oneself + nominal, perfect frame aspect** → possession ("have"): *Rimmaseu beikw*.
+- **get-oneself + nominal, perfect frame aspect** → possession ("have"): *Rimmasea beikw*.
 - **get-oneself + nominal, imperfect frame aspect** → acquisition in progress ("getting"). `[Placeholder: example pending]`
 - **go-ahead (+ *with*) + nominal** → deliberate selection ("picking and choosing"). `[Placeholder: plain-noun example pending; the deverbal case is attested at §7.2]`
-- The frame choice carries the usual coloring: *Rimmaseu rhink* "got myself a drink" reads self-benefit; *Rimmaseu þlii* "got the flu" reads affliction — the same construction, with the nominal's semantics selecting the flavor.
-- **Lexical alternatives** modulate intentionality: *rib* "give" for explicit volition in transfer; *ǫıĩ* "own" for neutral mere-having. `[Lexicon: rib, ǫıĩ not yet entered]`
+- The frame choice carries the usual coloring: *Rimmasea ṙink* "got myself a drink" reads self-benefit; *Rimmasea thlii* "got the flu" reads affliction — the same construction, with the nominal's semantics selecting the flavor.
+- **Lexical alternatives** modulate intentionality: *rib* "give" for explicit volition in transfer; *ǫiį* "own" for neutral mere-having. `[Lexicon: rib, ǫiį not yet entered]`
 
 ### 13.2 The transfer extension
 
@@ -1037,58 +1037,58 @@ With a recipient in the *get*-slot, the construction causativizes into giving, v
 
 <!-- example: E016 -->
 <!-- preview E016 · auto-generated from examples.md · do not edit -->
-> *Ritm o rhémstwè.*  
+> *Ritm o ṙémstwé.*  
 > (I)-got-them a gramstervate.  
 > get.3PL ART book  
 > "(I/they) gave them the book."  
 <!-- /preview -->
 <!-- preview E016 · auto-generated from examples.md · do not edit -->
-> *Ritm o rhémstwè.*  
+> *Ritm o ṙémstwé.*  
 > (I)-got-them a gramstervate.  
 > get.3PL ART book  
 > "(I/they) gave them the book."  
 <!-- /preview -->
 <!-- preview E016 · auto-generated from examples.md · do not edit -->
-> *Ritm o rhémstwè.*  
+> *Ritm o ṙémstwé.*  
 > get.3PL ART book  
 > "(I/they) gave them the book."  
 <!-- /preview -->
 
 The extension resists a topic-marked definite object; explicit-volition *rib* with the go-ahead frame is used instead. **[Open: transfer-extension object restrictions]**
 
-**Abstract possessa: informing.** The transfer pattern reaches beyond handing over objects to causing someone to come to possess *information*. The verb *þilnn* (< GA *fill in*) "fill (someone) in, inform" instantiates it with an abstract possessum: the recipient and the thing told agglutinate in sequence onto the perfective stem.
+**Abstract possessa: informing.** The transfer pattern reaches beyond handing over objects to causing someone to come to possess *information*. The verb *thilnn* (< GA *fill in*) "fill (someone) in, inform" instantiates it with an abstract possessum: the recipient and the thing told agglutinate in sequence onto the perfective stem.
 
 <!-- example: E017 -->
 <!-- preview E017 · auto-generated from examples.md · do not edit -->
-> *Beunheun þil·tm·ę·aų·et, o riųś.*  
+> *Beąhen thil·tm·ę·aų·et, o riųs.*  
 > Went-ahead-and filled-them-in-on-it, the news.  
 > LVC.VOL fill.in-PFV-3PL-on-3SG, ART news  
 > "I told her the news."  
 <!-- /preview -->
 <!-- preview E017 · auto-generated from examples.md · do not edit -->
-> *Beunheun þil·tm·ę·aų·et, o riųś.*  
+> *Beąhen thil·tm·ę·aų·et, o riųs.*  
 > Went-ahead-and filled-them-in-on-it, the news.  
 > LVC.VOL fill.in-PFV-3PL-on-3SG, ART news  
 > "I told her the news."  
 <!-- /preview -->
 <!-- preview E017 · auto-generated from examples.md · do not edit -->
-> *Beunheun þil·tm·ę·aų·et, o riųś.*  
+> *Beąhen thil·tm·ę·aų·et, o riųs.*  
 > LVC.VOL fill.in-PFV-3PL-on-3SG, ART news  
 > "I told her the news."  
 <!-- /preview -->
 
-`[Placeholder: fine segmentation of *þil·tm·ę·aų·et* — *þil* fill, *-tm* perfective, *-ę* recipient ('em), *-aų* "on," *-et* theme ('it') — pending confirmation]`
+`[Placeholder: fine segmentation of *thil·tm·ę·aų·et* — *thil* fill, *-tm* perfective, *-ę* recipient ('em), *-aų* "on," *-et* theme ('it') — pending confirmation]`
 
-The go-ahead frame matches the deliberateness of informing. The same **definite-object restriction** seen above recurs on the abstract possessum: definite *riųś* "the news" does not occupy the theme slot — that is filled by the clitic *-et* "it" — and the possessum is supplied separately, as an appended clarification. A second attestation of the constraint, now on an abstract possessum, strengthens it. **[Open]** `[Lexicon: þilnn pending — senses: inform / replace-substitute / intransitive "read the room"; dictionary batch D4]`
+The go-ahead frame matches the deliberateness of informing. The same **definite-object restriction** seen above recurs on the abstract possessum: definite *riųs* "the news" does not occupy the theme slot — that is filled by the clitic *-et* "it" — and the possessum is supplied separately, as an appended clarification. A second attestation of the constraint, now on an abstract possessum, strengthens it. **[Open]** `[Lexicon: thilnn pending — senses: inform / replace-substitute / intransitive "read the room"; dictionary batch D4]`
 
 ### 13.3 The deverbal special case and the helper-verb question
 
-A deverbal nominal in the construction is the recognitional-iterative nominal of §7, distinguished by the recognitional exponent (*þ ~ y* for merged *o*) and by **helper-verb support** on the get-oneself side (*Rimmase ię þ rishś* — §7.2).
+A deverbal nominal in the construction is the recognitional-iterative nominal of §7, distinguished by the recognitional exponent (*th ~ y* for merged *o*) and by **helper-verb support** on the get-oneself side (*Rimmase ię th rishs* — §7.2).
 
 **The helper-verb question is deliberately open.** *Do* is the default helper, but GA's own collocations vary by lexical item (*do* the dishes, but *take out* the trash, *pull* the trigger, *push* the issue), and importing that variety wholesale would both drift toward relexification and nest light verbs inside the already-grammaticalized frames. The working disposition, **[Open]** in all four parts:
 
 1. A **small licensed set** of helper-verb pairings, admitted only where the lexical item earns it.
-2. **Default avoidance**: most such meanings are phrased another way — Latinate verbs in particular tend to supply frame-free lexical routes (*baŕep* "cook" rather than a do-the-cooking construction).
+2. **Default avoidance**: most such meanings are phrased another way — Latinate verbs in particular tend to supply frame-free lexical routes (*barhep* "cook" rather than a do-the-cooking construction).
 3. A **tentative additional helper** under consideration (candidate source GA *bop*), unconfirmed.
 4. Some deverbal nominals may simply be **incompatible** with the get-oneself frame — a gap, not a workaround.
 
@@ -1098,12 +1098,12 @@ A deverbal nominal in the construction is the recognitional-iterative nominal of
 
 - **With the recognitional-iterative nominal** (§7): the deverbal special case, above.
 - **With the frame's argument structure** (§4.1): the *with*-mediation facts live here; §4.1's open question is fed, not closed.
-- **With the separative satellite** *oþw* (§4.2): unrelated mechanisms — the satellite shapes the verb's event structure; the helper supports a nominal.
+- **With the separative satellite** *othw* (§4.2): unrelated mechanisms — the satellite shapes the verb's event structure; the helper supports a nominal.
 
 ### 13.5 Open questions
 
 - Helper-verb ecology — the four-part disposition of §13.3. **[Open]**
-- Transfer-extension object restrictions — the definite-possessum displacement, now attested for both concrete (*rhémstwè*) and abstract (*þilnn*, *riųś*) possessa. **[Open]**
+- Transfer-extension object restrictions — the definite-possessum displacement, now attested for both concrete (*ṙémstwé*) and abstract (*thilnn*, *riųs*) possessa. **[Open]**
 - The *bop* helper candidate. **[Open]**
 - The imperfect-aspect acquisition reading — confirm with attested examples. **[Open]**
 
@@ -1139,7 +1139,7 @@ The pieces described above combine as: (optional dislocated NP topic) + weak pro
 
 **Get-oneself, past, happenstance (progressive-shaped concord):**
 
-> *e rimase beussourin* — `[Placeholder: concord shape on beussou unverified]`
+> *e rimase beassourin* — `[Placeholder: concord shape on beassou unverified]`
 > 1SG    get.oneself.LVC.NVOL.PST.1SG    fall.asleep-CONCORD
 > "I got myself falling asleep" = "I fell asleep" — it befell me
 
@@ -1165,6 +1165,10 @@ Negated clauses replace the bare pronoun with a not-quite fusion (§5.2.1); the 
 ---
 
 ## 17. Versioning notes
+
+### v2.16, November 2026 — Dimples respell
+
+The document's conlang forms are respelt to the Dimples orthography (`orthography.md` v4.0) by `tools/respell-dimples.mjs`: the acute for the pitch accent and any unpredictable stress, the ogonek for every nasal, `ṙ` /ɻ/, `rh nh mh` for the voiceless sonorants, `s` for `ś`, `th dh` for `þ ð`, `t` for `th` /tʰ/, `x` for /ʔ/, `ea` for `eu`, and `oö` for `oë`. Tune marks were recomputed by the v4.0 rule, with the author's per-word stress rulings taken from the explorer table. IPA, GA etyma, history (former and superseded forms) and these Versioning Notes keep their original spelling. Plan: `planning/dimples-reform-plan.md`. Per author ruling, the go-ahead past particle is *beąhen* (was *beunheun* / *beųheun*) and the polarity particle is *eá* (was *ea*). *beunheumm* came out *beanheamm* mechanically and awaits a ruling.
 
 ### v2.15, November 2026 — inner thought marked by *eńhii*; quote-oneself withdrawn (§12)
 

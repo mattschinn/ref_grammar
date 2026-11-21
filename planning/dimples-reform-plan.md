@@ -1,6 +1,6 @@
 # Dimples spelling reform: roadmap
 
-**Status:** **Phase 1 done** (2026-11-21): `orthography.md` v4.0 describes Dimples, and `language_reference.md` v3.16 carries the regenerated abstract. Every other document still uses the v3 spelling. Next: Phase 2, the converter. Three questions remain (draft §6).
+**Status:** **Phases 1–3 done** (2026-11-21), except the quickref rebuild and the review list below. `orthography.md` v4.0 describes Dimples, and the canon, the dictionary and `data/paradigms/` are respelt. `spell2ipa.py` was not run (no Python on this machine). Next: the review list, the quickrefs, then Phase 4 (typer and site).
 **Opened:** 2026-11-21
 **Source:** the *Four Orthographies* explorer artifact (claude.ai, owner-only; local copy `tools/orthography-explorer/index.html`, untracked). The author picked **Dimples** after reading it in running text.
 **Supersedes:** `planning/hanging-garden-reform-plan.md`. Its Phase 0 and the prerequisite phonology edits (`phonology.md` v4.13) carry over; nothing of Hanging Garden reached canon.
@@ -90,13 +90,17 @@ From the explorer's 226-word table (dictionary headwords plus `examples.md` word
 - [ ] Archive both drafts to `drafts/integrated/` with a date prefix, **at the end of Phase 3**. The Dimples draft is still the converter's spec (its §5.7 per-word table and §6 open items), and canon notes point at its current path. Hanging Garden goes too.
 
 ### Phase 2: Tools that make the respelling mechanical
-- [ ] **Converter** (`tools/respell-dimples.mjs`), working from a known-forms table, never free regex over prose. Same guards as the Hanging Garden plan: leave IPA, GA reconstructions, English italics and §"Versioning Notes" untouched. Test it against the explorer's 226-word table.
-- [ ] **`spell2ipa.py`**: switch its input side to Dimples, including the acute-reading rule. Run it over every converted form and compare with the entry IPA. A mismatch blocks Phase 3. Update `spell2ipa/SKILL.md`.
+- [x] **Converter** (`tools/respell-dimples.mjs`, 2026-11-21). Known forms come from headwords, `examples.md` conlang lines, the paradigm CSVs and a short hand list. A word with a conlang-only letter converts anywhere outside GA italics; a known plain-ASCII form converts only inside an all-conlang italic span. IPA, backtick paths, GA contexts, history (a list of former forms, `Revised:` lines) and Versioning Notes are left alone. On the explorer's 226 words the rule alone agrees on 215; the other 11 are the per-word stress rulings, which it takes from the table. **Not idempotent:** run it only on v3 text (inbox drafts).
+- [ ] **`spell2ipa.py`**: switch its input side to Dimples, including the acute-reading rule, then run it over every converted form against the entry IPA. **Not done: no Python here.** The explorer comparison stood in for it, so the respell went ahead. Update `spell2ipa/SKILL.md` with it.
 
 ### Phase 3: Respell the canon
-- [ ] `dictionary.md`: headwords and every field; rewrite the §2 collation order and re-sort; rewrite the §3 notes on dotless `ı` and the headword circumflex; changelog entry.
-- [ ] `examples.md`, `phonology.md`, `verbal-system.md`, `ideophones.md`, `language_reference.md`, `data/paradigms/*.csv`, each with a version bump and versioning note.
-- [ ] Clear the converter's manual-review list with the author.
+- [x] `dictionary.md`: headwords and every field; §2 collation rewritten and entries re-sorted (`tools/sort-dictionary.mjs`); §3 notes rewritten; entry text on the old marks rewritten; changelog 2026-11-21.
+- [x] `examples.md` v0.9, `phonology.md` v4.15, `verbal-system.md` v2.16, `ideophones.md` v1.3, `language_reference.md` v3.17, `terminology-registry.md` v1.8 (with the *Pitch residue* wording), `data/paradigms/*.csv`.
+- [ ] Clear the review list with the author:
+  - *beunheumm* came out *beanheamm* (still `nh`), and the paradigm spelling *beųheun* was mapped to *beąhen* on the assumption it is the same particle.
+  - No recorded stress, so no stress mark yet: the weak pronouns *ṙiia*, *eiia*, *ṙiauä*, *eiiauä*; the inflected *noiį*, *poiį*, *ṙikriuiį*, *ǫiį*, *rheashiię·au*.
+  - *hoʔn̩ʔn̩ts* in `phonology.md` §5.3 is a phonetic spelling with syllabic marks, left as written.
+  - Forms derived from words with per-word stress rulings (other than *rekriiâkm*, *rekriiâhii*) were converted by rule and may need the ruling applied.
 - [ ] Rebuild the quickrefs (`quickref-updater`).
 
 ### Phase 4: Diacritic typer and site

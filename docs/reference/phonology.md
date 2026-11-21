@@ -1,6 +1,6 @@
 # Phonology Reference
 
-**Version:** v4.14 (November 2026)
+**Version:** v4.15 (November 2026)
 **Predecessor:** v3 and earlier — see §7 (Versioning Notes).
 
 **Abstract.** The phonology derives from General American English through a designed cascade of regular sound changes, frozen at a synchronic stage. Its character: a small, reorganized consonant inventory; widespread vowel clusters and long vowels from intervocalic elision; permissive onsets against restricted codas; post-stress syllabic-consonant material housed in a prosodic appendix; and pitch dissociated from stress, analyzed as the residue of GA prominence where stress migrated into the word's final vowels. Suprasegmentals — pitch, length, nasalization, breathy voice — do as much expressive work as segments. This document is the canonical reference for the inventories, the syllable and metrical structure, the rule cascade with worked derivations, and the phonological open-questions backlog.
@@ -19,9 +19,9 @@ The conlang's phonology has a recognizable shape that organizes most of what fol
 
 **Small consonant inventory, reorganized.** GA's consonant set has been substantially reduced through targeted mergers — the soft six /d, dʒ, n, j, g, v/ collapsed into a tap, /m/ (and conditionally /p/) into /b/ in onset, /f/ into /θ/, /s/ debuccalized to /h/. The surviving inventory is smaller than GA's, but distributed in unfamiliar ways: most of the segments occur in GA, but their distribution and patterning are foreign.
 
-**Vowel-cluster-friendly.** Intervocalic consonant elision has produced widespread vowel hiatus, long vowels from smoothing, and diphthongs from reanalysis. Where GA has a single intervocalic consonant, the conlang often has a long vowel or an open hiatus. *sodium* /ˈsoʊdiəm/ → *hoiiǫ* /ˈhoiõ/ is canonical.
+**Vowel-cluster-friendly.** Intervocalic consonant elision has produced widespread vowel hiatus, long vowels from smoothing, and diphthongs from reanalysis. Where GA has a single intervocalic consonant, the conlang often has a long vowel or an open hiatus. *sodium* /ˈsoʊdiəm/ → *hóiiǫ* /ˈhoiõ/ is canonical.
 
-**Cluster-permissive in onsets, restricted in codas.** Long onset clusters survive (*rhitsstw* "Rochester"); coda phonotactics is tighter, with most coda consonants reduced to /ʔ/ or eliminated outright. The asymmetry is a familiar one cross-linguistically; the closest natural-language parallel is Ancient Greek (cluster-permissive onsets, /n, r, s/-only codas), though the conlang's coda restrictions are even tighter.
+**Cluster-permissive in onsets, restricted in codas.** Long onset clusters survive (*ṙitsstw* "Rochester"); coda phonotactics is tighter, with most coda consonants reduced to /ʔ/ or eliminated outright. The asymmetry is a familiar one cross-linguistically; the closest natural-language parallel is Ancient Greek (cluster-permissive onsets, /n, r, s/-only codas), though the conlang's coda restrictions are even tighter.
 
 **Post-stress consonantal appendix.** A subset of words have substantial syllabic-consonant material *after* the stressed vowel — *Jennifer* /ˈrɛ̃ːθw̩/, *countenance* /ˈhoʔn̩ʔn̩ts/, *Rochester* /ˈɻɪtsstw̩/. This material is weight-bearing (the syllabic consonants are moraic) but stress-invisible (primary stress stays on the leftmost full vowel). The structural term is *prosodic appendix*; see §3.5.
 
@@ -53,7 +53,7 @@ The system is naturalistic but typologically unusual: each component sits in att
 
 ### 2.1 Consonants
 
-The language has eighteen consonant **phonemes** — sounds that on their own can tell two words apart — plus one marginal sound, /ð/, whose status is open. Two features set the system apart from GA. **Voicing barely matters in the obstruents** (the stops and fricatives): only /p/ and /b/ are told apart by voicing everywhere, and the sibilant only at the end of a word. Every other obstruent has a single fixed value. **In the sonorants voicing is distinctive**: *ŕe* /ˈɾ̥ɛ/ "today" and *reś* /ˈɾɛs/ "I guess" begin with the same tap, voiceless in one and voiced in the other.
+The language has eighteen consonant **phonemes** — sounds that on their own can tell two words apart — plus one marginal sound, /ð/, whose status is open. Two features set the system apart from GA. **Voicing barely matters in the obstruents** (the stops and fricatives): only /p/ and /b/ are told apart by voicing everywhere, and the sibilant only at the end of a word. Every other obstruent has a single fixed value. **In the sonorants voicing is distinctive**: *rhe* /ˈɾ̥ɛ/ "today" and *res* /ˈɾɛs/ "I guess" begin with the same tap, voiceless in one and voiced in the other.
 
 | Class | Phonemes | Status |
 |---|---|---|
@@ -64,23 +64,23 @@ The language has eighteen consonant **phonemes** — sounds that on their own ca
 | Glides | /w, j, ɻ/ | [Settled] |
 | Marginal | /ð/ | [Open] |
 
-**Voicing in the obstruents.** **[Settled]** The labial stops are the one pair distinguished by voicing in every position. /p/ and /b/ contrast at the start of a word (*pauyiis* /pɑˈjiz/ "to apologize", *barnkw* /ˈbɑɾnkw̩/ "to hug tightly") and before /l/ (*eplii* /ˈɛpli/ "to apply", *noblę* /noˈblɛ̃/ "the unspoken situation"). /p/ does not occur alone between vowels inside a morpheme; *rhiþoupii* /ɻɪθoːˈpi/ has one only across a compound boundary. Every other obstruent except the sibilant is voiceless wherever it occurs, including between vowels (*reuto* /ɾɛːˈto/, *rhiþoupii*).
+**Voicing in the obstruents.** **[Settled]** The labial stops are the one pair distinguished by voicing in every position. /p/ and /b/ contrast at the start of a word (*pauyiis* /pɑˈjiz/ "to apologize", *barnkw* /ˈbɑɾnkw̩/ "to hug tightly") and before /l/ (*eplii* /ˈɛpli/ "to apply", *noblę* /noˈblɛ̃/ "the unspoken situation"). /p/ does not occur alone between vowels inside a morpheme; *ṙithoupii* /ɻɪθoːˈpi/ has one only across a compound boundary. Every other obstruent except the sibilant is voiceless wherever it occurs, including between vowels (*reato* /ɾɛːˈto/, *ṙithoupii*).
 
-**The sibilant /z/.** **[Settled]** The language has one sibilant, written /z/. It is voiceless [s] next to a voiceless obstruent (*split*, *benskyi*) and when doubled (*beussou* /ˌbɛːˈsːoː/ "to fall asleep"). It is voiced [z] next to voiced sounds (*baurzıĩ* /bɑɾˈzĩ/ "to enter", *rhishisben* /ɻɪʃɪzˈbɛn/ "which is when"). A single sibilant never begins a word and never stands alone between vowels. At the end of a word its voicing is inherited from the GA source as actually pronounced: a voiceless final sibilant gives [s], a voiced one [z] (*boëś* /boes/ "voice" < *voice*, but *noës* /noez/ "noise" < *noise*). A GA final /z/ that devoices in speech counts as voiceless, so *pauyiiś* /pɑˈjis/ "apologies!" (< *apologies*) contrasts with *pauyiis* /pɑˈjiz/ "to apologize". This is the one position where the sibilant contrasts in voicing, and in effect the contrast is lexical. GA endings that look alike can come out differently: *récquıìś* /ˈɾɛkʷːis/ "likewise" has [s], but the suffix *-wiis* /-wiz/ "-wise" has [z]. **[Provisional]** /ts/ is /t/ followed by the sibilant, not a single sound (*bessts*, *rhiitsô*). **[Settled]**
+**The sibilant /z/.** **[Settled]** The language has one sibilant, written /z/. It is voiceless [s] next to a voiceless obstruent (*splix*, *benskyi*) and when doubled (*beassou* /ˌbɛːˈsːoː/ "to fall asleep"). It is voiced [z] next to voiced sounds (*baurziį* /bɑɾˈzĩ/ "to enter", *ṙishisben* /ɻɪʃɪzˈbɛn/ "which is when"). A single sibilant never begins a word and never stands alone between vowels. At the end of a word its voicing is inherited from the GA source as actually pronounced: a voiceless final sibilant gives [s], a voiced one [z] (*boös* /boes/ "voice" < *voice*, but *noös* /noez/ "noise" < *noise*). A GA final /z/ that devoices in speech counts as voiceless, so *pauyiis* /pɑˈjis/ "apologies!" (< *apologies*) contrasts with *pauyiis* /pɑˈjiz/ "to apologize". This is the one position where the sibilant contrasts in voicing, and in effect the contrast is lexical. The spelling does not record it (`orthography.md` §2.2), and whether it is really lexical is open (§5.2). GA endings that look alike can come out differently: *récquiís* /ˈɾɛkʷːis/ "likewise" has [s], but the suffix *-wiis* /-wiz/ "-wise" has [z]. **[Provisional]** /ts/ is /t/ followed by the sibilant, not a single sound (*bessts*, *ṙiitso*). **[Settled]**
 
-**/t/ and /ʔ/.** **[Settled]** /t/ never closes a syllable on its own. A stem-final /t/ is /ʔ/ at the end of a word (*reut* /ˈɾɛːʔ/ "to bring") and returns as /t/ when a suffix gives it a following vowel (*reuto* /ɾɛːˈto/). It survives inside a consonant cluster (*split* keeps it before the /n/ of its inflected forms). /ʔ/ is a phoneme in its own right and the most stable coda in the language: it does not drop under the regular rules, apart from lexical exceptions in grammaticalized particles (the out-drop, §4.4.11).
+**/t/ and /ʔ/.** **[Settled]** /t/ never closes a syllable on its own. A stem-final /t/ is /ʔ/ at the end of a word (*reax* /ˈɾɛːʔ/ "to bring") and returns as /t/ when a suffix gives it a following vowel (*reato* /ɾɛːˈto/). It survives inside a consonant cluster (*splix* keeps it before the /n/ of its inflected forms). /ʔ/ is a phoneme in its own right and the most stable coda in the language: it does not drop under the regular rules, apart from lexical exceptions in grammaticalized particles (the out-drop, §4.4.11).
 
-**/h/ and its [k] allophone.** [h] and [k] are one phoneme, written /h/: two **allophones** — predictable variants of the same sound. It is [h] directly before a vowel (*hohô* /hoˈho/ "why", *ohei* /oˈhei/, *eńhii* /ɛˈn̥hi/ "inside"). It is [k] everywhere else: at the end of a syllable (*meiktt* /ˈmeikʔ/ "to arrive"), inside a cluster (*kli* /ˈkli/ "to click", *belkm*), and after another obstruent even when a vowel follows (*benskyi* /bɛnˈski/ "small"). Suffixes show the alternation directly: *kli* ~ progressive *klihıĩ*; *ospii* "to speak" ~ progressive *ospiihıĩ*. /h/ has no doubled form. Between vowels it is realized as breathy voice (§2.3). Transcriptions write the [k] allophone as ⟨k⟩. **[Open]** — see §5.2 for what would test it.
+**/h/ and its [k] allophone.** [h] and [k] are one phoneme, written /h/: two **allophones** — predictable variants of the same sound. It is [h] directly before a vowel (*hoho* /hoˈho/ "why", *ohei* /oˈhei/, *enhhii* /ɛˈn̥hi/ "inside"). It is [k] everywhere else: at the end of a syllable (*meikx* /ˈmeikʔ/ "to arrive"), inside a cluster (*kli* /ˈkli/ "to click", *belkm*), and after another obstruent even when a vowel follows (*benskyi* /bɛnˈski/ "small"). Suffixes show the alternation directly: *kli* ~ progressive *klihiį*; *ospii* "to speak" ~ progressive *ospiihiį*. /h/ has no doubled form. Between vowels it is realized as breathy voice (§2.3). Transcriptions write the [k] allophone as ⟨k⟩. **[Open]** — see §5.2 for what would test it.
 
-**/kʷ/.** **[Provisional]** A single rounded velar stop, not /k/ followed by /w/. It stands alone between vowels (*piquô* /pɪˈkʷoː/ "to pick out", *réquıì* /ɾɛˈkʷi/ "victory"), begins words (*quo*), and doubles as one long rounded stop (*nocquıî* /noˈkʷːi/). It is spelled ⟨qu⟩. Word-final ⟨kw⟩, as in *barnkw* /ˈbɑɾnkw̩/, is a different sequence: [k] followed by a syllabic /w̩/ (`orthography.md` §2.5).
+**/kʷ/.** **[Provisional]** A single rounded velar stop, not /k/ followed by /w/. It stands alone between vowels (*piquo* /pɪˈkʷoː/ "to pick out", *réquií* /ɾɛˈkʷi/ "victory"), begins words (*quo*), and doubles as one long rounded stop (*nocquii* /noˈkʷːi/). It is spelled ⟨qu⟩. Word-final ⟨kw⟩, as in *barnkw* /ˈbɑɾnkw̩/, is a different sequence: [k] followed by a syllabic /w̩/ (`orthography.md` §2.5).
 
-**The voiceless sonorants /ɾ̥, m̥, n̥/.** **[Provisional]** These are phonemes, not /h/ + sonorant sequences: nothing about their position predicts them. *ŕe* /ˈɾ̥ɛ/ "today" and *reś* /ˈɾɛs/ "I guess" start the same stressed syllable, as do *ḿiiy* /ˈm̥iː/ "a smile" and *meiktt* /ˈmeikʔ/ "to arrive". /ɾ̥/ is well attested, always as a single consonant at the start of a syllable (*baŕep*, *ŕeush*, *ŕeut*). /m̥/ and /n̥/ rest on one word each (*ḿiiy*; *eńhii*). The spelling marks them with an acute on the consonant (`orthography.md` §2.3).
+**The voiceless sonorants /ɾ̥, m̥, n̥/.** **[Provisional]** These are phonemes, not /h/ + sonorant sequences: nothing about their position predicts them. *rhe* /ˈɾ̥ɛ/ "today" and *res* /ˈɾɛs/ "I guess" start the same stressed syllable, as do *emhiiy* /ɛˈm̥iː/ "a smile" and *meikx* /ˈmeikʔ/ "to arrive". /ɾ̥/ is well attested, always as a single consonant at the start of a syllable (*barhep*, *rheash*, *rheax*). /m̥/ and /n̥/ rest on one word each (*emhiiy*; *enhhii*). The spelling writes them `rh mh nh` (`orthography.md` §2.3).
 
-**The tap /ɾ/ and [l].** **[Settled]** /ɾ/ is a tap, and the tap itself never occurs in a cluster. Next to a consonant /ɾ/ surfaces as [l] (*kli*, *split*, *belkm*), and [l] occurs nowhere else. The tap behaves like an obstruent: it is never syllabic and never clusters.
+**The tap /ɾ/ and [l].** **[Settled]** /ɾ/ is a tap, and the tap itself never occurs in a cluster. Next to a consonant /ɾ/ surfaces as [l] (*kli*, *splix*, *belkm*), and [l] occurs nowhere else. The tap behaves like an obstruent: it is never syllabic and never clusters.
 
 **The glides /w, j, ɻ/.** **[Settled]** The retroflex rhotic /ɻ/ patterns with /w/ and /j/, not with the tap. It alternates with them, spreads across the word, enters clusters the way they do, can be syllabic, and has no voiceless counterpart. An ⟨r⟩ inside a cluster is /ɻ/. Near another /ɾ/ it becomes /ɾ/ (alveolar wins, §4.4.3). The unstressed syllabic glides [w̩, j̩] are allophones of /o, i/.
 
-**Geminates.** Doubled consonants attested in the core lexicon: /sː/, the sibilant's long form (*beussou*); /nː/ (*baunnw* /ˈbɑnːw̩/ "to ponder"); /mː/ (*bemmw* /ˈbɛmːw̩/ "to remember"); /wː/ (*emmáwwè* /ɛmːˈɑwːɛ/ "how"); /kʷː/ (*nocquıî*). /pː/ is predicted but unattested (§4.4.6). /h/ has no geminate.
+**Geminates.** Doubled consonants attested in the core lexicon: /sː/, the sibilant's long form (*beassou*); /nː/ (*baunnw* /ˈbɑnːw̩/ "to ponder"); /mː/ (*bemmw* /ˈbɛmːw̩/ "to remember"); /wː/ (*emmáwwé* /ɛmːˈɑwːɛ/ "how"); /kʷː/ (*nocquii*). /pː/ is predicted but unattested (§4.4.6). /h/ has no geminate.
 
 **Syllabic consonants.** /n, m, s, θ, ʔ, w, j/, and possibly /ɻ/ (§5.3), serve as syllable nuclei in **appendix position** (post-stress, foot-external; see §3.5). They are moraic but stress-invisible. **[Provisional]**
 
@@ -88,13 +88,13 @@ The language has eighteen consonant **phonemes** — sounds that on their own ca
 
 **Not in the inventory.** GA /d, ɡ, f, v, ŋ, ʒ, dʒ, tʃ/ have no counterpart, and neither do the vowels /ʊ, ʌ, u/; most have specific merger paths (§4.4). [k] occurs only as an allophone of /h/, and [s] only as the sibilant's voiceless form. **[Settled]**
 
-> *Analytical note.* The one-phoneme analysis of [h] ~ [k] and the unit analysis of the voiceless sonorants depend on each other. If *ŕe* were /h/ + /ɾ/, then *kli* /hɾi/ would be an unexplained exception — the same input fused in one word and surfacing as [kl] in the other. With /ɾ̥/ a unit, *kli* is the regular cluster case. The alternative analyses (/k/ and /h/ as two phonemes; voiceless sonorants as fused /h/ + sonorant; a floating laryngeal with no timing slot of its own) are recorded with their objections in `planning/inventory-reanalysis-handoff.md`.
+> *Analytical note.* The one-phoneme analysis of [h] ~ [k] and the unit analysis of the voiceless sonorants depend on each other. If *rhe* were /h/ + /ɾ/, then *kli* /hɾi/ would be an unexplained exception — the same input fused in one word and surfacing as [kl] in the other. With /ɾ̥/ a unit, *kli* is the regular cluster case. The alternative analyses (/k/ and /h/ as two phonemes; voiceless sonorants as fused /h/ + sonorant; a floating laryngeal with no timing slot of its own) are recorded with their objections in `planning/inventory-reanalysis-handoff.md`.
 
 #### Origin
 
 *Skippable: how the inventory arose.* /h/ comes from GA /s/ (s-breathing) and GA onset /k/ (k-breathing, both §4.4.1), and its [k] allophone from GA /k/ where the cluster shield protected it. /kʷ/ comes from GA /kw/ and from labial rescue (§4.4.11). /ʔ/ is the regular reflex of GA coda /t/ (coda glottaling, §4.4.11). The voiceless sonorants come from GA /kr-/ onsets and the whispered-r rules (§4.4.3), and from elided coda obstruents. Voicelessness outlived the consonants that carried it, much as nasality outlived the nasals and settled on the vowels.
 
-Geminates come from two sources. (1) **GA ambisyllabic consonants** — consonants shared between two syllables — which phonologized in stressed-second-syllable environments: *beussou* (< *pass out*) keeps the slight doubling GA already has at that boundary. (2) **Cluster collapse**: in *rhiiysseunnou* /ɻiːsːɛːnːoː/ "to be different", /nd/ in a coda became /nː/ by assimilation, and GA /st/ at a stressed-syllable boundary became /sː/. At that boundary pass-out gemination outranks s-breathing (§4.4.6).
+Geminates come from two sources. (1) **GA ambisyllabic consonants** — consonants shared between two syllables — which phonologized in stressed-second-syllable environments: *beassou* (< *pass out*) keeps the slight doubling GA already has at that boundary. (2) **Cluster collapse**: in *ṙiiysseannou* /ɻiːsːɛːnːoː/ "to be different", /nd/ in a coda became /nː/ by assimilation, and GA /st/ at a stressed-syllable boundary became /sː/. At that boundary pass-out gemination outranks s-breathing (§4.4.6).
 
 
 ### 2.2 Vowels
@@ -107,7 +107,7 @@ The /i/ vs. /ɪ/ contrast deserves a note: /i/ is the short tense vowel inherite
 
 **Long:** Bimoraic nuclei in two surface types. **[Settled]**
 
-- *Monophthongal long vowels.* /iː, ɛː, oː, aː, ɨː/. Both morae carry the same vowel quality; the IPA carries `ː`. These arise from intervocalic-consonant elision plus smoothing, and from reanalysis of historical diphthongs. **/iː/ is a phoneme** of the conlang, arising principally from /ɪji/-smoothing (the /ɫ/-glide-becoming pathway, e.g., *Emily* /ˈɛməli/ → /ɛˈmiː/, *rhiiynii* /ɻiːni/ "to need" < *really need*). It is spelled `iiy` orthographically.
+- *Monophthongal long vowels.* /iː, ɛː, oː, aː, ɨː/. Both morae carry the same vowel quality; the IPA carries `ː`. These arise from intervocalic-consonant elision plus smoothing, and from reanalysis of historical diphthongs. **/iː/ is a phoneme** of the conlang, arising principally from /ɪji/-smoothing (the /ɫ/-glide-becoming pathway, e.g., *Emily* /ˈɛməli/ → /ɛˈmiː/, *ṙiiynii* /ɻiːni/ "to need" < *really need*). It is spelled `iiy` orthographically.
 - *Diphthongal long vowels.* /iɛ/ is the first attested case: a bimoraic nucleus whose two morae carry different vowel qualities (here /i/ and /ɛ/). The IPA does *not* carry `ː` — the second-quality vowel is what makes the digraph bimoraic. /iɛ/ arises from /i/-fronting of an absorbed schwa: a base vowel /i/ absorbs a following schwa as length, with the schwa raising to /ɛ/ under the influence of the preceding /i/ rather than smoothing into pure length. Attested in *hiie* /hiɛ/, the article-incorporating form of the see-particle (cf. `language_reference.md` §3.7). Spelled `iie` orthographically. Additional diphthongal long-vowel digraphs (e.g., /io/ as `iio`) are predictable by analogy but currently unattested. **[Open: whether other /i/-initial diphthongal long vowels occur]**
 
 **Diphthongs (monomoraic):** /ei, oe, ia/ **[Settled]**
@@ -132,7 +132,7 @@ Vowels contrast in nasalization, breathy voice, and pitch in some environments. 
 
 ### 3.1 Syllable structure and phonotactics
 
-The language permits both substantial vowel clusters (*hoiiǫ* /ˈhoiõ/ "salt" < *sodium*) and substantial consonant clusters (*hoʔnʔnts* /ˈhoʔn̩ʔn̩ts/ "face" < *countenance*; *rhitsstw* /ˈɻɪtsstw̩/ "Rochester"). The two distributions arise from different processes: vowel clusters from intervocalic consonant elision (soft-six hollowing, §4.4.2), consonant clusters from systematic schwa elision (schwa crush, §4.4.9).
+The language permits both substantial vowel clusters (*hóiiǫ* /ˈhoiõ/ "salt" < *sodium*) and substantial consonant clusters (*hoxnxnts* /ˈhoʔn̩ʔn̩ts/ "face" < *countenance*; *ṙitsstw* /ˈɻɪtsstw̩/ "Rochester"). The two distributions arise from different processes: vowel clusters from intervocalic consonant elision (soft-six hollowing, §4.4.2), consonant clusters from systematic schwa elision (schwa crush, §4.4.9).
 
 **Onset phonotactics is permissive.** Long onset clusters survive, including sequences violating sonority sequencing in moderate ways. Clusters such as /ts/ (from GA /tʃ/, ch-funnelling) are phonotactically normal in the conlang but unusual cross-linguistically.
 
@@ -142,13 +142,13 @@ The language permits both substantial vowel clusters (*hoiiǫ* /ˈhoiõ/ "salt" 
 
 A **mora (μ)** is the unit of syllable weight: a short vowel is 1μ, a long vowel is 2μ, a syllabic consonant is 1μ. A syllable is **light** (1μ) or **heavy** (2μ) depending on its moraic content. The conlang's stress and foot rules are weight-sensitive.
 
-**The ideophone class is exempt.** The expressive class — ideophones (`ideophones.md`) — is not bound by the phonotactic and metrical constraints above. Ideophones may contain rare or non-phonemes and clusters the core lexicon disallows, and may bear stress on a nucleus the regular rules would never accent — the geminate syllabic /m/ of *rhitmmtm*, where the *t*'s surface as glottal stops. The exemption and its inventory of licenses are described in `ideophones.md` §5; the note here keeps the core phonotactics from being read as exceptionless. **[Settled — the class is exempt; the inventory of licenses Provisional]**
+**The ideophone class is exempt.** The expressive class — ideophones (`ideophones.md`) — is not bound by the phonotactic and metrical constraints above. Ideophones may contain rare or non-phonemes and clusters the core lexicon disallows, and may bear stress on a nucleus the regular rules would never accent — the geminate syllabic /m/ of *ṙixmmxm*, where the *t*'s surface as glottal stops. The exemption and its inventory of licenses are described in `ideophones.md` §5; the note here keeps the core phonotactics from being read as exceptionless. **[Settled — the class is exempt; the inventory of licenses Provisional]**
 
 ### 3.2 Foot construction
 
 Feet are built **right-to-left** and are **trochaic** by default (left-headed): the leftmost syllable of a two-syllable foot bears prominence within the foot. The **rightmost foot** is the head foot of the prosodic word and bears primary stress.
 
-Feet may be one or two syllables. **Degenerate (single-syllable) feet are licensed** at the right edge regardless of syllable weight. Light-monosyllabic words like *ŕe* /ˈɾ̥ɛ/ "today" are fully grammatical.
+Feet may be one or two syllables. **Degenerate (single-syllable) feet are licensed** at the right edge regardless of syllable weight. Light-monosyllabic words like *rhe* /ˈɾ̥ɛ/ "today" are fully grammatical.
 
 ### 3.3 Stress placement
 
@@ -164,8 +164,8 @@ If an unstressed vowel followed the final vowel historically, one of three thing
 
 **The final vowel run.** Intervocalic elision often leaves a word ending in several vowels in hiatus, with no consonant between them. The **final vowel run** is the stretch of vocalic nuclei after the word's last consonant. A length digraph or diphthong counts as one nucleus, and the prosodic appendix (§3.5) is outside the run. Stress falls on **one vowel of the run**, not necessarily the last. **[Provisional — author statement 2026-11-15]**
 
-- **Stress stays** on the vowel continuing the GA primary stress when that vowel survives inside the final run. That vowel is then both stressed and high-pitched (§3.4). Attested: *baıĩ* /ˈbɑĩ/ < *MOney*, *benıîä* /bɛˈniæ/ < *vaNIlla*, *hoiiǫ* /ˈhoiõ/ < *SOdium*, *þiiaii* /ˈθi.a.i/ < *FInally*, *piiquóä* /piˈkʷoæ/ < *peek Over at*, *bąêų* /bɑ̃ˈɛ̃ː/ < *baNAna*, *réıì* /ˈɾɛ.i/ < *DAIry*, *þorreiiǫ* /θoɻɛˈiõ/ < *for an Eon*. Phrasal etyma can carry a second GA stress. *nóeıìe* /noɛˈiɛ/ < *NO iDEa* keeps stress on the primary vowel of *idea* and also a pitch accent on *no* (see §5.4, multi-stress GA etyma).
-- **Stress moves** when the GA primary-stress vowel lies outside the final run. It lands on the run's vowel continuing a GA secondary stress where there is one: the ideophone *rekriiâ* < *YAkitty-YAK*, with stress on the final *a* and a pitch accent on the first syllable (author ruling 2026-11-16; the current spelling does not yet show it). Otherwise it lands on the final vocalic position as described above (*Emma* /ɛma/). The GA primary-stress vowel keeps a pitch accent (§3.4).
+- **Stress stays** on the vowel continuing the GA primary stress when that vowel survives inside the final run. That vowel is then both stressed and high-pitched (§3.4). Attested: *báiį* /ˈbɑĩ/ < *MOney*, *beniíä* /bɛˈniæ/ < *vaNIlla*, *hóiiǫ* /ˈhoiõ/ < *SOdium*, *thiíaii* /ˈθi.a.i/ < *FInally*, *piiquóä* /piˈkʷoæ/ < *peek Over at*, *bąeą́* /bɑ̃ˈɛ̃ː/ < *baNAna*, *réii* /ˈɾɛ.i/ < *DAIry*, *thoṙeiíǫ* /θoɻɛˈiõ/ < *for an Eon*. Phrasal etyma can carry a second GA stress. *nóeiíe* /noɛˈiɛ/ < *NO iDEa* keeps stress on the primary vowel of *idea* and also a pitch accent on *no* (see §5.4, multi-stress GA etyma).
+- **Stress moves** when the GA primary-stress vowel lies outside the final run. It lands on the run's vowel continuing a GA secondary stress where there is one: the ideophone *rékriiá* < *YAkitty-YAK*, with stress on the final *a* and a pitch accent on the first syllable (author ruling 2026-11-16; the current spelling does not yet show it). Otherwise it lands on the final vocalic position as described above (*Emma* /ɛma/). The GA primary-stress vowel keeps a pitch accent (§3.4).
 
 In a one-nucleus run the two cases share a position. They differ only in whether a pitch accent survives on an earlier syllable.
 
@@ -186,7 +186,7 @@ A word therefore has either one prominent syllable (stressed, and high because s
 
 Pitch and stress are usually on **different** syllables. Where GA stress was initial (most multisyllabic GA etyma), the conlang's stress has migrated to the final position while pitch has stayed where it was. *Emma* /ɛma/ has pitch on /ɛ/, stress on /a/. *Emily* /ɛmiː/ has pitch on /ɛ/, stress on /iː/.
 
-When pitch and stress would land on the same syllable, the result is a single-prominence word. Monosyllables coincide trivially. Some longer forms also coincide where the GA etymon's stress was final or where derivational reductions have placed both prominences on the same vowel — *ŕeut* /ɾ̥eːʔ/ "carrot" coincides because the GA *carrot*'s stress was on the first syllable, which is now the only syllable left.
+When pitch and stress would land on the same syllable, the result is a single-prominence word. Monosyllables coincide trivially. Some longer forms also coincide where the GA etymon's stress was final or where derivational reductions have placed both prominences on the same vowel — *rheax* /ɾ̥eːʔ/ "carrot" coincides because the GA *carrot*'s stress was on the first syllable, which is now the only syllable left.
 
 #### Origin: the diachronic pathway
 
@@ -237,9 +237,9 @@ A "true" pitch-accent system fully grammaticalized away from its stress origin w
 
 #### Orthography
 
-Pitch is marked with **acute** on a vowel; stress is marked with **grave** (normally unwritten because predictable, marked in formal/pedagogical text); coincidence is marked with **circumflex** in formal register. The acute-on-consonant devoicing convention is unaffected — pitch and devoicing live on different segment types.
+The **acute** writes both kinds of prominence. A pitch accent is always written. Stress is written only where its position can't be predicted: when the final vowel run has two or more vowels, and in formal register when a pitch accent sits elsewhere. A reader tells the two apart by position (`orthography.md` §3.7).
 
-Pitch is marked in all registers because it is lexical, regardless of whether it is analyzed as a feature target or as residue.
+The pitch accent is written in all registers because it is lexical, regardless of whether it is analyzed as a feature target or as residue.
 
 #### Pedagogical note
 
@@ -412,15 +412,15 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 **s-breathing** · rough breathing · Stratum 1 · **[Settled]**
 - **Statement:** /s/ → /h/ in most positions.
 - **Environment:** blocked by the cluster shield; outranked by pass-out gemination at a syllable boundary preceding stress.
-- **Attestations:** *hoiiǫ* (< *sodium*); passim.
+- **Attestations:** *hóiiǫ* (< *sodium*); passim.
 
 **k-breathing** · rough breathing · Stratum 1 · **[Settled]**
 - **Statement:** onset /k/ → /h/.
 - **Environment:** onset /k/ before a vowel. Blocked in clusters (the cluster shield, below). Coda /k/ is handled by coda k-loss and labial rescue (§4.4.11); onset /kr-/ by kr-whispering (§4.4.3). Synchronically the result is one phoneme: /h/ is [h] before a vowel and [k] elsewhere (§2.1).
-- **Attestations:** *hoʔnʔnts* (< *countenance*), *ŕeut* (< *carrot*).
+- **Attestations:** *hoxnxnts* (< *countenance*), *rheax* (< *carrot*).
 
 **the cluster shield** · rough breathing · Stratum 1 · **[Settled]**
-- **Statement:** debuccalization is blocked for /s/ and /k/ inside a consonant cluster; the obstruent surfaces unchanged. /s/ is shielded as the first member of an onset cluster (/sp, sk/); /k/ is shielded wherever it clusters (*kli* /kl/, *belkm* /lk/, *benskyi* /sk/, *rhiksse* /ks/). This accounts for every [k] in the lexicon outside labial rescue.
+- **Statement:** debuccalization is blocked for /s/ and /k/ inside a consonant cluster; the obstruent surfaces unchanged. /s/ is shielded as the first member of an onset cluster (/sp, sk/); /k/ is shielded wherever it clusters (*kli* /kl/, *belkm* /lk/, *benskyi* /sk/, *ṙiksse* /ks/). This accounts for every [k] in the lexicon outside labial rescue.
 - **Attestations:** *spyi*, *kli*, *belkm*, *benskyi*.
 
 #### 4.4.2 The soft six
@@ -436,7 +436,7 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 - **Statement:** /ɾ, dʒ, n, j, g, v/ delete between vowels. (/ɾ/ here is the alveolar tap — the GA intervocalic realization of /t, d/; the rule operates on the Stage 0 surface segment.)
 - **Ordering:** bleeds schwa crush at the same locus; feeds smoothing and vowel resolution. Fed by no rule.
 - **Rider:** /n/-hollowing triggers nasal ghosting (S1, §4.4.12).
-- **Attestations:** *hoiiǫ* (< *sodium*), /bɛi/ (< *Betty*), *toutw* (< *to total to*).
+- **Attestations:** *hóiiǫ* (< *sodium*), /bɛi/ (< *Betty*), *toutw* (< *to total to*).
 
 #### 4.4.3 The whispered r
 
@@ -444,29 +444,29 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 
 **kr-whispering** · the whispered r · Stratum 1 · **[Settled]**
 - **Statement:** /kr/ → /ɾ̥/ — the /k/ devoices the rhotic and merges in.
-- **Environment:** word-initial onset only. Medially /k/ + rhotic is retained as a cluster (*rekriiâ*, *rhikriutt*). Whether the dental cluster /θr-/ collapses is unattested. Its only witness, *þri·ei·iiǫ*, was respelt *þorreiiǫ* /θoɻɛˈiõ/ (author rulings 2026-11-15/16), in which *for* keeps its vowel. **[Open]**
+- **Environment:** word-initial onset only. Medially /k/ + rhotic is retained as a cluster (*rékriiá*, *ṙikriux*). Whether the dental cluster /θr-/ collapses is unattested. Its only witness, *þri·ei·iiǫ*, was respelt *thoṙeiíǫ* /θoɻɛˈiõ/ (author rulings 2026-11-15/16), in which *for* keeps its vowel. **[Open]**
 
 **the wandering r** · the whispered r · legacy **M1** · Stratum 2 · **[Settled in core, Open in edges]**
 - **Statement:** intervocalic /ɻ/ relocates to onset position. Motivated by GA r-coloring: the retroflex's articulation already extends across adjacent vowels, making it phonologically "loose" and relocatable in a way other consonants are not.
 - **Environment:** requires an onset /h/ or an empty onset. When the onset is /h/: the rhotic lands in onset, the /h/ ceases to function as an independent segment and is reanalyzed as a devoicing feature on the rhotic → /ɾ̥/. When the onset is empty: the rhotic lands in onset as plain /ɻ/. When blocked (any other onset): /ɻ/ stays in place and surfaces as /ɻ/ — it does not elide and does not convert to /ɾ/. Coda /ɻ/ is outside this rule's domain — it participates in the historical /er/ → /eː/ merger (trap-square) and /ɔr/ → /oe/ (report gliding) instead.
 - **Ordering:** conditionally bleeds schwa crush; feeds smoothing when it fires.
-- **Attestations:** *ŕeut* (< *carrot*) canonical; blocked in /ˈbeɻn̩/ (< *baron*).
+- **Attestations:** *rheax* (< *carrot*) canonical; blocked in /ˈbeɻn̩/ (< *baron*).
 - **Notes:** what counts as "intervocalic" across cluster boundaries, and behavior in words with multiple potential sites, are **[Open]** (§5.2).
 
 **today coalescence** · the whispered r · legacy **C-Coal** · Stratum 2 · **[Settled]**
 - **Statement:** /h/ + /ɾ/ (or /ɻ/) adjacent in onset → /ɾ̥/ — the same /h/-as-devoicing mechanism as the wandering r, arrived at by direct contact rather than migration.
-- **Attestations:** *ŕe* (< colloquial *today* with rapid-speech reduction producing /h/ + tap onset).
+- **Attestations:** *rhe* (< colloquial *today* with rapid-speech reduction producing /h/ + tap onset).
 
 **tap–rhotic dissimilation** · rhotic instability · Stratum 2 · **[Provisional]**
 - **Statement:** /ɻ/ elides when the onset of the preceding syllable is a tap (plain or devoiced).
 - **Environment:** distinct from the wandering r: there the rhotic *becomes* the (devoiced) tap by migration; here a rhotic *following* an established tap onset deletes. No migration occurs.
-- **Attestations:** *ŕeush* (< *cherish*: /tʃ/ → /ɾ̥/ by cherish tapping, then medial /r/ elides).
+- **Attestations:** *rheash* (< *cherish*: /tʃ/ → /ɾ̥/ by cherish tapping, then medial /r/ elides).
 - **Notes:** single attestation; environment stated narrowly. Collect *parish/perish/nourish*-class etyma.
 
 **linking r** · rhotic instability · morphophonological · **[Settled]**
-- **Statement:** a stem-final GA rhotic that was vocalized or absorbed into the appendix word-finally resurfaces, intervocalically, as ⟨rr⟩ before a vowel-initial suffix.
-- **Attestations:** *bemmw* (< *remember*) ~ suffixed *bemmorret*, *bemmorreųt*; and across the ‑er class under PROG — *bekw* → *bekrrıĩ*, *rhinnw* → *rhinzrrıĩ* (B12, June 2026).
-- **Notes:** the standard term from English phonology, used in its standard sense. This is the **rhotic special case of the fossil resurrection** (§4.4.14): morphology-sensitive, firing at suffixation, full statement shared with `verbal-system.md` §4.2.2. The surface value of ⟨rr⟩ is /ɻ/ (intervocalic) per `orthography.md` §2.6, which lists linking r explicitly; alveolar-wins (above) maps it to /ɾ/ where a tap co-occurs in the word.
+- **Statement:** a stem-final GA rhotic that was vocalized or absorbed into the appendix word-finally resurfaces, intervocalically, as ⟨ṙ⟩ before a vowel-initial suffix.
+- **Attestations:** *bemmw* (< *remember*) ~ suffixed *bemmoṙet*, *bemmoṙeąt*; and across the ‑er class under PROG — *bekw* → *bekṙiį*, *ṙinnw* → *ṙinzṙiį* (B12, June 2026).
+- **Notes:** the standard term from English phonology, used in its standard sense. This is the **rhotic special case of the fossil resurrection** (§4.4.14): morphology-sensitive, firing at suffixation, full statement shared with `verbal-system.md` §4.2.2. The surface value of ⟨ṙ⟩ is /ɻ/ (intervocalic) per `orthography.md` §2.6, which lists linking r explicitly; alveolar-wins (above) maps it to /ɾ/ where a tap co-occurs in the word.
 
 **alveolar-wins** · rhotic closer · legacy **R-Assim** · Stratum 8 · **[Settled]**
 - **Statement:** if a word contains both an alveolar /ɾ/ and a retroflex /ɻ/, the retroflex assimilates to alveolar.
@@ -489,7 +489,7 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 - **Statement:** GA dark /ɫ/ vocalizes, with two conditioned outputs — → /j/ adjacent to a front vowel; → /ɻ/ elsewhere (and thence to /ɾ/ by alveolar-wins). The rhotic branch makes dark-l the third, most reluctant member of the glide-hardening drift.
 - **Environment:** the /j/ output is conditioned by adjacency to a front vowel (the *really* glide); the rhotic output is the elsewhere case.
 - **Ordering:** the rhotic branch feeds alveolar-wins (§4.4.3).
-- **Attestations:** /l/-initial GA words consistently yield /r/-initial headwords (the /ɾ/ branch); the *really* glide /iː/ of *rhiiynii* (< *really need*) is the /j/ branch in a high-front-vowel environment.
+- **Attestations:** /l/-initial GA words consistently yield /r/-initial headwords (the /ɾ/ branch); the *really* glide /iː/ of *ṙiiynii* (< *really need*) is the /j/ branch in a high-front-vowel environment.
 - **Notes:** the consistently /r/-initial output across the lexicon settles the rhotic branch; the front-vowel conditioning of the /j/ branch is committed here (user decision, June 2026) but wants direct attestation of a /j/-surfacing form. Closes the §5.1 dark-l data-gathering item.
 
 #### 4.4.5 The labial funnel
@@ -502,17 +502,17 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 
 **pass-out voicing** · the labial funnel · Stratum 1 · **[Provisional]**
 - **Statement:** singleton onset /p/ → /b/ (a) before /ɛ, ɛː/ in any position, and (b) in **morpheme-internal** medial onsets before any vowel. Word-initial /p/ before other vowels resists; blocked in consonant clusters and geminates.
-- **Environment:** a /p/ that begins the second member of a compound resists (*rhiþoupii* /ɻɪθoːˈpi/ < *without a peep*).
-- **Attestations:** *beussou* (< *pass out*; environment a, word-initial before /ɛː/), *rhiboet* (< *report*; environment b, medial before /o/). Resisting word-initial forms: *pot*, *pikwp*, *piquô*, *piiquóä*.
-- **Notes:** restated twice in v4.1 — first widened to all vowels on the *rhiboet* attestation, then corrected the same day when the dictionary's word-initial /p/ forms surfaced as counterexamples to the widening. The two-environment statement fits all known data. /p/ remains **not** a general member of the labial funnel; hence /p/ has no morpheme-internal singleton between vowels (§2.1). Residual question in §5.1.
+- **Environment:** a /p/ that begins the second member of a compound resists (*ṙithoupii* /ɻɪθoːˈpi/ < *without a peep*).
+- **Attestations:** *beassou* (< *pass out*; environment a, word-initial before /ɛː/), *ṙiboöx* (< *report*; environment b, medial before /o/). Resisting word-initial forms: *pox*, *pikwp*, *piquo*, *piiquóä*.
+- **Notes:** restated twice in v4.1 — first widened to all vowels on the *ṙiboöx* attestation, then corrected the same day when the dictionary's word-initial /p/ forms surfaced as counterexamples to the widening. The two-environment statement fits all known data. /p/ remains **not** a general member of the labial funnel; hence /p/ has no morpheme-internal singleton between vowels (§2.1). Residual question in §5.1.
 
 **prep-breaking** · the labial funnel · Stratum 1 · **[Settled in core; cross-cluster generalization Open]**
-- **Statement:** a word-initial GA /pr/ onset cluster resolves to **/bɑˈɾ̥/** ⟨baŕ⟩: the cluster breaks with an **epenthetic /ɑ/** (creating a new first syllable), the /p/ **voices to /b/**, and the rhotic surfaces as a **devoiced tap /ɾ̥/** ⟨ŕ⟩ — the voicelessness fossilized from GA's voiceless-cluster realization [pɹ̥]. Stress stays on the original (now second) syllable.
-- **Attestations:** *baŕep* (< *prep*), *baŕaumss* (< *promise*), *baŕâuss* (< *process*) (B12, June 2026).
-- **Notes:** resolves the two ad-hoc flags formerly carried in the *promise*/*process* entries (`[New rule needed: stop–rhotic epenthesis]`, `[Open: cluster epenthesis + /r/-devoicing]`) and **supersedes their divergent derivations** — *process* had used /ɻ/ ⟨rr⟩ with epenthetic /ɑ/, *promise* a devoiced /ɾ̥/ with epenthetic /ɛ/; the rule standardizes both on /ɑ/ + /ɾ̥/. The epenthetic vowel is the language's **default low-back /ɑ/** (consistent with the de-phonemicized schwa's low-back merger — the low-back asymmetry, overview §). Contrast **kr-whispering** (§4.4.3), where /kr/ instead **loses** the stop (/kr/ → /ɾ̥/): the labial cluster keeps its stop (as /b/), the velar does not. This also closes the word-initial /p/→/b/ that pass-out voicing leaves open for clusters.
-- **The voiced sibling — /br/.** The cluster-breaking epenthesis is **not** /pr/-specific: GA /br/ breaks the same way (*bridge* → *baurrits* /bɑˈɻɪts/), but because the stop is already voiced the rhotic stays **voiced /ɻ/** ⟨rr⟩ rather than devoicing. So the analysis factors cleanly: the **/ɑ/-epenthesis is general** to a word-initial labial-stop + rhotic onset; the **rhotic-devoicing (→ /ɾ̥/ ⟨ŕ⟩) is conditioned** by the voicelessness of the /pr/ source. *(Named prep-breaking for its showcase /pr/ set; covers the /br/ case as the voiced reflex.)*
+- **Statement:** a word-initial GA /pr/ onset cluster resolves to **/bɑˈɾ̥/** ⟨barh⟩: the cluster breaks with an **epenthetic /ɑ/** (creating a new first syllable), the /p/ **voices to /b/**, and the rhotic surfaces as a **devoiced tap /ɾ̥/** ⟨rh⟩ — the voicelessness fossilized from GA's voiceless-cluster realization [pɹ̥]. Stress stays on the original (now second) syllable.
+- **Attestations:** *barhep* (< *prep*), *barhaumss* (< *promise*), *barhauss* (< *process*) (B12, June 2026).
+- **Notes:** resolves the two ad-hoc flags formerly carried in the *promise*/*process* entries (`[New rule needed: stop–rhotic epenthesis]`, `[Open: cluster epenthesis + /r/-devoicing]`) and **supersedes their divergent derivations** — *process* had used /ɻ/ ⟨ṙ⟩ with epenthetic /ɑ/, *promise* a devoiced /ɾ̥/ with epenthetic /ɛ/; the rule standardizes both on /ɑ/ + /ɾ̥/. The epenthetic vowel is the language's **default low-back /ɑ/** (consistent with the de-phonemicized schwa's low-back merger — the low-back asymmetry, overview §). Contrast **kr-whispering** (§4.4.3), where /kr/ instead **loses** the stop (/kr/ → /ɾ̥/): the labial cluster keeps its stop (as /b/), the velar does not. This also closes the word-initial /p/→/b/ that pass-out voicing leaves open for clusters.
+- **The voiced sibling — /br/.** The cluster-breaking epenthesis is **not** /pr/-specific: GA /br/ breaks the same way (*bridge* → *bauṙits* /bɑˈɻɪts/), but because the stop is already voiced the rhotic stays **voiced /ɻ/** ⟨ṙ⟩ rather than devoicing. So the analysis factors cleanly: the **/ɑ/-epenthesis is general** to a word-initial labial-stop + rhotic onset; the **rhotic-devoicing (→ /ɾ̥/ ⟨rh⟩) is conditioned** by the voicelessness of the /pr/ source. *(Named prep-breaking for its showcase /pr/ set; covers the /br/ case as the voiced reflex.)*
 - **Ordering:** epenthesis feeds the voicing and the rhotic devoicing.
-- **Open:** further generalization — /tr, gr/ untested; /dr/ shows a *different* (palatalizing) reflex (*wond'ring* → *rhinzrrıĩ*, `verbal-system.md` §4.2.2).
+- **Open:** further generalization — /tr, gr/ untested; /dr/ shows a *different* (palatalizing) reflex (*wond'ring* → *ṙinzṙiį*, `verbal-system.md` §4.2.2).
 
 #### 4.4.6 Ambisyllabic gemination
 
@@ -521,7 +521,7 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 **pass-out gemination** · ambisyllabic gemination · Stratum 1 · **[Settled]**
 - **Statement:** /s/ (and /st/) → /sː/ at a syllable boundary preceding stress.
 - **Ordering:** outranks s-breathing in this environment.
-- **Attestations:** *beussou* (< *pass out*, /s/), *rhiiysseunnou* (< *really stand out*, /st/).
+- **Attestations:** *beassou* (< *pass out*, /s/), *ṙiiysseannou* (< *really stand out*, /st/).
 
 **labial gemination** · ambisyllabic gemination · Stratum 1 · **[Provisional — currently unattested]**
 - **Statement:** ambisyllabic /pp/ → /pː/ — the labial parallel to pass-out gemination.
@@ -535,52 +535,52 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 
 **the fates of /st/** · singleton · Stratum 1 · **[Provisional]**
 - **Statement:** GA /st/ has four outcomes, fixed by position:
-  - **medially at a pre-stress boundary → /sː/** (pass-out gemination, §4.4.6): *rhiiysseunnou* (< *really stand out*);
+  - **medially at a pre-stress boundary → /sː/** (pass-out gemination, §4.4.6): *ṙiiysseannou* (< *really stand out*);
   - **in a stressed word-initial onset → /tʰ/**: the /s/ debuccalizes and the resulting [h] fuses into the stop as aspiration. The coronal cluster leads; /sp, sk/ keep their /s/ (the cluster shield). *Star*, *story* and *stick* would begin with [tʰ]. No attestation in the lexicon yet;
-  - **before a syllabic rhotic → retained**, written ⟨stw⟩: *rhitsstw* (< *Rochester*);
+  - **before a syllabic rhotic → retained**, written ⟨stw⟩: *ṙitsstw* (< *Rochester*);
   - **word-finally → the long sibilant /sː/** (the sibilant's geminate, §2.1): *toss* /ˈtosː/ (< *toast*), *ouss* /ˈoːsː/ (< *August*).
-- **Notes:** the word-initial fate matches Western Andalusian and Caribbean Spanish post-aspiration, where coda /s/ becomes [h] and fuses into a following voiceless stop (*pasta* → [patʰa]), with /st/ changing first. Aspiration nevertheless stays allophonic (§2.1): stressed-onset stops aspirate anyway. GA /st/ never becomes /ts/; the /ts/ of *rhitsstw* comes from /tʃ/ (ch-funnelling, below), and that of *hoʔnʔnts* from the prince–prints stop (below).
+- **Notes:** the word-initial fate matches Western Andalusian and Caribbean Spanish post-aspiration, where coda /s/ becomes [h] and fuses into a following voiceless stop (*pasta* → [patʰa]), with /st/ changing first. Aspiration nevertheless stays allophonic (§2.1): stressed-onset stops aspirate anyway. GA /st/ never becomes /ts/; the /ts/ of *ṙitsstw* comes from /tʃ/ (ch-funnelling, below), and that of *hoxnxnts* from the prince–prints stop (below).
 
 **the prince–prints stop** · singleton · Stratum 1 · **[Provisional]**
 - **Statement:** an intrusive /t/ forms between /n/ and a following /s/ (/ns/ → /nts/), the way English *prince* comes to sound like *prints*.
-- **Attestations:** *hoʔnʔnts* (< *countenance*).
+- **Attestations:** *hoxnxnts* (< *countenance*).
 - **Notes:** makes ⟨‑nts⟩ a complex coda rather than an affricate (§2.1).
 
 **cherish tapping** · the affricate fork · Stratum 1 · **[Provisional]**
 - **Statement:** /tʃ/ → /ɾ̥/ (the voiceless tap) in the onset of a stressed syllable.
 - **Environment:** forks with ch-funnelling on stress, not vowel quality: *Rochester*'s unstressed /tʃ/ precedes a front vowel yet funnels to /ts/, falsifying front-vowel conditioning; the stress condition survives all four attestations.
-- **Attestations:** *ŕequoþw* (< *check off*), *ŕeush* (< *cherish*).
-- **Notes:** makes /tʃ/ the voiceless mirror of soft-six /dʒ/-tapping; the output joins the existing /ɾ̥/ from the whispered-r roads. Feeds tap–rhotic dissimilation (§4.4.3) in *ŕeush*.
+- **Attestations:** *rhequothw* (< *check off*), *rheash* (< *cherish*).
+- **Notes:** makes /tʃ/ the voiceless mirror of soft-six /dʒ/-tapping; the output joins the existing /ɾ̥/ from the whispered-r roads. Feeds tap–rhotic dissimilation (§4.4.3) in *rheash*.
 
 **ch-funnelling** · the affricate fork · Stratum 1 · **[Provisional]**
 - **Statement:** /tʃ/ → /ts/ outside stressed-syllable onsets — the funnel into the native affricate.
-- **Attestations:** *rhitsstw* (< *Rochester*), *hitsn* (< *kitchen*).
+- **Attestations:** *ṙitsstw* (< *Rochester*), *hitsn* (< *kitchen*).
 - **Notes:** promoted in v4.1 from a sub-statement under the Rochester flip (retired v4.12, §4.4.16), on the *hitsn* attestation. *Family note (the affricate fork):* the two entries jointly exhaust GA /tʃ/ — stressed onsets tap, everything else funnels.
 
 **stand-out leveling** · singleton · Stratum 1 · **[Settled]**
 - **Statement:** coda /nd/ → /nː/ — regressive assimilation (/d/ → /n/), then geminate.
-- **Attestations:** *rhiiysseunnou* (< *really stand out*).
+- **Attestations:** *ṙiiysseannou* (< *really stand out*).
 
 **the really glide** · singleton · Stratum 1 · **[Settled]**
 - **Statement:** dark [ɫ] → /j/ between high front vowels (ell-yodding); feeds smoothing of /ɪji/ → /iː/.
-- **Attestations:** *rhiiynii*, *rhiiysseunnou* (the *rhiiy-* prefix < *really*); /ɛmiː/ (< *Emily*).
+- **Attestations:** *ṙiiynii*, *ṙiiysseannou* (the *ṙiiy-* prefix < *really*); /ɛmiː/ (< *Emily*).
 - **Notes:** the relationship to the candidate general /ɫ/-vocalization path (§5.1) is unresolved — possibly one rule with environment-dependent outputs.
 
 **the -er tail** · singleton · Stratum 6 · **[Provisional — formalized in v4 from derivation practice]**
 - **Statement:** word-final GA /ɚ/ (orthographic *-er*) → syllabic /w̩/ in appendix position.
-- **Attestations:** /ˈrɛ̃ːθw̩/ (< *Jennifer*), *rhitsstw* (< *Rochester*).
+- **Attestations:** /ˈrɛ̃ːθw̩/ (< *Jennifer*), *ṙitsstw* (< *Rochester*).
 - **Notes:** consistently used in the worked derivations but never stated as a rule before v4. The choice of /w̩/ (rather than a syllabic rhotic) interacts with the open "is /r/ syllabic?" question (§5.3).
 
 **though-elision** · singleton · Stratum 1 · **[Settled]** *(user decision, 2026-06-12)*
 - **Statement:** /ð/ → ∅ in all positions.
-- **Attestations:** *o* (< *though*, in all contexts including standalone); *notto* /noʔo/ (< *note though*: coda glottaling supplies /ʔ/, /ð/ elides — the surface form is fully regular); the merged article *o* (GA *the* /ðə/ loses /ð/, falls together with *a* as schwa, which strengthens to /o/ — see the §5.1 rounding item).
+- **Attestations:** *o* (< *though*, in all contexts including standalone); *noxo* /noʔo/ (< *note though*: coda glottaling supplies /ʔ/, /ð/ elides — the surface form is fully regular); the merged article *o* (GA *the* /ðə/ loses /ð/, falls together with *a* as schwa, which strengthens to /o/ — see the §5.1 rounding item).
 - **Ordering:** feeds the *a/the* article merger; counterfed by the dishes clip (below), whose early fusion removes the recognitional *the* from this rule's reach.
 - **Notes:** with fin-thin pulling /f/ *into* /θ/ and this rule deleting /ð/ outright, the dental fricatives develop asymmetrically — the voiceless one gains members while its voiced partner vanishes from the system.
 
 **the dishes clip** · singleton · Stratum 1 · **[Provisional]**
-- **Statement:** the recognitional *the* (`verbal-system.md` §7; `language_reference.md` §3.2.1) procliticizes onto its nominal, loses its schwa, and the stranded /ð/ devoices against a following obstruent → /θ/ ⟨þ⟩. Before an etymological vowel, the GA prevocalic allomorph /ði/ surfaces as /i/ ⟨y⟩ instead — the fricative drops, the vowel survives.
+- **Statement:** the recognitional *the* (`verbal-system.md` §7; `language_reference.md` §3.2.1) procliticizes onto its nominal, loses its schwa, and the stranded /ð/ devoices against a following obstruent → /θ/ ⟨th⟩. Before an etymological vowel, the GA prevocalic allomorph /ði/ surfaces as /i/ ⟨y⟩ instead — the fricative drops, the vowel survives.
 - **Ordering:** fires before (and so escapes) though-elision: early fusion protects the segment from a later deletion. Derived /θ/ is not re-fed to fin-thin (which is a /f/ → /θ/ merger; no conflict arises).
-- **Attestations:** *þ rishś* "the dishes."
+- **Attestations:** *th rishs* "the dishes."
 - **Notes:** the recognitional half of the *the*-doublet; the referential half goes through though-elision to merged *o* (`verbal-system.md` §7.3 Origin).
 
 #### 4.4.8 Vocalic mergers
@@ -596,28 +596,28 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 
 **mouth-north merger** · vocalic · Stratum 1 · **[Settled — NORTH half superseded v4.1]**
 - **Statement:** /au/ → /o(ː)/.
-- **Attestations:** *beussou*, *toutw*, *hoʔnʔnts* (all MOUTH-set).
+- **Attestations:** *beassou*, *toutw*, *hoxnxnts* (all MOUTH-set).
 - **Notes:** the v4 statement included /or/ → /oː/; that half is superseded by **report gliding** (below) by user decision (2026-06-12) — uniform /ɔr/ → /oe/, no split. All v4 attestations of this entry are MOUTH-set, so no derived form changes. The entry name retains "north" as history.
 
 **report gliding** · vocalic · Stratum 1 · **[Settled]** *(user decision, 2026-06-12)*
 - **Statement:** /ɔr/ → /oe/ — coda de-rhotacization yields the front-gliding diphthong, in all environments.
 - **Ordering:** supersedes and overrides the former /or/ → /oː/ statement of the mouth-north merger; an audit of any entries derived under the old statement is flagged in §5.2.
-- **Attestations:** *rhiboet* (< *report*).
-- **Notes:** identifies a regular source for the /oe/ diphthong (§2.2), previously inventory-listed without a feeding rule. Bears on the ⟨œ⟩/⟨oë⟩ grapheme decision (orthography session).
+- **Attestations:** *ṙiboöx* (< *report*).
+- **Notes:** identifies a regular source for the /oe/ diphthong (§2.2), previously inventory-listed without a feeding rule. Bears on the ⟨œ⟩/⟨oö⟩ grapheme decision (orthography session).
 
 **trap-square merger** · vocalic · Stratum 1 · **[Settled]**
 - **Statement:** /æ, er/ → /eː/.
 - **Environment:** persistent — applies to derived /æ/-nuclei, e.g. *carrot*'s smoothed /æ+ə/ → /eː/.
-- **Attestations:** *ŕeut* (< *carrot*), /beːn/ (< *barn*).
+- **Attestations:** *rheax* (< *carrot*), /beːn/ (< *barn*).
 
 **the stand-out vowel** · vocalic, split from trap-square · Stratum 1 · **[Settled in core]**
 - **Statement:** tensed /æ/ before a nasal → /ɛː/ (long), via the GA-tense-/æ/-with-preserved-duration pathway. Stage 0 must mark æ-tensing.
-- **Attestations:** *rhiiysseunnou* (< *stand*).
-- **Notes:** *beussou* (< *pass*) shows /æ/ → /ɛː/ before /sː/, outside the stated nasal environment — the operative environment may be the broader GA tensing set (voiceless fricatives as well as nasals). Flagged in §5.1 (surfaced in v4). Both diachronic feeds of long /ɛː/ (this rule and smoothed schwa) share the orthographic digraph `eu`; the orthography unifies the two under one grapheme.
+- **Attestations:** *ṙiiysseannou* (< *stand*).
+- **Notes:** *beassou* (< *pass*) shows /æ/ → /ɛː/ before /sː/, outside the stated nasal environment — the operative environment may be the broader GA tensing set (voiceless fricatives as well as nasals). Flagged in §5.1 (surfaced in v4). Both diachronic feeds of long /ɛː/ (this rule and smoothed schwa) share the orthographic digraph `ea`; the orthography unifies the two under one grapheme.
 
 **choice smoothing** · vocalic · Stratum 1 · **[Settled]**
 - **Statement:** /ɔɪ/ → /oe/.
-- **Attestations:** *boë*, *boëś*, *noë*. *(Respelled per orthography v3.1: `œ` → `oë`.)*
+- **Attestations:** *boö*, *boös*, *noö*. *(Respelled per orthography v3.1: `œ` → `oö`.)*
 
 #### 4.4.9 The three fates of schwa
 
@@ -629,7 +629,7 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 **schwa crush** · schwa fate · legacy **E3** · Stratum 4 · **[Settled]**
 - **Statement:** unstressed schwa elides when its locus has not been vacated by a Stratum 2 rule; feeds cluster formation and syllabic promotion.
 - **Ordering:** bled by soft-six hollowing and (conditionally) the wandering r at the same locus.
-- **Attestations:** *hoʔnʔnts* (< *countenance*, massive crush), /ˈbeɻn̩/ (< *baron*).
+- **Attestations:** *hoxnxnts* (< *countenance*, massive crush), /ˈbeɻn̩/ (< *baron*).
 
 **schwa strengthening** · schwa fate · legacy **E5** · Stratum 6 · **[Settled]** — two named subcases:
 - **the Emma landing:** final stranded /ə/ in an open syllable → /a/. Attestation: /ɛma/ (< *Emma*).
@@ -639,14 +639,14 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 #### 4.4.10 Vowel resolution and residues
 **squeaky prothesis** · vowel resolution · Stratum 1 · **[Provisional]**
 - **Statement:** a prothetic /o/ appears before an /s/+stop onset.
-- **Environment:** attested before triconsonantal /skw-/ (*osquihii*) and biconsonantal /sp-/ (*ospii*, *ospokwþ*); but the /spj-/ of *spyi* does **not** trigger it, and glideless extreme forms tolerate clusterhood outright (*skwkw*). The conditioning is therefore not cleanly segmental — possibly lexical or frequency-sensitive.
-- **Attestations:** *osquihii* (< *squeaky*), *ospii* (< *speak*), *ospokwþ* (< *speak* + *with*).
+- **Environment:** attested before triconsonantal /skw-/ (*osquihii*) and biconsonantal /sp-/ (*ospii*, *ospokwth*); but the /spj-/ of *spyi* does **not** trigger it, and glideless extreme forms tolerate clusterhood outright (*skwkw*). The conditioning is therefore not cleanly segmental — possibly lexical or frequency-sensitive.
+- **Attestations:** *osquihii* (< *squeaky*), *ospii* (< *speak*), *ospokwth* (< *speak* + *with*).
 - **Notes:** the prothetic vowel's quality (/o/, not /ɛ/ or /ə/) may connect to the §5.1 rounding item. The *ospii*-triggers / *spyi*-doesn't split is the open conditioning question.
 
 **smile prothesis** · vowel resolution · stratum [Open] · **[Provisional — author statement 2026-11-21]**
 - **Statement:** a prothetic /ɛ/ appears before a word-initial voiceless nasal.
-- **Ordering:** follows the rise of the voiceless nasal (/sm/ → /m̥/ in *ḿiiy*), which it needs as input.
-- **Attestations:** *ḿiiy* /ɛˈm̥iː/ (< *smile*). /n̥/ is predicted to behave the same, but no word begins with it (*eńhii*'s /ɛ/ is from GA *in-*). Initial /ɾ̥/ is not recorded with it (*ŕe*, *ŕeut*); whether only the nasals trigger it is **[Open]**.
+- **Ordering:** follows the rise of the voiceless nasal (/sm/ → /m̥/ in *emhiiy*), which it needs as input.
+- **Attestations:** *emhiiy* /ɛˈm̥iː/ (< *smile*). /n̥/ is predicted to behave the same, but no word begins with it (*enhhii*'s /ɛ/ is from GA *in-*). Initial /ɾ̥/ is not recorded with it (*rhe*, *rheax*); whether only the nasals trigger it is **[Open]**.
 - **Notes:** the prothetic vowel is /ɛ/, against squeaky prothesis's /o/. Whether it surfaces after a vowel-final word is **[Open]**. Surfaced in the Dimples spelling round, where the voiceless nasals are spelled `emh`/`enh` (`drafts/dimples-orthography.md`).
 
 
@@ -671,12 +671,12 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 *Family note.* The legacy E2 family plus the dorsal coda rows. The conlang's restrictive coda phonotactics (§3.1) is the cumulative result of this family: codas weaken to /ʔ/, delete outright, assimilate, or — for the glottal stop — anchor.
 
 **coda glottaling** · the coda purge · legacy **E2a** · Stratum 5 · **[Settled]**
-- **Statement:** singleton coda /t/ → /ʔ/, without exception — strictly coda-weakening rather than elision; phonologizes GA variable glottaling. A /t/ survives only inside a cluster (*split* before /n/; the possessive *bots*), as an onset (*reuto*), or doubled (*reutto*).
-- **Attestations:** *ŕeut* (< *carrot*), *pot* (< *pout*), *rérèyt*, *reut*, *hóhonìt*, *rhibôet*, *split*; productive across the lexicon.
+- **Statement:** singleton coda /t/ → /ʔ/, without exception — strictly coda-weakening rather than elision; phonologizes GA variable glottaling. A /t/ survives only inside a cluster (*splix* before /n/; the possessive *bots*), as an onset (*reato*), or doubled (*reaxo*).
+- **Attestations:** *rheax* (< *carrot*), *pox* (< *pout*), *réréyx*, *reax*, *hóhoníx*, *ṙiboöx*, *splix*; productive across the lexicon.
 
 **need-clipping** · the coda purge · legacy **E2b** · Stratum 5 · **[Settled]**
 - **Statement:** coda /d/ → ∅ with **no compensatory lengthening** on the preceding vowel.
-- **Attestations:** *rhiiynii* (< *really need*) — the stem's /i/ remains short after /d/ deletes, contrasting with the prefix's /iː/ (a really-glide product).
+- **Attestations:** *ṙiiynii* (< *really need*) — the stem's /i/ remains short after /d/ deletes, contrasting with the prefix's /iː/ (a really-glide product).
 
 **total l-loss** · the coda purge · legacy **E2c** · Stratum 5 · **[Open — multi-path]**
 - **Statement:** singleton coda /l/ → ∅ along several paths (per the §2.1 note that /l/ occurs only in clusters); at least one path attested.
@@ -690,12 +690,12 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 
 **labial rescue** · the coda purge · Stratum 5 · **[Settled; morphophonological extension Settled]**
 - **Statement:** coda /k/ + adjacent /w/ → onset /kʷ/ — the /k/ absorbs the labial feature of the /w/ and escapes coda k-loss; ambisyllabic /kw/ → geminate /kʷː/.
-- **Attestations:** *piiquóä*, *piquô*, *récquıìś*.
-- **Morphophonological extension [Settled]:** the rescue also fires at suffixation — a stem-final /k/ that would be lost word-finally is preserved as /kʷ/ (⟨kw⟩) before a /w/-initial suffix. This is the **velar special case of the fossil resurrection** (§4.4.14), beside linking r (§4.4.3): the same suffix re-exposure, here channelled through labial rescue rather than the onset lenitions. Attestation: *ospokwþ* (< *speak* + *-wþ* < *with*), the /k/ of *speak* rescued by the suffix's /w/. (Where the suffix is not /w/-initial the same /k/ instead breathes to /h/ — *ospiihıĩ* — under the general rule.)
+- **Attestations:** *piiquóä*, *piquo*, *récquiís*.
+- **Morphophonological extension [Settled]:** the rescue also fires at suffixation — a stem-final /k/ that would be lost word-finally is preserved as /kʷ/ (⟨kw⟩) before a /w/-initial suffix. This is the **velar special case of the fossil resurrection** (§4.4.14), beside linking r (§4.4.3): the same suffix re-exposure, here channelled through labial rescue rather than the onset lenitions. Attestation: *ospokwth* (< *speak* + *-wth* < *with*), the /k/ of *speak* rescued by the suffix's /w/. (Where the suffix is not /w/-initial the same /k/ instead breathes to /h/ — *ospiihiį* — under the general rule.)
 
 **the glottal anchor** · the coda purge · legacy **E2d** · Stratum 5 · **[Settled, junction behavior Open]**
 - **Statement:** coda /ʔ/ does not elide under the regular cascade — the most stable coda segment in the language and a reliable anchor in derivations (§2.1).
-- **Exception — the out-drop:** in grammaticalized particles, notably the *out* of phrasal-verb-derived stems, /ʔ/ is dropped; an optional careful-speech variant preserves it. Attestations: *beussou* (< *pass out*), *rhiiysseunnou* (< *really stand out*).
+- **Exception — the out-drop:** in grammaticalized particles, notably the *out* of phrasal-verb-derived stems, /ʔ/ is dropped; an optional careful-speech variant preserves it. Attestations: *beassou* (< *pass out*), *ṙiiysseannou* (< *really stand out*).
 - **Notes:** the related drop at compound junctions (the junction drop, §4.4.13) is under analysis (§5.5).
 
 #### 4.4.12 Suprasegmental residues and prosody
@@ -726,8 +726,8 @@ The residues settled into the modern system differently: nasal vowels and the vo
 *Family note.* Phenomena at compound and derivational junctions, surfaced by the *nocquii-* family; collected as named stubs because they likely share an analysis (§5.5). None has a committed statement yet.
 
 - **junction welding** — gemination at compound seams: the coda glottal assimilates to and geminates the following consonant (/ʔk/ → /kʷː/ at the *not*+*quite* junction, with the labialization supplied by *quite*'s /w/). /h/ does not weld: an *h*-initial base keeps a single [h] after *nocquii-* (§2.1).
-- **and-went gemination** — at the *and*+*went* seam of the go-ahead perfect, the /n/ coda of *and* and the /w/ onset of *went* fuse to a geminate labial nasal /mː/ (⟨mm⟩), the /w/ supplying the labiality; a nasal-onset counterpart to junction welding. Attestation: *beunheumm* (< *…and went*). The best-attested of these junction phenomena. **[Provisional]**
-- **the junction drop** — coda /ʔ/ loss at compound junctions, distinct from the out-drop. Attestation: *nocquıî*.
+- **and-went gemination** — at the *and*+*went* seam of the go-ahead perfect, the /n/ coda of *and* and the /w/ onset of *went* fuse to a geminate labial nasal /mː/ (⟨mm⟩), the /w/ supplying the labiality; a nasal-onset counterpart to junction welding. Attestation: *beanheamm* (< *…and went*). The best-attested of these junction phenomena. **[Provisional]**
+- **the junction drop** — coda /ʔ/ loss at compound junctions, distinct from the out-drop. Attestation: *nocquii*.
 - **the linker question** — the *-e-* combining form specified before vowel- or rhotic-initial bases vs. its absence in *nocquiiayo*.
 - **compound prominence** — stress and pitch placement in derived compounds, undetermined.
 
@@ -737,27 +737,27 @@ The residues settled into the modern system differently: nasal vowels and the vo
 
 **the fossil resurrection** · inflectional morphophonology · morphophonological · **[Settled]**
 - **Statement:** under inflection, a GA-etymological coda that the cascade deleted or altered word-finally **resurfaces**; because the concord increment is syllable-initial, the resurfaced coda is re-syllabified as an **onset** and **re-enters the stratum-1 onset lenitions** (§4.4.1–§4.4.2). The inflected form is therefore predicted by the GA source coda, not by the bare conlang citation form — making the paradigm a synchronic window for internal reconstruction.
-- **Reflexes:** (i) resurrected /k/ → /h/ by k-breathing — *click* → *kli*, but PROG *klihıĩ*; *speak* → *ospii*, PROG *ospiihıĩ*. (ii) resurrected /s/ → /h/ by s-breathing — *notice* → *nouś*, PROG *nouhıĩ* (singleton only; geminate /sː/ resists: *þokssıĩ*). (iii) deleted/glottalled coronal /t d/ returns as a tap intervocalically — *recruit* → *rhikriutt*, PRET *rhikriuri*. It survives as /t/ before the possessive sibilant (*boat* → *box* /boʔ/, possessive *bots* [ts]); before the copular clitic *is* it had tapped and dropped at the GA stage, and the vowels then smoothed (*bouś* /boːs/) `[Lexicon: box, bouś, bots not yet entered]`. (iv) voiced stop /b/ (< GA /v p/) nasalizes to geminate /mː/ — *drive* → *rhiib*, PROG *rhiimm*. (v) vocalized liquids return — rhotic as ⟨rr⟩ (= linking r) and lateral as ⟨l⟩ (the ‑le class: *barnacle* → *barnkw*, PROG *barnklm*).
+- **Reflexes:** (i) resurrected /k/ → /h/ by k-breathing — *click* → *kli*, but PROG *klihiį*; *speak* → *ospii*, PROG *ospiihiį*. (ii) resurrected /s/ → /h/ by s-breathing — *notice* → *nous*, PROG *nouhiį* (singleton only; geminate /sː/ resists: *thokssiį*). (iii) deleted/glottalled coronal /t d/ returns as a tap intervocalically — *recruit* → *ṙikriux*, PRET *ṙikriuri*. It survives as /t/ before the possessive sibilant (*boat* → *box* /boʔ/, possessive *bots* [ts]); before the copular clitic *is* it had tapped and dropped at the GA stage, and the vowels then smoothed (*bous* /boːs/) `[Lexicon: box, bous, bots not yet entered]`. (iv) voiced stop /b/ (< GA /v p/) nasalizes to geminate /mː/ — *drive* → *ṙiib*, PROG *ṙiimm*. (v) vocalized liquids return — rhotic as ⟨ṙ⟩ (= linking r) and lateral as ⟨l⟩ (the ‑le class: *barnacle* → *barnkw*, PROG *barnklm*).
 - **Special cases (registered separately):** **linking r** (§4.4.3, the rhotic reflex); the **labial-rescue extension** (§4.4.11, the /k/→/kʷ/ reflex before a /w/-suffix).
-- **Attestations:** the full coda-class battery is tabulated in `verbal-system.md` §4.2.2. Canonical: *klihıĩ*, *nouhıĩ*, *rhikriuri*, *rhiimm*, *barnklm*.
-- **Notes:** open edges (the Db nasalization beyond labials; the singleton-vs-geminate sibilant-PROG split) are listed at `verbal-system.md` §4.2.2 and remain **[Open]**. *reut* ~ *reuto* /ɾɛːˈto/ keeps a plain /t/ in a stressed onset where reflex (iii) predicts a tap, and so does *splitoþw*; whether stress is the condition is **[Open]**.
+- **Attestations:** the full coda-class battery is tabulated in `verbal-system.md` §4.2.2. Canonical: *klihiį*, *nouhiį*, *ṙikriuri*, *ṙiimm*, *barnklm*.
+- **Notes:** open edges (the Db nasalization beyond labials; the singleton-vs-geminate sibilant-PROG split) are listed at `verbal-system.md` §4.2.2 and remain **[Open]**. *reax* ~ *reato* /ɾɛːˈto/ keeps a plain /t/ in a stressed onset where reflex (iii) predicts a tap, and so does *splitothw*; whether stress is the condition is **[Open]**.
 
 **the concord exponents** — the increments the fossil resurrection hosts. Their morphological distribution (shape-selects-reading, infinitive/passive shapes) lives in `verbal-system.md` §4.2; their segmental forms are:
-- **PROG /‑ıĩ/** — the progressive-shaped concord suffix ⟨ıĩ⟩, from GA *‑ing* /‑ɪŋ/ → colloquial *‑in'* → nasal vowel /ɪ̃/.
+- **PROG /‑ıĩ/** — the progressive-shaped concord suffix ⟨iį⟩, from GA *‑ing* /‑ɪŋ/ → colloquial *‑in'* → nasal vowel /ɪ̃/.
 - **PRET /‑ɾi ~ ‑t/** — the preterite/perfect ("‑ed-family") coronal: a tap /‑ɾi/ ⟨‑ri⟩ on vowel- and dental-final stems, plain /‑t/ after sibilants and voiceless obstruents. A lexically-listed strong-verb class retains GA morphology instead (`verbal-system.md` §4.2.1).
-- **Infix placement** — in fused verb-plus-particle and verb-plus-object stems both exponents are **infixed at the root–particle seam** (PROG ‑n‑, PRET ‑t‑): *beussou* → *beussnou* / *beustou*. Placement is morphological; the segmental shapes are as above.
+- **Infix placement** — in fused verb-plus-particle and verb-plus-object stems both exponents are **infixed at the root–particle seam** (PROG ‑n‑, PRET ‑t‑): *beassou* → *beassnou* / *beastou*. Placement is morphological; the segmental shapes are as above.
 
 #### 4.4.15 Pending formalizations
 
 **the sodium coloring** · pending · **[Open — formalization pending]**
-- **Statement (committed at entry level):** labial /m/ colors a preceding schwa to /o/ (rather than the expected /ɛ/), then /m/ elides with nasal ghosting: *sodium* → *hoiiǫ* /ˈhoiõ/. Proposed productive for all *-ium* endings (*podium*, *Colosseum*, *Liam*). See §5.6.
+- **Statement (committed at entry level):** labial /m/ colors a preceding schwa to /o/ (rather than the expected /ɛ/), then /m/ elides with nasal ghosting: *sodium* → *hóiiǫ* /ˈhoiõ/. Proposed productive for all *-ium* endings (*podium*, *Colosseum*, *Liam*). See §5.6.
 
 #### 4.4.16 Retired changes
 
 - **clack-to-tlack** (/kl/ → /tl/) — a draft shift with no dictionary attestations; removed from the inventory in v4 (see §7).
-- **the Rochester flip** (/st/ → /ts/) — retired v4.12. Both attestations were reassigned: the /ts/ of *rhitsstw* comes from GA /tʃ/ (ch-funnelling), and that of *hoʔnʔnts* from an intrusive /t/ (the prince–prints stop, §4.4.7). GA /st/ never becomes /ts/; its actual outcomes are under *the fates of /st/* (§4.4.7).
+- **the Rochester flip** (/st/ → /ts/) — retired v4.12. Both attestations were reassigned: the /ts/ of *ṙitsstw* comes from GA /tʃ/ (ch-funnelling), and that of *hoxnxnts* from an intrusive /t/ (the prince–prints stop, §4.4.7). GA /st/ never becomes /ts/; its actual outcomes are under *the fates of /st/* (§4.4.7).
 - **cute-and-quick fortition** (/h/ → [k] before a glide) — retired v4.12 as a rule. Its content is part of /h/'s allophony (§2.1): [k] is the phoneme's form in every cluster, not only before glides, so a rule restricted to glides covered 8 of 25 tokens and is redundant.
-- **the coffee shield** (junction welding counterbleeds debuccalization) — retired v4.12, author decision. It described a historical ordering: a GA /k/ geminated at a GA-stage junction before k-breathing could reach it. Its only witness (*nocquiikkoþii* "decaf") was replaced by *nocquiiayo*, and read as a present-day rule it is contradicted: *h*-initial bases keep a single [h] after *nocquii-* (§2.1).
+- **the coffee shield** (junction welding counterbleeds debuccalization) — retired v4.12, author decision. It described a historical ordering: a GA /k/ geminated at a GA-stage junction before k-breathing could reach it. Its only witness (*nocquiikkothii* "decaf") was replaced by *nocquiiayo*, and read as a present-day rule it is contradicted: *h*-initial bases keep a single [h] after *nocquii-* (§2.1).
 
 ### 4.5 Worked derivations
 
@@ -781,13 +781,13 @@ Each row shows: GA etymon, conlang IPA, the rules that applied, the foot/appendi
 
 | Headword | GA etymon | Rules applied | Conlang IPA | Notes |
 |---|---|---|---|---|
-| *beussou* | *pass out* | pass-out voicing (/pʰ/→/b/ before /ɛ/); tensed /æ/→/ɛː/ (see the stand-out vowel environment flag, §5.1); pass-out gemination; mouth-north (/aʊ/→/oː/); the out-drop | /ˌbɛːˈsːoː/ | Geminate /sː/, the voicing environment, lexical /ʔ/-drop |
-| *rhiiysseunnou* | *really stand out* | the really glide (/ɫ/→/j/); smoothing /ɪji/→/iː/; the stand-out vowel (/æ/-before-nasal→/ɛː/); pass-out gemination (/st/→/sː/); stand-out leveling (/nd/→/nː/); the out-drop | /ɻiːsːɛːnːoː/ | Three geminates (/sː/, /nː/), /iː/ phoneme, the stand-out vowel pathway |
-| *rhiiynii* | *really need* | the really glide; smoothing /ɪji/→/iː/; need-clipping (coda /d/→∅, no comp. lengthening) | /ɻiːni/ | Long /iː/ in prefix (etymological glide source) vs. short /i/ in stem (no comp. lengthening from /d/-deletion) |
+| *beassou* | *pass out* | pass-out voicing (/pʰ/→/b/ before /ɛ/); tensed /æ/→/ɛː/ (see the stand-out vowel environment flag, §5.1); pass-out gemination; mouth-north (/aʊ/→/oː/); the out-drop | /ˌbɛːˈsːoː/ | Geminate /sː/, the voicing environment, lexical /ʔ/-drop |
+| *ṙiiysseannou* | *really stand out* | the really glide (/ɫ/→/j/); smoothing /ɪji/→/iː/; the stand-out vowel (/æ/-before-nasal→/ɛː/); pass-out gemination (/st/→/sː/); stand-out leveling (/nd/→/nː/); the out-drop | /ɻiːsːɛːnːoː/ | Three geminates (/sː/, /nː/), /iː/ phoneme, the stand-out vowel pathway |
+| *ṙiiynii* | *really need* | the really glide; smoothing /ɪji/→/iː/; need-clipping (coda /d/→∅, no comp. lengthening) | /ɻiːni/ | Long /iː/ in prefix (etymological glide source) vs. short /i/ in stem (no comp. lengthening from /d/-deletion) |
 | *eplii* | *to apply* | the apply onset (initial /ə/→/ɛ/); the price splinter (short-/i/ reflex of /aɪ/) | /ˈɛpli/ | Initial-schwa strengthening, plain /pl/ onset (no geminate — reanalyzed 2026-06-23), short-/i/ price reflex |
 | *toutw* | *to total to* | soft-six hollowing (flapped /t/→∅); total l-loss (coda /l/→∅, multi-path flagged open); mouth-north (/aʊ/→/oː/); smoothing; final-glide settling (/u/→/w̩/) | /ˈtoːtw̩/ | Coda /l/ elision attested; final /w̩/ in appendix position |
-| *ŕe* | *today* (colloquial *t'day* /tʰɾeɪ/) | today coalescence (/h/ + tap → /ɾ̥/ in onset); irregular /t/→/h/ (lexically conditioned); irregular /eɪ/→/ɛ/ (lexically conditioned, frequency-driven) | /ˈɾ̥ɛ/ | Today-coalescence attestation; light-monosyllabic foot |
-| *ŕeut* | *carrot* | k-breathing; coda glottaling; the wandering r; smoothing; trap-square (/æ/→/eː/) | /ˈɾ̥eːʔ/ | Canonical wandering-r derivation; pitch+stress coincide on /eː/ |
+| *rhe* | *today* (colloquial *t'day* /tʰɾeɪ/) | today coalescence (/h/ + tap → /ɾ̥/ in onset); irregular /t/→/h/ (lexically conditioned); irregular /eɪ/→/ɛ/ (lexically conditioned, frequency-driven) | /ˈɾ̥ɛ/ | Today-coalescence attestation; light-monosyllabic foot |
+| *rheax* | *carrot* | k-breathing; coda glottaling; the wandering r; smoothing; trap-square (/æ/→/eː/) | /ˈɾ̥eːʔ/ | Canonical wandering-r derivation; pitch+stress coincide on /eː/ |
 
 #### Issues surfaced by the table
 
@@ -875,11 +875,11 @@ The following shifts are attested in dictionary entries but lack sufficient data
 
 - **The price splinter (/ai/ reflex)** — at least four surface outcomes attested: /eː/, /i/, /ɛ/ (short), /i/ (short, possibly the same as the second but distinct from the first). Conditioning factors guessed at: stress position, preceding/following consonant, syllable count, lexical frequency. May include free variation. Candidate new attestation: predicative *hii* if the < *side* analysis holds (`language_reference.md` §3.3). **[Open — data gathering]**
 - **/v/ conditioning (soft-six membership)** — proposed split: /v/ → /ɾ/ (tap merger) before front vowels; /v/ → /b/ (labial onset) before back vowels. Multiple attestations in each direction, but boundary cases unresolved. May also include free variation. **[Open — data gathering]**
-- **/ɪ/→/ɛ/ lowering** — originally flagged as conditioned by following /b/; now attested without /b/ in context (*benskyi*, *béntsıìy*, *réquıì*). May be a general unstressed-/ɪ/→/ɛ/ rule, or conditioned on syllable position. **[Open — data gathering]**
-- **Rounding to /o/ in nasal-adjacent and word-initial environments** — attested as /ə/→/o/ or /ɪ/→/o/ after /n/ (*nobêt*, *noê*) and as /ɑ/→/o/ word-initially and after /n/ (*nocquıî* < *not*). New attestation (v4.1): the merged article *o* — *a/the* fall together as schwa after though-elision and strengthen to /o/ in this function-word environment. The squeaky-prothesis vowel quality (/o/) may belong here too. Mechanism unclear (nasalization coloring? labial spreading? function-word strengthening?); the attestations may reflect one rule or several. **[Open — data gathering]**
+- **/ɪ/→/ɛ/ lowering** — originally flagged as conditioned by following /b/; now attested without /b/ in context (*benskyi*, *béntsiíy*, *réquií*). May be a general unstressed-/ɪ/→/ɛ/ rule, or conditioned on syllable position. **[Open — data gathering]**
+- **Rounding to /o/ in nasal-adjacent and word-initial environments** — attested as /ə/→/o/ or /ɪ/→/o/ after /n/ (*nobex*, *noé*) and as /ɑ/→/o/ word-initially and after /n/ (*nocquii* < *not*). New attestation (v4.1): the merged article *o* — *a/the* fall together as schwa after though-elision and strengthen to /o/ in this function-word environment. The squeaky-prothesis vowel quality (/o/) may belong here too. Mechanism unclear (nasalization coloring? labial spreading? function-word strengthening?); the attestations may reflect one rule or several. **[Open — data gathering]**
 - **/j/ allocation** — /j/ is claimed by both the soft six (tapping in onset, hollowing intervocalically) and glide hardening (the reluctant yod, /j/→/ɻ/); which contexts route to which path is undetermined, and *yet*'s /j/ shifts by neither. **[Open — data gathering, surfaced v4]**
-- **Tensed-/æ/ environment** — the stand-out vowel is stated for pre-nasal tensed /æ/ → /ɛː/, but *beussou* (< *pass*) shows the same /ɛː/ before /sː/; the operative environment may be the broader GA tensing set (voiceless fricatives as well as nasals). **[Open — data gathering, surfaced v4]**
-- **/p/ distribution residue** — pass-out voicing restated in v4.1 (two environments: /ɛ(ː)/ anywhere; word-medial onsets generally). Remaining question: whether the word-initial resistance is categorical or frequency-sensitive. *(The former word-final-/p/-voicing sub-question is **withdrawn**: its only evidence, *preb* /ˈprɛb/ < *prep*, was reanalyzed as *baŕep* — ending in /p/, no final voicing — under prep-breaking, v4.6.)* **[Open — data gathering, restated v4.1; word-final clause retired v4.6]**
+- **Tensed-/æ/ environment** — the stand-out vowel is stated for pre-nasal tensed /æ/ → /ɛː/, but *beassou* (< *pass*) shows the same /ɛː/ before /sː/; the operative environment may be the broader GA tensing set (voiceless fricatives as well as nasals). **[Open — data gathering, surfaced v4]**
+- **/p/ distribution residue** — pass-out voicing restated in v4.1 (two environments: /ɛ(ː)/ anywhere; word-medial onsets generally). Remaining question: whether the word-initial resistance is categorical or frequency-sensitive. *(The former word-final-/p/-voicing sub-question is **withdrawn**: its only evidence, *preb* /ˈprɛb/ < *prep*, was reanalyzed as *barhep* — ending in /p/, no final voicing — under prep-breaking, v4.6.)* **[Open — data gathering, restated v4.1; word-final clause retired v4.6]**
 - **Bat-mat environment** — *Emma* /ɛma/ retains its medial /m/, suggesting the bat-mat merger targets true onsets and exempts GA-ambisyllabic consonants; the operative environment ("onset") needs pinning. The *tomorrow* probe (§4.6) bears on this. **[Open — data gathering, surfaced v4]**
 - **Progressive (-ing) and -ed coda morphophonology** — **[Resolved v4.4]**, now formalized as the fossil resurrection family (§4.4.14); the coda-varied survey called for here was run (B12, June 2026). The unifying analysis: the increment re-syllabifies the GA-etymological coda as an onset and re-runs the stratum-1 lenitions; PROG = /‑ıĩ/, PRET = coronal /‑ɾi ~ ‑t/. Residual open edges (Db beyond labials; singleton-vs-geminate sibilant-PROG conditioning) are tracked at `verbal-system.md` §4.2.2.
 
@@ -887,17 +887,18 @@ The following shifts are attested in dictionary entries but lack sufficient data
 
 Carried forward and newly surfaced from dictionary work:
 
+- **Word-final sibilant voicing: lexical or positional?** **[Open]** §2.1 treats it as lexical, inherited from the GA source. But the final sibilant of *riųs* "news" is [s] before a pause and [z] before a vowel (*news is*; author, 2026-11-21), which points to voicing set by what follows. Test: record the §2.1 final-sibilant words before a pause and before a vowel-initial word.
 - **Treatment of /h/ in onset clusters** from s- and k-breathing edge cases.
 - **Wandering-r edge cases (M1)** — what counts as "intervocalic" across cluster boundaries; behavior in trisyllabic words with multiple potential wandering-r sites.
 - **[h] ~ [k] as one phoneme (§2.1).** **[Open]** The analysis predicts that GA /hj-/ and /kj-/ merge (*hue* = *cue*), which cannot be tested yet: the lexicon has no GA /hj-/ etymon. It would be refuted by an [h] after an obstruent, by a [k] directly before a vowel after a sonorant, or by a doubled plain [kː].
-- **/ð/ (§2.1).** **[Open]** A marginal sound with two witnesses (*ouðeu* /oːˈðɛː/ "there", the *-ðs* clitic), and not an allophone of /θ/. Deciding it needs more witnesses, or a morpheme that alternates /θ/ ~ /ð/.
-- **Nasal + velar codas.** **[Open]** Whether *rhink* and similar words have a voiceless or velar nasal before the [k] is not settled.
-- **Smoothing failures** when the resulting long vowel would be outside the inventory (§4.6 probe). *ŕeut* /ˈɾ̥eːʔ/ is a live case: smoothing /æ + ə/ gives /eː/, a long vowel §2.2 does not list.
+- **/ð/ (§2.1).** **[Open]** A marginal sound with two witnesses (*oudhea* /oːˈðɛː/ "there", the *-dhs* clitic), and not an allophone of /θ/. Deciding it needs more witnesses, or a morpheme that alternates /θ/ ~ /ð/.
+- **Nasal + velar codas.** **[Open]** Whether *ṙink* and similar words have a voiceless or velar nasal before the [k] is not settled.
+- **Smoothing failures** when the resulting long vowel would be outside the inventory (§4.6 probe). *rheax* /ˈɾ̥eːʔ/ is a live case: smoothing /æ + ə/ gives /eː/, a long vowel §2.2 does not list.
 - **Interaction of the price splinter with new hiatus from soft-six hollowing** (§4.6 probe).
 - **Persistence of nasalization across resyllabification** (§4.6 probe).
 - **Total l-loss (E2c) — coda /l/ elision paths.** Multiple paths along which singleton /l/ has been lost; the full set is undescribed and deferred to a dedicated session.
-- **/ɜːr/ → /ɨː/ vocalization** — needed for *rhiušp*; not yet among the vocalic mergers (§4.4.8). **[Open — dictionary backlog]**
-- **Coda /t/ retention vs. coda glottaling (E2a)** — **[Resolved v4.12]**: there was no retention, only mis-transcription. Singleton coda /t/ always glottalizes (§4.4.11); *pot*, *rérèyt* and four others were corrected in `dictionary.md` on 2026-09-25.
+- **/ɜːr/ → /ɨː/ vocalization** — needed for *ṙiushp*; not yet among the vocalic mergers (§4.4.8). **[Open — dictionary backlog]**
+- **Coda /t/ retention vs. coda glottaling (E2a)** — **[Resolved v4.12]**: there was no retention, only mis-transcription. Singleton coda /t/ always glottalizes (§4.4.11); *pox*, *réréyx* and four others were corrected in `dictionary.md` on 2026-09-25.
 - **Coda /g/ → ∅** — §4.4.11 specifies coda k-loss; the voiced counterpart is not listed. Attested in *e* (< GA *egg*); analogous loss assumed, rule not committed. **[Open — dictionary backlog]**
 - **/oʊ/ → /o/ short reduction** — attested in *toss* (< *toast*), the know-particle *no* (< *know*), *o* (< *though*, via though-elision), and *o* (< *go*, via soft-six /g/-loss). Possibly high-frequency reduction; whether it extends beyond function words needs data. **Lexical irregularity recorded here:** GA *do* → *o* by designed analogical absorption into *go* — the regular path would give a ⟨ii⟩ reflex via /uː/-fronting; rationale and consequences at `verbal-system.md` §13.3 and the pending dictionary entry for *o*. **[Open — dictionary backlog]**
 - **/ɔr/ audit (report gliding)** — entries derived under the superseded /or/ → /oː/ half of the mouth-north merger need a re-derivation sweep; none of that entry's v4 attestations are NORTH-set, so the sweep is expected small. `cascade.py` is pinned to phonology v4 and needs a v4.1 sync (report gliding, though-elision, the affricate fork, pass-out widening, squeaky prothesis, the dishes clip). **[Open — tooling/audit, surfaced v4.1]**
@@ -909,11 +910,11 @@ Carried forward and newly surfaced from dictionary work:
 - **Domain of syllabic /j, w/** — final only, or anywhere? (§4.6 probe.)
 - **Treatment of monosyllables** — coda /ŋ/, onset clusters with /ɻ/ (§4.6 probe).
 - **Appendix licensing conditions.** Working hypothesis: a syllable is parsed as appendix when its nucleus is a syllabic consonant of low sonority and it follows the stressed full vowel. Edge cases need testing.
-- **Appendix and minimum-word effects.** Does the conlang have a minimum-word constraint? If so, does appendix material count toward satisfying it? Bears on the licensing of light-monosyllabic forms like *ŕe*.
+- **Appendix and minimum-word effects.** Does the conlang have a minimum-word constraint? If so, does appendix material count toward satisfying it? Bears on the licensing of light-monosyllabic forms like *rhe*.
 - **Diachronic trajectory of the appendix.** The current state is best read as a snapshot mid-restabilization; does this matter for any synchronic decision, or is it purely a framing claim?
 - **/ts/ in *countenance*.** **[Resolved v4.12]**: /ts/ is a cluster, not an affricate (§2.1), and its /t/ is intrusive (the prince–prints stop, §4.4.7). ⟨‑nts⟩ is therefore a complex coda on the second /n̩/ syllable, not a fourth nucleus.
 - **Internal structure of the appendix.** Are the nuclei in *hoʔn̩ʔn̩ts* a flat sequence of σ adjoined to ω, or is there sub-grouping (e.g., a degenerate foot containing /ʔn̩ʔn̩/)?
-- **Do coda consonants contribute weight?** Surfaced by the *rhilþ* foot question (coda cluster /lθ/). Bears on light/heavy classification beyond the §3.1 mora rules. **[Open — dictionary backlog]**
+- **Do coda consonants contribute weight?** Surfaced by the *ṙilth* foot question (coda cluster /lθ/). Bears on light/heavy classification beyond the §3.1 mora rules. **[Open — dictionary backlog]**
 - **Foot structure of vowelless words.** *skwkw* (< GA *skip*) is built entirely on syllabic obstruents; its foot structure is uncommitted. **[Open — dictionary backlog]**
 - **Whether other /i/-initial diphthongal long vowels occur** (e.g., /io/ as `iio`). Predictable by analogy from /iɛ/ but unattested. See §2.2.
 
@@ -921,30 +922,30 @@ Carried forward and newly surfaced from dictionary work:
 
 - **Appendix–pitch interaction.** If pitch is contrastive (still open), does the appendix participate in the pitch contour, or is it pitch-flat?
 - **Pitch contrastiveness.** Whether minimal pairs distinguishable only by pitch placement actually exist (audio-recorded verification deferred). Under the residue analysis (§3.4), low minimal-pair density is **structurally expected** — GA stress's segment-shaping power has absorbed most of the territory pitch could carry contrast in — and is not, on its own, evidence about contrastiveness, allophony, or vestigiality. Search strategy: GA stress-shift derivational pairs are not clean candidates (vowel quality co-varies with stress in GA); target pairs where the GA etyma share segment quality across the stress site. Acoustic data collection is the other prong: the §3.4 phonetic predictions (V₁ retains slight length and amplitude; F0 peak nucleus-aligned) are falsifiable with recordings.
-- **Multi-stress GA etyma.** When a GA word had primary + secondary stress, does the conlang preserve both as pitch peaks, or only the primary? Partial answer (author, 2026-11-15; §3.3): a GA secondary stress inside the final vowel run can attract the moved stress, leaving the pitch accent on the primary. Phrasal etyma such as *nóeıìe* < *NO iDEa* show a second GA stress surviving as a pitch accent. Whether simple words do the same is still open.
-- ~~**Candidate minimal pair (*noê* / *nóè*).**~~ **Withdrawn, August 2026 — the pair was not one.** *nóè* was assigned first-syllable pitch on the strength of a **NO** way! reading of its GA source; the ordinary realization is *no WAY!*, which leaves *no* unstressed. The withdrawal rests on that GA premise alone. *(The acoustic corroboration originally cited here — a flat mean contour, +1.8 Hz early-to-late — was measured on a corrupted extraction and is withdrawn; see v4.10. Re-measurement gives a −0.7 pp centroid difference and near-identical contours across the two, which is consistent with homophony but rests on three usable repetitions and establishes nothing.)* The two headwords have been merged into one entry with two etymologies (`dictionary.md` §*noê*; author ruling 2026-08-12). The contrastiveness question above is therefore **still open and still without a candidate pair** — this one is removed from the ledger rather than answered. Search strategy unchanged.
+- **Multi-stress GA etyma.** When a GA word had primary + secondary stress, does the conlang preserve both as pitch peaks, or only the primary? Partial answer (author, 2026-11-15; §3.3): a GA secondary stress inside the final vowel run can attract the moved stress, leaving the pitch accent on the primary. Phrasal etyma such as *nóeiíe* < *NO iDEa* show a second GA stress surviving as a pitch accent. Whether simple words do the same is still open.
+- ~~**Candidate minimal pair (*noé* / *nóè*).**~~ **Withdrawn, August 2026 — the pair was not one.** *nóè* was assigned first-syllable pitch on the strength of a **NO** way! reading of its GA source; the ordinary realization is *no WAY!*, which leaves *no* unstressed. The withdrawal rests on that GA premise alone. *(The acoustic corroboration originally cited here — a flat mean contour, +1.8 Hz early-to-late — was measured on a corrupted extraction and is withdrawn; see v4.10. Re-measurement gives a −0.7 pp centroid difference and near-identical contours across the two, which is consistent with homophony but rests on three usable repetitions and establishes nothing.)* The two headwords have been merged into one entry with two etymologies (`dictionary.md` §*noé*; author ruling 2026-08-12). The contrastiveness question above is therefore **still open and still without a candidate pair** — this one is removed from the ledger rather than answered. Search strategy unchanged.
 - **Variable pitch on the new final stress.** **[Open — data gathering]** Where stress relocated to the final vowel, it consistently carries length and (relative) loudness, but pitch appears to vary: the final is sometimes low, retaining the pitch of the originally unstressed GA syllable, and sometimes high. Author's hypothesis (2026-08-12) is that the variation is genuine, carries no meaning difference, and may be conditioned by emphasis or focus. Sharpened 2026-11-15 (§3.4, two kinds of prominent syllable): the variation is expected only where stress **moved**, where the stressed vowel's pitch depends on phrasal prosody and prominence. Where stress **stayed** on the GA primary vowel, the stressed vowel is high. It has not been checked whether the pilot data below bear on the sharpened form. That needs the pilot words re-sorted into stayed and moved classes (`planning/audio-pipeline-plan.md` §7). **There is currently no acoustic support for it, in either direction.** The pilot-01 figures cited here until 2026-08-17 (10 of 10 falling against 8 of 20 rising; Fisher p = 0.03; Mann–Whitney p = 0.02) were measured on a corrupted extraction that captured the recording's spoken English digit slates instead of the words, and are withdrawn. Re-measured on corrected, content-verified audio the contrast dissolves: first-syllable-pitch words rise in **2 of 9** repetitions and final-stressed words in **4 of 17** — statistically indistinguishable (Fisher p = 1.000; Mann–Whitney p = 0.196). Final-stressed words do scatter more widely (sd 3.5 st against 1.8 st, range −3.8 to +8.1), which is the one figure pointing the hypothesis's way, but Levene's test gives p = 0.484 and it is not established either. The pilot also contains no focus manipulation, so the conditioning environment remains untested regardless. If confirmed, this is a statement about optional post-lexical accent, not about lexical contrast, and bears on §3.4 and on `orthography.md` §3.7's circumflex. Protocol: `planning/audio-pipeline-plan.md` §7.
 
 ### 5.5 Compound-junction phonology
 
-The *nocquii-* derivational family (see `dictionary.md`, *nocquıî* and its compounds) has surfaced a cluster of junction phenomena that the cascade does not yet cover. They are collected here as one bundle because they likely share an analysis:
+The *nocquii-* derivational family (see `dictionary.md`, *nocquii* and its compounds) has surfaced a cluster of junction phenomena that the cascade does not yet cover. They are collected here as one bundle because they likely share an analysis:
 
 - **Junction welding (junction gemination).** At the *not*+*quite* junction, the coda glottal assimilates to and geminates the following consonant: /ʔk/ → /kʷː/ (with the labialization supplied by the /w/ of *quite*). Registered as a named stub in §4.4.13; a committed statement is still pending. **[Open — dictionary backlog]**
 - **The coffee shield.** **[Retired v4.12]** — see §4.4.16. *h*-initial bases keep a single [h] after *nocquii-*; there are no /h/ ~ /kː/ alternations.
-- **The junction drop (coda /ʔ/ drop at compound junctions).** Related to but distinct from the out-drop (the E2d lexical exception); attested in *nocquıî* (final /ʔ/ from *quite*'s /t/). (*toś*, formerly a second witness, is now *toss*: its /st/ became /sː/, with no glottal to drop.) Condition not yet stated. **[Open — dictionary backlog]**
-- **The linker question (combining-form linker).** The *nocquıî* Morphology section specifies a linker *-e-* before vowel- or rhotic-initial bases, but the attested compound *nocquiiayo* lacks it. The combining-form rule needs reconciling and ratifying. **[Open — dictionary backlog]**
+- **The junction drop (coda /ʔ/ drop at compound junctions).** Related to but distinct from the out-drop (the E2d lexical exception); attested in *nocquii* (final /ʔ/ from *quite*'s /t/). (*toś*, formerly a second witness, is now *toss*: its /st/ became /sː/, with no glottal to drop.) Condition not yet stated. **[Open — dictionary backlog]**
+- **The linker question (combining-form linker).** The *nocquii* Morphology section specifies a linker *-e-* before vowel- or rhotic-initial bases, but the attested compound *nocquiiayo* lacks it. The combining-form rule needs reconciling and ratifying. **[Open — dictionary backlog]**
 - **Compound prominence (stress and pitch in compounds).** Placement of both prominences in derived compounds is undetermined. **[Open — dictionary backlog]**
 
 ### 5.6 Pending rule formalizations
 
 Rules committed at the entry level but not yet formalized in §4.4; each needs a dedicated-session write-up:
 
-- **The sodium coloring (the *-ium* rule).** Labial /m/ colors a preceding schwa to /o/ (rather than the expected /ɛ/), then /m/ elides leaving nasalization: *sodium* → *hoiiǫ* /ˈhoiõ/. Proposed productive for all *-ium* endings (*podium*, *Colosseum*, *Liam*). **[Open — formalization pending]**
+- **The sodium coloring (the *-ium* rule).** Labial /m/ colors a preceding schwa to /o/ (rather than the expected /ɛ/), then /m/ elides leaving nasalization: *sodium* → *hóiiǫ* /ˈhoiõ/. Proposed productive for all *-ium* endings (*podium*, *Colosseum*, *Liam*). **[Open — formalization pending]**
 - **The *upon-us* reduction (*pons*).** The existential particle *pons* (< *upon us*; `language_reference.md` §4) shows grammatical-word reduction: /p/ retained, /ɑ/→/ɔ/→/o/, /n/ retained with schwa drop, /s/→/z/ adjacent to /n/. A function-word quirk; whether any sub-step is productive is unclear. **[Open — formalization pending]**
-- **The *I-guess* merger (*reś*).** GA *I guess* and *I guessed* erode to one form, *reś* — a function-word reduction that neutralizes the tense contrast, which is the phonological basis for the tenseless guess particle (`verbal-system.md` §11.5). **[Open — formalization pending]**
-- **The *which-is-when* convergence (*rhishisben*).** The clause linker *rhishisben* (`language_reference.md` §3.8) reflects a convergence of GA *which is when* and *which has been* into one form — a compound-junction reduction (cf. §5.5). **[Open — formalization pending]**
+- **The *I-guess* merger (*res*).** GA *I guess* and *I guessed* erode to one form, *res* — a function-word reduction that neutralizes the tense contrast, which is the phonological basis for the tenseless guess particle (`verbal-system.md` §11.5). **[Open — formalization pending]**
+- **The *which-is-when* convergence (*ṙishisben*).** The clause linker *ṙishisben* (`language_reference.md` §3.8) reflects a convergence of GA *which is when* and *which has been* into one form — a compound-junction reduction (cf. §5.5). **[Open — formalization pending]**
 - **The *the-blank* cluster (*niblę*).** *niblę* (< *the blank*, in the read-the-room idiom) shows an irregular cluster: /-nð-/ ("in the") → /nː/ giving an initial /n/, /æ/ raised before the nasal, and a short quantity from formulaic unstress. Lexically specific. **[Open — formalization pending]**
-- **Glottal-*t* under agglutination.** In the agglutinated perfect (*þiltm·ę·aų·et*; `verbal-system.md` §13.2), the perfective/*-ed* *t* surfaces as a glottal stop — coda glottaling (§4.4.11) reaching into suffixal morphology. Interacts with the concord/agglutination morphology; joint write-up pending. **[Open — formalization pending]**
+- **Glottal-*t* under agglutination.** In the agglutinated perfect (*thiltm·ę·aų·et*; `verbal-system.md` §13.2), the perfective/*-ed* *t* surfaces as a glottal stop — coda glottaling (§4.4.11) reaching into suffixal morphology. Interacts with the concord/agglutination morphology; joint write-up pending. **[Open — formalization pending]**
 
 ---
 
@@ -997,6 +998,15 @@ Technical vocabulary used throughout. Inline short definitions appear in earlier
 ---
 
 ## 7. Versioning notes
+
+### v4.15, November 2026 — Dimples respell
+
+The document's conlang forms are respelt to the Dimples orthography (`orthography.md` v4.0) by `tools/respell-dimples.mjs`: the acute for the pitch accent and any unpredictable stress, the ogonek for every nasal, `ṙ` /ɻ/, `rh nh mh` for the voiceless sonorants, `s` for `ś`, `th dh` for `þ ð`, `t` for `th` /tʰ/, `x` for /ʔ/, `ea` for `eu`, and `oö` for `oë`. Tune marks were recomputed by the v4.0 rule, with the author's per-word stress rulings taken from the explorer table. IPA, GA etyma, history (former and superseded forms) and these Versioning Notes keep their original spelling. Plan: `planning/dimples-reform-plan.md`.
+
+- **§2.1** now says the voiceless sonorants are spelled `rh mh nh`, and *emhiiy*'s IPA shows the prothetic /ɛ/ (v4.14). The word-final sibilant paragraph notes that the spelling no longer records final voicing.
+- **§3.4, Orthography** rewritten: one acute for the pitch accent and any unpredictable stress.
+- **§5.2** gains an [Open] item: whether word-final sibilant voicing is lexical or positional (*news* [s] before a pause, [z] in *news is*; author, 2026-11-21).
+- Not done here, parked for a phonology session: renotating the trap-square output in §4.4.8 from /eː/ to /ɛː/ (one vowel, narrower notation; `orthography.md` §3.2).
 
 ### v4.14, November 2026 — smile prothesis
 

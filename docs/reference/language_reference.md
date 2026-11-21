@@ -1,6 +1,6 @@
 # Language Reference: Working Sketch
 
-**Version:** v3.16 (November 2026)
+**Version:** v3.17 (November 2026)
 **Predecessor:** v2.7 and earlier — see §9 (Versioning Notes).
 
 A starting-point descriptive grammar for the conlang, an a priori language derived from General American English (GA) through a designed cascade of regular sound changes and grammaticalizations. Many features are still under analysis; this document captures current commitments and flags open questions. It is the top-level document of a set — see §8 for the full document hierarchy.
@@ -63,23 +63,23 @@ Alongside these sits an **expressive class** — the **ideophones** — words th
 
 Noun morphology in the working draft is light. Number marking is consistent and largely transparent (deriving from GA *-s* and irregular plurals); irregular plurals tend to be preserved or have undergone independent sound changes that obscure the alternation. No derived plural forms have yet been entered in the dictionary to exemplify this. **[Open: example plural pairs pending dictionary work]**
 
-GA's mass/count line is not inherited wholesale: some GA mass nouns are reanalyzed as **count**. *riųś* "news" takes the article and pluralizes on the "a news / the newses" pattern, behaving as an ordinary count noun. **[Provisional]** `[Lexicon: riųś pending]`
+GA's mass/count line is not inherited wholesale: some GA mass nouns are reanalyzed as **count**. *riųs* "news" takes the article and pluralizes on the "a news / the newses" pattern, behaving as an ordinary count noun. **[Provisional]** `[Lexicon: riųs pending]`
 
 Possession and case-like marking are still under design. Likely candidates for grammaticalization:
 
 - A possessive marker from a fused GA *of*-construction. (Attested possession-adjacent items — *bauyǫ* "my own," *obii* "go by (a name)" — await dictionary entry. `[Lexicon: bauyǫ, obii pending]`)
 - A small innovated layer of noun-side spatial prepositions (§3.6). Inherited GA prepositions fuse into the verb complex, not onto nominal heads, so no fused case-like marking is expected here.
 
-These remain open pending further design work. A distributive element *-au* (from GA *all*) is attested fused onto object marking (*ŕeushiię·au* "cherishing it all"); its place in number marking is **[Open]**. `[Lexicon: -au pending]`
+These remain open pending further design work. A distributive element *-au* (from GA *all*) is attested fused onto object marking (*rheashiię·au* "cherishing it all"); its place in number marking is **[Open]**. `[Lexicon: -au pending]`
 
 #### 3.2.1 The recognitional and iterative markers
 
 Two grammaticalized morphemes operate on **deverbal nominals** — a verb's action treated as a noun:
 
-- **Recognitional marker (REC)** — descended from GA *the*. Marks shared-knowledge type reference: "you know the kind." Not a definite article (`verbal-system.md` §7.3). Surface forms: *þ* before consonants, *y* /i/ before etymological vowels, inheriting the GA allomorphy.
-- **Iterative marker (ITER)** — descended from plural *-s*. Adds a repeated-instances reading on top of the type-marking. Surface form: *-ś*.
+- **Recognitional marker (REC)** — descended from GA *the*. Marks shared-knowledge type reference: "you know the kind." Not a definite article (`verbal-system.md` §7.3). Surface forms: *th* before consonants, *y* /i/ before etymological vowels, inheriting the GA allomorphy.
+- **Iterative marker (ITER)** — descended from plural *-s*. Adds a repeated-instances reading on top of the type-marking. Surface form: *-s*.
 
-They stack productively — REC alone gives shared-knowledge type reference; REC + ITER adds iterated instantiation — and are attested together in *þ rishś* "the dishes (you know the chore)." Glossing pattern: REC-stem-ITER. The verbal frames engage this nominal through the **possession construction** (`verbal-system.md` §13), where the helper-verb syntax is described; `verbal-system.md` §7 now points back here, the construction being analyzed as nominal/determiner morphology. The etymological-doublet origin is given below (§3.2.2).
+They stack productively — REC alone gives shared-knowledge type reference; REC + ITER adds iterated instantiation — and are attested together in *th rishs* "the dishes (you know the chore)." Glossing pattern: REC-stem-ITER. The verbal frames engage this nominal through the **possession construction** (`verbal-system.md` §13), where the helper-verb syntax is described; `verbal-system.md` §7 now points back here, the construction being analyzed as nominal/determiner morphology. The etymological-doublet origin is given below (§3.2.2).
 
 Open questions, scoped to the morphology:
 
@@ -91,14 +91,14 @@ Open questions, scoped to the morphology:
 
 The GA definite article *the* has not survived as such, and no general definite article has re-emerged. Instead, definiteness is recapitulated across several smaller systems — syntax and pragmatics doing the work GA morphology did:
 
-- **The merged article *o*.** GA *the* (in its referential use) and *a* collapsed into a single article *o*, neutral for definiteness: *Ritm o rhémstwè* "(I) got them the book." Its recognitional sibling *þ ~ y* is the other half of the doublet (§3.2.1).
-- **The definite-object suffix *-et*** (from GA *it*), fused onto the verb, presupposing an already-established referent: *beųheun nou·et* "went ahead and committed it to memory." **[Provisional — distribution to be confirmed]** `[Lexicon: -et pending]`
+- **The merged article *o*.** GA *the* (in its referential use) and *a* collapsed into a single article *o*, neutral for definiteness: *Ritm o ṙémstwé* "(I) got them the book." Its recognitional sibling *th ~ y* is the other half of the doublet (§3.2.1).
+- **The definite-object suffix *-et*** (from GA *it*), fused onto the verb, presupposing an already-established referent: *beąhen nou·et* "went ahead and committed it to memory." **[Provisional — distribution to be confirmed]** `[Lexicon: -et pending]`
 - **The visibility particles** (§3.7) carry referent-tracking and shared-reference signaling through a [±VIS] dimension rather than a [±DEFINITE] one.
 - **Dislocated topics are definite.** A topic postposed by right dislocation retains definite coloring even with its visibility particle stripped (§3.7.3).
 
 The result is a definiteness *ecology* rather than a definiteness *category*: no single morpheme answers GA *the*, and learners coming from GA must redistribute its functions across the article, the object suffix, the particles, and topic syntax. **[Provisional as a system statement]**
 
-> *Origin.* GA *the* is an **etymological doublet** in the conlang: its referential use weakened and merged with *a* into the article *o*, while its recognitional use fused onto the nominal and kept its segmental integrity as *þ ~ y* — divergent reduction paths from one etymon, on the pattern of Latin *ille* yielding both the Romance articles and the third-person pronouns. The recognitional marker is named from the determiner-typology literature (Himmelmann and others) for its "you-know-the-one" function; the path *definite article → recognitional marker* is well-attested cross-linguistically.
+> *Origin.* GA *the* is an **etymological doublet** in the conlang: its referential use weakened and merged with *a* into the article *o*, while its recognitional use fused onto the nominal and kept its segmental integrity as *th ~ y* — divergent reduction paths from one etymon, on the pattern of Latin *ille* yielding both the Romance articles and the third-person pronouns. The recognitional marker is named from the determiner-typology literature (Himmelmann and others) for its "you-know-the-one" function; the path *definite article → recognitional marker* is well-attested cross-linguistically.
 
 ### 3.3 Adjectives and Descriptive Modification
 
@@ -141,7 +141,7 @@ The particles are **fossilized**: not verbs, not imperatives, not inflecting. Th
 
 The bare form occurs before article-less nominals (proper nouns, pronouns, bare nouns where no article would have been present). The article-incorporating form occurs before what was historically an article-bearing nominal. The clausal form introduces a clausal topic.
 
-The know-particle is homophonous with the **know-that matrix particle** (`verbal-system.md` §11) but syntactically distinct: matrix *no* takes a noun phrase or a full clause and yields a complete sentence, while topic *no/noho* raises a topic the listener expects elaborated. The two can co-occur — *No Báuyà, no Báuyà* "You know Báuyà? (Well,) I know Báuyà" — topic first, assertion second.
+The know-particle is homophonous with the **know-that matrix particle** (`verbal-system.md` §11) but syntactically distinct: matrix *no* takes a noun phrase or a full clause and yields a complete sentence, while topic *no/noho* raises a topic the listener expects elaborated. The two can co-occur — *No Báuyá, no Báuyá* "You know Báuyá? (Well,) I know Báuyá" — topic first, assertion second.
 
 > *Origin.* The GA article *the/a* reduced to schwa in pre-conlang colloquial speech and cliticized onto the preceding particle, where it was absorbed as length (and, for *hii*, as a quality-shifted second mora); the article did not survive as an independent morpheme, and this alternation is its only grammatical residue. The clausal forms arose from fusion with GA *how* (*know how Christmas is coming up*, *see how the americano is steaming*); the fused form is a single unit, unrelated to the article-incorporation pattern. Etymological notes on the individual forms: *no* /no/ < GA *know* /noʊ/ shows shortening below the regular /oʊ/ → /oː/ reflex, attributable to high-frequency function-word reduction (parallel to the reduction of GA *the* itself). *hii* /hi/ < GA *see* /siː/ shows regular /s/ → /h/ debuccalization (`phonology.md` §4.1) and the GA-/iː/-as-gliding-/i/ pattern (`orthography.md` §3.3). *hiie* /hiɛ/ shows /i/-fronting of the absorbed schwa to /ɛ/; the orthographic shape is the first attestation of a diphthongal long vowel (`orthography.md` §3.3). *noho* and *hiho* preserve the /h/ of GA *how*, which was a strong onset-/h/ of a stressed syllable at the time of fusion.
 
@@ -193,7 +193,7 @@ Pragmatic extensions of the know-particle toward "discourse-given" / "as-we've-b
 - **Recognitional-iterative nominal (`verbal-system.md` §7):** orthogonal. A topic constituent can independently bear REC and/or ITER on a deverbal nominal head. The particles do not select for or block them.
 - **Volition (`verbal-system.md` §2–3):** orthogonal. Topic-particle marking is on the topic noun phrase or clause, not on the predicate; volition is on the predicate's frame. They co-occur freely.
 - **Definiteness:** the visibility particles handle a substantial portion of what GA conveys with the definite article — referent-tracking and shared-reference signaling — but through a [±VIS] dimension rather than a [±DEFINITE] one. The conlang has no definite article and is not expected to develop one; the wider ecology is §3.2.2.
-- **Matrix particles (`verbal-system.md` §11):** the topic phrase precedes the matrix particle, and under the **guess particle** *reś* (the general indirect evidential) the choice of visibility particle carries an **evidential division of labor** — *hiie ossii, reś aų nibii hii* "look at the outside — it *looks* nippy" (perceptible evidence) versus *nou ossii, reś aų nibii hii* "you know the outside — it *seems* nippy" (non-perceptible evidence). The GA *look*/*seem* contrast survives as this particle choice rather than as two verbs; *reś* itself stays neutral between perception and inference, the topic particle supplying the perceptibility.
+- **Matrix particles (`verbal-system.md` §11):** the topic phrase precedes the matrix particle, and under the **guess particle** *res* (the general indirect evidential) the choice of visibility particle carries an **evidential division of labor** — *hiie ossii, res aų nibii hii* "look at the outside — it *looks* nippy" (perceptible evidence) versus *nou ossii, res aų nibii hii* "you know the outside — it *seems* nippy" (non-perceptible evidence). The GA *look*/*seem* contrast survives as this particle choice rather than as two verbs; *res* itself stays neutral between perception and inference, the topic particle supplying the perceptibility.
 
 #### 3.7.5 Origin
 
@@ -220,16 +220,16 @@ A separate `TOP` gloss is not used: these particles are inherently topic-marking
 
 ### 3.8 Connective particles
 
-A small inventory of discourse connectives has grammaticalized from the perception/attention verbs of the *nouś/not* convergent pair fused with GA *though* and *how* — the same fusion pattern that produced the clausal topic forms *noho/hiho* (§3.7.1):
+A small inventory of discourse connectives has grammaticalized from the perception/attention verbs of the *nous/not* convergent pair fused with GA *though* and *how* — the same fusion pattern that produced the clausal topic forms *noho/hiho* (§3.7.1):
 
 | Particle | GA source | Function |
 |---|---|---|
-| *notto* | *note though* | adversative — "but, mind you" |
+| *noxo* | *note though* | adversative — "but, mind you" |
 | *nousso* | *notice though* | additive — "furthermore, and notice" |
 | *not·ho* | *note how* | presentative — "voilà, there you have it" |
 | *nousso* | *notice how* | presentative for new, small, or hard-to-perceive referents |
 
-The two *nousso* are homophones from distinct fusions; context and what follows (clause vs. referent) disambiguate. **[Provisional — inventory expected to grow]** `[Lexicon: notto, nousso (×2), not·ho pending]` `[New rule needed: intervocalic glottal stop in notto]`
+The two *nousso* are homophones from distinct fusions; context and what follows (clause vs. referent) disambiguate. **[Provisional — inventory expected to grow]** `[Lexicon: noxo, nousso (×2), not·ho pending]` `[New rule needed: intervocalic glottal stop in noxo]`
 
 > *Origin.* The path parallels §3.7.5: high-frequency perception verbs grammaticalize into discourse particles. Where the visibility particles fossilized imperatives, the connectives fossilize whole hedging collocations (*note though …*), preserving the convergent pair's two stems in their frozen forms.
 
@@ -237,10 +237,10 @@ A second, functionally distinct set links **clauses** rather than flagging stanc
 
 | Linker | GA source | Function |
 |---|---|---|
-| *rhishisben* | *which is when / which has been* | simultaneity / background — "while, as" |
+| *ṙishisben* | *which is when / which has been* | simultaneity / background — "while, as" |
 | *kyii* | *cue* | succession with a mild causal tint — "and then, whereupon"; can carry irony or sarcasm |
 
-These join a clause to its neighbor (*…rhishisben ei retmseto baurzıĩ* "…while she barged in"); unlike the *nousso*-type connectives above, which mark the speaker's stance toward a single clause, the clause linkers express a relation *between* two clauses. **[Provisional — inventory expected to grow]** `[Lexicon: rhishisben, kyii pending]` `[New rule needed: the *which is when / which has been* convergence in *rhishisben* — phonology session]`
+These join a clause to its neighbor (*…ṙishisben ei retmseto baurziį* "…while she barged in"); unlike the *nousso*-type connectives above, which mark the speaker's stance toward a single clause, the clause linkers express a relation *between* two clauses. **[Provisional — inventory expected to grow]** `[Lexicon: ṙishisben, kyii pending]` `[New rule needed: the *which is when / which has been* convergence in *ṙishisben* — phonology session]`
 
 ### 3.9 Ideophones
 
@@ -269,26 +269,26 @@ Two constructions are settled enough to commit:
 
 <!-- example: E019 -->
 <!-- preview E019 · auto-generated from examples.md · do not edit -->
-> *pons rheĩ.*  
+> *pons ṙeį.*  
 > (there's u)pon-us rain.  
 > EXIST rain  
 > "There is rain."  
 <!-- /preview -->
 <!-- preview E019 · auto-generated from examples.md · do not edit -->
-> *pons rheĩ.*  
+> *pons ṙeį.*  
 > (there's u)pon-us rain.  
 > EXIST rain  
 > "There is rain."  
 <!-- /preview -->
 <!-- preview E019 · auto-generated from examples.md · do not edit -->
-> *pons rheĩ.*  
+> *pons ṙeį.*  
 > EXIST rain  
 > "There is rain."  
 <!-- /preview -->
 
 This is the **unmarked** way to predicate of an inanimate or weather subject; casting such a subject as an active framed verb instead is never neutral, coloring the event with inconvenience, fate, or unexpectedness (`verbal-system.md` §4.1). `[Lexicon: pons pending]` `[New rule needed: irregular development of *pons* < *upon us* — grammatical-word quirk, phonology session]`
 
-**Information structure.** A **definite object resists the core object slot**: rather than sitting in situ, it is displaced to an information-structure position — fronted as a topic or appended as a clarification — with a resumptive element (the definite-object clitic *-et* "it," §3.2.2) holding the position in the clause. The pattern recurs across the transfer/possession construction: "I told her the news" keeps the definite *riųś* outside the object slot (`verbal-system.md` §13.2). **[Provisional]** Relatedly, the enclitic ***-wiis*** (< GA *-wise*) marks what a clause is *about* — "moneywise," "weatherwise" — backgrounding its host as the frame against which the comment is asserted. `[Lexicon: -wiis pending]` **[Provisional]**
+**Information structure.** A **definite object resists the core object slot**: rather than sitting in situ, it is displaced to an information-structure position — fronted as a topic or appended as a clarification — with a resumptive element (the definite-object clitic *-et* "it," §3.2.2) holding the position in the clause. The pattern recurs across the transfer/possession construction: "I told her the news" keeps the definite *riųs* outside the object slot (`verbal-system.md` §13.2). **[Provisional]** Relatedly, the enclitic ***-wiis*** (< GA *-wise*) marks what a clause is *about* — "moneywise," "weatherwise" — backgrounding its host as the frame against which the comment is asserted. `[Lexicon: -wiis pending]` **[Provisional]**
 
 ---
 
@@ -304,7 +304,7 @@ The conlang's verb territory is carved differently from GA: what survives are sp
 
 ### 5.3 Productive Semantic Drift
 
-The lexicon is *not* a one-to-one mapping of GA words to conlang forms. Drift surfaces in several patterns: **narrowing** (*countenance* → *hoʔnʔnts*, "face" specifically), **broadening** (*rhiiynii* extends GA *need* to also cover "want"), **specialization driven by grammar**, and **accretion of grammatical material** into stems (the *rhiiy-* prefix from bleached *really* — fully grammaticalized in *rhiiynii* "to need" and *rhiiysseunnou* "to be different," still transparent in *rhiiyeplii* "to apply oneself" — is the worked example of this stratification). The shift patterns are treated canonically in `verbal-system.md` §8.4. Two lexicon-design notes that turn drift to the conlang's advantage — productive false friends and the "untranslatable"-word inventory — are in **Appendix A.4.1**.
+The lexicon is *not* a one-to-one mapping of GA words to conlang forms. Drift surfaces in several patterns: **narrowing** (*countenance* → *hoxnxnts*, "face" specifically), **broadening** (*ṙiiynii* extends GA *need* to also cover "want"), **specialization driven by grammar**, and **accretion of grammatical material** into stems (the *ṙiiy-* prefix from bleached *really* — fully grammaticalized in *ṙiiynii* "to need" and *ṙiiysseannou* "to be different," still transparent in *ṙiiyeplii* "to apply oneself" — is the worked example of this stratification). The shift patterns are treated canonically in `verbal-system.md` §8.4. Two lexicon-design notes that turn drift to the conlang's advantage — productive false friends and the "untranslatable"-word inventory — are in **Appendix A.4.1**.
 
 ### 5.4 Cultural Embedding
 
@@ -318,13 +318,13 @@ A small handful of attested derivations to anchor the system — **illustrative 
 
 | GA etymon | Conlang | Gloss | Notes |
 |---|---|---|---|
-| *sodium* | *hoiiǫ* | "salt" | /s/ → /h/; intervocalic /d/ elision; labial /m/ colors schwa to /o/, then elides leaving nasalization |
-| *countenance* | *hoʔnʔnts* | "face" | Heavy schwa elision; prosodic appendix with multiple syllabic-consonant nuclei |
-| *Rochester* | *rhitsstw* | (toponym) | /tʃ/ → /ts/; /st/ kept before the syllabic /w̩/; vowel elision; appendix /w̩/ |
-| *carrot* | *ŕeut* | "carrot" | M1 rhotic metathesis; /h/ as devoicing feature on tap |
-| *today* | *ŕe* | "today" / "now!" | Light-monosyllabic foot; high-frequency irregular shifts |
-| *pass out* | *beussou* | "to fall asleep" | Geminate /sː/ at stressed-syllable boundary; lexical /ʔ/-drop |
-| *really need* | *rhiiynii* | "to need / want" | /ɪji/-smoothing → /iː/; bleached *really* prefix |
+| *sodium* | *hóiiǫ* | "salt" | /s/ → /h/; intervocalic /d/ elision; labial /m/ colors schwa to /o/, then elides leaving nasalization |
+| *countenance* | *hoxnxnts* | "face" | Heavy schwa elision; prosodic appendix with multiple syllabic-consonant nuclei |
+| *Rochester* | *ṙitsstw* | (toponym) | /tʃ/ → /ts/; /st/ kept before the syllabic /w̩/; vowel elision; appendix /w̩/ |
+| *carrot* | *rheax* | "carrot" | M1 rhotic metathesis; /h/ as devoicing feature on tap |
+| *today* | *rhe* | "today" / "now!" | Light-monosyllabic foot; high-frequency irregular shifts |
+| *pass out* | *beassou* | "to fall asleep" | Geminate /sː/ at stressed-syllable boundary; lexical /ʔ/-drop |
+| *really need* | *ṙiiynii* | "to need / want" | /ɪji/-smoothing → /iː/; bleached *really* prefix |
 
 ---
 
@@ -525,9 +525,9 @@ For each GA stative meaning the conlang needs to express:
 
 1. Identify the activity verbs that correlate with it (for activity-coercion).
 2. Identify the stimulus-frame verbs that can host it (for stimulus-promotion).
-3. Decide whether the bare stative — the *rhiiynii*-class lexical stative, accessed through happenstance/threshold/backdrop — also needs an entry, or whether the strategies cover the territory.
+3. Decide whether the bare stative — the *ṙiiynii*-class lexical stative, accessed through happenstance/threshold/backdrop — also needs an entry, or whether the strategies cover the territory.
 
-For most GA statives the answer to (3) will be that the strategies cover it. A small number warrant bare entries for the irreducibly internal cases (*rhiiynii* "need/want" being the paradigm example).
+For most GA statives the answer to (3) will be that the strategies cover it. A small number warrant bare entries for the irreducibly internal cases (*ṙiiynii* "need/want" being the paradigm example).
 
 ### B.4 Semantic territories to prioritize
 
@@ -612,7 +612,7 @@ Plain on both axes. The bulk of the lexicon; recruit as needed for breadth.
 
 #### B.8.5 Priority 5 — stative-domain recruitment
 
-Run alongside Priorities 1–4: for each GA stative meaning the conlang needs, identify activity-coercion, stimulus-promotion, and causative recruitments per §B.3.4. Bare stative entries (*rhiiynii*-class) only for the irreducibly internal cases.
+Run alongside Priorities 1–4: for each GA stative meaning the conlang needs, identify activity-coercion, stimulus-promotion, and causative recruitments per §B.3.4. Bare stative entries (*ṙiiynii*-class) only for the irreducibly internal cases.
 
 ### B.9 Avoiding GA-mapped lexicon
 
@@ -649,6 +649,10 @@ This is more apparatus than current dictionary entries carry, and most of it can
 ---
 
 ## 9. Versioning Notes
+
+### v3.17, November 2026 — Dimples respell
+
+The document's conlang forms are respelt to the Dimples orthography (`orthography.md` v4.0) by `tools/respell-dimples.mjs`: the acute for the pitch accent and any unpredictable stress, the ogonek for every nasal, `ṙ` /ɻ/, `rh nh mh` for the voiceless sonorants, `s` for `ś`, `th dh` for `þ ð`, `t` for `th` /tʰ/, `x` for /ʔ/, `ea` for `eu`, and `oö` for `oë`. Tune marks were recomputed by the v4.0 rule, with the author's per-word stress rulings taken from the explorer table. IPA, GA etyma, history (former and superseded forms) and these Versioning Notes keep their original spelling. Plan: `planning/dimples-reform-plan.md`.
 
 ### v3.16, November 2026 — §2 orthography abstract regenerated
 

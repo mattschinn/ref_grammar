@@ -1,6 +1,6 @@
 # Terminology Registry
 
-**Version:** v1.7 (June 2026)
+**Version:** v1.8 (November 2026)
 **Status:** Canonical registry of the conlang's descriptive terminology. Maintained under `skills/reference-grammar-section-drafting-and-integration.md` §1.7. Prose in the reference documents must match the canonical terms here; this file is also the home for term history, so rejected alternatives never need to be re-litigated in body prose.
 
 ---
@@ -116,15 +116,15 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 
 ### Recognitional marker
 - **Shorthand:** —.
-- **Gloss tag:** REC. **Forms (attested 2026-06-10):** *þ* (pre-consonantal) ~ *y* /i/ (before etymological vowels, inheriting the GA allomorphy).
+- **Gloss tag:** REC. **Forms (attested 2026-06-10):** *th* (pre-consonantal) ~ *y* /i/ (before etymological vowels, inheriting the GA allomorphy).
 - **Definition:** The morpheme descended from GA *the*, marking shared-knowledge type reference on a deverbal nominal — "you know the kind." Not a definite article.
 - **Status:** **[Settled]** (term sourced from the determiner-typology literature; Himmelmann). Surface forms close the former placeholder *[Open: REC and ITER surface forms]* (`verbal-system.md` §7.1).
 - **Canonical home:** morphology at `language_reference.md` §3.2.1; the construction at `verbal-system.md` §7 and §13. The REC ≠ DEF claim's home is `verbal-system.md` §7.3.
-- **History & alternatives:** glossing as DEF rejected — etymologically accurate, functionally misleading. Origin gains the **etymological doublet** analysis (v1.2): GA *the* → referential *o* (merged with *a*) and recognitional *þ ~ y* via divergent reduction paths (see *etymological doublet*, §2).
+- **History & alternatives:** glossing as DEF rejected — etymologically accurate, functionally misleading. Origin gains the **etymological doublet** analysis (v1.2): GA *the* → referential *o* (merged with *a*) and recognitional *th ~ y* via divergent reduction paths (see *etymological doublet*, §2).
 
 ### Iterative marker
 - **Shorthand:** —.
-- **Gloss tag:** ITER. **Form (attested 2026-06-10):** *-ś*.
+- **Gloss tag:** ITER. **Form (attested 2026-06-10):** *-s*.
 - **Definition:** The plural *-s* morpheme on a deverbal nominal, adding a repeated-instances reading on top of the recognitional marker.
 - **Status:** **[Settled]** (accepted June 2026) — rename of the *habitual marker (HAB)*.
 - **Canonical home:** morphology at `language_reference.md` §3.2.1; the construction at `verbal-system.md` §7 and §13.
@@ -133,7 +133,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Recognitional-iterative nominal construction
 - **Shorthand:** *the recognitional nominal* (when the iterative layer is not at issue).
 - **Gloss tag:** composite: REC-stem-ITER.
-- **Definition:** The construction stacking the recognitional marker and (optionally) the iterative marker on a deverbal nominal: shared-knowledge type reference, optionally with iterated instantiation. **Analyzed (2026-06-11) as a special case of the possession construction** (§2): the habitual reading is compositional — REC (type) + ITER (iteration) + frame (engagement) — with a two-feature residue distinguishing the deverbal case: do-support *ię* on the get-oneself side (systematicity pending battery B1) and the *þ ~ y* REC exponent in place of merged *o*.
+- **Definition:** The construction stacking the recognitional marker and (optionally) the iterative marker on a deverbal nominal: shared-knowledge type reference, optionally with iterated instantiation. **Analyzed (2026-06-11) as a special case of the possession construction** (§2): the habitual reading is compositional — REC (type) + ITER (iteration) + frame (engagement) — with a two-feature residue distinguishing the deverbal case: do-support *ię* on the get-oneself side (systematicity pending battery B1) and the *th ~ y* REC exponent in place of merged *o*.
 - **Status:** term **[Settled]** (accepted June 2026); the demotion analysis **[Settled]** with residue spec **[Provisional]** pending B1 (`phase4-triage-2026-06.md` §2.1).
 - **Canonical home:** `verbal-system.md` §7 (special-case statement, worked example, Origin) and §13 (frame combinatorics); morphology at `language_reference.md` §3.2.1.
 - **History & alternatives:** *recognitional-habitual nominal construction* (May 2026). The construction's "flagship innovation" framing survives the demotion as a nominal-side innovation.
@@ -154,7 +154,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Definition:** Weak (clitic) pronouns are the default subject expression and carry the grammatical fusions (aspect, modal, negation) — they are the system's **aspect carriers**. Strong (tonic) pronouns, from GA *on [POSS] end*, carry emphatic, possessive, and topic-frame readings and take no fusions.
 - **Status:** **[Settled]**.
 - **Canonical home:** `verbal-system.md` §5.
-- **Addendum (v1.2):** a third strong-pronoun function identified 2026-06-11 — **antitopic tagging** in right dislocation (see §3), plus boundary-marking buffering in stacked matrix-particle constructions. Paradigm corrections recorded for Session V: 1SG weak = *e* (not *eu*); go-ahead habitual = *ouhen* (not *ohen*).
+- **Addendum (v1.2):** a third strong-pronoun function identified 2026-06-11 — **antitopic tagging** in right dislocation (see §3), plus boundary-marking buffering in stacked matrix-particle constructions. Paradigm corrections recorded for Session V: 1SG weak = *e* (not *ea*); go-ahead habitual = *ouhen* (not *ohen*).
 
 ### Nested negation
 - **Definition:** Stacking a get-oneself negative over a go-ahead negative — "failing to deliberately decline" — to yield obligation ("must do").
@@ -167,14 +167,14 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Definition:** A member of the closed-ish class of particles defined by **two syntactic diagnostics**: (1) **clause scope** — the particle colors a whole clause with modal/evidential meaning — and (2) **fixed clause-initial position**. Many members are grammaticalized from GA matrix clauses (*it ended up..., I know (that)..., what I need is...*), which is the source of the name and of the **tense** that some of them carry (a privative non-past/past pair); but neither a matrix-clause source nor tense is criterial (see History). Members are unmarked for person, and each lexically specifies whether it governs the aspect of its clause.
 - **Status:** **[Settled]** (user decision, 2026-06-11; membership criterion revised to the syntactic diagnostics by user decision 2026-06-18).
 - **Canonical home:** `verbal-system.md` §11; decision records `phase4-triage-2026-06.md` §2.2 and `phase4-triage-saying-2026-06.md` §2.1.
-- **History & alternatives:** *adverbial relativizer* (working label, 06-10) — retired: nothing is relativized. *Propositional modal particle*, *tense particle* considered; *matrix particle* is transparent about the diachronic source and commits to nothing contested. **Membership criterion revised 2026-06-18** (`phase4-triage-saying-2026-06.md` §2.1): the former criterion — *the etymon contains a finite verb* (hence tense-capable) — is **demoted to an origin correlate** (it explains why *enp/enniip* and *no/nii* carry tense; it does not decide membership). The class is now defined by clause-scope + clause-initial position. Consequences: (a) tenseless items are members in good standing (*reś*, *nóuśshè*, the retired *piies*); (b) new member **nóuśshè** (< *in a nutshell*; adverbial etymon, no finite verb) directly vindicates the position-based criterion; (c) flexible-position items (*meiyi*, *bauyiis*, *quo*) are **excluded** as modal/flexible adverbs — superseding the earlier finite-verb-based exclusion of *maybe*, *in my eyes*. Name kept (the prototype is still matrix-clause-derived). The **split-TAM** framing is narrowed accordingly: aspect on the weak pronouns is unchanged, but tense is a sub-property of finite-verb-sourced members, **not** a class trait.
+- **History & alternatives:** *adverbial relativizer* (working label, 06-10) — retired: nothing is relativized. *Propositional modal particle*, *tense particle* considered; *matrix particle* is transparent about the diachronic source and commits to nothing contested. **Membership criterion revised 2026-06-18** (`phase4-triage-saying-2026-06.md` §2.1): the former criterion — *the etymon contains a finite verb* (hence tense-capable) — is **demoted to an origin correlate** (it explains why *enp/enniip* and *no/nii* carry tense; it does not decide membership). The class is now defined by clause-scope + clause-initial position. Consequences: (a) tenseless items are members in good standing (*res*, *nóus·shé*, the retired *piies*); (b) new member **nóus·shé** (< *in a nutshell*; adverbial etymon, no finite verb) directly vindicates the position-based criterion; (c) flexible-position items (*meiyi*, *bauyiis*, *quo*) are **excluded** as modal/flexible adverbs — superseding the earlier finite-verb-based exclusion of *maybe*, *in my eyes*. Name kept (the prototype is still matrix-clause-derived). The **split-TAM** framing is narrowed accordingly: aspect on the weak pronouns is unchanged, but tense is a sub-property of finite-verb-sourced members, **not** a class trait.
 
 ### Matrix particle members and gloss scheme
-- **Members (prose names, source-anchored per the see-particle pattern):** the **end-up particle** (*enp* / past *enniip*; happenstance outcome), the **know-that particle** (*no* / past *nii*; knowledge — distinct from the know-particle, see homophony note under that entry), the **really-need particle** (*rhi·iiniies* / past *rhi·iiniir·ros*; desiderative–weak deontic; reduplicated intensive *rhi·ii·rhii·niies*), the **guess particle** (*reś* < *I guess*; general indirect evidential — hearsay and inference alike; **tenseless**, no past form), and the **summary particle** (*nóuśshè* < *in a nutshell*; paraphrase / "long story short"). The former **appears particle** (*piies*) is **retired** — superseded by the guess particle (see §6 and the supersession note below).
+- **Members (prose names, source-anchored per the see-particle pattern):** the **end-up particle** (*enp* / past *enniip*; happenstance outcome), the **know-that particle** (*no* / past *nii*; knowledge — distinct from the know-particle, see homophony note under that entry), the **really-need particle** (*ṙi·iiniies* / past *ṙi·iiniir·ros*; desiderative–weak deontic; reduplicated intensive *ṙi·ii·ṙii·niies*), the **guess particle** (*res* < *I guess*; general indirect evidential — hearsay and inference alike; **tenseless**, no past form), and the **summary particle** (*nóus·shé* < *in a nutshell*; paraphrase / "long story short"). The former **appears particle** (*piies*) is **retired** — superseded by the guess particle (see §6 and the supersession note below).
 - **Gloss tags:** composite MP.x with source-anchored member labels and .PST on the marked tense member: `MP.ENDUP` / `MP.ENDUP.PST`, `MP.KNOW` / `MP.KNOW.PST`, `MP.NEED` / `MP.NEED.PST`, `MP.GUESS` (no tense pair — tenseless), `MP.SUMM`. The reportative predicted for round 2 is filled by the **guess particle** (a general indirect evidential subsuming hearsay and inference), so the reserved `MP.REP` is **not** instantiated.
-- **Status:** **[Settled]** for the standing members (accepted June 2026; *really-need particle* by user decision); the *reś*/*nóuśshè* additions and the *piies* retirement **[Settled 2026-06-18]** as phenomena, with the member names **guess particle** / **summary particle** and gloss tags `MP.GUESS` / `MP.SUMM` **[Settled]** (Batch III accepted 2026-06-20).
-- **Supersession note (*piies* → *reś*).** *reś* is structurally **tenseless** (GA *I guess* / *I guessed* converge phonologically — speech-anchored, no surface tense contrast), which is why it can absorb the appearance role that *piies* held without inheriting the "past form unattested" problem (this **closes** `verbal-system.md` §11.7's open question by deletion of the member). The seem/look **division of labor** *piies* carried (perceptible vs non-perceptible appearance) is now borne by **topic-particle choice** under *reś*: *hii ossii* (perceptible) vs *no ossii* (non-perceptible). Personal-source vs general hearsay is carried by *reś* + the quotative marker *quo* (which can merge → *resquo*; see *quotation markers*).
-- **History & alternatives:** semantic tags HAPP / KNOW / DESID / APPAR (triage draft) — reworked: HAPP collides visually with HAP (happenstance reading), and bare semantic tags hide class membership; the MP.x composite follows the registry's existing composite-tag pattern (`LVC.VOL.HAB`). The *appears particle* (*piies*) was a [candidate] member pending its past form (battery B3, now **CLOSED**); its retirement and the *reś* supersession are recorded at `phase4-triage-saying-2026-06.md` §2.2.
+- **Status:** **[Settled]** for the standing members (accepted June 2026; *really-need particle* by user decision); the *res*/*nóus·shé* additions and the *piies* retirement **[Settled 2026-06-18]** as phenomena, with the member names **guess particle** / **summary particle** and gloss tags `MP.GUESS` / `MP.SUMM` **[Settled]** (Batch III accepted 2026-06-20).
+- **Supersession note (*piies* → *res*).** *res* is structurally **tenseless** (GA *I guess* / *I guessed* converge phonologically — speech-anchored, no surface tense contrast), which is why it can absorb the appearance role that *piies* held without inheriting the "past form unattested" problem (this **closes** `verbal-system.md` §11.7's open question by deletion of the member). The seem/look **division of labor** *piies* carried (perceptible vs non-perceptible appearance) is now borne by **topic-particle choice** under *res*: *hii ossii* (perceptible) vs *no ossii* (non-perceptible). Personal-source vs general hearsay is carried by *res* + the quotative marker *quo* (which can merge → *resquo*; see *quotation markers*).
+- **History & alternatives:** semantic tags HAPP / KNOW / DESID / APPAR (triage draft) — reworked: HAPP collides visually with HAP (happenstance reading), and bare semantic tags hide class membership; the MP.x composite follows the registry's existing composite-tag pattern (`LVC.VOL.HAB`). The *appears particle* (*piies*) was a [candidate] member pending its past form (battery B3, now **CLOSED**); its retirement and the *res* supersession are recorded at `phase4-triage-saying-2026-06.md` §2.2.
 
 ### Quotative construction
 - **Shorthand:** *quotative o*.
@@ -182,12 +182,12 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Definition:** The colloquial-quotative frame in which reported speech, thought, or stance is introduced by the verb *o* (< GA *go*) rather than by a lexical "say" verb. *o* is **intransitive** and is **obligatorily followed by an ideophone** characterizing the manner of the speech act (see *ideophone*, §3). Direct vs indirect quotation is carried by **particle choice**, not by a complementizer. GA *be all* does **not** survive as a quotative.
 - **Status:** phenomenon **[Settled 2026-06-18]** (the colloquial *go*-quotative wins; *be all* dies — `phase4-triage-saying-2026-06.md` §1.3); the term *quotative construction* and gloss tag `QUOT` **[Settled]** (Batch III accepted 2026-06-20).
 - **Canonical home:** `verbal-system.md` §12 (Quotation); ideophone obligatoriness cross-referenced to `ideophones.md`.
-- **History & alternatives:** the **three-*o* homophony** is registered here: quotative *o* (< *go*), the reported-speech **opener** *o* (< *oh*; see next entry), and the referential **article** *o* (< merged *the*/*a*) are three distinct lexemes sharing a surface form — to be disentangled in the dictionary. Perfect aspect of the quotative is *rhentt* (< *went*).
+- **History & alternatives:** the **three-*o* homophony** is registered here: quotative *o* (< *go*), the reported-speech **opener** *o* (< *oh*; see next entry), and the referential **article** *o* (< merged *the*/*a*) are three distinct lexemes sharing a surface form — to be disentangled in the dictionary. Perfect aspect of the quotative is *ṙenx* (< *went*).
 
 ### Quotation markers
 - **Shorthand:** —. **Members:** *quo* (< *quote*), the **opener** *o* (< *oh*), *ohei* (< *oh hey*).
 - **Gloss tags:** `QUO` (*quo*, source/quotative marker), `Q.OPEN` (opener *o*), `Q.DIR` (*ohei*, direct-question quotative).
-- **Definition:** The optional particles that disambiguate quotation around the obligatory quotative verb *o*. **quo** marks a personal/quoted source; its **position is meaningful** (it precedes the salient/topical part of the quote and can color speaker doubt), and after *reś* it scopes the whole clause and merges → **resquo**. The **opener *o*** (< *oh*) opens a stretch of reported speech. ***ohei*** (< *oh hey*) marks a direct question as quoted. Direct vs indirect is signalled by which of these appear (clause-initial *quo* + opener = direct); no complementizer is used.
+- **Definition:** The optional particles that disambiguate quotation around the obligatory quotative verb *o*. **quo** marks a personal/quoted source; its **position is meaningful** (it precedes the salient/topical part of the quote and can color speaker doubt), and after *res* it scopes the whole clause and merges → **resquo**. The **opener *o*** (< *oh*) opens a stretch of reported speech. ***ohei*** (< *oh hey*) marks a direct question as quoted. Direct vs indirect is signalled by which of these appear (clause-initial *quo* + opener = direct); no complementizer is used.
 - **Status:** phenomena **[Settled 2026-06-18]**; the gloss tags `QUO` / `Q.OPEN` / `Q.DIR` **[Settled]** (Batch III accepted 2026-06-20).
 - **Canonical home:** `verbal-system.md` §12 (Quotation); discourse cross-reference in `language_reference.md`.
 - **History & alternatives:** see the three-*o* homophony note under *quotative construction*. *quo* also does evidential duty with the guess particle (*resquo*; see *matrix particle members*).
@@ -195,7 +195,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Possession construction
 - **Shorthand:** —.
 - **Gloss tag:** none (composite frame tags carry the analysis).
-- **Definition:** The frame-plus-nominal engagement construction: **get-oneself + nominal** in perfect frame aspect expresses possession ("have"), in imperfect frame aspect acquisition in progress ("getting"); **go-ahead (+ *with*) + nominal** expresses deliberate selection ("picking and choosing"). A **causative variant** with the recipient in the *get*-slot expresses transfer ("give"), volition-neutral by default; the lexical verbs *rib* (give) and *ǫıĩ* (own) supply explicit-volition and mere-having alternatives.
+- **Definition:** The frame-plus-nominal engagement construction: **get-oneself + nominal** in perfect frame aspect expresses possession ("have"), in imperfect frame aspect acquisition in progress ("getting"); **go-ahead (+ *with*) + nominal** expresses deliberate selection ("picking and choosing"). A **causative variant** with the recipient in the *get*-slot expresses transfer ("give"), volition-neutral by default; the lexical verbs *rib* (give) and *ǫiį* (own) supply explicit-volition and mere-having alternatives.
 - **Status:** **[Settled]** (accepted June 2026).
 - **Canonical home:** `verbal-system.md` §13.
 - **History & alternatives:** none considered yet. Registered consequence: the recognitional-iterative nominal construction is a **special case** of this construction (the demotion decision — see that entry).
@@ -203,15 +203,15 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Passive-shaped concord
 - **Shorthand:** falls under *concord* once established.
 - **Gloss tag:** CONCORD (shape noted in analysis lines as elsewhere).
-- **Definition:** A third concord shape alongside the infinitive-shaped and progressive-shaped concords, patterned on the GA passive participle; attested in the *spli·oþw* class, where it delivers the completed-happenstance reading the progressive shape cannot (right aspect, no threshold coloring).
-- **Status:** **[Settled]** as a shape name (accepted June 2026); attestation breadth **[Provisional]**. **Caveat registered:** in the discovery example the shape is conflated with the separative satellite *oþw*, because GA *split* has a zero-marked participle; disambiguation needs a verb with overt participle morphology (a *got myself taken-* class form).
+- **Definition:** A third concord shape alongside the infinitive-shaped and progressive-shaped concords, patterned on the GA passive participle; attested in the *spli·othw* class, where it delivers the completed-happenstance reading the progressive shape cannot (right aspect, no threshold coloring).
+- **Status:** **[Settled]** as a shape name (accepted June 2026); attestation breadth **[Provisional]**. **Caveat registered:** in the discovery example the shape is conflated with the separative satellite *othw*, because GA *split* has a zero-marked participle; disambiguation needs a verb with overt participle morphology (a *got myself taken-* class form).
 - **Canonical home:** `verbal-system.md` §4.2.
 - **History & alternatives:** the *-shaped* naming follows the settled convention (synchronic shape in prose; derivation claims belong in Origin subsections).
 
 ### Inherited irregularity
 - **Shorthand:** *irregular concord* (for the concord-specific case).
 - **Gloss tag:** none.
-- **Definition:** A paradigm form preserving GA irregular (strong-verb) morphology where the regular derivation predicts the productive exponent — e.g., concord *meirtt* (< GA *made it*) for *meiktt*, where the regular concord infix *-t(t)-* is expected. Same stem, unexpected exponent: the *kept*-not-*keeped* pattern, not the *went*-for-*go* pattern.
+- **Definition:** A paradigm form preserving GA irregular (strong-verb) morphology where the regular derivation predicts the productive exponent — e.g., concord *meirx* (< GA *made it*) for *meikx*, where the regular concord infix *-t(t)-* is expected. Same stem, unexpected exponent: the *kept*-not-*keeped* pattern, not the *went*-for-*go* pattern.
 - **Status:** **[Settled]** (accepted June 2026).
 - **Canonical home:** `verbal-system.md` §4.2.1.
 - **History & alternatives:** the working word in the 06-10 notes was *suppletion* — disentangled 2026-06-11 into this term plus *homophonous merger*, *convergent pair*, and *frame-conditioned satellite*, with *suppletion* held in reserve (see those entries).
@@ -226,30 +226,30 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Etymological doublet
 - **Shorthand:** *doublet*.
 - **Gloss tag:** none.
-- **Definition:** One GA etymon yielding **two** conlang forms via divergent grammaticalization paths with divergent phonological outcomes — e.g., GA *the* → merged referential article *o* and recognitional marker *þ ~ y*. Cross-linguistic parallel: Latin *ille* → Romance articles and third-person pronouns.
+- **Definition:** One GA etymon yielding **two** conlang forms via divergent grammaticalization paths with divergent phonological outcomes — e.g., GA *the* → merged referential article *o* and recognitional marker *th ~ y*. Cross-linguistic parallel: Latin *ille* → Romance articles and third-person pronouns.
 - **Status:** **[Settled]** (accepted June 2026).
 - **Canonical home:** Origin subsections of the affected entries; first worked case at `verbal-system.md` §7.3 Origin.
 
 ### Convergent pair
 - **Shorthand:** —.
 - **Gloss tag:** none.
-- **Definition:** Two GA etyma whose conlang reflexes converge in form and semantic territory while remaining **distinct lexemes** — e.g., *nouś* (< *notice*) and *not* (< *note*), with frame affinities (get-oneself and go-ahead respectively) that are tendencies, not grammar: stem choice is meaning-conditioned, and the converse pairings are grammatical. The mirror image of the etymological doublet, and the watch-case for *suppletion* (see that entry).
-- **Status:** **[Settled]** (accepted June 2026; the *nouś/not* analysis settled by user decision 2026-06-11).
+- **Definition:** Two GA etyma whose conlang reflexes converge in form and semantic territory while remaining **distinct lexemes** — e.g., *nous* (< *notice*) and *not* (< *note*), with frame affinities (get-oneself and go-ahead respectively) that are tendencies, not grammar: stem choice is meaning-conditioned, and the converse pairings are grammatical. The mirror image of the etymological doublet, and the watch-case for *suppletion* (see that entry).
+- **Status:** **[Settled]** (accepted June 2026; the *nous/not* analysis settled by user decision 2026-06-11).
 - **Canonical home:** dictionary cross-references; `verbal-system.md` §8 (poly-resolving discussion).
 
 ### Frame-conditioned satellite
 - **Shorthand:** *satellite*.
-- **Gloss tag:** none yet (entry-level; *oþw* glossed lexically).
-- **Definition:** A particle-derived element supplying event structure that one frame requires of its host verb — affinity, not agreement. First member: *oþw* (< GA *off*, the happenstance-detachment particle of *drift off, doze off, nod off*), which builds the befall-able path event that lexically volitional bare stems lack under the get-oneself frame.
-- **Status:** class term **[Settled]** (accepted June 2026); *oþw* membership **[Provisional]** pending further verb classes (*doze/drift/nod* pass per user judgment, 2026-06-11). A possible *up*-satellite is queued for testing in the round-2 channel sub-category.
-- **Canonical home:** `verbal-system.md` §4.2 vicinity + dictionary entry for *oþw*.
+- **Gloss tag:** none yet (entry-level; *othw* glossed lexically).
+- **Definition:** A particle-derived element supplying event structure that one frame requires of its host verb — affinity, not agreement. First member: *othw* (< GA *off*, the happenstance-detachment particle of *drift off, doze off, nod off*), which builds the befall-able path event that lexically volitional bare stems lack under the get-oneself frame.
+- **Status:** class term **[Settled]** (accepted June 2026); *othw* membership **[Provisional]** pending further verb classes (*doze/drift/nod* pass per user judgment, 2026-06-11). A possible *up*-satellite is queued for testing in the round-2 channel sub-category.
+- **Canonical home:** `verbal-system.md` §4.2 vicinity + dictionary entry for *othw*.
 
 ### Suppletion
 - **Shorthand:** —.
 - **Gloss tag:** none.
-- **Definition:** Etymologically distinct stems filling cells of a single paradigm. **Attested (2026-06-12): one case** — *þokss/þott*, where *thought*'s reflex serves as the *focus*-verb's deverbal nominal (a paradigm cell, since deverbal nominalization is systematic via the REC construction). Mechanism: **orphaned-derivative adoption** — the nominal outlived its GA base verb and was adopted by the semantically nearest surviving verb; the vowel leveling (*þautt* → *þott*) is the unification evidence, and pre-leveling *þautt* survives as archaic speaker variation (lore-ready). The *nouś/not* convergent pair remains two lexemes (2026-06-11); the frame-suppletion prediction (poly-resolving collapse) stays open as a second potential source.
+- **Definition:** Etymologically distinct stems filling cells of a single paradigm. **Attested (2026-06-12): one case** — *thokss/thox*, where *thought*'s reflex serves as the *focus*-verb's deverbal nominal (a paradigm cell, since deverbal nominalization is systematic via the REC construction). Mechanism: **orphaned-derivative adoption** — the nominal outlived its GA base verb and was adopted by the semantically nearest surviving verb; the vowel leveling (*thaux* → *thox*) is the unification evidence, and pre-leveling *thaux* survives as archaic speaker variation (lore-ready). The *nous/not* convergent pair remains two lexemes (2026-06-11); the frame-suppletion prediction (poly-resolving collapse) stays open as a second potential source.
 - **Status:** **[Settled]** as a disposition (user decision, 2026-06-11): the term is held in reserve and must not be used loosely in new prose; the 06-10 working uses are superseded by *inherited irregularity*, *homophonous merger*, *convergent pair*, and *frame-conditioned satellite*.
-- **Canonical home:** `dictionary.md` *þott* and *þokss*; this entry for the term.
+- **Canonical home:** `dictionary.md` *thox* and *thokss*; this entry for the term.
 
 ---
 
@@ -272,7 +272,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Gloss tag:** NVIS (clausal form NVIS-CLAUSAL).
 - **Definition:** The visibility particle marking the topic as absent, abstract, generic, or discourse-given; from the imperative of GA *know*.
 - **Status:** **[Settled]** (accepted June 2026) (parallel to *see-particle*).
-- **Homophony note (added v1.2):** distinct from the matrix **know-that particle** *no/nii* (§2), which takes an NP or a full clause and yields a complete sentence; the topic particle's clausal form *noho* instead introduces a topic awaiting elaboration. The pair can stack (*No Báuyà, no Báuyà* — topic, then assertion). Both descend from GA *know*; document the relationship in both canonical homes.
+- **Homophony note (added v1.2):** distinct from the matrix **know-that particle** *no/nii* (§2), which takes an NP or a full clause and yields a complete sentence; the topic particle's clausal form *noho* instead introduces a topic awaiting elaboration. The pair can stack (*No Báuyá, no Báuyá* — topic, then assertion). Both descend from GA *know*; document the relationship in both canonical homes.
 
 ### Right dislocation
 - **Shorthand:** *antitopic* (the construction); *antitopic tag* (the marking).
@@ -285,26 +285,26 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Ideophone
 - **Shorthand:** —.
 - **Gloss tag:** IDEO.
-- **Definition:** A member of the productive expressive class that depicts the *manner* of a speech act (or, by extension, another event) — vivid, often onomatopoeic words such as *rhemmemmêm* (bullet-pointed, confrontational argument) or *rekriiâ* (speaking in dialect). Ideophones are **obligatory after the quotative verb *o*** (see *quotative construction*, §2), **phonotactically marginal** (they may contain rare or non-phonemes and may bear ultimate-syllable stress, breaking constraints binding on the core lexicon), **verbalizable** (they take frame + concord, e.g. *rekriiâkm* "chatting"), and frequently **multimodal** (paired with a conventionalized co-speech hand gesture).
+- **Definition:** A member of the productive expressive class that depicts the *manner* of a speech act (or, by extension, another event) — vivid, often onomatopoeic words such as *ṙemmemmem* (bullet-pointed, confrontational argument) or *rékriiá* (speaking in dialect). Ideophones are **obligatory after the quotative verb *o*** (see *quotative construction*, §2), **phonotactically marginal** (they may contain rare or non-phonemes and may bear ultimate-syllable stress, breaking constraints binding on the core lexicon), **verbalizable** (they take frame + concord, e.g. *rékriiákm* "chatting"), and frequently **multimodal** (paired with a conventionalized co-speech hand gesture).
 - **Status:** the class is a **[Settled]** phenomenon (user decision 2026-06-18); the term *ideophone* and gloss tag `IDEO` are **[Settled]** (Batch III accepted 2026-06-20).
-- **Canonical home:** **`ideophones.md`** — a new sibling deep-dive (home ratified 2026-06-20; to be created in Session I). Spokes: phonotactic-exemption rule in `phonology.md`; orthographic conventions (interpunct *·*, glottal-stop *t*, -*ðs*) in `orthography.md`; members in `dictionary.md`. A multimodal / co-speech-**gesture notation** convention is to be established in `ideophones.md`.
-- **History & alternatives:** surfaced in the SAYING round as its largest finding (`phase4-triage-saying-2026-06.md` §2.5). *Ideophone* is the standard cross-linguistic term; *expressive*, *mimetic* held in reserve. Attested members include *rhemmemmêm*, *rekriiâ* (overrides the older *rékriiyæ*), *rhitmmtm*, *bauwouwou*, plus onomatopoeia (*riprprp*, *bet bät*) introduced by -*ðs*.
+- **Canonical home:** **`ideophones.md`** — a new sibling deep-dive (home ratified 2026-06-20; to be created in Session I). Spokes: phonotactic-exemption rule in `phonology.md`; orthographic conventions (interpunct *·*, glottal-stop *t*, -*dhs*) in `orthography.md`; members in `dictionary.md`. A multimodal / co-speech-**gesture notation** convention is to be established in `ideophones.md`.
+- **History & alternatives:** surfaced in the SAYING round as its largest finding (`phase4-triage-saying-2026-06.md` §2.5). *Ideophone* is the standard cross-linguistic term; *expressive*, *mimetic* held in reserve. Attested members include *ṙemmemmem*, *rékriiá* (overrides the older *rékriiyæ*), *ṙixmmxm*, *bauwouwou*, plus onomatopoeia (*riprprp*, *bet bät*) introduced by -*dhs*.
 
 ### Existential particle
 - **Shorthand:** *pons*.
 - **Gloss tag:** EXIST.
-- **Definition:** *pons* (< GA *(there is) upon us*) — the neutral existential / presentational "there is" (cf. French *il y a*, Spanish *hay*): *pons rheĩ* "there is rain." The grammar **defaults inanimate predications to this impersonal existential**, reserving active framing (either frame) for non-neutral discourse effect.
+- **Definition:** *pons* (< GA *(there is) upon us*) — the neutral existential / presentational "there is" (cf. French *il y a*, Spanish *hay*): *pons ṙeį* "there is rain." The grammar **defaults inanimate predications to this impersonal existential**, reserving active framing (either frame) for non-neutral discourse effect.
 - **Status:** phenomenon **[Settled 2026-06-18]**; gloss tag `EXIST` **[Settled]** (Batch III accepted 2026-06-20). The inanimate-active-framing color generalization is **[Provisional]** (battery B9; `verbal-system.md` §4.2).
 - **Canonical home:** `language_reference.md` (existential / presentational).
 - **History & alternatives:** irregular diachronic development (< *upon us*) parked for a phonology session (`phase4-triage-saying-2026-06.md` §5).
 
 ### Clause linkers
-- **Shorthand:** —. **Members:** *rhishisben*, *kyii*.
+- **Shorthand:** —. **Members:** *ṙishisben*, *kyii*.
 - **Gloss tag:** LINK.
-- **Definition:** Particles that join clauses with a discourse relation. ***rhishisben*** (< *which is when* / *which has been*) marks simultaneity / background — "while, as." ***kyii*** (< *cue*) marks succession with a mild causal tint — "and then, whereupon" — and can carry irony or sarcasm.
+- **Definition:** Particles that join clauses with a discourse relation. ***ṙishisben*** (< *which is when* / *which has been*) marks simultaneity / background — "while, as." ***kyii*** (< *cue*) marks succession with a mild causal tint — "and then, whereupon" — and can carry irony or sarcasm.
 - **Status:** phenomena **[Settled 2026-06-18 — record]**; gloss tag `LINK` **[Settled]** (Batch III accepted 2026-06-20).
 - **Canonical home:** `language_reference.md` (clause linkage / discourse).
-- **History & alternatives:** the *rhishisben* form reflects a phonological convergence of two GA sources, flagged for a phonology session.
+- **History & alternatives:** the *ṙishisben* form reflects a phonological convergence of two GA sources, flagged for a phonology session.
 
 ### Aboutness marker
 - **Shorthand:** *-wiis*.
@@ -331,7 +331,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **History & alternatives:** *sesquisyllabic* — **[Retired]**, borrowed-but-misapplied (it names a left-edge phenomenon; the conlang's is right-edge). Retirement record: `phonology.md` §6 glossary.
 
 ### Pitch residue
-- **Definition:** The analysis of pitch as the F0 left behind on the GA etymon's stressed syllable after loudness and length migrated to the final vowel under the conlang's final-stress rule — rather than an independently assigned prosodic feature.
+- **Definition:** The analysis of pitch as the F0 left behind on the GA etymon's stressed syllable after loudness and length moved into the word's final vowel run (`phonology.md` §3.3) — rather than an independently assigned prosodic feature.
 - **Status:** **[Settled]** as the analytical framing (placement settled; contrastiveness **[Open]**).
 - **Canonical home:** `phonology.md` §3.4.
 
@@ -361,9 +361,9 @@ Coupling: *convergent pair*, *etymological doublet*, *inherited irregularity*, a
 
 ### Batch III — June 2026 (SAYING translation round), accepted
 
-Drafted in Session T (2026-06-20) from `phase4-triage-saying-2026-06.md` §8.1; **accepted by the user 2026-06-20**, wholesale. **Settled by prior user decision (2026-06-18) and encoded here:** the *matrix particle* criterion revision (syntactic diagnostics; tense demoted to origin correlate); the *piies* → *reś* supersession; the *ideophone* phenomenon and its home (the sibling `ideophones.md`, **ratified 2026-06-20**); the *quotative o* result (*be all* dies). **Accepted 2026-06-20 (term and gloss-tag choices):** member names **guess particle** (*reś*, `MP.GUESS`) and **summary particle** (*nóuśshè*, `MP.SUMM`); **quotative construction** (`QUOT`); **quotation markers** *quo* / opener *o* / *ohei* (`QUO` / `Q.OPEN` / `Q.DIR`); the term **ideophone** (`IDEO`); **existential particle** *pons* (`EXIST`); **clause linkers** (`LINK`); **aboutness marker** *-wiis* (`ABT`); **reciprocity** (Open stub).
+Drafted in Session T (2026-06-20) from `phase4-triage-saying-2026-06.md` §8.1; **accepted by the user 2026-06-20**, wholesale. **Settled by prior user decision (2026-06-18) and encoded here:** the *matrix particle* criterion revision (syntactic diagnostics; tense demoted to origin correlate); the *piies* → *res* supersession; the *ideophone* phenomenon and its home (the sibling `ideophones.md`, **ratified 2026-06-20**); the *quotative o* result (*be all* dies). **Accepted 2026-06-20 (term and gloss-tag choices):** member names **guess particle** (*res*, `MP.GUESS`) and **summary particle** (*nóus·shé*, `MP.SUMM`); **quotative construction** (`QUOT`); **quotation markers** *quo* / opener *o* / *ohei* (`QUO` / `Q.OPEN` / `Q.DIR`); the term **ideophone** (`IDEO`); **existential particle** *pons* (`EXIST`); **clause linkers** (`LINK`); **aboutness marker** *-wiis* (`ABT`); **reciprocity** (Open stub).
 
-Coupling: the *reś* member entry travels with the *piies* retirement (one supersession); the *ideophone* term travels with the `ideophones.md` spin-out (Session I); the quotation entries (*quotative construction*, *quotation markers*) travel together.
+Coupling: the *res* member entry travels with the *piies* retirement (one supersession); the *ideophone* term travels with the `ideophones.md` spin-out (Session I); the quotation entries (*quotative construction*, *quotation markers*) travel together.
 
 ---
 
@@ -386,7 +386,7 @@ Must not appear in new prose; listed so they are recognized in older text and se
 | DEF (as gloss for the *the*-morpheme) | REC | `verbal-system.md` §7.3 |
 | *adverbial relativizer* | matrix particle | this file (v1.2); `phase4-triage-2026-06.md` §2.2 |
 | *suppletion* (as the 06-10 working catch-all) | inherited irregularity / homophonous merger / convergent pair / frame-conditioned satellite, per case | this file (v1.2), *suppletion* entry |
-| *piies* / *appears particle* (MP.APPEAR) | the guess particle *reś* (MP.GUESS) | this file (v1.5); `phase4-triage-saying-2026-06.md` §2.2; matrix-particle members entry |
+| *piies* / *appears particle* (MP.APPEAR) | the guess particle *res* (MP.GUESS) | this file (v1.5); `phase4-triage-saying-2026-06.md` §2.2; matrix-particle members entry |
 
 ---
 
@@ -399,6 +399,12 @@ Seeded from the May 2026 terminology state across `verbal-system.md` §14/§9.5,
 ---
 
 ## Versioning notes
+
+### v1.8, November 2026 — Dimples respell; *Pitch residue* wording
+
+The document's conlang forms are respelt to the Dimples orthography (`orthography.md` v4.0) by `tools/respell-dimples.mjs`: the acute for the pitch accent and any unpredictable stress, the ogonek for every nasal, `ṙ` /ɻ/, `rh nh mh` for the voiceless sonorants, `s` for `ś`, `th dh` for `þ ð`, `t` for `th` /tʰ/, `x` for /ʔ/, `ea` for `eu`, and `oö` for `oë`. Tune marks were recomputed by the v4.0 rule, with the author's per-word stress rulings taken from the explorer table. IPA, GA etyma, history (former and superseded forms) and these Versioning Notes keep their original spelling. Plan: `planning/dimples-reform-plan.md`.
+
+*Pitch residue*'s definition now says loudness moved "into the word's final vowel run", matching `phonology.md` v4.13 §3.3, instead of "to the final vowel under the conlang's final-stress rule".
 
 ### v1.7, June 2026 — appendix cross-reference repointed
 

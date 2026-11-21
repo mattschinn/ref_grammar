@@ -1,6 +1,6 @@
 # Ideophones and the Expressive Layer
 
-**Version:** v1.2 (June 2026)
+**Version:** v1.3 (November 2026)
 **Status:** Sibling reference document, parallel to `phonology.md`, `orthography.md`, and `verbal-system.md`. The language reference's §3.9 is an orientation stub pointing here. Terminology follows `terminology-registry.md`.
 
 **Abstract.** Ideophones are a productive expressive word class that depicts the manner of an event — paradigmatically a speech act — in vivid, often sound-symbolic form. The class is phonotactically marginal, able to break constraints binding on the core lexicon; verbalizable, its members taking a frame and concord to serve as predicates; and multimodal, its members pairing with conventionalized co-speech gesture. An ideophone is obligatory after the quotative verb when no words are quoted, and supplies onomatopoeia elsewhere. This document is the canonical reference for the class — its inventory, phonotactics, gesture notation, and grammatical interfaces; the quotative construction that hosts it is in `verbal-system.md` §12.
@@ -17,14 +17,14 @@ An **ideophone** is a vivid, often sound-symbolic word that *depicts* rather tha
 
 <!-- example: E010 -->
 <!-- preview E010 · auto-generated from examples.md · do not edit -->
-> *Beunheumm rhentt, rhemmemmêm.*  
+> *Beanheamm ṙenx, ṙemmemmem.*  
 > Went-ahead-and went, boom, boom, boom.  
 > 1SG.VOL say.PRF, IDEO  
 > χ back-of-hand rhythmic clap  
 > "I said it — boom, boom, boom."  
 <!-- /preview -->
 <!-- preview E010 · auto-generated from examples.md · do not edit -->
-> *Beunheumm rhentt, rhemmemmêm.*  
+> *Beanheamm ṙenx, ṙemmemmem.*  
 > 1SG.VOL say.PRF, IDEO  
 > χ back-of-hand rhythmic clap  
 > "I said it — boom, boom, boom."  
@@ -38,46 +38,46 @@ The attested inventory is small — one round of translation data — and **[Pro
 
 | Ideophone | GA source | Sense | Gesture (χ) |
 |---|---|---|---|
-| *rhemmemmêm* | *boom boom boom* | bullet-pointed, confident, confrontational argument | back-of-hand rhythmic clap |
-| *rekriiâ* | *yakitty-yak* | speaking in dialect; rambling on (the GA exonym *Rickety Yak* is this word) | wrist rotation, "and so on" |
+| *ṙemmemmem* | *boom boom boom* | bullet-pointed, confident, confrontational argument | back-of-hand rhythmic clap |
+| *rékriiá* | *yakitty-yak* | speaking in dialect; rambling on (the GA exonym *Rickety Yak* is this word) | wrist rotation, "and so on" |
 | *bauwouwou* | (onomatopoeic) | speaking in General American | wrist rotation, "and so on" |
-| *rhitmmtm* | *nuh-uh* | refusal, negation, disagreement | — |
+| *ṙixmmxm* | *nuh-uh* | refusal, negation, disagreement | — |
 | *riprprp* | *drip drip drip* | dripping (onomatopoeia) | — |
 | *bet bät* | *pitter-patter* | pattering (onomatopoeia) | — |
 
-The first group characterizes **manner of speech**; the onomatopoeia (*riprprp*, *bet bät*) depict **sounds** and enter a clause through the marker *-ðs* (§4). *rhitmmtm* shows the class's phonotactic license at its clearest (§5): its *t*'s surface as glottal stops and its stress falls on a geminate syllabic *m*.
+The first group characterizes **manner of speech**; the onomatopoeia (*riprprp*, *bet bät*) depict **sounds** and enter a clause through the marker *-dhs* (§4). *ṙixmmxm* shows the class's phonotactic license at its clearest (§5): its *t*'s surface as glottal stops and its stress falls on a geminate syllabic *m*.
 
 ## 3. Function
 
 Ideophones do two related jobs.
 
-**Manner depiction.** With the quotative verb, an ideophone characterizes *how* something was said — confidently and bluntly (*rhemmemmêm*), in dialect (*rekriiâ*), dismissively (*rhitmmtm*). The manner is *shown*, not stated: the ideophone is a small performance, which is why gesture so often rides along (§6).
+**Manner depiction.** With the quotative verb, an ideophone characterizes *how* something was said — confidently and bluntly (*ṙemmemmem*), in dialect (*rékriiá*), dismissively (*ṙixmmxm*). The manner is *shown*, not stated: the ideophone is a small performance, which is why gesture so often rides along (§6).
 
-**Onomatopoeia.** Outside speech, ideophones name sounds directly — *riprprp* for a drip, *bet bät* for a patter. These enter a clause through the marker *-ðs* (§4).
+**Onomatopoeia.** Outside speech, ideophones name sounds directly — *riprprp* for a drip, *bet bät* for a patter. These enter a clause through the marker *-dhs* (§4).
 
 A defining trait is **obligatoriness**: when the quotative verb *o* introduces no quoted words — the bare "say it / blurt it out" use — an ideophone is **required** to fill the manner slot (`verbal-system.md` §12.4). One does not simply "say"; one says *boom-boom-boom*, or *yakitty-yak*, or *nuh-uh*. **[Provisional]**
 
 ## 4. Distribution
 
 - **After the quotative verb.** The core position: *o* + ideophone (`verbal-system.md` §12), obligatory when nothing is quoted (§3).
-- **As a predicate.** An ideophone can verbalize — take a frame and concord and head its own clause (`verbal-system.md` §4.2.3): *rekriiâ* → *rekriiâkm* "chatting."
+- **As a predicate.** An ideophone can verbalize — take a frame and concord and head its own clause (`verbal-system.md` §4.2.3): *rékriiá* → *rékriiákm* "chatting."
 
 <!-- example: E003 -->
 <!-- preview E003 · auto-generated from examples.md · do not edit -->
-> *Rhii riauśels rekriiâhii nopiiem.*  
+> *Ṙii riausels rékriiahii nopiiem.*  
 > We got-our-selves yicketty-yacking in-the-P.M.  
 > 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  
 > χ wrist rotation, "and so on"  
 > "We were chatting in the evening."  
 <!-- /preview -->
 <!-- preview E003 · auto-generated from examples.md · do not edit -->
-> *Rhii riauset rekriiâkm nopiiem.*  
+> *Rhii riauset rékriiákm nopiiem.*  
 > 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  
 > χ wrist rotation, "and so on"  
 > "We were chatting in the evening."  
 <!-- /preview -->
 
-- **As an onomatopoeia-object.** The marker *-ðs* (< GA *this*) introduces a sound-word into a clause, presenting it as the thing perceived: *rimmase nouśnðs riprprp* "noticing the drip-drip-drip." `[Placeholder: segmentation of *nouśnðs* pending]`
+- **As an onomatopoeia-object.** The marker *-dhs* (< GA *this*) introduces a sound-word into a clause, presenting it as the thing perceived: *rimmase nousndhs riprprp* "noticing the drip-drip-drip." `[Placeholder: segmentation of *nousndhs* pending]`
 - Whether ideophones can be modified, negated, or take their own arguments beyond these positions is **[Open]** (§10).
 
 ## 5. Phonotactics
@@ -85,22 +85,22 @@ A defining trait is **obligatoriness**: when the quotative verb *o* introduces n
 Ideophones are **exempt from constraints binding on the core lexicon** — the clearest sign that they form a class apart. Attested licenses:
 
 - **Rare or non-phonemes**, and clusters the core lexicon does not permit.
-- **Ultimate-syllable stress**, against the language's regular final-stress-with-pitch-residue pattern (`phonology.md` §3.4): the ideophone's accent can sit on a syllable the regular rules would never stress (*rhitmmtm*, on the geminate syllabic *m*).
-- **Glottal-stop realizations**: *t* surfaces as /ʔ/ in *rhitmmtm*.
-- **Reduplication** and partial reduplication as a productive shape (*rhemmemmêm*, *bauwouwou*, *bet bät*).
+- **Ultimate-syllable stress**, against the language's regular final-stress-with-pitch-residue pattern (`phonology.md` §3.4): the ideophone's accent can sit on a syllable the regular rules would never stress (*ṙixmmxm*, on the geminate syllabic *m*).
+- **Glottal-stop realizations**: *t* surfaces as /ʔ/ in *ṙixmmxm*.
+- **Reduplication** and partial reduplication as a productive shape (*ṙemmemmem*, *bauwouwou*, *bet bät*).
 
 These are descriptive observations **[Provisional]**, not yet formal rules; the phonotactic-exemption rule itself is the responsibility of `phonology.md`, where it is flagged for a dedicated session. `[New rule needed: ideophone phonotactic exemption — phonology session]`
 
 ## 6. Multimodality and gesture
 
-Many ideophones are **multimodal**: the spoken form is conventionally co-produced with a **gesture**, and the pair is the lexical unit. The gesture is not free illustration — it is conventionalized and shared, part of what the ideophone *is*. *rekriiâ* and *bauwouwou* both take a wrist rotation glossable as "and so on"; *rhemmemmêm* takes a back-of-hand rhythmic clap that beats out the bullet-pointed delivery.
+Many ideophones are **multimodal**: the spoken form is conventionally co-produced with a **gesture**, and the pair is the lexical unit. The gesture is not free illustration — it is conventionalized and shared, part of what the ideophone *is*. *rékriiá* and *bauwouwou* both take a wrist rotation glossable as "and so on"; *ṙemmemmem* takes a back-of-hand rhythmic clap that beats out the bullet-pointed delivery.
 
 **The χ convention.** Because the document set has no prior apparatus for gesture, this document introduces one. The Greek letter **χ** (for *kheir*, "hand") marks the gesture channel:
 
 - In the **inventory** (§2) and in entries, a member's conventional gesture is given in a **χ** field.
 - In **interlinear examples**, the gesture appears on its own line, prefixed **χ**, placed after the gloss line and aligned to the ideophone it accompanies:
 
-> *… rekriiâ.*
+> *… rékriiá.*
 > … chat.IDEO
 > χ wrist rotation, "and so on"
 > "… rambling on."
@@ -111,24 +111,24 @@ A χ line is added only where a gesture is conventionally part of the form; its 
 
 Ideophone spelling uses conventions for which `orthography.md` is the canonical home:
 
-- *t* is written where a glottal stop is heard (*rhitmmtm*), and stress falls on a geminate syllabic nasal — both following the phonotactic license of §5.
-- The onomatopoeia-object marker is written *-ðs* (§4).
+- *t* is written where a glottal stop is heard (*ṙixmmxm*), and stress falls on a geminate syllabic nasal — both following the phonotactic license of §5.
+- The onomatopoeia-object marker is written *-dhs* (§4).
 
-The interpunct plays **no** special role here: it has no beat- or rhythm-defining function, only the ordinary syllable-division disambiguation it performs across the lexicon (`orthography.md` §3.5), and a reduplicated form such as *rhemmemmêm* — its beats marked by gemination — carries no such ambiguity. This document records the usage; `orthography.md` sets the rule. `[New rule needed: ideophone orthography — glottal-stop *t*, -ðs — orthography session]`
+The interpunct plays **no** special role here: it has no beat- or rhythm-defining function, only the ordinary syllable-division disambiguation it performs across the lexicon (`orthography.md` §3.5), and a reduplicated form such as *ṙemmemmem* — its beats marked by gemination — carries no such ambiguity. This document records the usage; `orthography.md` sets the rule. `[New rule needed: ideophone orthography — glottal-stop *t*, -dhs — orthography session]`
 
 ## 8. Origin
 
-The class is built from GA's own expressive resources: onomatopoeia (*boom boom boom* → *rhemmemmêm*; *drip drip drip* → *riprprp*; *pitter-patter* → *bet bät*), reduplicative dismissives (*yakitty-yak* → *rekriiâ*), and interjections (*nuh-uh* → *rhitmmtm*). That the conlang grammaticalized a *manner-of-speech* system out of these — obligatory after the quotative, verbalizable, gesture-bearing — rather than retaining GA's manner-of-speaking verbs is of a piece with its broader habit of building grammar from colloquial, performative material (cf. the quotative from *go*, `verbal-system.md` §12.5).
+The class is built from GA's own expressive resources: onomatopoeia (*boom boom boom* → *ṙemmemmem*; *drip drip drip* → *riprprp*; *pitter-patter* → *bet bät*), reduplicative dismissives (*yakitty-yak* → *rékriiá*), and interjections (*nuh-uh* → *ṙixmmxm*). That the conlang grammaticalized a *manner-of-speech* system out of these — obligatory after the quotative, verbalizable, gesture-bearing — rather than retaining GA's manner-of-speaking verbs is of a piece with its broader habit of building grammar from colloquial, performative material (cf. the quotative from *go*, `verbal-system.md` §12.5).
 
 > *Analytical note.* Whether the gesture pairings are inherited from GA co-speech gesture or are conlang-internal conventionalizations is **[Open]** — a question for the language's pragmatics, with no data yet either way.
 
 ## 9. Glossing
 
-- **IDEO** — the gloss tag for an ideophone, whatever its internal shape. A verbalized ideophone glosses as `stem.IDEO-CONCORD` (*rekriiâkm* = `chat.IDEO-CONCORD`).
+- **IDEO** — the gloss tag for an ideophone, whatever its internal shape. A verbalized ideophone glosses as `stem.IDEO-CONCORD` (*rékriiákm* = `chat.IDEO-CONCORD`).
 - **χ** — the gesture channel (§6): a line prefixed χ, after the gloss, describing the co-speech gesture in prose.
-- Onomatopoeia introduced by *-ðs* are glossed with the marker segmented where possible.
+- Onomatopoeia introduced by *-dhs* are glossed with the marker segmented where possible.
 
-The internal morphology of an ideophone is generally **not** segmented in the gloss — the form is treated as an unanalyzed depiction — unless a recurring sub-part (a reduplicant, the *-ðs* marker) earns it.
+The internal morphology of an ideophone is generally **not** segmented in the gloss — the form is treated as an unanalyzed depiction — unless a recurring sub-part (a reduplicant, the *-dhs* marker) earns it.
 
 ## 10. Open questions
 
@@ -141,6 +141,10 @@ The internal morphology of an ideophone is generally **not** segmented in the gl
 ---
 
 ## Versioning notes
+
+### v1.3, November 2026 — Dimples respell
+
+The document's conlang forms are respelt to the Dimples orthography (`orthography.md` v4.0) by `tools/respell-dimples.mjs`: the acute for the pitch accent and any unpredictable stress, the ogonek for every nasal, `ṙ` /ɻ/, `rh nh mh` for the voiceless sonorants, `s` for `ś`, `th dh` for `þ ð`, `t` for `th` /tʰ/, `x` for /ʔ/, `ea` for `eu`, and `oö` for `oë`. Tune marks were recomputed by the v4.0 rule, with the author's per-word stress rulings taken from the explorer table. IPA, GA etyma, history (former and superseded forms) and these Versioning Notes keep their original spelling. Plan: `planning/dimples-reform-plan.md`. The ideophones' glottal stop is now `x` (*ṙixmmxm*), like the core lexicon's, and the onomatopoeia-object marker is *-dhs*.
 
 ### v1.2, June 2026 — examples migrated to the centralized corpus (roadmap B1b)
 

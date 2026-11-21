@@ -404,7 +404,7 @@ The richest minimal-pair territories are:
 
 ### v4.0, November 2026 — the Dimples spelling reform
 
-§1–§6 rewritten to the **Dimples** orthography, which the author picked on 2026-11-21 from the *Four Orthographies* explorer (`tools/orthography-explorer/`). Spec and rulings: `drafts/dimples-orthography.md`; roadmap: `planning/dimples-reform-plan.md`. Dimples replaced the earlier target, Hanging Garden (`drafts/hanging-garden-orthography.md`), and keeps that draft's accent rule and most of its rulings of 2026-11-15/16. The spelling of the other documents and the dictionary is converted afterwards (roadmap Phases 2–3), so until then canon examples elsewhere use the v3 spelling below.
+§1–§6 rewritten to the **Dimples** orthography, which the author picked on 2026-11-21 from the *Four Orthographies* explorer (`tools/orthography-explorer/`). Spec and rulings: `drafts/dimples-orthography.md`; roadmap: `planning/dimples-reform-plan.md`. Dimples replaced the earlier target, Hanging Garden (`drafts/hanging-garden-orthography.md`), and keeps that draft's accent rule and most of its rulings of 2026-11-15/16. The other canon documents, the dictionary and `data/paradigms/` were respelt the same day by `tools/respell-dimples.mjs` (roadmap Phases 2–3).
 
 **The plan.** The tune (pitch accent and stress) goes above the letter, as the acute. Nasality goes below it, as the ogonek. Everything else is spelled with letters.
 
