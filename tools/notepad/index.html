@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notepad</title>
+<style>
+/* Local fonts ship in ./fonts so this folder can be moved anywhere. Brill is the
+   safety net: it sits at the end of every font stack because it covers the IPA. */
+@font-face { font-family: "BrillX"; src: url("fonts/BrillX-normal.woff2") format("woff2"); font-style: normal; font-display: swap; }
+@font-face { font-family: "BrillX"; src: url("fonts/BrillX-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: "EBG"; src: url("fonts/EBG-normal.woff2") format("woff2"); font-style: normal; font-display: swap; }
+@font-face { font-family: "EBG"; src: url("fonts/EBG-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: "InterX"; src: url("fonts/InterX-normal.woff2") format("woff2"); font-style: normal; font-display: swap; }
+@font-face { font-family: "InterX"; src: url("fonts/InterX-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+
+:root {
+  --paper: #edf0ec; --page: #f9faf7; --ink: #1b2220; --muted: #5b6561; --rule: #c5ccc7;
+  --accent: #3443a8; --hi: #e3e7f7; --code: #e6eae6;
+  --mk: #fff1a6; --mk-edge: #d9b520; --ready: #ffd60a; --fire: #ff9500;
+  --f-ui: "Segoe UI", system-ui, sans-serif;
+  --f-text: "BrillX", serif;
+  --f-glyph: "BrillX", "Segoe UI", "Segoe UI Symbol", serif;
+  --f-mono: "Cascadia Mono", Consolas, "BrillX", monospace;
+  --size: 18px; --lh: 1.6; --measure: 46rem;
+}
+:root[data-theme="dark"] {
+  --paper: #131816; --page: #1a201e; --ink: #e4e9e5; --muted: #95a09a; --rule: #2f3834;
+  --accent: #9ba7ff; --hi: #262d44; --code: #232a27;
+  --mk: #4a3f0c; --mk-edge: #8a7414; --ready: #ffd60a; --fire: #ff9500;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-ui); font-size: 13.5px; line-height: 1.4;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+input, select { font: inherit; color: inherit; }
+.spacer { flex: 1; }
+.lab { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+[hidden] { display: none !important; }
+
+/* ---- top bar ---- */
+.bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+.brand { font-weight: 600; margin-right: 6px; }
+.btn { border: 1px solid var(--rule); background: var(--page); border-radius: 6px; padding: 4px 10px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--page); border-color: var(--accent); }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn.icon { padding: 4px 8px; }
+.grp { display: inline-flex; gap: 4px; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--page); }
+.seg button { background: transparent; border: 0; padding: 4px 10px; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* ---- layout ---- */
+.main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; min-height: 0; }
+.side { width: 240px; border-right: 1px solid var(--rule); display: flex; flex-direction: column; min-height: 0; }
+.chars { width: 310px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; min-height: 0; }
+/* minmax(0, …) everywhere: a long URL or code line must not widen the column, or every paragraph runs off the side. */
+.work { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); min-width: 0; min-height: 0; }
+@media (max-width: 1100px) { .side { width: 200px; } .chars { width: 270px; } }
+
+/* ---- sidebar ---- */
+.side-head { padding: 8px 10px 6px; display: flex; align-items: center; gap: 6px; }
+.side-head b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.side-head button { border: 0; background: none; padding: 2px 5px; border-radius: 4px; color: var(--muted); }
+.side-head button:hover { background: var(--hi); color: var(--ink); }
+#filter, #newname, #csearch { width: 100%; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--page); }
+.side .pad { padding: 0 10px 6px; }
+.tree { overflow-y: auto; padding: 0 6px 12px; flex: 1; }
+.tree details > summary { list-style: none; cursor: pointer; padding: 2px 4px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.tree details > summary::before { content: "▸"; display: inline-block; width: 1em; font-size: 10px; }
+.tree details[open] > summary::before { content: "▾"; }
+.tree details > summary:hover { background: var(--hi); color: var(--ink); }
+.tree .kids { padding-left: 12px; }
+.tree a { display: block; padding: 2px 6px 2px 18px; border-radius: 4px; color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tree a:hover { background: var(--hi); }
+.tree a.cur { background: var(--ink); color: var(--paper); }
+.tree a small { color: var(--muted); margin-left: 6px; }
+.tree a.cur small { color: inherit; opacity: .7; }
+.side-empty { padding: 4px 12px; color: var(--muted); }
+.side-empty p { margin: 6px 0 10px; }
+
+/* ---- tabs ---- */
+.tabs { display: flex; gap: 2px; padding: 6px 8px 0; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: thin; }
+.tab { display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 11px; border: 1px solid var(--rule); border-bottom: 0; border-radius: 6px 6px 0 0;
+  background: var(--paper); color: var(--muted); white-space: nowrap; cursor: pointer; max-width: 15rem; }
+.tab span { overflow: hidden; text-overflow: ellipsis; }
+.tab.on { background: var(--page); color: var(--ink); position: relative; top: 1px; }
+.tab .x { border: 0; background: none; padding: 0 4px; border-radius: 3px; color: var(--muted); line-height: 1.2; }
+.tab .x:hover { background: var(--hi); color: var(--ink); }
+.tab.dirty .x::before { content: "●"; font-size: 10px; }
+.tab.dirty .x span { display: none; }
+.tab.dirty .x:hover::before { content: none; }
+.tab.dirty .x:hover span { display: inline; }
+.tab i { font-style: italic; }
+.tab-add { border: 0; background: none; padding: 4px 10px; color: var(--muted); font-size: 16px; line-height: 1; }
+.tab-add:hover { color: var(--ink); }
+
+/* ---- editor + preview ---- */
+.panes { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; min-width: 0; background: var(--page); }
+.panes.split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.panes.split .preview { border-left: 1px solid var(--rule); }
+.panes.v-read .editors { display: none; }
+.panes:not(.split):not(.v-read) .preview { display: none; }
+.editors { position: relative; min-height: 0; min-width: 0; }
+.editors textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; border: 0; outline: 0; margin: 0;
+  background: var(--page); color: var(--ink); font-family: var(--f-text); font-size: var(--size); line-height: var(--lh);
+  padding: 28px max(24px, calc((100% - var(--measure)) / 2)) 40vh; tab-size: 4; font-variant-ligatures: none; }
+.panes.split .editors textarea { padding-left: 28px; padding-right: 28px; }
+.locked { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 10px; color: var(--muted); }
+.preview { overflow-y: auto; min-width: 0; padding: 28px max(24px, calc((100% - var(--measure)) / 2)) 30vh; }
+.panes.split .preview { padding-left: 28px; padding-right: 28px; }
+
+.md { font-family: var(--f-text); font-size: var(--size); line-height: var(--lh); overflow-wrap: anywhere; }
+.md h1, .md h2, .md h3, .md h4, .md h5, .md h6 { line-height: 1.25; font-weight: 600; margin: 1.3em 0 .45em; }
+.md h1 { font-size: 1.8em; margin-top: 0; }
+.md h2 { font-size: 1.4em; padding-top: .3em; border-top: 1px solid var(--rule); }
+.md h3 { font-size: 1.17em; }
+.md h4, .md h5, .md h6 { font-size: 1em; }
+.md p { margin: .6em 0; }
+.md ul, .md ol { padding-left: 1.6em; margin: .5em 0; }
+.md li { margin: .15em 0; }
+.md li.task { list-style: none; margin-left: -1.3em; }
+.md li.task input { margin-right: .5em; }
+.md blockquote { margin: .8em 0; padding: .1em 1em; border-left: 3px solid var(--rule); color: var(--muted); }
+.md code { font-family: var(--f-mono); font-size: .82em; background: var(--code); padding: .08em .3em; border-radius: 3px; }
+.md pre { background: var(--code); padding: 10px 12px; border-radius: 4px; white-space: pre-wrap; font-size: .85em; line-height: 1.45; }
+.md pre code { background: none; padding: 0; font-size: 1em; }
+.md hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5em 0; }
+.md a { color: var(--accent); cursor: pointer; }
+.md a.missing { color: var(--muted); text-decoration: underline dotted; cursor: default; }
+.md .tbl { overflow-x: auto; margin: .8em 0; }
+.md table { border-collapse: collapse; font-size: .9em; line-height: 1.4; }
+.md th, .md td { border: 1px solid var(--rule); padding: .3em .6em; vertical-align: top; }
+.md th { background: var(--code); text-align: left; }
+.md img { max-width: 100%; }
+.md .img-ph { font-family: var(--f-ui); font-size: .8em; color: var(--muted); }
+.md .empty { color: var(--muted); font-style: italic; }
+
+/* ---- keyboard dock ---- */
+.dock { border-top: 1px solid var(--rule); padding: 8px 12px 10px; background: var(--paper); }
+.kb { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 3px; user-select: none; }
+.kr { display: flex; gap: 3px; }
+.k { flex-basis: 0; position: relative; height: 38px; min-width: 0; padding: 0; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px;
+  background: var(--page); color: var(--muted); font-size: 11.5px; line-height: 1; overflow: hidden; }
+.k.gap { visibility: hidden; }
+.k .leg { position: absolute; left: 5px; top: 4px; font-family: var(--f-mono); font-size: 11px; }
+.k .big { font-family: var(--f-glyph); font-size: 20px; color: var(--ink); line-height: 38px; }
+.k.plain .leg { position: static; font-size: 13px; line-height: 36px; }
+.k.mod .leg { position: static; font-family: var(--f-ui); line-height: 36px; }
+.k.m { background: var(--mk); border-color: var(--mk-edge); }
+.k.m .big { padding-left: 8px; }
+.kb.alt .k:not(.m):not(.altk) { opacity: .35; }
+.kb.alt .k.m { background: var(--ready); border-color: var(--ink); }
+.kb.alt .k.m .big, .kb.alt .k.m .leg { color: #1b1a10; }
+.k.altk.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.k.down { transform: translateY(1px); border-bottom-width: 1px; background: var(--ink) !important; border-color: var(--ink) !important; color: var(--paper) !important; }
+.k.down .big, .k.down .leg { color: var(--paper) !important; }
+.k.fired { background: var(--fire) !important; border-color: var(--ink) !important; transition: none; }
+.k.fired .big, .k.fired .leg { color: #1b1a10 !important; }
+.k.fade { transition: background .4s; }
+.k.pick { outline: 2px dashed var(--accent); outline-offset: -3px; }
+.kb.picking .k:not(.mod):hover { outline: 2px solid var(--accent); outline-offset: -3px; }
+.k:hover { border-color: var(--accent); }
+@media (max-height: 820px) {
+  .dock { padding: 5px 12px 6px; }
+  .kb, .kr { gap: 2px; }
+  .k { height: 30px; }
+  .k .big { font-size: 17px; line-height: 30px; }
+  .k.plain .leg, .k.mod .leg { line-height: 28px; }
+  .k .leg { top: 2px; font-size: 10px; }
+  .kb-read { margin-top: 3px; }
+}
+.kb-read { max-width: 820px; margin: 6px auto 0; min-height: 20px; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kb-read .o { font-family: var(--f-glyph); font-size: 16px; color: var(--ink); }
+.kb-read .o.new { background: var(--ready); color: #1b1a10; border-radius: 3px; padding: 0 3px; }
+kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background: var(--page); color: var(--ink); }
+
+/* ---- character panel ---- */
+.ctabs { display: flex; gap: 4px; padding: 8px 10px 6px; }
+.ctabs button { flex: 1; border: 1px solid var(--rule); background: var(--page); border-radius: 5px; padding: 4px; }
+.ctabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.csearch { padding: 0 10px 6px; }
+.clist { overflow-y: auto; padding: 0 10px 16px; flex: 1; }
+.cg { margin: 8px 0 4px; display: flex; align-items: baseline; gap: 6px; }
+.cg .lab { flex: 1; }
+.cg button { border: 0; background: none; color: var(--accent); padding: 0; font-size: 12px; }
+.keys { display: flex; flex-wrap: wrap; gap: 3px; }
+.ch { position: relative; min-width: 34px; height: 36px; padding: 0 6px; border: 1px solid var(--rule); background: var(--page); border-radius: 5px;
+  font-family: var(--f-text), var(--f-glyph); font-size: 19px; line-height: 1; }
+.ch:hover { border-color: var(--accent); color: var(--accent); }
+.ch.wide { font-size: 17px; }
+.ch sub { position: absolute; right: 2px; bottom: 1px; font-family: var(--f-mono); font-size: 9.5px; color: var(--muted); line-height: 1; }
+.ch.pick { outline: 2px dashed var(--accent); outline-offset: 1px; }
+.clist.picking .ch.mk { border-style: dashed; }
+.setbar { display: flex; gap: 6px; align-items: center; margin: 6px 0 2px; }
+.setbar .btn { padding: 3px 10px; }
+.clist { overflow-x: auto; }
+.chart-wrap { overflow-x: auto; padding-bottom: 2px; }
+.ipa-chart { border-collapse: collapse; font-size: 10.5px; color: var(--muted); }
+.ipa-chart th { font-weight: 500; text-align: center; padding: 2px 1px; line-height: 1.15; }
+.ipa-chart th.pg { font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; border-bottom: 1px solid var(--rule); padding-bottom: 3px; }
+.ipa-chart th.pl { width: 51px; vertical-align: bottom; padding-top: 4px; }
+.ipa-chart th.mn { text-align: right; padding-right: 6px; width: 72px; }
+.ipa-chart tr.sec th { text-align: left; padding: 9px 0 3px; font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; }
+.ipa-chart td { border: 1px solid var(--rule); padding: 1px; }
+.pair { display: flex; gap: 1px; justify-content: center; }
+.pair > * { width: 24px; height: 28px; flex: none; }
+.ch.ipa { min-width: 0; padding: 0; font-size: 17px; }
+.keys .ch.ipa { min-width: 32px; padding: 0 5px; height: 34px; }
+.ch.ipa.multi { font-size: 13.5px; }
+.vchart { position: relative; margin: 4px 0 8px; }
+.vchart svg { position: absolute; left: 0; top: 0; stroke: var(--rule); stroke-width: 1.2; fill: none; }
+.vchart svg circle { fill: var(--muted); stroke: none; }
+.vchart .vl, .vchart .vr { position: absolute; font-size: 10px; color: var(--muted); white-space: nowrap; }
+.vchart .vl { top: 0; transform: translateX(-50%); }
+.vchart .ch { position: absolute; width: 26px; height: 26px; }
+.ch.in { background: var(--hi); border-color: var(--accent); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
+.ch.out { opacity: .35; }
+.cfoot { padding: 8px 10px; border-top: 1px solid var(--rule); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 12px; }
+.cnote { color: var(--muted); font-size: 12px; margin: 2px 0 8px; }
+.cnone { color: var(--muted); padding: 10px 0; }
+
+/* ---- status bar ---- */
+.status { display: flex; gap: 16px; align-items: center; padding: 3px 12px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.status .o { font-family: var(--f-glyph); font-size: 15px; color: var(--ink); }
+.status code { font-family: var(--f-mono); font-size: 11px; }
+.status .mode { color: var(--accent); font-weight: 600; }
+#st-char { overflow: hidden; text-overflow: ellipsis; }
+
+/* ---- popover, modal, toast ---- */
+.pop { position: fixed; z-index: 20; top: 44px; right: 12px; width: 330px; max-height: calc(100vh - 60px); overflow-y: auto;
+  background: var(--page); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.18); padding: 12px 14px; }
+.pop h4 { margin: 12px 0 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.pop h4:first-child { margin-top: 0; }
+.fonts { display: flex; flex-direction: column; gap: 2px; }
+.fonts button { display: flex; align-items: baseline; gap: 10px; text-align: left; border: 1px solid transparent; background: none; border-radius: 5px; padding: 3px 8px; }
+.fonts button:hover { background: var(--hi); }
+.fonts button[aria-pressed="true"] { border-color: var(--ink); }
+.fonts .sample { font-size: 18px; flex: 1; white-space: nowrap; overflow: hidden; }
+.fonts small { color: var(--muted); white-space: nowrap; }
+.row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.row > span:first-child { width: 6.5rem; color: var(--muted); }
+.row input[type="range"] { flex: 1; }
+.row label { display: flex; gap: 6px; align-items: center; }
+.modal-bg { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.3); display: grid; place-items: center; }
+.modal { background: var(--page); border-radius: 10px; padding: 18px 20px 14px; width: min(26rem, 92vw); box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+.modal p { margin: 0 0 16px; line-height: 1.5; }
+.modal .btns { display: flex; justify-content: flex-end; gap: 6px; }
+#toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 7px 14px; border-radius: 6px;
+  opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; max-width: 80vw; }
+#toast.show { opacity: 1; }
+.drop { outline: 3px dashed var(--accent); outline-offset: -8px; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <button class="btn icon" id="b-side" title="Show or hide the folder pane">☰</button>
+  <span class="brand">Notepad</span>
+  <div class="grp">
+    <button class="btn" id="b-new" title="New note">New</button>
+    <button class="btn" id="b-open" title="Open a file (Ctrl+O)">Open</button>
+    <button class="btn" id="b-folder" title="Open a folder of notes, like an Obsidian vault">Folder</button>
+    <button class="btn primary" id="b-save" title="Save (Ctrl+S)">Save</button>
+    <button class="btn" id="b-saveas" title="Save as (Ctrl+Shift+S)">Save as</button>
+  </div>
+  <span class="spacer"></span>
+  <div class="seg" id="view-seg" title="Ctrl+E cycles">
+    <button data-view="edit">Write</button><button data-view="split">Split</button><button data-view="read">Read</button>
+  </div>
+  <button class="btn" id="b-copy" title="Copy the whole note to the clipboard">Copy all</button>
+  <button class="btn" id="b-type" title="Font, size, page width, theme">Aa</button>
+  <button class="btn" id="b-kb" title="Show or hide the keyboard">Keyboard</button>
+  <button class="btn" id="b-chars" title="Show or hide the character panel">Characters</button>
+</header>
+
+<div class="main">
+  <nav class="side" id="side"></nav>
+  <section class="work">
+    <div class="tabs" id="tabs"></div>
+    <div class="panes" id="panes">
+      <div class="editors" id="editors"></div>
+      <article class="preview md" id="preview"></article>
+    </div>
+    <div class="dock" id="dock">
+      <div class="kb" id="kb"></div>
+      <div class="kb-read" id="kb-read"></div>
+    </div>
+  </section>
+  <aside class="chars" id="chars">
+    <div class="ctabs" id="ctabs">
+      <button data-p="marks">Marks</button><button data-p="ipa">IPA</button><button data-p="sym">Symbols</button>
+    </div>
+    <div class="csearch"><input id="csearch" type="search" placeholder="Find: schwa, esh, tilde, voiceless…" autocomplete="off" spellcheck="false"></div>
+    <div class="clist" id="clist"></div>
+    <div class="cfoot" id="cfoot"></div>
+  </aside>
+</div>
+
+<footer class="status">
+  <span id="st-char"></span><span class="spacer"></span><span id="st-mode"></span><span id="st-count"></span><span id="st-save"></span>
+</footer>
+
+<div class="pop" id="pop" hidden></div>
+<div id="modal" hidden></div>
+<div id="toast"></div>
+
+<!-- ======================================================================
+     CORE: data tables and pure text functions (no DOM).
+     ====================================================================== -->
+<script id="core">
+'use strict';
+
+/* ---------- combining marks ----------
+   key: the physical key (KeyboardEvent.code) that applies the mark with Alt held.
+   These are only defaults: the Marks panel can reassign any of them. */
+const MARKS = [
+  // accents for Latin-script languages (also the tone marks)
+  { c: '́', n: 'acute', g: 'acc', key: 'Quote', ex: 'á' },
+  { c: '̀', n: 'grave', g: 'acc', key: 'Backquote', ex: 'à' },
+  { c: '̂', n: 'circumflex', g: 'acc', key: 'Digit6', ex: 'â' },
+  { c: '̌', n: 'caron (háček)', g: 'acc', key: 'KeyV', ex: 'š' },
+  { c: '̃', n: 'tilde (nasal)', g: 'acc', key: 'KeyN', ex: 'ñ' },
+  { c: '̄', n: 'macron (long, mid tone)', g: 'acc', key: 'Minus', ex: 'ā' },
+  { c: '̈', n: 'diaeresis (umlaut; IPA centralized)', g: 'acc', key: 'Semicolon', ex: 'ä' },
+  { c: '̆', n: 'breve (extra-short)', g: 'acc', key: 'KeyB', ex: 'ă' },
+  { c: '̇', n: 'dot above', g: 'acc', key: 'KeyI', ex: 'ż' },
+  { c: '̊', n: 'ring above', g: 'acc', key: 'KeyO', ex: 'å' },
+  { c: '̋', n: 'double acute (extra-high tone)', g: 'acc', key: 'Digit2', ex: 'ő' },
+  { c: '̏', n: 'double grave (extra-low tone)', g: 'acc', ex: 'ȁ' },
+  { c: '̉', n: 'hook above', g: 'acc', key: 'KeyH', ex: 'ả' },
+  { c: '̛', n: 'horn', g: 'acc', key: 'KeyR', ex: 'ơ' },
+  { c: '̑', n: 'inverted breve', g: 'acc', ex: 'ȃ' },
+  { c: '̓', n: 'comma above', g: 'acc', ex: 'ἀ' },
+  { c: '̣', n: 'dot below', g: 'acc', key: 'Period', ex: 'ạ' },
+  { c: '̦', n: 'comma below', g: 'acc', key: 'Comma', ex: 'ș' },
+  { c: '̧', n: 'cedilla', g: 'acc', key: 'KeyC', ex: 'ç' },
+  { c: '̨', n: 'ogonek', g: 'acc', key: 'KeyQ', ex: 'ą' },
+  { c: '̱', n: 'macron below', g: 'acc', ex: 'ḇ' },
+  // IPA diacritics
+  { c: '̥', n: 'voiceless (ring below)', g: 'ipa', key: 'Digit0', ex: 'n̥' },
+  { c: '̊', n: 'voiceless (ring above, for descenders)', g: 'ipa', ex: 'ŋ̊', dup: true },
+  { c: '̬', n: 'voiced (caron below)', g: 'ipa', ex: 's̬' },
+  { c: '̤', n: 'breathy voiced (diaeresis below)', g: 'ipa', ex: 'b̤' },
+  { c: '̰', n: 'creaky voiced (tilde below)', g: 'ipa', ex: 'a̰' },
+  { c: '̩', n: 'syllabic (line below)', g: 'ipa', key: 'Digit1', ex: 'n̩' },
+  { c: '̍', n: 'syllabic (line above, for descenders)', g: 'ipa', ex: 'ŋ̍' },
+  { c: '̯', n: 'non-syllabic (inverted breve below)', g: 'ipa', ex: 'e̯' },
+  { c: '̃', n: 'nasalized (tilde)', g: 'ipa', ex: 'ẽ', dup: true },
+  { c: '̴', n: 'velarized or pharyngealized (tilde overlay)', g: 'ipa', ex: 'ɫ' },
+  { c: '̪', n: 'dental (bridge below)', g: 'ipa', ex: 't̪' },
+  { c: '̺', n: 'apical (inverted bridge below)', g: 'ipa', ex: 't̺' },
+  { c: '̻', n: 'laminal (square below)', g: 'ipa', ex: 't̻' },
+  { c: '̼', n: 'linguolabial (seagull below)', g: 'ipa', ex: 't̼' },
+  { c: '̹', n: 'more rounded (right half ring below)', g: 'ipa', ex: 'ɔ̹' },
+  { c: '̜', n: 'less rounded (left half ring below)', g: 'ipa', ex: 'ɔ̜' },
+  { c: '̟', n: 'advanced (plus below)', g: 'ipa', ex: 'u̟' },
+  { c: '̠', n: 'retracted (minus below)', g: 'ipa', ex: 'i̠' },
+  { c: '̝', n: 'raised (up tack below)', g: 'ipa', ex: 'e̝' },
+  { c: '̞', n: 'lowered (down tack below)', g: 'ipa', ex: 'e̞' },
+  { c: '̘', n: 'advanced tongue root (left tack below)', g: 'ipa', ex: 'e̘' },
+  { c: '̙', n: 'retracted tongue root (right tack below)', g: 'ipa', ex: 'e̙' },
+  { c: '̽', n: 'mid-centralized (x above)', g: 'ipa', ex: 'e̽' },
+  { c: '̚', n: 'no audible release (corner above)', g: 'ipa', ex: 'd̚' },
+  { c: '͡', n: 'tie bar above (affricate, double articulation)', g: 'ipa', ex: 't͡ʃ' },
+  { c: '͜', n: 'tie bar below', g: 'ipa', ex: 't͜ʃ' },
+];
+const MARK_GROUPS = [['acc', 'Accents and tone marks'], ['ipa', 'IPA diacritics']];
+const markName = c => (MARKS.find(m => m.c === c && !m.dup) || MARKS.find(m => m.c === c) || {}).n || 'combining mark';
+const DEFAULT_KEYS = Object.fromEntries(MARKS.filter(m => m.key).map(m => [m.key, m.c]));
+
+/* ---------- the IPA chart ----------
+   Laid out like the tables on Wikipedia's "International Phonetic Alphabet" page:
+   places of articulation across, manners down, voiceless on the left of each cell
+   and voiced on the right. Affricates and the non-pulmonic consonants share the
+   same place columns, so every symbol sits under its point of articulation.
+   Left out on purpose: the newest extIPA letters (𝼅 𝼆 𝼄 𝼈 𝼊), which the bundled
+   fonts can't draw. */
+const PLACES = [
+  // [short label (soft hyphens let it wrap), full name]
+  ['Bi­labial', 'bilabial'], ['Labio­dental', 'labiodental'], ['Linguo­labial', 'linguolabial'], ['Dental', 'dental'],
+  ['Alveolar', 'alveolar'], ['Post­alveolar', 'postalveolar'], ['Retro­flex', 'retroflex'], ['Palatal', '(alveolo-)palatal'],
+  ['Velar', 'velar'], ['Uvular', 'uvular'], ['Pharyn­geal', 'pharyngeal/epiglottal'], ['Glottal', 'glottal'],
+];
+const PLACE_GROUPS = [['Labial', 0, 2], ['Coronal', 2, 7], ['Dorsal', 7, 10], ['Laryngeal', 10, 12]];
+// Each row: [label, manner (for the names), 12 cells "voiceless|voiced", options]. noVoice: name without voicing.
+const CHART = [
+  ['Pulmonic', [
+    ['Nasal', 'nasal', ['m̥|m', 'ɱ̊|ɱ', '|n̼', 'n̪̊|n̪', 'n̥|n', 'n̠̊|n̠', 'ɳ̊|ɳ', 'ɲ̊|ɲ', 'ŋ̊|ŋ', 'ɴ̥|ɴ', '', '']],
+    ['Plosive', 'plosive', ['p|b', 'p̪|b̪', 't̼|d̼', 't̪|d̪', 't|d', '', 'ʈ|ɖ', 'c|ɟ', 'k|ɡ', 'q|ɢ', 'ʡ|', 'ʔ|']],
+    ['Sibilant fricative', 'sibilant fricative', ['', '', '', 's̪|z̪', 's|z', 'ʃ|ʒ', 'ʂ|ʐ', 'ɕ|ʑ', '', '', '', '']],
+    ['Fricative', 'fricative', ['ɸ|β', 'f|v', 'θ̼|ð̼', 'θ|ð', 'θ̠|ð̠', 'ɹ̠̊˔|ɹ̠˔', 'ɻ̊˔|ɻ˔', 'ç|ʝ', 'x|ɣ', 'χ|ʁ', 'ħ|ʕ', 'h|ɦ']],
+    ['Approximant', 'approximant', ['|β̞', '|ʋ', '', '|ð̞', '|ɹ', '|ɹ̠', '|ɻ', '|j', '|ɰ', '', '', '']],
+    ['Tap, flap', 'tap', ['|ⱱ̟', '|ⱱ', '', '', 'ɾ̥|ɾ', '', 'ɽ̊|ɽ', '', '', '|ɢ̆', '|ʡ̆', '']],
+    ['Trill', 'trill', ['ʙ̥|ʙ', '', '', '', 'r̥|r', '|r̠', 'ɽ̊r̥|ɽr', '', '', 'ʀ̥|ʀ', 'ʜ|ʢ', '']],
+    ['Lateral fricative', 'lateral fricative', ['', '', '', 'ɬ̪|', 'ɬ|ɮ', '', 'ꞎ|', 'ʎ̝̊|ʎ̝', 'ʟ̝̊|ʟ̝', '', '', '']],
+    ['Lateral approximant', 'lateral approximant', ['', '', '', '|l̪', 'l̥|l', '|l̠', 'ɭ̊|ɭ', 'ʎ̥|ʎ', 'ʟ̥|ʟ', '|ʟ̠', '', '']],
+    ['Lateral flap', 'lateral flap', ['', '', '', '', 'ɺ̥|ɺ', '', '', '|ʎ̆', '|ʟ̆', '', '', '']],
+  ]],
+  ['Affricates', [
+    ['Sibilant affricate', 'sibilant affricate', ['', '', '', '', 't͡s|d͡z', 't͡ʃ|d͡ʒ', 't͡ʂ|d͡ʐ', 't͡ɕ|d͡ʑ', '', '', '', '']],
+    ['Affricate', 'affricate', ['p͡ɸ|b͡β', 'p̪͡f|b̪͡v', '', 't̪͡θ|d̪͡ð', '', '', '', 'c͡ç|ɟ͡ʝ', 'k͡x|ɡ͡ɣ', 'q͡χ|ɢ͡ʁ', 'ʡ͡ʜ|ʡ͡ʢ', 'ʔ͡h|']],
+    ['Lateral affricate', 'lateral affricate', ['', '', '', '', 't͡ɬ|d͡ɮ', '', '', '', '', '', '', '']],
+  ]],
+  ['Non-pulmonic', [
+    ['Implosive', 'implosive', ['ɓ̥|ɓ', '', '', '', 'ɗ̥|ɗ', '', 'ᶑ̊|ᶑ', 'ʄ̊|ʄ', 'ɠ̊|ɠ', 'ʛ̥|ʛ', '', '']],
+    ['Ejective', 'ejective', ['pʼ|', '', '', '', 'tʼ|', '', 'ʈʼ|', 'cʼ|', 'kʼ|', 'qʼ|', '', ''], { noVoice: true }],
+    ['Ejective fricative', 'ejective fricative', ['ɸʼ|', 'fʼ|', '', 'θʼ|', 'sʼ|', 'ʃʼ|', 'ʂʼ|', 'ɕʼ|', 'xʼ|', 'χʼ|', '', ''], { noVoice: true }],
+    ['Click', 'click', ['ʘ|', '', '', 'ǀ|', 'ǃ|', '', '', 'ǂ|', '', '', '', ''], { noVoice: true }],
+    ['Lateral click', 'lateral click', ['', '', '', '', 'ǁ|', '', '', '', '', '', '', ''], { noVoice: true }],
+  ]],
+];
+const cellSlots = cell => cell ? cell.split('|') : ['', ''];
+
+// Vowels on the trapezoid: [symbol, row (0 close … 6 open), column (0 front … 1 back), side: -1 unrounded (left of the point), 1 rounded (right), 0 alone]
+const VOWEL_ROWS = ['close', 'near-close', 'close-mid', 'mid', 'open-mid', 'near-open', 'open'];
+const VOWELS = [
+  ['i', 0, 0, -1], ['y', 0, 0, 1], ['ɨ', 0, .5, -1], ['ʉ', 0, .5, 1], ['ɯ', 0, 1, -1], ['u', 0, 1, 1],
+  ['ɪ', 1, .2, -1], ['ʏ', 1, .2, 1], ['ʊ', 1, .8, 1],
+  ['e', 2, 0, -1], ['ø', 2, 0, 1], ['ɘ', 2, .5, -1], ['ɵ', 2, .5, 1], ['ɤ', 2, 1, -1], ['o', 2, 1, 1],
+  ['e̞', 3, 0, -1], ['ø̞', 3, 0, 1], ['ə', 3, .5, 0], ['ɤ̞', 3, 1, -1], ['o̞', 3, 1, 1],
+  ['ɛ', 4, 0, -1], ['œ', 4, 0, 1], ['ɜ', 4, .5, -1], ['ɞ', 4, .5, 1], ['ʌ', 4, 1, -1], ['ɔ', 4, 1, 1],
+  ['æ', 5, 0, -1], ['ɐ', 5, .5, 0],
+  ['a', 6, 0, -1], ['ɶ', 6, 0, 1], ['ä', 6, .5, 0], ['ɑ', 6, 1, -1], ['ɒ', 6, 1, 1],
+];
+const vowelName = ([, r, c, side]) => `${VOWEL_ROWS[r]} ${c === 0 ? 'front' : c === 1 ? 'back' : c < .5 ? 'near-front' : c > .5 ? 'near-back' : 'central'}${side < 0 ? ' unrounded' : side > 0 ? ' rounded' : ''} vowel`;
+
+// Everything else the IPA tab shows, as plain groups under the chart and the trapezoid.
+const IPA_EXTRA = [
+  ['Other consonants', [
+    ['w', 'voiced labial-velar approximant'], ['ʍ', 'voiceless labial-velar fricative (inverted w)'], ['ɥ', 'labial-palatal approximant (turned h)'], ['ɫ', 'velarized alveolar lateral (dark l)'],
+    ['kʷ', 'labialized velar plosive'], ['k͡p', 'voiceless labial-velar plosive'], ['ɡ͡b', 'voiced labial-velar plosive'], ['ŋ͡m', 'labial-velar nasal'],
+    ['ɧ', 'Swedish sj-sound (heng)'], ['tʃ', 'ch without a tie bar'], ['dʒ', 'j without a tie bar'], ['ʧ', 'tesh ligature (old style)'], ['ʤ', 'dezh ligature (old style)'], ['ʼ', 'ejective (modifier apostrophe)'],
+  ]],
+  ['Other vowels', [
+    ['ɚ', 'r-coloured schwa (schwar)'], ['ɝ', 'r-coloured open-mid central vowel'], ['ᵻ', 'barred small capital i'], ['ᵿ', 'barred upsilon'],
+  ]],
+  ['Stress, length, boundaries', [
+    ['ˈ', 'primary stress'], ['ˌ', 'secondary stress'], ['ː', 'long (length mark)'], ['ˑ', 'half-long'], ['.', 'syllable break'], ['|', 'minor (foot) group'], ['‖', 'major (intonation) group'], ['‿', 'linking (absence of a break)'],
+  ]],
+  ['Tone and intonation', [
+    ['˥', 'extra-high tone letter'], ['˦', 'high tone letter'], ['˧', 'mid tone letter'], ['˨', 'low tone letter'], ['˩', 'extra-low tone letter'],
+    ['˩˥', 'rising contour'], ['˥˩', 'falling contour'], ['˧˥', 'high rising contour'], ['˩˧', 'low rising contour'],
+    ['ꜛ', 'upstep'], ['ꜜ', 'downstep'], ['↗', 'global rise'], ['↘', 'global fall'],
+  ]],
+  ['Superscripts', [
+    ['ʰ', 'aspirated'], ['ʱ', 'breathy-voiced release'], ['ʷ', 'labialized'], ['ʲ', 'palatalized'], ['ˠ', 'velarized'], ['ˤ', 'pharyngealized'], ['ⁿ', 'nasal release'], ['ˡ', 'lateral release'],
+    ['ˀ', 'glottalized'], ['ᵊ', 'superscript schwa'], ['ᶿ', 'superscript theta (dental release)'], ['ˣ', 'superscript x (velar release)'], ['ᵝ', 'superscript beta'], ['˞', 'rhotic hook (r-coloured)'],
+  ]],
+];
+// Tone diacritics shown in the IPA tab beside the IPA diacritics (they live in MARKS as accents).
+const TONE_MARKS = ['̋', '́', '̄', '̀', '̏', '̌', '̂'];
+
+// Common names the position-derived names lack.
+const IPA_NICK = {
+  'ɨ': 'barred i', 'ʉ': 'barred u', 'ɯ': 'turned m', 'ɪ': 'small capital i, lax i', 'ʏ': 'small capital y', 'ʊ': 'upsilon, horseshoe, lax u', 'ø': 'slashed o',
+  'ɘ': 'reversed e', 'ɵ': 'barred o', 'ɤ': "ram's horns", 'ə': 'schwa', 'ɛ': 'epsilon', 'œ': 'oe ligature', 'ɜ': 'reversed epsilon', 'ɞ': 'closed reversed epsilon',
+  'ʌ': 'wedge, turned v, caret', 'ɔ': 'open o', 'æ': 'ash', 'ɐ': 'turned a', 'ɶ': 'small capital oe', 'ɑ': 'script a, alpha', 'ɒ': 'turned script a',
+  'ɟ': 'barred dotless j', 'ɡ': 'script g', 'ɢ': 'small capital g', 'ʔ': 'glottal stop', 'ʡ': 'epiglottal stop', 'ɱ': 'meng', 'ɲ': 'left-tail n', 'ŋ': 'eng, engma',
+  'ɴ': 'small capital n', 'ʙ': 'small capital b', 'ʀ': 'small capital r', 'ɾ': 'fish-hook r', 'ɸ': 'phi', 'β': 'beta', 'θ': 'theta', 'ð': 'eth', 'ʃ': 'esh',
+  'ʒ': 'ezh, yogh', 'ɕ': 'curly-tail c', 'ʑ': 'curly-tail z', 'ç': 'c cedilla', 'ʝ': 'curly-tail j', 'ɣ': 'gamma', 'χ': 'chi', 'ʁ': 'inverted small capital r',
+  'ħ': 'barred h', 'ʕ': 'reversed glottal stop', 'ɦ': 'hooktop h', 'ɬ': 'belted l', 'ɮ': 'lezh', 'ʋ': 'script v', 'ɹ': 'turned r, English r', 'ɻ': 'turned r with tail',
+  'ʎ': 'turned y', 'ʟ': 'small capital l', 'ʘ': 'bullseye', 'ǀ': 'pipe', 'ǃ': 'exclamation', 'ǂ': 'double-barred pipe', 'ǁ': 'double pipe',
+  't͡ʃ': 'ch', 'd͡ʒ': 'j, dzh', 'ä': 'a with diaeresis',
+};
+
+// Every IPA symbol with a name: chart cells (named from their position), vowels, then the extra groups.
+const IPA_ITEMS = [];
+for (const [, rows] of CHART) for (const [, manner, cells, opt = {}] of rows) cells.forEach((cell, i) => cellSlots(cell).forEach((c, side) => {
+  if (!c) return;
+  const voice = opt.noVoice ? '' : (side ? 'voiced ' : 'voiceless ');
+  IPA_ITEMS.push({ c, n: `${voice}${PLACES[i][1]} ${manner}${IPA_NICK[c] ? ` (${IPA_NICK[c]})` : ''}` });
+}));
+for (const v of VOWELS) IPA_ITEMS.push({ c: v[0], n: vowelName(v) + (IPA_NICK[v[0]] ? ` (${IPA_NICK[v[0]]})` : '') });
+for (const [, items] of IPA_EXTRA) for (const [c, n] of items) IPA_ITEMS.push({ c, n });
+
+/* ---------- symbol sets for the IPA tab ----------
+   English: General American phonemes plus the allophones transcriptions use most.
+   Dialect: the conlang's inventory as phonology.md §2 states it, with its allophones
+   ([k], [s], [l], [ɨ], [ɔ]) and the marks its transcriptions use.
+   Both can be edited in the page ("Edit set"); these are the defaults. */
+const IPA_SETS = {
+  english: {
+    label: 'English',
+    chars: ['p', 'b', 't', 'd', 'k', 'ɡ', 'ʔ', 'ɾ', 'f', 'v', 'θ', 'ð', 's', 'z', 'ʃ', 'ʒ', 'h', 'm', 'n', 'ŋ', 'ɹ', 'l', 'ɫ', 'j', 'w', 'ʍ',
+      't͡ʃ', 'd͡ʒ', 'tʃ', 'dʒ', 'i', 'ɪ', 'e', 'ɛ', 'æ', 'ɑ', 'ɔ', 'o', 'ʊ', 'u', 'ʌ', 'ə', 'a', 'ɚ', 'ɝ',
+      'ˈ', 'ˌ', 'ː', '.', 'ʰ', '̩', '̃', '̥'],
+  },
+  dialect: {
+    label: 'Dialect',
+    chars: ['p', 'b', 't', 'ʔ', 'k', 'kʷ', 'θ', 'ð', 's', 'z', 'ʃ', 'h', 'm', 'n', 'm̥', 'n̥', 'ɾ', 'ɾ̥', 'l', 'w', 'j', 'ɻ',
+      'i', 'ɪ', 'ɨ', 'e', 'ɛ', 'o', 'ɔ', 'a', 'ɑ', 'œ',
+      'ˈ', 'ˌ', 'ː', '.', 'ʷ', '̃', '̩', '̥', '̤', '́'],
+  },
+};
+
+/* ---------- other symbols ---------- */
+const SYMBOLS = [
+  ['Extra letters', [
+    ['æ', 'ash'], ['Æ', 'capital ash'], ['ø', 'o slash'], ['Ø', 'capital o slash'], ['œ', 'oe ligature'], ['Œ', 'capital oe'], ['ß', 'sharp s, eszett'], ['ẞ', 'capital sharp s'],
+    ['þ', 'thorn'], ['Þ', 'capital thorn'], ['ð', 'eth'], ['Ð', 'capital eth'], ['ł', 'l with stroke'], ['Ł', 'capital l with stroke'], ['đ', 'd with stroke'], ['Đ', 'capital d with stroke'],
+    ['ı', 'dotless i'], ['İ', 'capital i with dot'], ['ŋ', 'eng'], ['Ŋ', 'capital eng'], ['ə', 'schwa'], ['Ə', 'capital schwa'], ['ɛ', 'open e'], ['Ɛ', 'capital open e'],
+    ['ɔ', 'open o'], ['Ɔ', 'capital open o'], ['ʒ', 'ezh'], ['Ʒ', 'capital ezh'], ['ħ', 'h with stroke'], ['ſ', 'long s'], ['ƿ', 'wynn'], ['ȝ', 'yogh'],
+  ]],
+  ['Quotes and dashes', [
+    ['‘', 'left single quote'], ['’', 'right single quote, apostrophe'], ['“', 'left double quote'], ['”', 'right double quote'], ['‚', 'low single quote'], ['„', 'low double quote'],
+    ['«', 'left guillemet'], ['»', 'right guillemet'], ['‹', 'single left guillemet'], ['›', 'single right guillemet'], ['–', 'en dash'], ['—', 'em dash'],
+    ['…', 'ellipsis'], ['·', 'middle dot, interpunct'], ['•', 'bullet'], ['′', 'prime'], ['″', 'double prime'], ['¡', 'inverted exclamation'], ['¿', 'inverted question'],
+    ['§', 'section sign'], ['¶', 'pilcrow, paragraph'], ['†', 'dagger'], ['‡', 'double dagger'], [' ', 'no-break space', '⍽'],
+  ]],
+  ['Linguistics', [
+    ['⟨', 'left angle bracket (spelling)'], ['⟩', 'right angle bracket (spelling)'], ['∅', 'null, empty set'], ['→', 'becomes, rightwards arrow'], ['←', 'comes from, leftwards arrow'],
+    ['↔', 'alternates with'], ['⇒', 'implies'], ['>', 'develops into'], ['<', 'derives from'], ['~', 'varies with'], ['≈', 'approximately'], ['≠', 'not equal'],
+    ['*', 'reconstructed or ungrammatical'], ['#', 'word boundary'], ['$', 'syllable boundary'], ['σ', 'sigma, syllable'], ['μ', 'mu, mora'], ['◌', 'dotted circle (placeholder)'],
+    ['±', 'plus-minus'], ['×', 'times'], ['°', 'degree'], ['✓', 'check mark'], ['✗', 'cross mark'], ['★', 'star'],
+  ]],
+  ['Greek', [
+    ['α', 'alpha'], ['β', 'beta'], ['γ', 'gamma'], ['δ', 'delta'], ['ε', 'epsilon'], ['ζ', 'zeta'], ['η', 'eta'], ['θ', 'theta'], ['ι', 'iota'], ['κ', 'kappa'], ['λ', 'lambda'], ['μ', 'mu'],
+    ['ν', 'nu'], ['ξ', 'xi'], ['ο', 'omicron'], ['π', 'pi'], ['ρ', 'rho'], ['σ', 'sigma'], ['ς', 'final sigma'], ['τ', 'tau'], ['υ', 'upsilon'], ['φ', 'phi'], ['χ', 'chi'], ['ψ', 'psi'], ['ω', 'omega'],
+  ]],
+];
+
+/* ---------- IPA cycling ----------
+   Alt+= after a letter swaps it for its IPA look-alikes, one step per press, and
+   back to the plain letter at the end. Inside /slashes/ plain = does the same. */
+const CYCLE_CODE = 'Equal';
+const IPA_CYCLES = {
+  a: 'ɑæɐʌɒɶ', e: 'ɛəɜɘɚɝ', i: 'ɪɨ', o: 'ɔøɵœɤ', u: 'ʊʉɯ', y: 'ʏʎ',
+  b: 'βɓʙ', c: 'çɕ', d: 'ðɖɗ', g: 'ɡɣɢɠ', h: 'ʰɦħɥʜ', j: 'ʲʝɟʄ', l: 'ɫɬɮɭʟɺ', m: 'ɱ', n: 'ŋɲɳɴⁿ',
+  p: 'ɸ', r: 'ɾɹɻɽʀʁ', s: 'ʃʂ', t: 'θʈ', v: 'ʋⱱ', w: 'ʷʍɰ', x: 'χ', z: 'ʒʐʑ',
+  '?': 'ʔʕʡʢ', '|': '‖ǀǁ', '!': 'ǃ', ':': 'ːˑ', "'": 'ˈˌ',
+};
+// Inside /slashes/ these keys type IPA straight away.
+const SLASH_DIRECT = { "'": 'ˈ', ',': 'ˌ', ':': 'ː' };
+
+function ipaCycle(g) {
+  const lower = g.toLowerCase();
+  if (IPA_CYCLES[lower]) return Array.from(IPA_CYCLES[lower])[0];
+  for (const [b, vs] of Object.entries(IPA_CYCLES)) {
+    const arr = Array.from(vs), k = arr.indexOf(g);
+    if (k >= 0) return k + 1 < arr.length ? arr[k + 1] : b;
+  }
+  return null;
+}
+
+/* ---------- fonts ---------- */
+const FONTS = [
+  { id: 'brill', label: 'Brill', css: '"BrillX"', note: 'serif · full IPA' },
+  { id: 'gentium', label: 'Gentium Book Plus', css: '"Gentium Book Plus"', g: 'Gentium+Book+Plus:ital,wght@0,400;0,700;1,400', note: 'serif · full IPA' },
+  { id: 'charis', label: 'Charis SIL', css: '"Charis SIL"', g: 'Charis+SIL:ital,wght@0,400;0,700;1,400', note: 'serif · full IPA' },
+  { id: 'noto-serif', label: 'Noto Serif', css: '"Noto Serif"', g: 'Noto+Serif:ital,wght@0,400;0,700;1,400', note: 'serif' },
+  { id: 'ebg', label: 'EB Garamond', css: '"EBG"', note: 'serif · IPA from Brill' },
+  { id: 'andika', label: 'Andika', css: '"Andika"', g: 'Andika:ital,wght@0,400;0,700;1,400', note: 'sans · full IPA' },
+  { id: 'noto-sans', label: 'Noto Sans', css: '"Noto Sans"', g: 'Noto+Sans:ital,wght@0,400;0,700;1,400', note: 'sans' },
+  { id: 'inter', label: 'Inter', css: '"InterX"', note: 'sans' },
+  { id: 'segoe', label: 'Segoe UI', css: '"Segoe UI"', note: 'sans · Windows' },
+  { id: 'noto-mono', label: 'Noto Sans Mono', css: '"Noto Sans Mono"', g: 'Noto+Sans+Mono:wght@400;700', note: 'mono' },
+  { id: 'cascadia', label: 'Cascadia Mono', css: '"Cascadia Mono", Consolas', note: 'mono · Windows' },
+];
+const fontStack = f => `${f.css}, "BrillX", "Segoe UI", serif`;
+
+/* ---------- text helpers ---------- */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const SEG = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const hex = c => 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+const cps = s => Array.from(s).map(hex).join(' ');
+
+// The grapheme (letter plus its marks) that ends at pos.
+function graphemeBefore(v, pos) {
+  const from = Math.max(0, pos - 48);
+  let last = null;
+  for (const s of SEG.segment(v.slice(from, pos))) last = s;
+  return last ? { start: from + last.index, g: last.segment } : { start: pos, g: '' };
+}
+const canTakeMark = g => !!g && /[\p{L}\p{N}◌]/u.test(Array.from(g.normalize('NFD'))[0]);
+const hasMark = (g, mark) => Array.from(g.normalize('NFD')).indexOf(mark, 1) >= 1;
+
+// Add the mark, or take it off if it is already there. Unicode orders the marks.
+function toggleMark(g, mark, norm) {
+  const d = Array.from(g.normalize('NFD'));
+  const i = d.indexOf(mark, 1);
+  const on = i < 1;
+  if (on) d.push(mark); else d.splice(i, 1);
+  return { text: d.join('').normalize(norm), on };
+}
+
+// With a selection: put the mark on every letter, or take it off all of them if all have it.
+function markSelection(text, mark, norm) {
+  const gs = Array.from(SEG.segment(text), s => s.segment);
+  const letters = gs.filter(canTakeMark);
+  const allHave = letters.length > 0 && letters.every(g => hasMark(g, mark));
+  return gs.map(g => canTakeMark(g) && hasMark(g, mark) === allHave ? toggleMark(g, mark, norm).text : g).join('');
+}
+
+// Is the caret between an opening and a closing slash on this line (an IPA transcription)?
+function inIpaSlashes(before) {
+  let inside = false, code = false;
+  for (let j = 0; j < before.length; j++) {
+    const ch = before[j];
+    if (ch === '`') { code = !code; continue; }
+    if (code || ch !== '/') continue;
+    if (inside) inside = false;
+    else if (j === 0 || /[\s(\[{"“'‘—–=→>]/.test(before[j - 1])) inside = true;
+  }
+  return inside && !code;
+}
+
+/* ---------- markdown (preview only) ---------- */
+const slugify = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'x';
+const INLINE_TAGS = /<\/?(?:br|sup|sub|em|strong|i|b|u|small|kbd|mark|s|del|ins|details|summary)\s*\/?>/gi;
+
+function linkHtml(href, title) {
+  href = href.replace(/&amp;/g, '&');
+  const t = title ? ` title="${title}"` : '';
+  if (/^(https?|mailto):/i.test(href)) return `<a href="${esc(href)}" target="_blank" rel="noopener"${t}>`;
+  if (/^[a-z][\w+.-]*:/i.test(href)) return `<a class="missing"${t}>`;
+  if (href.startsWith('#')) return `<a data-anchor="${esc(href.slice(1))}"${t}>`;
+  return `<a data-href="${esc(href)}"${t}>`;
+}
+
+function inline(src) {
+  const slots = [];
+  const put = html => '\u0000' + (slots.push(html) - 1) + '\u0001';
+  let s = src;
+  s = s.replace(/( {2,}|\\)\n/g, () => put('<br>'));
+  s = s.replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, (_, t, c) => put('<code>' + esc(c.replace(/^ ([\s\S]*) $/, '$1')) + '</code>'));
+  s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|<>~^:"'])/g, (_, c) => put(esc(c)));
+  s = s.replace(/<!--[\s\S]*?-->/g, () => put(''));
+  s = s.replace(INLINE_TAGS, m => put(m.toLowerCase()));
+  s = s.replace(/<(https?:\/\/[^\s>]+)>/g, (_, u) => put(`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`));
+  s = esc(s);
+  s = s.replace(/\[\[([^\]|\n]+)(?:\|([^\]\n]+))?\]\]/g, (_, t, label) => put(`<a data-wiki="${t.trim()}">`) + (label || t) + put('</a>'));
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (_, alt, src) => {
+    const u = src.replace(/&amp;/g, '&');
+    return put(/^https?:/i.test(u) ? `<img src="${esc(u)}" alt="${alt}">` : `<img data-rel="${esc(u)}" alt="${alt}">`);
+  });
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, text, href, title) => put(linkHtml(href, title)) + text + put('</a>'));
+  s = s.replace(/\*\*\*(?=\S)([\s\S]*?\S)\*\*\*/g, '<strong><em>$1</em></strong>');
+  s = s.replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^\w])__(?=\S)([\s\S]*?\S)__(?!\w)/g, '$1<strong>$2</strong>');
+  s = s.replace(/\*(?=[^\s*])([^*]*?[^\s*]|[^\s*])\*/g, '<em>$1</em>');
+  s = s.replace(/(^|[^\w])_(?=[^\s_])([^_]*?[^\s_]|[^\s_])_(?!\w)/g, '$1<em>$2</em>');
+  s = s.replace(/~~(?=\S)([\s\S]*?\S)~~/g, '<del>$1</del>');
+  s = s.replace(/==(?=\S)([^=\n]*?\S)==/g, '<mark>$1</mark>');
+  let prev;
+  do { prev = s; s = s.replace(/\u0000(\d+)\u0001/g, (_, i) => slots[+i]); } while (s !== prev && s.includes('\u0000'));
+  return s;
+}
+
+const RE = {
+  blank: /^\s*$/,
+  fence: /^ {0,3}(`{3,}|~{3,})\s*(.*)$/,
+  heading: /^ {0,3}(#{1,6})\s+(.*)$/,
+  hr: /^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$/,
+  quote: /^ {0,3}>/,
+  list: /^( *)([-*+]|\d{1,9}[.)])(?:( +)(.*)|$)/,
+  tdelim: /^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/,
+};
+const indentOf = l => l.match(/^ */)[0].length;
+const isList = l => RE.list.test(l) && !RE.hr.test(l);
+
+function splitRow(line) {
+  let s = line.trim();
+  if (s.startsWith('|')) s = s.slice(1);
+  if (s.endsWith('|') && !s.endsWith('\\|')) s = s.slice(0, -1);
+  const cells = []; let cur = '', code = 0;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '\\' && s[i + 1] === '|') { cur += code ? '|' : '\\|'; i++; continue; }
+    if (ch === '`') code ^= 1;
+    if (ch === '|' && !code) { cells.push(cur.trim()); cur = ''; continue; }
+    cur += ch;
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
+function blocks(lines, opt = {}) {
+  let out = '', i = 0;
+  const n = lines.length;
+  const ids = opt.ids || (opt.ids = {});
+  while (i < n) {
+    const l = lines[i];
+    if (RE.blank.test(l)) { i++; continue; }
+    let m;
+    if ((m = l.match(RE.fence))) {
+      const f = m[1], body = [];
+      i++;
+      while (i < n && !(new RegExp('^ {0,3}' + (f[0] === '`' ? '`' : '~') + '{' + f.length + ',}\\s*$').test(lines[i]))) body.push(lines[i++]);
+      i++;
+      out += `<pre><code>${esc(body.join('\n'))}</code></pre>`;
+      continue;
+    }
+    if ((m = l.match(RE.heading))) {
+      const t = m[2].replace(/\s+#+\s*$/, '');
+      let id = slugify(t);
+      if (ids[id]) id += '-' + (++ids[id]); else ids[id] = 1;
+      out += `<h${m[1].length} id="${esc(id)}">${inline(t)}</h${m[1].length}>`;
+      i++; continue;
+    }
+    if (RE.hr.test(l)) { out += '<hr>'; i++; continue; }
+    if (/^ {0,3}<!--/.test(l)) {
+      let j = i, acc = l;
+      while (!acc.includes('-->') && j + 1 < n) acc += '\n' + lines[++j];
+      const end = acc.indexOf('-->');
+      if (end >= 0 && RE.blank.test(acc.slice(end + 3))) { i = j + 1; continue; }
+    }
+    if (RE.quote.test(l)) {
+      const inner = [];
+      while (i < n && !RE.blank.test(lines[i]) && (RE.quote.test(lines[i]) || inner.length)) {
+        if (!RE.quote.test(lines[i]) && (isList(lines[i]) || RE.heading.test(lines[i]) || RE.fence.test(lines[i]))) break;
+        inner.push(lines[i].replace(/^ {0,3}> ?/, '')); i++;
+      }
+      out += `<blockquote>${blocks(inner, { ...opt, tight: false })}</blockquote>`;
+      continue;
+    }
+    if (l.includes('|') && i + 1 < n && lines[i + 1].includes('|') && RE.tdelim.test(lines[i + 1])) {
+      const head = splitRow(l);
+      const align = splitRow(lines[i + 1]).map(c => /^:-+:$/.test(c) ? 'center' : /-:$/.test(c) ? 'right' : '');
+      i += 2;
+      const rows = [];
+      while (i < n && !RE.blank.test(lines[i]) && lines[i].includes('|')) rows.push(splitRow(lines[i++]));
+      const cell = (tag, c, k) => `<${tag}${align[k] ? ` style="text-align:${align[k]}"` : ''}>${inline(c)}</${tag}>`;
+      out += '<div class="tbl"><table><thead><tr>' + head.map((c, k) => cell('th', c, k)).join('') + '</tr></thead><tbody>'
+        + rows.map(r => '<tr>' + head.map((_, k) => cell('td', r[k] || '', k)).join('') + '</tr>').join('') + '</tbody></table></div>';
+      continue;
+    }
+    if (isList(l)) { const r = list(lines, i, opt); out += r.html; i = r.i; continue; }
+    const para = [];
+    while (i < n && !RE.blank.test(lines[i])) {
+      const p = lines[i];
+      if (para.length && (RE.fence.test(p) || RE.heading.test(p) || RE.hr.test(p) || RE.quote.test(p) || isList(p))) break;
+      para.push(p.replace(/^ +/, '')); i++;
+    }
+    const html = inline(para.join('\n'));
+    out += opt.tight ? html : `<p>${html}</p>`;
+    opt = { ...opt, tight: false };
+  }
+  return out;
+}
+
+function list(lines, i, opt) {
+  const n = lines.length;
+  const first = lines[i].match(RE.list);
+  const base = first[1].length;
+  const ordered = /\d/.test(first[2]);
+  const start = ordered ? parseInt(first[2], 10) : 1;
+  const items = [];
+  let loose = false;
+  const sameList = m => m && m[1].length < base + 2 && /\d/.test(m[2]) === ordered;
+  while (i < n) {
+    const m = lines[i].match(RE.list);
+    if (!sameList(m) || RE.hr.test(lines[i])) break;
+    const gap = m[3] ? Math.min(m[3].length, 4) : 1;
+    const ci = m[1].length + m[2].length + gap;
+    const item = [m[4] || ''];
+    i++;
+    while (i < n) {
+      const l = lines[i];
+      if (RE.blank.test(l)) {
+        let k = i + 1;
+        while (k < n && RE.blank.test(lines[k])) k++;
+        if (k < n && indentOf(lines[k]) >= ci) { while (i < k) { item.push(''); i++; } loose = true; continue; }
+        break;
+      }
+      const ind = indentOf(l);
+      if (ind >= ci) { item.push(l.slice(ci)); i++; continue; }
+      if (isList(l) || RE.fence.test(l) || RE.heading.test(l) || RE.hr.test(l) || RE.quote.test(l)) {
+        if (ind > base) { item.push(l.slice(Math.min(ind, ci))); i++; continue; }
+        break;
+      }
+      item.push(l.slice(Math.min(ind, ci))); i++;
+    }
+    items.push(item);
+    if (i < n && RE.blank.test(lines[i])) {
+      let k = i;
+      while (k < n && RE.blank.test(lines[k])) k++;
+      if (k < n && sameList(lines[k].match(RE.list)) && !RE.hr.test(lines[k])) { loose = true; i = k; continue; }
+      break;
+    }
+  }
+  const lis = items.map(item => {
+    let cls = '', box = '';
+    const t = item[0].match(/^\[([ xX])\]\s+/);
+    if (t) { cls = ' class="task"'; box = `<input type="checkbox" disabled${t[1] !== ' ' ? ' checked' : ''}>`; item[0] = item[0].slice(t[0].length); }
+    return `<li${cls}>${box}${blocks(item, { ...opt, tight: !loose })}</li>`;
+  }).join('');
+  const html = ordered ? `<ol${start !== 1 ? ` start="${start}"` : ''}>${lis}</ol>` : `<ul>${lis}</ul>`;
+  return { html, i };
+}
+
+function renderMarkdown(src) {
+  const body = src.replace(/^---\n[\s\S]*?\n---\n/, '');   // drop YAML front matter
+  return blocks(body.replace(/\t/g, '    ').split('\n'), {});
+}
+</script>
+
+<!-- ======================================================================
+     APP: files, tabs, keyboard, panels.
+     ====================================================================== -->
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const FS = 'showOpenFilePicker' in window;
+const TEXT_FILE = /\.(md|markdown|mdown|txt|text)$/i;
+const SKIP_DIRS = /^(\.|node_modules$|__pycache__$|dist$|build_tmp$)/;
+const PICK_TYPES = [{ description: 'Markdown or text', accept: { 'text/markdown': ['.md', '.markdown'], 'text/plain': ['.txt'] } }];
+
+/* ---------- preferences ---------- */
+const DEFAULTS = { font: 'brill', size: 18, lh: 1.6, width: 'medium', theme: 'auto', norm: 'NFC', slashIpa: true, spell: false,
+  kb: true, chars: true, side: true, view: 'edit', panel: 'marks', ipaSet: 'all' };
+const P = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('np.prefs') || '{}') };
+const savePrefs = () => localStorage.setItem('np.prefs', JSON.stringify(P));
+let KEYMAP = JSON.parse(localStorage.getItem('np.keys') || 'null') || { ...DEFAULT_KEYS };
+const saveKeys = () => localStorage.setItem('np.keys', JSON.stringify(KEYMAP));
+let RECENT = JSON.parse(localStorage.getItem('np.recent') || '[]');
+const WIDTHS = { narrow: '36rem', medium: '46rem', wide: '64rem', full: '200rem' };
+
+/* ---------- state ---------- */
+const S = {
+  docs: [], cur: null, seq: 0,
+  root: null, pendingRoot: null, tree: [], flat: [], openDirs: new Set(JSON.parse(localStorage.getItem('np.open') || '[]')),
+  alt: false, latch: false, last: null, picking: null, imgCache: new Map(),
+};
+const cur = () => S.cur;
+const curTa = () => S.cur && !S.cur.locked ? S.cur.ta : null;
+
+/* ---------- small utilities ---------- */
+let toastTimer;
+function toast(msg, ms = 2600) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms);
+}
+const idb = {
+  db: null,
+  open() {
+    return this.db ||= new Promise((res, rej) => {
+      const r = indexedDB.open('notepad', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+  },
+  async get(k) { const db = await this.open(); return new Promise((res, rej) => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
+  async set(k, v) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); },
+  async del(k) { const db = await this.open(); return new Promise(res => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').delete(k); tx.oncomplete = res; tx.onerror = res; }); },
+};
+
+// An in-page question with buttons. Resolves to the chosen button's value ('cancel' on Esc).
+function ask(html, buttons) {
+  return new Promise(res => {
+    const M = $('#modal');
+    M.hidden = false;
+    M.innerHTML = `<div class="modal-bg"><div class="modal" role="dialog"><p>${html}</p><div class="btns">${buttons.map((b, i) =>
+      `<button class="btn${b.primary ? ' primary' : ''}" data-i="${i}">${esc(b.label)}</button>`).join('')}</div></div></div>`;
+    const done = v => { M.hidden = true; M.innerHTML = ''; document.removeEventListener('keydown', onEsc, true); res(v); };
+    const onEsc = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done('cancel'); } };
+    document.addEventListener('keydown', onEsc, true);
+    M.querySelectorAll('button').forEach(b => b.onclick = () => done(buttons[+b.dataset.i].value));
+    M.querySelector('.btn.primary')?.focus();
+  });
+}
+
+/* ---------- appearance ---------- */
+const loadedGoogle = new Set();
+function loadGoogleFont(f) {
+  if (!f.g || loadedGoogle.has(f.id)) return;
+  loadedGoogle.add(f.id);
+  const l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = `https://fonts.googleapis.com/css2?family=${f.g}&display=swap`;
+  document.head.append(l);
+}
+function applyLook() {
+  const f = FONTS.find(x => x.id === P.font) || FONTS[0];
+  loadGoogleFont(f);
+  const r = document.documentElement.style;
+  r.setProperty('--f-text', fontStack(f));
+  r.setProperty('--size', P.size + 'px');
+  r.setProperty('--lh', P.lh);
+  r.setProperty('--measure', WIDTHS[P.width] || WIDTHS.medium);
+  const dark = P.theme === 'dark' || (P.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('#side').hidden = !P.side;
+  $('#chars').hidden = !P.chars;
+  $('#dock').hidden = !P.kb;
+  $('#b-kb').setAttribute('aria-pressed', P.kb);
+  $('#b-chars').setAttribute('aria-pressed', P.chars);
+  $('#b-side').setAttribute('aria-pressed', P.side);
+  $('#panes').className = 'panes' + (P.view === 'split' ? ' split' : P.view === 'read' ? ' v-read' : '');
+  $$('#view-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === P.view));
+  for (const d of S.docs) d.ta.spellcheck = P.spell;
+  if (P.view !== 'edit') renderPreview();
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyLook);
+
+function setView(v) {
+  P.view = v; savePrefs(); applyLook();
+  if (v !== 'read') curTa()?.focus();
+}
+
+/* ---------- the Aa popover ---------- */
+function renderPop() {
+  const seg = (name, opts) => `<div class="seg" data-pref="${name}">${opts.map(([v, l]) =>
+    `<button data-v="${v}" aria-pressed="${String(P[name]) === String(v)}">${l}</button>`).join('')}</div>`;
+  $('#pop').innerHTML = `
+    <h4>Font</h4>
+    <div class="fonts">${FONTS.map(f => `<button data-font="${f.id}" aria-pressed="${f.id === P.font}">
+      <span class="sample" style="font-family:${esc(fontStack(f))}">${esc(f.label)} · ɛ̃ ŋ ʃ ǫ́ ệ</span><small>${esc(f.note)}</small></button>`).join('')}</div>
+    <h4>Page</h4>
+    <div class="row"><span>Size</span><input type="range" min="12" max="34" step="1" value="${P.size}" data-range="size"><b>${P.size}px</b></div>
+    <div class="row"><span>Line spacing</span><input type="range" min="1.2" max="2.2" step="0.05" value="${P.lh}" data-range="lh"><b>${P.lh}</b></div>
+    <div class="row"><span>Width</span>${seg('width', [['narrow', 'Narrow'], ['medium', 'Medium'], ['wide', 'Wide'], ['full', 'Full']])}</div>
+    <div class="row"><span>Theme</span>${seg('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']])}</div>
+    <h4>Typing</h4>
+    <div class="row"><label><input type="checkbox" data-check="slashIpa"${P.slashIpa ? ' checked' : ''}> IPA keys inside /slashes/</label></div>
+    <div class="row"><label><input type="checkbox" data-check="spell"${P.spell ? ' checked' : ''}> Spell check</label></div>
+    <div class="row"><span>Accents stored</span>${seg('norm', [['NFC', 'Composed'], ['NFD', 'Separate']])}</div>
+    <p class="cnote">Composed (NFC) stores é as one character where Unicode has one; Separate (NFD) always stores e + ◌́. Composed is what most software expects.</p>
+    <div class="row"><button class="btn" id="b-normalize">Convert this note to ${P.norm === 'NFC' ? 'composed' : 'separate'}</button></div>`;
+  // Render every sample in its own face (pulls the web fonts once the menu opens).
+  FONTS.forEach(loadGoogleFont);
+}
+$('#b-type').onclick = () => { const p = $('#pop'); p.hidden = !p.hidden; if (!p.hidden) renderPop(); };
+document.addEventListener('mousedown', e => { if (!$('#pop').hidden && !e.target.closest('#pop, #b-type')) $('#pop').hidden = true; });
+$('#pop').addEventListener('click', e => {
+  const f = e.target.closest('[data-font]');
+  if (f) { P.font = f.dataset.font; savePrefs(); applyLook(); renderPop(); return; }
+  const b = e.target.closest('.seg[data-pref] button');
+  if (b) { P[b.parentElement.dataset.pref] = b.dataset.v; savePrefs(); applyLook(); renderPop(); return; }
+  if (e.target.id === 'b-normalize') {
+    const ta = curTa(); if (!ta) return;
+    const t = ta.value.normalize(P.norm);
+    if (t === ta.value) { toast('Already in that form.'); return; }
+    const pos = ta.selectionStart;
+    ta.focus(); ta.select(); document.execCommand('insertText', false, t);
+    ta.setSelectionRange(Math.min(pos, t.length), Math.min(pos, t.length));
+    toast('Converted. Ctrl+Z undoes it.');
+  }
+});
+$('#pop').addEventListener('input', e => {
+  const r = e.target.dataset.range;
+  if (r) { P[r] = +e.target.value; e.target.nextElementSibling.textContent = r === 'size' ? P[r] + 'px' : P[r]; savePrefs(); applyLook(); }
+  const c = e.target.dataset.check;
+  if (c) { P[c] = e.target.checked; savePrefs(); applyLook(); updateStatus(); }
+});
+
+/* ---------- documents and tabs ---------- */
+function makeDoc({ name, text = '', handle = null, path = null, untitled = false }) {
+  const ta = document.createElement('textarea');
+  ta.spellcheck = P.spell;
+  ta.value = text;
+  ta.hidden = true;
+  ta.setAttribute('autocomplete', 'off');
+  const d = { id: ++S.seq, name, handle, path, untitled, saved: untitled ? '' : text, eol: '\n', bom: false, lastModified: 0, ta, locked: false };
+  ta.addEventListener('input', () => onInput(d));
+  ta.addEventListener('scroll', () => syncScroll(d));
+  $('#editors').append(ta);
+  S.docs.push(d);
+  return d;
+}
+const isDirty = d => d.locked ? d.draft != null : d.untitled ? d.ta.value !== '' : d.ta.value !== d.saved;
+function untitledName() {
+  for (let k = 1; ; k++) { const n = k === 1 ? 'Untitled' : 'Untitled ' + k; if (!S.docs.some(d => d.name === n)) return n; }
+}
+function newDoc() { switchTo(makeDoc({ name: untitledName(), untitled: true })); }
+
+function switchTo(d) {
+  if (!d) return;
+  S.cur = d; S.last = null;
+  for (const x of S.docs) x.ta.hidden = x !== d || x.locked;
+  $('#editors .locked')?.remove();
+  if (d.locked) {
+    const L = document.createElement('div');
+    L.className = 'locked';
+    L.innerHTML = `<div>The browser needs a click before it lets this page read <b>${esc(d.name)}</b> again.</div><div><button class="btn primary">Reopen ${esc(d.name)}</button></div>`;
+    L.querySelector('button').onclick = () => unlock(d);
+    $('#editors').append(L);
+  } else if (P.view !== 'read') d.ta.focus();
+  renderTabs(); renderTree(); renderPreview(); updateStatus(); updateKb(); saveSession();
+  document.title = (isDirty(d) && !d.untitled ? '● ' : '') + d.name + ' · Notepad';
+}
+
+function renderTabs() {
+  $('#tabs').innerHTML = S.docs.map(d => `<div class="tab${d === S.cur ? ' on' : ''}${isDirty(d) && !d.untitled ? ' dirty' : ''}" data-id="${d.id}" title="${esc(d.path || d.name)}">
+    <span>${d.untitled ? `<i>${esc(d.name)}</i>` : esc(d.name)}</span><button class="x" title="Close" data-close="${d.id}"><span>×</span></button></div>`).join('')
+    + `<button class="tab-add" id="tab-add" title="New note">+</button>`;
+}
+$('#tabs').addEventListener('mousedown', e => {
+  if (e.button === 1) { const t = e.target.closest('.tab'); if (t) { e.preventDefault(); closeDoc(S.docs.find(d => d.id === +t.dataset.id)); } }
+});
+$('#tabs').addEventListener('click', e => {
+  if (e.target.closest('#tab-add')) return newDoc();
+  const x = e.target.closest('[data-close]');
+  if (x) return closeDoc(S.docs.find(d => d.id === +x.dataset.close));
+  const t = e.target.closest('.tab');
+  if (t) switchTo(S.docs.find(d => d.id === +t.dataset.id));
+});
+
+async function closeDoc(d) {
+  if (!d) return;
+  if (isDirty(d)) {
+    const what = d.untitled ? `Save <b>${esc(d.name)}</b> before closing it? Its text goes away otherwise.` : `Save the changes to <b>${esc(d.name)}</b>?`;
+    const v = await ask(what, [{ label: 'Cancel', value: 'cancel' }, { label: 'Don’t save', value: 'discard' }, { label: 'Save', value: 'save', primary: true }]);
+    if (v === 'cancel') return;
+    if (v === 'save' && !(await saveDoc(d))) return;
+  }
+  const i = S.docs.indexOf(d);
+  d.ta.remove();
+  S.docs.splice(i, 1);
+  if (!S.docs.length) newDoc();
+  else switchTo(S.cur === d ? S.docs[Math.min(i, S.docs.length - 1)] : S.cur);
+  saveSession();
+}
+
+let inputTimer;
+function onInput(d) {
+  if (!S.converting) S.last = null;
+  clearTimeout(inputTimer);
+  inputTimer = setTimeout(() => { renderTabs(); if (P.view !== 'edit') renderPreview(); updateStatus(); saveSession(); }, 180);
+  const t = (isDirty(d) && !d.untitled ? '● ' : '') + d.name + ' · Notepad';
+  if (document.title !== t) { document.title = t; renderTabs(); }
+  scheduleCaret();
+}
+
+/* ---------- reading and writing files ---------- */
+async function readHandle(h) {
+  const file = await h.getFile();
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const bom = bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF;
+  const raw = new TextDecoder('utf-8').decode(bom ? bytes.subarray(3) : bytes);
+  const crlf = (raw.match(/\r\n/g) || []).length, lf = (raw.match(/\n/g) || []).length - crlf;
+  return { text: raw.replace(/\r\n/g, '\n'), eol: crlf > lf ? '\r\n' : '\n', bom, lastModified: file.lastModified };
+}
+async function loadInto(d) {
+  const r = await readHandle(d.handle);
+  Object.assign(d, { saved: r.text, eol: r.eol, bom: r.bom, lastModified: r.lastModified, locked: false });
+  d.ta.value = r.text;
+  if (d.draft != null) {
+    if (d.draftBase != null && d.draftBase !== r.text) toast(`${d.name} changed on disk since your unsaved edits. Your edits are kept; saving will overwrite the disk version.`, 6000);
+    d.ta.value = d.draft;
+  }
+  d.draft = d.draftBase = null;
+}
+async function ensurePerm(h, ask = true) {
+  const o = { mode: 'readwrite' };
+  if ((await h.queryPermission(o)) === 'granted') return true;
+  return ask && (await h.requestPermission(o)) === 'granted';
+}
+async function unlock(d) {
+  try {
+    if (d.path && S.pendingRoot) { await reconnectRoot(); if (S.root) d.handle = (await handleAt(d.path)) || d.handle; }
+    if (!(await ensurePerm(d.handle))) return;
+    await loadInto(d);
+    switchTo(d);
+  } catch (e) { toast(`Couldn’t open ${d.name}: ${e.message}`, 5000); }
+}
+
+async function findOpen(handle) {
+  for (const d of S.docs) if (d.handle && await d.handle.isSameEntry(handle).catch(() => false)) return d;
+  return null;
+}
+async function openHandle(handle, path = null) {
+  const open = await findOpen(handle);
+  if (open) { switchTo(open); return open; }
+  if (!path && S.root) path = (await S.root.resolve(handle).catch(() => null))?.join('/') || null;
+  const d = makeDoc({ name: handle.name, handle, path });
+  try { await loadInto(d); }
+  catch (e) { d.ta.remove(); S.docs.splice(S.docs.indexOf(d), 1); toast(`Couldn’t read ${handle.name}: ${e.message}`, 5000); return null; }
+  // Replace a lone empty Untitled tab instead of piling up beside it.
+  const blank = S.docs.length === 2 && S.docs[0].untitled && S.docs[0].ta.value === '' ? S.docs[0] : null;
+  if (blank) { blank.ta.remove(); S.docs.splice(0, 1); }
+  switchTo(d);
+  return d;
+}
+
+async function openFiles() {
+  if (!FS) return $('#file-in').click();
+  try {
+    const hs = await showOpenFilePicker({ id: 'notepad', multiple: true, types: PICK_TYPES, excludeAcceptAllOption: false });
+    for (const h of hs) await openHandle(h);
+  } catch (e) { if (e.name !== 'AbortError') toast(e.message, 4000); }
+}
+
+function suggestName(d) {
+  if (!d.untitled) return d.name;
+  const h = d.ta.value.match(/^\s*#{1,6}\s+(.+)$/m) || d.ta.value.match(/^\s*(\S.{0,40})/);
+  const base = h ? h[1].replace(/[\\/:*?"<>|#]+/g, '').trim().slice(0, 60) : '';
+  return (base || 'note') + '.md';
+}
+
+// Returns true once the text is on disk.
+async function saveDoc(d, as = false) {
+  if (d.locked) { await unlock(d); if (d.locked) return false; }
+  const value = d.ta.value;
+  if (!FS) { download(suggestName(d), value); return false; }
+  try {
+    let h = d.handle;
+    if (!h || as) {
+      h = await showSaveFilePicker({ id: 'notepad', suggestedName: suggestName(d), types: PICK_TYPES });
+      const same = d.handle && await d.handle.isSameEntry(h).catch(() => false);
+      if (!same) { d.lastModified = 0; d.saved = null; }
+    } else {
+      if (!(await ensurePerm(h))) { toast('No permission to write that file.'); return false; }
+      const f = await h.getFile();
+      if (d.lastModified && f.lastModified > d.lastModified) {
+        const disk = (await readHandle(h)).text;
+        if (disk !== d.saved) {
+          const v = await ask(`<b>${esc(d.name)}</b> was changed on disk by something else since you opened it. Overwrite it with your version?`,
+            [{ label: 'Cancel', value: 'cancel' }, { label: 'Overwrite', value: 'yes', primary: true }]);
+          if (v !== 'yes') return false;
+        }
+      }
+    }
+    const out = (d.bom ? '﻿' : '') + (d.eol === '\n' ? value : value.replace(/\n/g, d.eol));
+    const w = await h.createWritable();
+    await w.write(out);
+    await w.close();
+    const wasNew = d.handle !== h;
+    Object.assign(d, { handle: h, name: h.name, untitled: false, saved: value, lastModified: (await h.getFile()).lastModified });
+    if (wasNew) {
+      d.path = S.root ? (await S.root.resolve(h).catch(() => null))?.join('/') || null : null;
+      if (d.path) await scanRoot();
+    }
+    renderTabs(); renderTree(); updateStatus(); saveSession();
+    document.title = d.name + ' · Notepad';
+    flashSaved();
+    return true;
+  } catch (e) {
+    if (e.name !== 'AbortError') toast(`Save failed: ${e.message}`, 5000);
+    return false;
+  }
+}
+function download(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('This browser can’t write files in place, so it downloaded a copy.');
+}
+function flashSaved() { const s = $('#st-save'); s.textContent = 'Saved'; s.style.color = 'var(--accent)'; setTimeout(() => { s.style.color = ''; updateStatus(); }, 1200); }
+
+// Fallback for browsers without the File System Access API.
+const fileIn = Object.assign(document.createElement('input'), { type: 'file', id: 'file-in', multiple: true, accept: '.md,.markdown,.txt,text/*', hidden: true });
+document.body.append(fileIn);
+fileIn.onchange = async () => {
+  for (const f of fileIn.files) { const d = makeDoc({ name: f.name, untitled: true }); d.ta.value = (await f.text()).replace(/\r\n/g, '\n'); switchTo(d); }
+  fileIn.value = '';
+};
+
+/* ---------- the folder (vault) ---------- */
+async function pickFolder() {
+  if (!('showDirectoryPicker' in window)) return toast('Folders need Chrome or Edge.');
+  try { await connectRoot(await showDirectoryPicker({ id: 'notepad-folder', mode: 'readwrite' })); }
+  catch (e) { if (e.name !== 'AbortError') toast(e.message, 4000); }
+}
+async function reconnectRoot() {
+  const h = S.pendingRoot;
+  if (h && (await h.requestPermission({ mode: 'readwrite' })) === 'granted') await connectRoot(h);
+}
+async function connectRoot(h) {
+  S.root = h; S.pendingRoot = null;
+  try { await idb.set('root', h); } catch {}
+  if (!P.side) { P.side = true; savePrefs(); applyLook(); }
+  await scanRoot();
+  // Tabs from this folder that were waiting for permission can open now.
+  for (const d of S.docs) if (d.locked && d.path) {
+    try { d.handle = (await handleAt(d.path)) || d.handle; if (await ensurePerm(d.handle, false)) await loadInto(d); } catch {}
+  }
+  if (S.cur) switchTo(S.cur);
+}
+async function handleAt(path) {
+  const parts = path.split('/');
+  let dir = S.root;
+  for (const p of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(p);
+  return dir.getFileHandle(parts.at(-1)).catch(() => null);
+}
+async function scanRoot() {
+  let count = 0;
+  async function walk(dir, prefix, depth) {
+    const dirs = [], files = [];
+    for await (const [name, e] of dir.entries()) {
+      if (count > 4000) break;
+      if (e.kind === 'directory') { if (!SKIP_DIRS.test(name) && depth < 8) dirs.push([name, e]); }
+      else if (TEXT_FILE.test(name)) { files.push({ kind: 'file', name, path: prefix + name, handle: e }); count++; }
+    }
+    const out = [];
+    dirs.sort((a, b) => a[0].localeCompare(b[0]));
+    for (const [name, e] of dirs) {
+      const kids = await walk(e, prefix + name + '/', depth + 1);
+      if (kids.length) out.push({ kind: 'dir', name, path: prefix + name, kids });
+    }
+    files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    return out.concat(files);
+  }
+  try { S.tree = await walk(S.root, '', 0); }
+  catch (e) { toast(`Couldn’t read the folder: ${e.message}`, 5000); S.tree = []; }
+  S.flat = [];
+  (function flat(ns) { for (const n of ns) n.kind === 'dir' ? flat(n.kids) : S.flat.push(n); })(S.tree);
+  renderSide();
+}
+
+function renderSide() {
+  const side = $('#side');
+  if (S.root) {
+    side.innerHTML = `<div class="side-head"><b title="${esc(S.root.name)}">${esc(S.root.name)}</b>
+        <button id="s-new" title="New note in this folder">+ Note</button><button id="s-refresh" title="Re-read the folder">⟳</button></div>
+      <div class="pad"><input id="filter" type="search" placeholder="Filter notes…" autocomplete="off" spellcheck="false"></div>
+      <div class="pad" id="newbox" hidden><input id="newname" placeholder="name.md, then Enter" autocomplete="off" spellcheck="false"></div>
+      <div class="tree" id="tree"></div>`;
+    $('#s-refresh').onclick = () => scanRoot();
+    $('#s-new').onclick = () => { $('#newbox').hidden = false; $('#newname').focus(); };
+    $('#filter').oninput = renderTree;
+    $('#newname').onkeydown = e => { if (e.key === 'Enter') createInFolder(e.target.value); if (e.key === 'Escape') { $('#newbox').hidden = true; curTa()?.focus(); } };
+    renderTree();
+  } else if (S.pendingRoot) {
+    side.innerHTML = `<div class="side-head"><b>Folder</b></div><div class="side-empty"><p>Your notes folder <b>${esc(S.pendingRoot.name)}</b> needs a click before the browser lets this page back in.</p>
+      <button class="btn primary" id="s-re">Reopen ${esc(S.pendingRoot.name)}</button> <button class="btn" id="s-pick">Another…</button></div>`;
+    $('#s-re').onclick = reconnectRoot; $('#s-pick').onclick = pickFolder;
+  } else {
+    side.innerHTML = `<div class="side-head"><b>Folder</b></div><div class="side-empty"><p>Open a folder to see its Markdown and text files here, like a vault. Files open in tabs and save back in place.</p>
+      <button class="btn" id="s-pick">Open a folder</button><p>Or just write: untitled notes are kept in this browser until you save them.</p></div>`;
+    $('#s-pick').onclick = pickFolder;
+  }
+}
+function renderTree() {
+  const T = $('#tree');
+  if (!T) return;
+  const q = ($('#filter')?.value || '').trim().toLowerCase();
+  const curPath = S.cur?.path;
+  const fileA = (n, showDir) => `<a data-path="${esc(n.path)}"${n.path === curPath ? ' class="cur"' : ''} title="${esc(n.path)}">${esc(n.name.replace(/\.md$/i, ''))}${showDir && n.path.includes('/') ? `<small>${esc(n.path.slice(0, n.path.lastIndexOf('/')))}</small>` : ''}</a>`;
+  if (q) {
+    const hits = S.flat.filter(n => n.path.toLowerCase().includes(q)).slice(0, 300);
+    T.innerHTML = hits.length ? hits.map(n => fileA(n, true)).join('') : '<div class="side-empty">No match.</div>';
+    return;
+  }
+  const html = ns => ns.map(n => n.kind === 'dir'
+    ? `<details data-dir="${esc(n.path)}"${S.openDirs.has(n.path) || (curPath && curPath.startsWith(n.path + '/')) ? ' open' : ''}><summary>${esc(n.name)}</summary><div class="kids">${html(n.kids)}</div></details>`
+    : fileA(n, false)).join('');
+  T.innerHTML = S.tree.length ? html(S.tree) : '<div class="side-empty">No .md or .txt files in this folder yet.</div>';
+}
+$('#side').addEventListener('toggle', e => {
+  const d = e.target.closest?.('details[data-dir]');
+  if (!d) return;
+  d.open ? S.openDirs.add(d.dataset.dir) : S.openDirs.delete(d.dataset.dir);
+  localStorage.setItem('np.open', JSON.stringify([...S.openDirs]));
+}, true);
+$('#side').addEventListener('click', e => {
+  const a = e.target.closest('a[data-path]');
+  if (a) openPath(a.dataset.path);
+});
+async function openPath(path) {
+  const n = S.flat.find(f => f.path === path);
+  if (!n) { toast(`Not found in the folder: ${path}`); return; }
+  await openHandle(n.handle, n.path);
+}
+async function createInFolder(raw) {
+  let name = raw.trim().replace(/[\\:*?"<>|]+/g, '');
+  if (!name) return;
+  if (!/\.[a-z0-9]+$/i.test(name)) name += '.md';
+  // New notes go next to the current note when it lives in the folder.
+  let dirPath = S.cur?.path && S.cur.path.includes('/') ? S.cur.path.slice(0, S.cur.path.lastIndexOf('/')) : '';
+  const parts = name.split('/').filter(Boolean);
+  name = parts.pop();
+  dirPath = [dirPath, ...parts].filter(Boolean).join('/');
+  try {
+    let dir = S.root;
+    for (const p of dirPath.split('/').filter(Boolean)) dir = await dir.getDirectoryHandle(p, { create: true });
+    let h = await dir.getFileHandle(name).catch(() => null);
+    if (!h) {
+      h = await dir.getFileHandle(name, { create: true });
+      const w = await h.createWritable(); await w.write(`# ${name.replace(/\.[^.]+$/, '')}\n\n`); await w.close();
+    }
+    $('#newbox').hidden = true; $('#newname').value = '';
+    await scanRoot();
+    const d = await openHandle(h, (dirPath ? dirPath + '/' : '') + name);
+    if (d) d.ta.setSelectionRange(d.ta.value.length, d.ta.value.length);
+  } catch (e) { toast(`Couldn’t create ${name}: ${e.message}`, 5000); }
+}
+
+/* ---------- session: reopen tabs and keep unsaved text ---------- */
+let sessionTimer;
+function saveSession() {
+  clearTimeout(sessionTimer);
+  sessionTimer = setTimeout(writeSession, 400);
+}
+function writeSession() {
+  const docs = S.docs.map(d => {
+    if (d.untitled && !d.handle) return { name: d.name, untitled: true, text: d.ta.value };
+    if (d.locked) return { name: d.name, handle: d.handle, path: d.path, text: d.draft ?? null, saved: d.draftBase ?? null };
+    const dirty = isDirty(d);
+    return { name: d.name, handle: d.handle, path: d.path, text: dirty ? d.ta.value : null, saved: dirty ? d.saved : null };
+  });
+  return idb.set('session', { docs, cur: S.docs.indexOf(S.cur) }).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) writeSession(); });
+window.addEventListener('beforeunload', e => {
+  writeSession();
+  if (S.docs.some(d => !d.untitled && isDirty(d))) { e.preventDefault(); e.returnValue = ''; }
+});
+
+async function restore() {
+  let ses = null;
+  try { ses = await idb.get('session'); } catch {}
+  try {
+    const root = await idb.get('root');
+    if (root) {
+      if ((await root.queryPermission({ mode: 'readwrite' })) === 'granted') { S.root = root; await scanRoot(); }
+      else S.pendingRoot = root;
+    }
+  } catch {}
+  renderSide();
+  for (const s of ses?.docs || []) {
+    if (s.untitled || !s.handle) { makeDoc({ name: s.name, untitled: true, text: s.text || '' }); continue; }
+    const d = makeDoc({ name: s.name, handle: s.handle, path: s.path });
+    d.locked = true; d.draft = s.text; d.draftBase = s.saved;
+    try {
+      if (S.root && s.path) d.handle = (await handleAt(s.path)) || d.handle;
+      if (await ensurePerm(d.handle, false)) await loadInto(d);
+    } catch { /* file gone or still locked: the tab offers to reopen it */ }
+  }
+  if (!S.docs.length) makeDoc({ name: 'Untitled', untitled: true });
+  switchTo(S.docs[Math.max(0, Math.min(ses?.cur ?? 0, S.docs.length - 1))]);
+}
+
+/* ---------- editing ---------- */
+function replaceRange(ta, from, to, text) {
+  ta.focus();
+  ta.setSelectionRange(from, to);
+  // insertText keeps Ctrl+Z working; setRangeText is the fallback.
+  if (!document.execCommand('insertText', false, text)) {
+    ta.setRangeText(text, from, to, 'end');
+    ta.dispatchEvent(new Event('input'));
+  }
+}
+const lineBefore = ta => ta.value.slice(ta.value.lastIndexOf('\n', ta.selectionStart - 1) + 1, ta.selectionStart);
+
+// Replace value[from..to) with text and remember it, so Backspace straight after can put `original` back.
+// Any other edit, cursor move or click forgets it.
+function convert(ta, from, to, text, original) {
+  S.converting = true;
+  replaceRange(ta, from, to, text);
+  S.converting = false;
+  S.last = { ta, from, end: from + text.length, text, original };
+}
+function undoLast(ta) {
+  const L = S.last;
+  if (!L || L.ta !== ta || ta.selectionStart !== ta.selectionEnd || ta.selectionStart !== L.end || ta.value.slice(L.from, L.end) !== L.text) return false;
+  S.last = null;
+  replaceRange(ta, L.from, L.end, L.original);
+  kbSay(`Undone: back to <span class="o">${esc(L.original) || '(nothing)'}</span>`);
+  return true;
+}
+
+function applyMark(ta, mark, code) {
+  const { selectionStart: a, selectionEnd: b, value: v } = ta;
+  const name = markName(mark);
+  if (a !== b) {
+    const t = markSelection(v.slice(a, b), mark, P.norm);
+    replaceRange(ta, a, b, t);
+    ta.setSelectionRange(a, a + t.length);
+    kbFire(code);
+    kbSay(`${name} on every letter of the selection, or off if they all had it.`);
+    return;
+  }
+  const { start, g } = graphemeBefore(v, a);
+  if (!canTakeMark(g)) {
+    kbSay(`<b>${esc(name)}</b> goes on a letter: put the cursor just after one, then press the key.`);
+    return;
+  }
+  const r = toggleMark(g, mark, P.norm);
+  convert(ta, start, a, r.text, g);
+  kbFire(code);
+  kbSay(`<span class="o">${esc(g)}</span> → <span class="o new">${esc(r.text)}</span> · ${esc(name)} ${r.on ? 'on' : 'off'} · <kbd>⌫</kbd> undoes`);
+}
+
+function applyCycle(ta, code) {
+  if (ta.selectionStart !== ta.selectionEnd) return;
+  const pos = ta.selectionStart;
+  const { start, g } = graphemeBefore(ta.value, pos);
+  const next = g && ipaCycle(g);
+  if (!next) { kbSay('<kbd>=</kbd> cycles IPA letters: put the cursor after a letter like e, a, n, r, s, t or ?'); return; }
+  convert(ta, start, pos, next, g);
+  kbFire(code);
+  const base = IPA_CYCLES[g.toLowerCase()] ? g.toLowerCase() : Object.keys(IPA_CYCLES).find(b => IPA_CYCLES[b].includes(g)) || g;
+  kbSay(`<span class="o">${esc(g)}</span> → <span class="o new">${esc(next)}</span> · ${esc(ipaName(next))} · next: ${Array.from(IPA_CYCLES[base] || '').map(c => `<span class="o">${esc(c)}</span>`).join(' ')} ${esc(base)}`);
+}
+
+function insertText(ch) {
+  const ta = curTa();
+  if (!ta) { navigator.clipboard?.writeText(ch).then(() => toast(`Copied ${ch}`, 1000)); return; }
+  if (/^\p{M}/u.test(ch)) { applyMark(ta, ch, codeForMark(ch)); addRecent(ch); return; }
+  replaceRange(ta, ta.selectionStart, ta.selectionEnd, ch);
+  S.last = null;
+  addRecent(ch);
+}
+
+function wrapSel(ta, mark) {
+  const { selectionStart: a, selectionEnd: b, value: v } = ta;
+  const sel = v.slice(a, b);
+  if (sel.startsWith(mark) && sel.endsWith(mark) && sel.length >= 2 * mark.length) { replaceRange(ta, a, b, sel.slice(mark.length, -mark.length)); ta.setSelectionRange(a, b - 2 * mark.length); return; }
+  replaceRange(ta, a, b, mark + sel + mark);
+  ta.setSelectionRange(a + mark.length, b + mark.length);
+}
+
+// Enter on a list or quote line continues it; Enter on an empty item ends the list.
+function continueList(ta) {
+  if (ta.selectionStart !== ta.selectionEnd) return false;
+  const pos = ta.selectionStart, v = ta.value;
+  const ls = v.lastIndexOf('\n', pos - 1) + 1;
+  const line = v.slice(ls, pos);
+  const m = line.match(/^(\s*)((?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?|>\s?)/);
+  if (!m) return false;
+  if (line.trim() === m[2].trim()) { replaceRange(ta, ls, pos, ''); return true; }
+  let marker = m[2];
+  const num = marker.match(/^(\d+)([.)])/);
+  if (num) marker = marker.replace(num[0], (+num[1] + 1) + num[2]);
+  marker = marker.replace(/\[[xX]\]/, '[ ]');
+  replaceRange(ta, pos, pos, '\n' + m[1] + marker);
+  return true;
+}
+function indentLines(ta, out) {
+  const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd;
+  const ls = v.lastIndexOf('\n', a - 1) + 1;
+  const le = v.indexOf('\n', b - (b > a && v[b - 1] === '\n' ? 1 : 0)); const end = le < 0 ? v.length : le;
+  const block = v.slice(ls, end);
+  const t = block.split('\n').map(l => out ? l.replace(/^( {1,2}|\t)/, '') : '  ' + l).join('\n');
+  replaceRange(ta, ls, end, t);
+  if (a === b) { const p = Math.max(ls, a + (t.length - block.length)); ta.setSelectionRange(p, p); }
+  else ta.setSelectionRange(ls, ls + t.length);
+}
+
+function setAlt(on) {
+  if (S.alt === on) return;
+  S.alt = on;
+  updateKb();
+}
+function setLatch(on) { S.latch = on; updateKb(); }
+
+$('#editors').addEventListener('keydown', e => {
+  const ta = e.target;
+  if (ta.tagName !== 'TEXTAREA') return;
+  if (S.picking?.mark) return;
+  const mod = e.ctrlKey || e.metaKey;
+  if (e.key === 'Alt') { e.preventDefault(); setAlt(true); return; }
+  if (e.key.length > 1 && !['Backspace', 'Shift', 'Control', 'Meta', 'CapsLock'].includes(e.key)) S.last = null;   // arrows, Home, Enter…
+  if (e.key === 'Backspace' && !mod && !e.altKey && undoLast(ta)) { e.preventDefault(); return; }
+  if (e.isComposing) return;
+  const altLayer = (e.altKey && !mod) || S.latch;
+  if (altLayer && e.code) {
+    if (e.code === CYCLE_CODE) { e.preventDefault(); applyCycle(ta, e.code); setLatch(false); return; }
+    const mark = KEYMAP[e.code];
+    if (mark) { e.preventDefault(); applyMark(ta, mark, e.code); setLatch(false); return; }
+    if (S.latch && !['Shift', 'Control', 'Meta', 'CapsLock'].includes(e.key)) setLatch(false);
+    if (e.altKey) return;
+  }
+  if (mod && !e.altKey) {
+    const k = e.key.toLowerCase();
+    if (k === 'b') { e.preventDefault(); wrapSel(ta, '**'); }
+    else if (k === 'i') { e.preventDefault(); wrapSel(ta, '*'); }
+    return;
+  }
+  if (e.key === 'Tab') { e.preventDefault(); indentLines(ta, e.shiftKey); return; }
+  if (e.key === 'Enter' && !e.shiftKey && continueList(ta)) { e.preventDefault(); return; }
+  if (e.key.length !== 1 || e.altKey) return;
+  if (P.slashIpa && ta.selectionStart === ta.selectionEnd && inIpaSlashes(lineBefore(ta))) {
+    const pos = ta.selectionStart;
+    if (SLASH_DIRECT[e.key]) {
+      e.preventDefault();
+      convert(ta, pos, pos, SLASH_DIRECT[e.key], e.key);
+      kbFire(e.code);
+      kbSay(`IPA inside /slashes/: <kbd>${esc(e.key)}</kbd> → <span class="o new">${SLASH_DIRECT[e.key]}</span> · <kbd>⌫</kbd> gives the plain ${esc(e.key)}`);
+      return;
+    }
+    if (e.key === '=') {
+      const { g } = graphemeBefore(ta.value, pos);
+      if (g && ipaCycle(g)) { e.preventDefault(); applyCycle(ta, e.code); return; }
+    }
+  }
+});
+$('#editors').addEventListener('keyup', e => { if (e.key === 'Alt') { e.preventDefault(); setAlt(false); } });
+// Global shortcuts (work wherever the focus is).
+document.addEventListener('keydown', e => {
+  if (S.picking) return pickKey(e);
+  const mod = e.ctrlKey || e.metaKey;
+  if (e.code) kbDown(e.code, true);
+  if (!mod || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 's') { e.preventDefault(); if (S.cur) saveDoc(S.cur, e.shiftKey); }
+  else if (k === 'o') { e.preventDefault(); openFiles(); }
+  else if (k === 'e') { e.preventDefault(); setView(P.view === 'edit' ? 'split' : P.view === 'split' ? 'read' : 'edit'); }
+});
+document.addEventListener('keyup', e => { if (e.code) kbDown(e.code, false); if (e.key === 'Alt') setAlt(false); });
+window.addEventListener('blur', () => { setAlt(false); $$('.k.down').forEach(k => k.classList.remove('down')); });
+
+/* ---------- caret readout + status ---------- */
+let caretRaf = 0;
+function scheduleCaret() { if (!caretRaf) caretRaf = requestAnimationFrame(() => { caretRaf = 0; updateStatus(true); updateKb(); }); }
+document.addEventListener('selectionchange', scheduleCaret);
+$('#editors').addEventListener('click', () => { S.last = null; scheduleCaret(); });
+$('#editors').addEventListener('keyup', scheduleCaret);
+
+const IPA_NAMES = new Map();
+for (const { c, n } of IPA_ITEMS) if (!IPA_NAMES.has(c)) IPA_NAMES.set(c, n);
+for (const [, items] of SYMBOLS) for (const [c, n] of items) if (!IPA_NAMES.has(c)) IPA_NAMES.set(c, n);
+const ipaName = c => IPA_NAMES.get(c) || '';
+
+function describe(g) {
+  if (!g) return '';
+  const show = /^\s$/.test(g) ? (g === '\n' ? '↵' : '␣') : g;
+  const d = Array.from(g.normalize('NFD'));
+  const parts = d.length > 1 && /\p{M}/u.test(d[1]) ? `${esc(d[0])} + ${d.slice(1).map(m => esc(markName(m))).join(' + ')}` : esc(ipaName(g) || ipaName(d[0]) || '');
+  const form = g.length > 1 && g !== g.normalize('NFC') ? ' · separate marks' : '';
+  return `<span class="o">${esc(show)}</span> <code>${cps(g)}</code>${parts ? ' · ' + parts : ''}${form}`;
+}
+let countTimer;
+function updateStatus(caretOnly) {
+  const ta = curTa();
+  if (!ta) { $('#st-char').innerHTML = ''; $('#st-mode').textContent = ''; $('#st-count').textContent = ''; $('#st-save').textContent = S.cur?.locked ? 'Locked' : ''; return; }
+  const sel = ta.selectionEnd - ta.selectionStart;
+  if (sel > 0 && sel <= 12) $('#st-char').innerHTML = 'Selection: ' + Array.from(SEG.segment(ta.value.slice(ta.selectionStart, ta.selectionEnd)), s => describe(s.segment)).join('  ');
+  else $('#st-char').innerHTML = sel ? `${sel} characters selected` : describe(graphemeBefore(ta.value, ta.selectionStart).g);
+  const ipa = P.slashIpa && sel === 0 && inIpaSlashes(lineBefore(ta));
+  $('#st-mode').innerHTML = ipa ? `<span class="mode">IPA keys</span> ' ˈ · , ˌ · : ː · = cycle` : '';
+  if (caretOnly) return;
+  clearTimeout(countTimer);
+  countTimer = setTimeout(() => {
+    const v = ta.value;
+    const words = (v.match(/[\p{L}\p{M}\p{N}ˈˌː'’-]+/gu) || []).length;
+    $('#st-count').textContent = `${words.toLocaleString()} words · ${v.length > 200000 ? v.length.toLocaleString() : Array.from(SEG.segment(v)).length.toLocaleString()} characters`;
+  }, 120);
+  const d = S.cur;
+  $('#st-save').textContent = d.untitled ? 'Not saved to a file (kept in this browser)' : isDirty(d) ? 'Unsaved changes' : 'Saved';
+}
+
+/* ---------- preview ---------- */
+let previewTimer;
+function renderPreview() {
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(() => {
+    if (P.view === 'edit' || !S.cur) return;
+    const pv = $('#preview');
+    const text = S.cur.locked ? '' : S.cur.ta.value;
+    pv.innerHTML = text.trim() ? renderMarkdown(text) : '<p class="empty">Nothing to show yet.</p>';
+    for (const a of pv.querySelectorAll('a[data-href]')) if (!resolveRel(a.dataset.href)) a.classList.add('missing');
+    for (const a of pv.querySelectorAll('a[data-wiki]')) if (!findWiki(a.dataset.wiki)) a.classList.add('missing');
+    loadImages(pv);
+    syncScroll(S.cur);
+  }, 60);
+}
+function resolveRel(href) {
+  if (!S.root) return null;
+  const clean = decodeURI(href.split('#')[0]);
+  if (!clean) return null;
+  const base = S.cur?.path ? S.cur.path.split('/').slice(0, -1) : [];
+  const parts = clean.startsWith('/') ? [] : [...base];
+  for (const p of clean.split('/')) { if (p === '..') parts.pop(); else if (p && p !== '.') parts.push(p); }
+  const path = parts.join('/');
+  return S.flat.find(f => f.path === path) || S.flat.find(f => f.path === path + '.md') || null;
+}
+function findWiki(name) {
+  const n = name.split('#')[0].trim().toLowerCase();
+  return S.flat.find(f => f.name.toLowerCase() === n || f.name.toLowerCase().replace(/\.[^.]+$/, '') === n) || null;
+}
+async function loadImages(pv) {
+  for (const img of pv.querySelectorAll('img[data-rel]')) {
+    const rel = img.dataset.rel;
+    if (!S.root) { img.replaceWith(Object.assign(document.createElement('span'), { className: 'img-ph', textContent: `[image: ${img.alt || rel}]` })); continue; }
+    try {
+      const base = S.cur?.path ? S.cur.path.split('/').slice(0, -1) : [];
+      const parts = [...base];
+      for (const p of decodeURI(rel).split('/')) { if (p === '..') parts.pop(); else if (p && p !== '.') parts.push(p); }
+      const key = parts.join('/');
+      let url = S.imgCache.get(key);
+      if (!url) {
+        let dir = S.root;
+        for (const p of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(p);
+        url = URL.createObjectURL(await (await dir.getFileHandle(parts.at(-1))).getFile());
+        S.imgCache.set(key, url);
+      }
+      img.src = url;
+    } catch { img.replaceWith(Object.assign(document.createElement('span'), { className: 'img-ph', textContent: `[image not found: ${rel}]` })); }
+  }
+}
+$('#preview').addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a || a.href) return;
+  e.preventDefault();
+  if (a.dataset.anchor) { document.getElementById(a.dataset.anchor)?.scrollIntoView({ behavior: 'smooth' }); return; }
+  const f = a.dataset.href ? resolveRel(a.dataset.href) : a.dataset.wiki ? findWiki(a.dataset.wiki) : null;
+  if (f) openHandle(f.handle, f.path);
+  else toast(S.root ? 'That note isn’t in the open folder.' : 'Open the folder to follow links between notes.');
+});
+let syncing = false;
+function syncScroll(d) {
+  if (P.view !== 'split' || d !== S.cur || syncing) return;
+  const ta = d.ta, pv = $('#preview');
+  const ratio = ta.scrollTop / Math.max(1, ta.scrollHeight - ta.clientHeight);
+  syncing = true;
+  pv.scrollTop = ratio * (pv.scrollHeight - pv.clientHeight);
+  requestAnimationFrame(() => syncing = false);
+}
+
+/* ---------- the on-screen keyboard ---------- */
+// [code, legend, width]. Legends follow a US layout; the codes are physical keys.
+const KB = [
+  [['Backquote', '`'], ['Digit1', '1'], ['Digit2', '2'], ['Digit3', '3'], ['Digit4', '4'], ['Digit5', '5'], ['Digit6', '6'], ['Digit7', '7'], ['Digit8', '8'], ['Digit9', '9'], ['Digit0', '0'], ['Minus', '-'], ['Equal', '='], ['Backspace', '⌫', 2]],
+  [['Tab', 'Tab', 1.5], ['KeyQ', 'q'], ['KeyW', 'w'], ['KeyE', 'e'], ['KeyR', 'r'], ['KeyT', 't'], ['KeyY', 'y'], ['KeyU', 'u'], ['KeyI', 'i'], ['KeyO', 'o'], ['KeyP', 'p'], ['BracketLeft', '['], ['BracketRight', ']'], ['Backslash', '\\', 1.5]],
+  [['CapsLock', 'Caps', 1.75], ['KeyA', 'a'], ['KeyS', 's'], ['KeyD', 'd'], ['KeyF', 'f'], ['KeyG', 'g'], ['KeyH', 'h'], ['KeyJ', 'j'], ['KeyK', 'k'], ['KeyL', 'l'], ['Semicolon', ';'], ['Quote', "'"], ['Enter', 'Enter', 2.25]],
+  [['ShiftLeft', 'Shift', 2.25], ['KeyZ', 'z'], ['KeyX', 'x'], ['KeyC', 'c'], ['KeyV', 'v'], ['KeyB', 'b'], ['KeyN', 'n'], ['KeyM', 'm'], ['Comma', ','], ['Period', '.'], ['Slash', '/'], ['ShiftRight', 'Shift', 2.75]],
+  [['ControlLeft', 'Ctrl', 1.5], ['AltLeft', 'Alt', 1.5], ['Space', '', 9], ['AltRight', 'Alt', 1.5], ['ControlRight', 'Ctrl', 1.5]],
+];
+const LEGEND = Object.fromEntries(KB.flat().map(([c, l]) => [c, l]));
+const MODKEYS = new Set(['Backspace', 'Tab', 'CapsLock', 'Enter', 'ShiftLeft', 'ShiftRight', 'ControlLeft', 'ControlRight', 'AltLeft', 'AltRight', 'Space']);
+const codeForMark = c => Object.keys(KEYMAP).find(k => KEYMAP[k] === c) || null;
+const keyLabel = code => code === 'Space' ? 'Space' : LEGEND[code] || code.replace(/^(Key|Digit)/, '');
+const onCircle = m => '◌' + m;
+
+function buildKb() {
+  $('#kb').innerHTML = KB.map(row => `<div class="kr">${row.map(([code, leg, w = 1]) => {
+    const mod = MODKEYS.has(code);
+    return `<button class="k${mod ? ' mod' : ''}${code.startsWith('Alt') ? ' altk' : ''}" data-code="${code}" tabindex="-1" style="flex-grow:${w}"><span class="leg">${esc(leg)}</span><span class="big"></span></button>`;
+  }).join('')}</div>`).join('');
+  updateKb();
+}
+// Fill each key: its mark (or, with Alt held, what the letter before the cursor would become).
+function updateKb() {
+  const kb = $('#kb');
+  if (!kb.firstChild || $('#dock').hidden) return;
+  const altMode = S.alt || S.latch;
+  kb.classList.toggle('alt', altMode);
+  kb.classList.toggle('picking', !!S.picking);
+  const ta = curTa();
+  const g = ta && ta.selectionStart === ta.selectionEnd ? graphemeBefore(ta.value, ta.selectionStart).g : '';
+  const base = canTakeMark(g) ? g : '';
+  for (const el of kb.querySelectorAll('.k')) {
+    const code = el.dataset.code, mark = KEYMAP[code], big = el.querySelector('.big');
+    el.classList.toggle('pick', !!S.picking?.mark && KEYMAP[code] === S.picking.mark);
+    if (code.startsWith('Alt')) { el.classList.toggle('on', altMode); continue; }
+    if (MODKEYS.has(code)) continue;
+    let content = '', cls = false;
+    if (mark) { cls = true; content = altMode && base ? toggleMark(base, mark, P.norm).text : onCircle(mark); }
+    else if (code === CYCLE_CODE) { cls = true; content = altMode && base && ipaCycle(base) ? ipaCycle(base) : 'ɑ↻'; }
+    el.classList.toggle('m', cls);
+    el.classList.toggle('plain', !cls);
+    big.textContent = content;
+    el.title = mark ? `Alt+${keyLabel(code)} · ${markName(mark)}` : code === CYCLE_CODE ? 'Alt+= · cycle IPA look-alikes (e → ɛ → ə …)' : '';
+  }
+  if (Date.now() > sayUntil) kbSay();
+}
+function kbDown(code, on) {
+  const el = $(`#kb .k[data-code="${code}"]`);
+  if (el) el.classList.toggle('down', on);
+}
+function kbFire(code) {
+  const el = code && $(`#kb .k[data-code="${code}"]`);
+  if (!el) return;
+  el.classList.remove('fade'); el.classList.add('fired'); clearTimeout(el._t);
+  el._t = setTimeout(() => { el.classList.add('fade'); el.classList.remove('fired'); el._t = setTimeout(() => el.classList.remove('fade'), 450); }, 350);
+}
+let sayUntil = 0, sayTimer;
+function kbSay(html) {
+  const R = $('#kb-read');
+  if (html == null) {
+    if (S.picking && !S.picking.mark) html = 'Changing keys: click a mark in the Marks panel. <kbd>Esc</kbd> stops.';
+    else if (S.picking) html = `Press or click the key that should type <b>${esc(markName(S.picking.mark))}</b> with Alt. <kbd>Esc</kbd> cancels, <kbd>Delete</kbd> leaves it without a key.`;
+    else if (S.latch) html = 'Alt is latched: the next key you press or click puts its mark on.';
+    else if (S.alt) html = 'Press a yellow key to put its mark on the letter before the cursor. The same key again takes it off.';
+    else html = 'Hold <kbd>Alt</kbd> and press a yellow key to put that mark on the letter before the cursor; again to take it off. <kbd>Alt</kbd>+<kbd>=</kbd> cycles IPA letters.';
+    R.innerHTML = html; return;
+  }
+  R.innerHTML = html;
+  sayUntil = Date.now() + 3500;
+  clearTimeout(sayTimer); sayTimer = setTimeout(() => { sayUntil = 0; kbSay(); }, 3600);
+}
+$('#kb').addEventListener('mousedown', e => { if (e.target.closest('.k')) e.preventDefault(); });   // keep the cursor in the editor
+$('#kb').addEventListener('click', e => {
+  const el = e.target.closest('.k');
+  if (!el) return;
+  const code = el.dataset.code;
+  if (S.picking) { if (S.picking.mark && !MODKEYS.has(code)) assignKey(code); else if (!S.picking.mark) toast('First click a mark in the Marks panel.'); return; }
+  if (code.startsWith('Alt')) { setLatch(!S.latch); return; }
+  const ta = curTa();
+  if (!ta) return;
+  el.classList.add('down'); setTimeout(() => el.classList.remove('down'), 110);
+  if (code === 'Backspace') { if (!undoLast(ta)) { ta.focus(); document.execCommand('delete'); } return; }
+  if (code === 'Enter') { if (!continueList(ta)) replaceRange(ta, ta.selectionStart, ta.selectionEnd, '\n'); return; }
+  if (code === 'Space') { replaceRange(ta, ta.selectionStart, ta.selectionEnd, ' '); return; }
+  if (code === 'Tab') { indentLines(ta, false); return; }
+  if (MODKEYS.has(code)) { ta.focus(); return; }
+  // A clicked mark key always means its mark; the = key cycles; other keys type their letter.
+  setLatch(false);
+  if (KEYMAP[code]) { applyMark(ta, KEYMAP[code], code); return; }
+  if (code === CYCLE_CODE) { applyCycle(ta, code); return; }
+  replaceRange(ta, ta.selectionStart, ta.selectionEnd, LEGEND[code]);
+  S.last = null;
+});
+
+/* ---------- remapping keys ---------- */
+// Two steps: "Change keys" arms it (S.picking = { mark: null }), clicking a mark chooses it,
+// then the next key pressed or clicked becomes that mark's Alt key.
+function armPick() {
+  S.picking = { mark: null };
+  if (P.panel !== 'marks') { P.panel = 'marks'; savePrefs(); }
+  renderChars(); updateKb(); kbSay();
+}
+function startPick(mark) {
+  S.picking = { mark };
+  if (!P.kb) { P.kb = true; savePrefs(); applyLook(); }
+  renderChars(); updateKb(); kbSay();
+}
+function endPick() { S.picking = null; renderChars(); updateKb(); kbSay(); curTa()?.focus(); }
+function pickKey(e) {
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return endPick(); }
+  if (!S.picking.mark) return;
+  if (['Alt', 'Shift', 'Control', 'Meta', 'CapsLock'].includes(e.key)) { e.preventDefault(); return; }
+  e.preventDefault(); e.stopPropagation();
+  if (e.key === 'Delete' || e.key === 'Backspace') {
+    const old = codeForMark(S.picking.mark);
+    if (old) delete KEYMAP[old];
+    saveKeys(); toast(`${markName(S.picking.mark)} has no key now.`); return endPick();
+  }
+  if (MODKEYS.has(e.code) || !LEGEND[e.code]) { toast('Pick a letter, digit or punctuation key.'); return; }
+  assignKey(e.code);
+}
+function assignKey(code) {
+  if (code === CYCLE_CODE) { toast('= is kept for IPA cycling. Pick another key.'); return; }
+  const mark = S.picking.mark;
+  const old = codeForMark(mark);
+  if (old) delete KEYMAP[old];
+  const bumped = KEYMAP[code];
+  KEYMAP[code] = mark;
+  saveKeys();
+  toast(`Alt+${keyLabel(code)} now types ${markName(mark)}${bumped ? ` (it was ${markName(bumped)}, which now has no key)` : ''}.`, 4000);
+  endPick();
+}
+
+/* ---------- character panel ---------- */
+function addRecent(ch) {
+  RECENT = [ch, ...RECENT.filter(c => c !== ch)].slice(0, 20);
+  localStorage.setItem('np.recent', JSON.stringify(RECENT));
+  if (P.chars) renderRecent();
+}
+const chBtn = (c, name, sub = '', extraCls = '', shown) =>
+  `<button class="ch${Array.from(c).length > 2 ? ' wide' : ''}${extraCls}" data-ins="${esc(c)}" title="${esc(name ? name + ' · ' : '')}${cps(c)}">${esc(shown || c)}${sub ? `<sub>${esc(sub)}</sub>` : ''}</button>`;
+function markBtn(m, extra = '') {
+  const code = codeForMark(m.c);
+  const pick = S.picking && S.picking.mark === m.c ? ' pick' : '';
+  return chBtn(m.c, `${m.n}${code ? ` · Alt+${keyLabel(code)}` : ''} · e.g. ${m.ex}`, code ? keyLabel(code) : '', ' mk' + pick + extra, onCircle(m.c));
+}
+function groupHtml(label, inner, extra = '') { return `<div class="cg"><span class="lab">${esc(label)}</span>${extra}</div><div class="keys">${inner}</div>`; }
+function renderRecent() {
+  const R = $('#recent');
+  if (R) R.innerHTML = RECENT.length ? groupHtml('Recent', RECENT.map(c => /^\p{M}/u.test(c) ? markBtn(MARKS.find(m => m.c === c) || { c, n: markName(c), ex: '' }) : chBtn(c, ipaName(c))).join(''), '<button id="clear-recent">clear</button>') : '';
+}
+function renderChars() {
+  if (!P.chars) return;
+  $$('#ctabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === P.panel));
+  const q = $('#csearch').value.trim().toLowerCase();
+  const L = $('#clist');
+  L.classList.toggle('picking', !!S.picking);
+  const ipaMarks = MARKS.filter(m => m.g === 'ipa');
+  if (q) {
+    // Rank: the character itself, then whole-word name matches (esh), then any substring (horseshoe).
+    const word = new RegExp(`(^|[^\\p{L}])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u');
+    const rank = (c, n) => c === q ? 0 : word.test(n.toLowerCase()) ? 1 : n.toLowerCase().includes(q) || c.includes(q) ? 2 : -1;
+    const hits = [];
+    for (const m of MARKS) { const r = rank(m.c, m.n); if (r >= 0) hits.push([r, markBtn(m)]); }
+    for (const { c, n } of IPA_ITEMS) { const r = rank(c, n); if (r >= 0) hits.push([r, chBtn(c, n)]); }
+    for (const [, items] of SYMBOLS) for (const [c, n, shown] of items) { const r = rank(c, n); if (r >= 0) hits.push([r, chBtn(c, n, '', '', shown)]); }
+    const html = [...new Set(hits.sort((a, b) => a[0] - b[0]).map(h => h[1]))];
+    L.innerHTML = html.length ? groupHtml(`Matches for “${q}”`, html.join('')) : '<div class="cnone">Nothing matches. Try a name like schwa, eng, esh, tilde, retroflex, click.</div>';
+    $('#cfoot').innerHTML = '';
+    return;
+  }
+  let html = '<div id="recent"></div>';
+  if (P.panel === 'marks') {
+    html += `<p class="cnote">Click a mark to put it on the letter before the cursor (or on every letter you selected). The small label is its Alt key.</p>`;
+    for (const [g, label] of MARK_GROUPS) html += groupHtml(label, MARKS.filter(m => m.g === g).map(markBtn).join(''));
+    $('#cfoot').innerHTML = S.picking
+      ? `<span>${S.picking.mark ? `Now press a key for <b>${esc(markName(S.picking.mark))}</b>…` : 'Click the mark whose key you want to change.'}</span><button class="btn" id="pick-cancel">Done</button>`
+      : `<button class="btn" id="pick-start" title="Choose which Alt key types each mark">Change keys</button><button class="btn" id="keys-reset">Reset keys</button>`;
+  } else if (P.panel === 'ipa') {
+    const set = SETS[P.ipaSet], label = IPA_SETS[P.ipaSet]?.label;
+    const vis = c => !set || S.setEdit || set.has(c.normalize('NFC'));
+    html += `<div class="setbar"><div class="seg" id="ipaset">${[['english', 'English'], ['dialect', 'Dialect'], ['all', 'All']].map(([k, l]) =>
+      `<button data-set="${k}" aria-pressed="${P.ipaSet === k}">${l}</button>`).join('')}</div>${set ? `<button class="btn" id="set-edit">${S.setEdit ? 'Done' : 'Edit set'}</button>` : ''}</div>`;
+    if (S.setEdit) html += `<p class="cnote">Click symbols to put them in <b>${esc(label)}</b> or take them out. Highlighted ones are in it.</p>`;
+    const chart = chartHtml(vis), vowels = vowelHtml(vis);
+    if (chart) html += `<div class="cg"><span class="lab">Consonants</span></div><div class="chart-wrap">${chart}</div>`;
+    if (vowels) html += `<div class="cg"><span class="lab">Vowels</span></div>${vowels}`;
+    for (const [g, items] of IPA_EXTRA) {
+      const shown = items.filter(([c]) => vis(c));
+      if (shown.length) html += groupHtml(g, shown.map(([c]) => ipaBtn(c)).join(''));
+    }
+    const marks = [['Diacritics', ipaMarks], ['Tone diacritics', TONE_MARKS.map(c => MARKS.find(m => m.c === c && m.g === 'acc'))]];
+    for (const [g, ms] of marks) {
+      const shown = ms.filter(m => vis(m.c));
+      if (shown.length) html += groupHtml(g, shown.map(m => markBtn(m, editCls(m.c))).join(''));
+    }
+    $('#cfoot').innerHTML = S.setEdit
+      ? `<button class="btn" id="set-reset">Reset ${esc(label)} to the default</button><button class="btn" id="set-done">Done</button>`
+      : `<span>Tip: <kbd>Alt</kbd>+<kbd>=</kbd> after e gives ɛ, then ə…; inside /slashes/ plain <kbd>'</kbd> <kbd>,</kbd> <kbd>:</kbd> type ˈ ˌ ː.</span>`;
+  } else {
+    for (const [label, items] of SYMBOLS) html += groupHtml(label, items.map(([c, n, shown]) => chBtn(c, n, '', '', shown)).join(''));
+    $('#cfoot').innerHTML = '';
+  }
+  L.innerHTML = html;
+  renderRecent();
+  fitChars();
+}
+// The IPA tab widens the panel to fit its chart (up to half the window); the other tabs use the normal width.
+function fitChars() {
+  const C = $('#chars');
+  const t = P.panel === 'ipa' && !$('#csearch').value.trim() ? $('#clist .ipa-chart') : null;
+  C.style.width = t ? Math.min(Math.max(t.offsetWidth, 300) + 40, Math.round(innerWidth * 0.48)) + "px" : "";
+}
+window.addEventListener('resize', fitChars);
+
+function rerenderKeepScroll() { const L = $('#clist'), t = L.scrollTop, l = L.scrollLeft; renderChars(); L.scrollTop = t; L.scrollLeft = l; }
+
+/* ---------- the IPA chart and trapezoid ---------- */
+let SETS = loadSets();
+function loadSets() {
+  const saved = JSON.parse(localStorage.getItem('np.sets') || '{}');
+  return Object.fromEntries(Object.entries(IPA_SETS).map(([k, s]) => [k, new Set((saved[k] || s.chars).map(c => c.normalize('NFC')))]));
+}
+const saveSets = () => localStorage.setItem('np.sets', JSON.stringify(Object.fromEntries(Object.entries(SETS).map(([k, s]) => [k, [...s]]))));
+// While editing a set, every symbol shows and the set's members are highlighted.
+const editCls = c => S.setEdit && SETS[P.ipaSet] ? (SETS[P.ipaSet].has(c.normalize('NFC')) ? ' in' : ' out') : '';
+const ipaBtn = (c, attrs = '') =>
+  `<button class="ch ipa${c.replace(/\p{M}/gu, '').length > 1 ? ' multi' : ''}${editCls(c)}" data-ins="${esc(c)}" title="${esc(ipaName(c))} · ${cps(c)}"${attrs}>${esc(c)}</button>`;
+
+// Places across, manners down; columns and rows with nothing to show are dropped.
+function chartHtml(vis) {
+  const has = cell => cellSlots(cell).some(c => c && vis(c));
+  const secs = CHART.map(([t, rows]) => [t, rows.filter(r => r[2].some(has))]).filter(s => s[1].length);
+  if (!secs.length) return '';
+  const cols = PLACES.map((_, i) => i).filter(i => secs.some(([, rows]) => rows.some(r => has(r[2][i]))));
+  const groups = PLACE_GROUPS.map(([g, a, b]) => [g, cols.filter(i => i >= a && i < b).length]).filter(g => g[1]);
+  let h = '<table class="ipa-chart"><thead><tr><th></th>' + groups.map(([g, n]) => `<th colspan="${n}" class="pg">${g}</th>`).join('') + '</tr>'
+    + '<tr><th></th>' + cols.map(i => `<th class="pl" title="${esc(PLACES[i][1])}">${PLACES[i][0]}</th>`).join('') + '</tr></thead>';
+  for (const [t, rows] of secs) {
+    h += `<tbody><tr class="sec"><th colspan="${cols.length + 1}">${t}</th></tr>`;
+    for (const [label, , cells] of rows)
+      h += `<tr><th class="mn">${label}</th>` + cols.map(i => `<td><div class="pair">${cellSlots(cells[i]).map(c => c && vis(c) ? ipaBtn(c) : '<span></span>').join('')}</div></td>`).join('') + '</tr>';
+    h += '</tbody>';
+  }
+  return h + '</table>';
+}
+
+// The vowel trapezoid: unrounded left of each point, rounded right, as on the IPA chart.
+function vowelHtml(vis) {
+  const shown = VOWELS.filter(v => vis(v[0]));
+  if (!shown.length) return '';
+  const W = 230, H = 168, PX = 32, PT = 30, PB = 16, B = 26;
+  const x = (r, c) => { const f = W * 0.42 * r / 6; return PX + f + c * (W - f); };
+  const y = r => PT + H * r / 6;
+  const line = (r1, c1, r2, c2) => `<line x1="${x(r1, c1)}" y1="${y(r1)}" x2="${x(r2, c2)}" y2="${y(r2)}"/>`;
+  let svg = line(0, 0, 0, 1) + line(0, 1, 6, 1) + line(6, 1, 6, 0) + line(6, 0, 0, 0) + line(2, 0, 2, 1) + line(4, 0, 4, 1) + line(0, .5, 6, .5);
+  for (const p of new Set(VOWELS.filter(v => v[3]).map(v => v[1] + ',' + v[2]))) { const [r, c] = p.split(',').map(Number); svg += `<circle cx="${x(r, c)}" cy="${y(r)}" r="2.5"/>`; }
+  const labels = [['Front', 0], ['Central', .5], ['Back', 1]].map(([t, c]) => `<span class="vl" style="left:${x(0, c)}px">${t}</span>`).join('')
+    + [[0, 'close'], [2, 'close-mid'], [4, 'open-mid'], [6, 'open']].map(([r, t]) => `<span class="vr" style="top:${y(r) - 7}px;left:${x(r, 1) + 32}px">${t}</span>`).join('');
+  const btns = shown.map(([c, r, col, side]) => {
+    const cx = x(r, col), left = side < 0 ? cx - B - 3 : side > 0 ? cx + 3 : cx - B / 2;
+    return ipaBtn(c, ` style="left:${left}px;top:${y(r) - B / 2}px"`);
+  }).join('');
+  return `<div class="vchart" style="width:${W + 2 * PX + 58}px;height:${H + PT + PB}px"><svg width="${W + 2 * PX}" height="${H + PT + PB}">${svg}</svg>${labels}${btns}</div>`;
+}
+$('#ctabs').onclick = e => { const b = e.target.closest('button'); if (b) { P.panel = b.dataset.p; savePrefs(); $('#csearch').value = ''; renderChars(); } };
+$('#csearch').oninput = renderChars;
+$('#csearch').onkeydown = e => {
+  if (e.key === 'Escape') { e.target.value = ''; renderChars(); curTa()?.focus(); }
+  if (e.key === 'Enter') { const b = $('#clist .ch'); if (b) { insertText(b.dataset.ins); } }
+};
+$('#chars').addEventListener('mousedown', e => { if (e.target.closest('.ch, .cg button, .cfoot button, .setbar button')) e.preventDefault(); });   // keep the cursor in the editor
+$('#chars').addEventListener('click', e => {
+  if (e.target.id === 'clear-recent') { RECENT = []; localStorage.setItem('np.recent', '[]'); renderRecent(); return; }
+  if (e.target.id === 'pick-start') { armPick(); return; }
+  if (e.target.id === 'pick-cancel') { endPick(); return; }
+  if (e.target.id === 'keys-reset') { KEYMAP = { ...DEFAULT_KEYS }; saveKeys(); renderChars(); updateKb(); toast('Keys are back to the defaults.'); return; }
+  const sb = e.target.closest('#ipaset button');
+  if (sb) { P.ipaSet = sb.dataset.set; S.setEdit = false; savePrefs(); renderChars(); return; }
+  if (e.target.id === 'set-edit' || e.target.id === 'set-done') { S.setEdit = !S.setEdit && e.target.id === 'set-edit'; rerenderKeepScroll(); return; }
+  if (e.target.id === 'set-reset') {
+    SETS[P.ipaSet] = new Set(IPA_SETS[P.ipaSet].chars.map(c => c.normalize('NFC'))); saveSets(); rerenderKeepScroll();
+    toast(`${IPA_SETS[P.ipaSet].label} is back to its default symbols.`); return;
+  }
+  const b = e.target.closest('.ch');
+  if (!b) return;
+  if (S.setEdit && P.panel === 'ipa' && !$('#csearch').value.trim()) {
+    const set = SETS[P.ipaSet], c = b.dataset.ins.normalize('NFC');
+    set.has(c) ? set.delete(c) : set.add(c);
+    saveSets(); rerenderKeepScroll(); return;
+  }
+  if (S.picking) { if (b.classList.contains('mk')) startPick(b.dataset.ins); else toast('Only marks get Alt keys. Click a mark, or Done.'); return; }
+  insertText(b.dataset.ins);
+});
+
+/* ---------- top bar ---------- */
+$('#b-new').onclick = newDoc;
+$('#b-open').onclick = openFiles;
+$('#b-folder').onclick = pickFolder;
+$('#b-save').onclick = () => S.cur && saveDoc(S.cur);
+$('#b-saveas').onclick = () => S.cur && saveDoc(S.cur, true);
+$('#view-seg').onclick = e => { const b = e.target.closest('button'); if (b) setView(b.dataset.view); };
+$('#b-copy').onclick = async () => {
+  const ta = curTa(); if (!ta) return;
+  try { await navigator.clipboard.writeText(ta.value); toast('Copied the whole note.'); } catch { toast('The browser blocked the clipboard.'); }
+};
+$('#b-kb').onclick = () => { P.kb = !P.kb; savePrefs(); applyLook(); updateKb(); };
+$('#b-chars').onclick = () => { P.chars = !P.chars; savePrefs(); applyLook(); renderChars(); };
+$('#b-side').onclick = () => { P.side = !P.side; savePrefs(); applyLook(); };
+
+// Drop files onto the window to open them.
+document.addEventListener('dragover', e => { if (e.dataTransfer?.types.includes('Files')) { e.preventDefault(); document.body.classList.add('drop'); } });
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
+document.addEventListener('drop', async e => {
+  if (!e.dataTransfer?.types.includes('Files')) return;
+  e.preventDefault(); document.body.classList.remove('drop');
+  const items = [...e.dataTransfer.items].filter(i => i.kind === 'file');
+  const handles = await Promise.all(items.map(i => i.getAsFileSystemHandle?.() ?? null));
+  for (let k = 0; k < items.length; k++) {
+    const h = handles[k];
+    if (h?.kind === 'directory') { if (await ensurePerm(h)) await connectRoot(h); }
+    else if (h?.kind === 'file') { if (await ensurePerm(h)) await openHandle(h); }
+    else { const f = items[k].getAsFile(); if (f) { const d = makeDoc({ name: f.name, untitled: true }); d.ta.value = (await f.text()).replace(/\r\n/g, '\n'); switchTo(d); } }
+  }
+});
+
+/* ---------- boot ---------- */
+applyLook();
+buildKb();
+renderChars();
+renderSide();
+restore();
+</script>
+</body>
+</html>
