@@ -13,21 +13,32 @@
 @font-face { font-family: "EBG"; src: url("fonts/EBG-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
 @font-face { font-family: "InterX"; src: url("fonts/InterX-normal.woff2") format("woff2"); font-style: normal; font-display: swap; }
 @font-face { font-family: "InterX"; src: url("fonts/InterX-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+/* Iosevka (SIL OFL, fonts/Iosevka-LICENSE.txt): the editor's monospace. It covers the
+   whole IPA chart and sets stacked marks properly (y̨ w̨ ą́ ɾ̥). Fontsource build 5.3.0. */
+@font-face { font-family: "IosevkaX"; src: url("fonts/Iosevka-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
+/* --write tints the editor a cool blue-grey; --read is a neutral page. With the
+   monospace editor and the book face in Read, the mode shows at a glance. */
 :root {
   --paper: #edf0ec; --page: #f9faf7; --ink: #1b2220; --muted: #5b6561; --rule: #c5ccc7;
   --accent: #3443a8; --hi: #e3e7f7; --code: #e6eae6;
+  --write: #edf2f8; --write-ink: #1b2230; --read: #fafaf9;
   --mk: #fff1a6; --mk-edge: #d9b520; --ready: #ffd60a; --fire: #ff9500;
+  /* tints for {braces}, <angle brackets> and /slashes/: one hue each, darker than the page, lighter than the ink */
+  --hl-b: #c8eac4; --hl-a: #f7d0dc; --hl-s: #fbe0a2;
   --f-ui: "Segoe UI", system-ui, sans-serif;
   --f-text: "BrillX", serif;
+  --f-write: "IosevkaX", "Cascadia Mono", Consolas, "BrillX", monospace;
   --f-glyph: "BrillX", "Segoe UI", "Segoe UI Symbol", serif;
   --f-mono: "Cascadia Mono", Consolas, "BrillX", monospace;
-  --size: 18px; --lh: 1.6; --measure: 46rem;
+  --size: 18px; --wsize: 16px; --lh: 1.6; --measure: 46rem;
 }
 :root[data-theme="dark"] {
   --paper: #131816; --page: #1a201e; --ink: #e4e9e5; --muted: #95a09a; --rule: #2f3834;
   --accent: #9ba7ff; --hi: #262d44; --code: #232a27;
+  --write: #141b24; --write-ink: #f3e7b5; --read: #1d1e1f;
   --mk: #4a3f0c; --mk-edge: #8a7414; --ready: #ffd60a; --fire: #ff9500;
+  --hl-b: #1f4a2b; --hl-a: #5a2440; --hl-s: #55410f;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -48,27 +59,37 @@ input, select { font: inherit; color: inherit; }
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent); color: var(--page); border-color: var(--accent); }
 .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn:disabled { opacity: .35; cursor: default; }
 .btn.icon { padding: 4px 8px; }
 .grp { display: inline-flex; gap: 4px; }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--page); }
 .seg button { background: transparent; border: 0; padding: 4px 10px; }
 .seg button + button { border-left: 1px solid var(--rule); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+/* Icon switches (Write/Read, Folder/Outline). Not clipped, so the hover labels can show. */
+.seg.icons { overflow: visible; }
+.seg.icons button { display: grid; place-items: center; padding: 4px 11px; }
+.seg.icons button:first-child { border-radius: 5px 0 0 5px; }
+.seg.icons button:last-child { border-radius: 0 5px 5px 0; }
+.seg.icons svg { width: 17px; height: 17px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* The label shows straight away on hover (a title waits a second). */
+[data-tip] { position: relative; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: var(--paper); font: 12px/1.3 var(--f-ui); padding: 3px 8px; border-radius: 4px; white-space: nowrap; pointer-events: none; z-index: 50; }
 
 /* ---- layout ---- */
-.main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; min-height: 0; }
+.main { display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: 0; }
 .side { width: 240px; border-right: 1px solid var(--rule); display: flex; flex-direction: column; min-height: 0; }
-.chars { width: 310px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; min-height: 0; }
 /* minmax(0, …) everywhere: a long URL or code line must not widen the column, or every paragraph runs off the side. */
 .work { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); min-width: 0; min-height: 0; }
-@media (max-width: 1100px) { .side { width: 200px; } .chars { width: 270px; } }
+@media (max-width: 1100px) { .side { width: 200px; } }
 
 /* ---- sidebar ---- */
 .side-head { padding: 8px 10px 6px; display: flex; align-items: center; gap: 6px; }
 .side-head b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .side-head button { border: 0; background: none; padding: 2px 5px; border-radius: 4px; color: var(--muted); }
 .side-head button:hover { background: var(--hi); color: var(--ink); }
-#filter, #newname, #csearch { width: 100%; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--page); }
+#filter, #newname { width: 100%; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--page); }
 .side .pad { padding: 0 10px 6px; }
 .tree { overflow-y: auto; padding: 0 6px 12px; flex: 1; }
 .tree details > summary { list-style: none; cursor: pointer; padding: 2px 4px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
@@ -83,13 +104,20 @@ input, select { font: inherit; color: inherit; }
 .tree a.cur small { color: inherit; opacity: .7; }
 .side-empty { padding: 4px 12px; color: var(--muted); }
 .side-empty p { margin: 6px 0 10px; }
+.side-tabs { margin: 8px 10px 2px; align-self: flex-start; }
+.side-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.outline a { padding-top: 3px; padding-bottom: 3px; color: var(--muted); }
+.outline a.h1, .outline a.h2 { color: var(--ink); }
+.outline a.h1 { font-weight: 600; }
+.outline a.cur { background: var(--hi); color: var(--ink); box-shadow: inset 2px 0 0 var(--accent); }
 
 /* ---- tabs ---- */
 .tabs { display: flex; gap: 2px; padding: 6px 8px 0; border-bottom: 1px solid var(--rule); overflow-x: auto; scrollbar-width: thin; }
 .tab { display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 11px; border: 1px solid var(--rule); border-bottom: 0; border-radius: 6px 6px 0 0;
   background: var(--paper); color: var(--muted); white-space: nowrap; cursor: pointer; max-width: 15rem; }
 .tab span { overflow: hidden; text-overflow: ellipsis; }
-.tab.on { background: var(--page); color: var(--ink); position: relative; top: 1px; }
+.tab.on { background: var(--write); color: var(--ink); position: relative; top: 1px; }
+.work.m-read .tab.on { background: var(--read); }
 .tab .x { border: 0; background: none; padding: 0 4px; border-radius: 3px; color: var(--muted); line-height: 1.2; }
 .tab .x:hover { background: var(--hi); color: var(--ink); }
 .tab.dirty .x::before { content: "●"; font-size: 10px; }
@@ -101,19 +129,38 @@ input, select { font: inherit; color: inherit; }
 .tab-add:hover { color: var(--ink); }
 
 /* ---- editor + preview ---- */
-.panes { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; min-width: 0; background: var(--page); }
-.panes.split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.panes.split .preview { border-left: 1px solid var(--rule); }
+.panes { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; min-width: 0; background: var(--write); }
+.panes.v-read { background: var(--read); }
 .panes.v-read .editors { display: none; }
-.panes:not(.split):not(.v-read) .preview { display: none; }
-.editors { position: relative; min-height: 0; min-width: 0; }
+.panes:not(.v-read) .preview { display: none; }
+/* A size container, so the room left below the last line can be a share of the editor's own height:
+   a fixed 40vh would be taller than the editor when the dock is tall. */
+.editors { position: relative; min-height: 0; min-width: 0; background: var(--write); container-type: size; }
 .editors textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; border: 0; outline: 0; margin: 0;
-  background: var(--page); color: var(--ink); font-family: var(--f-text); font-size: var(--size); line-height: var(--lh);
-  padding: 28px max(24px, calc((100% - var(--measure)) / 2)) 40vh; tab-size: 4; font-variant-ligatures: none; }
-.panes.split .editors textarea { padding-left: 28px; padding-right: 28px; }
+  background: transparent; color: var(--write-ink); caret-color: var(--write-ink); font-family: var(--f-write); font-size: var(--wsize); line-height: var(--lh);
+  padding: 28px max(24px, calc((100% - var(--measure)) / 2)) min(40vh, 45cqh); tab-size: 4; font-variant-ligatures: none; }
 .locked { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 10px; color: var(--muted); }
-.preview { overflow-y: auto; min-width: 0; padding: 28px max(24px, calc((100% - var(--measure)) / 2)) 30vh; }
-.panes.split .preview { padding-left: 28px; padding-right: 28px; }
+.preview { overflow-y: auto; min-width: 0; background: var(--read); color: var(--ink); padding:28px max(24px, calc((100% - var(--measure)) / 2)) 30vh; }
+/* The tints behind the editor: a copy of the text in invisible ink, laid out exactly as
+   the textarea lays it out, with the bracketed spans coloured. Read paints the same
+   spans with ::highlight. */
+.hl-back { position: absolute; left: 0; top: 0; bottom: 0; overflow: hidden; pointer-events: none; user-select: none; color: transparent;
+  white-space: pre-wrap; overflow-wrap: break-word; font-family: var(--f-write); font-size: var(--wsize); line-height: var(--lh);
+  padding: 28px max(24px, calc((100% - var(--measure)) / 2)) min(40vh, 45cqh); tab-size: 4; font-variant-ligatures: none; }
+.hl-back span { border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl-b { background: var(--hl-b); } .hl-a { background: var(--hl-a); } .hl-s { background: var(--hl-s); }
+::highlight(hl-b) { background-color: var(--hl-b); }
+::highlight(hl-a) { background-color: var(--hl-a); }
+::highlight(hl-s) { background-color: var(--hl-s); }
+/* Amber, the default Read page: Write's dark theme inverted, an orange page with blue
+   letters (little blue light, for the evening). The tints are paler than the page and
+   keep their hues, so the blue letters read on them too. */
+.panes.v-read.amber, .work.m-read.amber .tab.on {
+  --read: #efa862; --ink: #1a38a0; --muted: #33428a; --rule: #cf8a45; --accent: #0b1f80; --code: #f6bd80;
+  --hl-b: #d4e7a2; --hl-a: #facfd8; --hl-s: #fdeaae;
+}
+.work.m-read.amber .tab.on { color: var(--ink); }
+.amber .md a { text-decoration: underline; }
 
 .md { font-family: var(--f-text); font-size: var(--size); line-height: var(--lh); overflow-wrap: anywhere; }
 .md h1, .md h2, .md h3, .md h4, .md h5, .md h6 { line-height: 1.25; font-weight: 600; margin: 1.3em 0 .45em; }
@@ -141,51 +188,72 @@ input, select { font: inherit; color: inherit; }
 .md .img-ph { font-family: var(--f-ui); font-size: .8em; color: var(--muted); }
 .md .empty { color: var(--muted); font-style: italic; }
 
-/* ---- keyboard dock ---- */
-.dock { border-top: 1px solid var(--rule); padding: 8px 12px 10px; background: var(--paper); }
-.kb { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 3px; user-select: none; }
-.kr { display: flex; gap: 3px; }
-.k { flex-basis: 0; position: relative; height: 38px; min-width: 0; padding: 0; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px;
-  background: var(--page); color: var(--muted); font-size: 11.5px; line-height: 1; overflow: hidden; }
-.k.gap { visibility: hidden; }
-.k .leg { position: absolute; left: 5px; top: 4px; font-family: var(--f-mono); font-size: 11px; }
-.k .big { font-family: var(--f-glyph); font-size: 20px; color: var(--ink); line-height: 38px; }
-.k.plain .leg { position: static; font-size: 13px; line-height: 36px; }
-.k.mod .leg { position: static; font-family: var(--f-ui); line-height: 36px; }
-.k.m { background: var(--mk); border-color: var(--mk-edge); }
-.k.m .big { padding-left: 8px; }
-.kb.alt .k:not(.m):not(.altk) { opacity: .35; }
-.kb.alt .k.m { background: var(--ready); border-color: var(--ink); }
-.kb.alt .k.m .big, .kb.alt .k.m .leg { color: #1b1a10; }
-.k.altk.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.k.down { transform: translateY(1px); border-bottom-width: 1px; background: var(--ink) !important; border-color: var(--ink) !important; color: var(--paper) !important; }
-.k.down .big, .k.down .leg { color: var(--paper) !important; }
-.k.fired { background: var(--fire) !important; border-color: var(--ink) !important; transition: none; }
-.k.fired .big, .k.fired .leg { color: #1b1a10 !important; }
-.k.fade { transition: background .4s; }
-.k.pick { outline: 2px dashed var(--accent); outline-offset: -3px; }
-.kb.picking .k:not(.mod):hover { outline: 2px solid var(--accent); outline-offset: -3px; }
-.k:hover { border-color: var(--accent); }
-@media (max-height: 820px) {
-  .dock { padding: 5px 12px 6px; }
-  .kb, .kr { gap: 2px; }
-  .k { height: 30px; }
-  .k .big { font-size: 17px; line-height: 30px; }
-  .k.plain .leg, .k.mod .leg { line-height: 28px; }
-  .k .leg { top: 2px; font-size: 10px; }
-  .kb-read { margin-top: 3px; }
-}
-.kb-read { max-width: 820px; margin: 6px auto 0; min-height: 20px; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* ---- the dock: every character tool, under the editor ----
+   Three views. Keyboard: a sparse keyboard, as in the workbench (the letter rows only),
+   the IPA keys, the dialect's marks and the recent characters, all as keys. The mark
+   keys are bare letters the conlang never writes (f j v), so they type marks with no
+   Alt; they work in the Dialect layout (Right Alt or Ctrl+; switches), the IPA keys
+   inside /slashes/. IPA: vowels left, consonants right, the other symbols between.
+   Symbols: accents and everything else. */
+.dock { border-top: 1px solid var(--rule); padding: 8px 12px 6px; background: var(--paper); }
+.dock-row { display: flex; justify-content: center; align-items: flex-end; gap: 10px 22px; flex-wrap: wrap; user-select: none; }
+.kb { display: grid; grid-template-columns: repeat(20, 22px); grid-auto-rows: 42px; gap: 3px; }
+.kb-ipa, .kb-set { display: grid; grid-template-columns: repeat(4, 44px); grid-auto-rows: 42px; gap: 3px; }
+.kb-set.c3 { grid-template-columns: repeat(3, 44px); }
+.kb-set.c4 { grid-template-rows: repeat(3, 42px); }
+.kempty { grid-column: 1 / -1; grid-row: 1 / -1; align-self: center; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.35; padding: 0 8px; }
+.kcap { margin: 0 0 4px 2px; font-size: 10.5px; }
+.kcap button { border: 0; background: none; padding: 0 0 0 6px; color: var(--accent); font-size: 10.5px; letter-spacing: 0; text-transform: none; }
+.kk { position: relative; padding: 0; min-width: 0; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px;
+  background: var(--page); color: var(--muted); font-family: var(--f-mono); font-size: 13px; line-height: 1; overflow: hidden; }
+.kk:hover { border-color: var(--accent); }
+.kk .leg { position: absolute; left: 4px; top: 3px; font-size: 11px; }
+.kk .big { font-family: var(--f-glyph); font-size: 25px; color: var(--ink); line-height: 1; position: relative; top: 4px; }
+.kk .big.two { font-size: 19px; letter-spacing: 3px; }
+.kk.mark { background: var(--mk); border-color: var(--mk-edge); }
+.kb:not(.live) .kk.mark, .kb-ipa:not(.live) .kk.mark { opacity: .55; }
+.kb.live .kk.mark.ready, .kb-ipa.live .kk.mark.ready { background: var(--ready); border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+.kk.mark.ready .big, .kk.mark.ready .leg { color: #1b1a10; }
+.kk.down { transform: translateY(1px); border-bottom-width: 1px; background: var(--ink) !important; border-color: var(--ink) !important; color: var(--paper) !important; opacity: 1 !important; }
+.kk.down .big, .kk.down .leg { color: var(--paper) !important; }
+.kk.fired { background: var(--fire) !important; border-color: var(--ink) !important; transition: none; opacity: 1 !important; }
+.kk.fired .big, .kk.fired .leg { color: #1b1a10 !important; }
+.kk.fade { transition: background .4s; }
+/* Key-sized buttons that put a character in: the dialect's marks and the recent ones. */
+.kk.ins .big { font-family: var(--f-text), var(--f-glyph); }
+.kk.ins.nl .big { top: 0; }
+.kk.ins:hover .big { color: var(--accent); }
+.kb-foot { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
+.kb-foot .seg button, .kb-foot .btn { padding: 2px 9px; font-size: 12px; }
+#dock-extra { display: flex; gap: 6px; align-items: center; }
+#dock-extra:empty { display: none; }
+#csearch { width: 14rem; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--page); font-size: 12.5px; }
+.kb-read { flex: 1; min-height: 20px; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kb-read .o { font-family: var(--f-glyph); font-size: 16px; color: var(--ink); }
 .kb-read .o.new { background: var(--ready); color: #1b1a10; border-radius: 3px; padding: 0 3px; }
+.dock-pane { max-height: min(44vh, 400px); overflow: auto; padding: 0 2px 2px; }
+.sym-dock { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2px 28px; }
+.sym-dock .grp-b { flex: 1 1 19rem; max-width: 34rem; }
+.sym-dock .grp-b.wide { max-width: none; }
+.ipa-dock { display: grid; grid-template-columns: auto minmax(150px, 1fr) minmax(0, auto); gap: 22px; max-height: none; overflow: visible; }
+.icol { max-height: min(44vh, 400px); overflow: auto; min-width: 0; padding-bottom: 2px; }
+.dock .cg { margin: 4px 0 3px; }
+.dock .cg:first-child { margin-top: 0; }
+.dock .ch.mk { min-width: 40px; height: 40px; padding: 0 6px; font-size: 24px; }
+.dock .ipa-chart th.pl { width: 44px; }
+.dock .ipa-chart th.mn { width: 66px; }
+.dock .pair > * { width: 21px; height: 25px; }
+.dock .ch.ipa { font-size: 16px; }
+@media (max-height: 820px) {
+  .dock { padding: 5px 12px 5px; }
+  .kb, .kb-ipa, .kb-set { grid-auto-rows: 34px; gap: 2px; }
+  .kb-set.c4 { grid-template-rows: repeat(3, 34px); }
+  .kk .big { font-size: 21px; top: 3px; }
+  .kb-foot { margin-top: 4px; }
+}
 kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background: var(--page); color: var(--ink); }
 
-/* ---- character panel ---- */
-.ctabs { display: flex; gap: 4px; padding: 8px 10px 6px; }
-.ctabs button { flex: 1; border: 1px solid var(--rule); background: var(--page); border-radius: 5px; padding: 4px; }
-.ctabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.csearch { padding: 0 10px 6px; }
-.clist { overflow-y: auto; padding: 0 10px 16px; flex: 1; }
+/* ---- characters (in the dock) ---- */
 .cg { margin: 8px 0 4px; display: flex; align-items: baseline; gap: 6px; }
 .cg .lab { flex: 1; }
 .cg button { border: 0; background: none; color: var(--accent); padding: 0; font-size: 12px; }
@@ -195,12 +263,11 @@ kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--rule)
 .ch:hover { border-color: var(--accent); color: var(--accent); }
 .ch.wide { font-size: 17px; }
 .ch sub { position: absolute; right: 2px; bottom: 1px; font-family: var(--f-mono); font-size: 9.5px; color: var(--muted); line-height: 1; }
-.ch.pick { outline: 2px dashed var(--accent); outline-offset: 1px; }
-.clist.picking .ch.mk { border-style: dashed; }
+/* Marks show on a real letter (é, ǫ, n̥), big enough to see the mark itself. */
+.ch.mk { min-width: 50px; height: 52px; padding: 0 8px; font-family: var(--f-glyph); font-size: 29px; }
+.ch.mk sub { font-size: 10.5px; right: 3px; bottom: 2px; }
 .setbar { display: flex; gap: 6px; align-items: center; margin: 6px 0 2px; }
 .setbar .btn { padding: 3px 10px; }
-.clist { overflow-x: auto; }
-.chart-wrap { overflow-x: auto; padding-bottom: 2px; }
 .ipa-chart { border-collapse: collapse; font-size: 10.5px; color: var(--muted); }
 .ipa-chart th { font-weight: 500; text-align: center; padding: 2px 1px; line-height: 1.15; }
 .ipa-chart th.pg { font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; border-bottom: 1px solid var(--rule); padding-bottom: 3px; }
@@ -221,7 +288,6 @@ kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--rule)
 .vchart .ch { position: absolute; width: 26px; height: 26px; }
 .ch.in { background: var(--hi); border-color: var(--accent); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
 .ch.out { opacity: .35; }
-.cfoot { padding: 8px 10px; border-top: 1px solid var(--rule); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 12px; }
 .cnote { color: var(--muted); font-size: 12px; margin: 2px 0 8px; }
 .cnone { color: var(--muted); padding: 10px 0; }
 
@@ -230,6 +296,9 @@ kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--rule)
 .status .o { font-family: var(--f-glyph); font-size: 15px; color: var(--ink); }
 .status code { font-family: var(--f-mono); font-size: 11px; }
 .status .mode { color: var(--accent); font-weight: 600; }
+.status .lay { font: inherit; font-weight: 600; border: 1px solid var(--rule); border-radius: 4px; background: none; color: var(--muted); padding: 0 7px; margin-left: 6px; cursor: pointer; }
+.status .lay.on { color: var(--accent); border-color: var(--accent); }
+.editors.dia textarea { caret-color: var(--accent); }
 #st-char { overflow: hidden; text-overflow: ellipsis; }
 
 /* ---- popover, modal, toast ---- */
@@ -270,17 +339,23 @@ kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--rule)
     <button class="btn" id="b-saveas" title="Save as (Ctrl+Shift+S)">Save as</button>
   </div>
   <span class="spacer"></span>
-  <div class="seg" id="view-seg" title="Ctrl+E cycles">
-    <button data-view="edit">Write</button><button data-view="split">Split</button><button data-view="read">Read</button>
+  <div class="seg icons" id="view-seg">
+    <button data-view="edit" data-tip="Write · Ctrl+E" aria-label="Write"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button
+      data-view="read" data-tip="Read · Ctrl+E" aria-label="Read"><svg viewBox="0 0 24 24"><path d="M12 7c-2-1.6-5-2.2-8.5-1.8v13c3.5-.4 6.5.2 8.5 1.8 2-1.6 5-2.2 8.5-1.8v-13C17 4.8 14 5.4 12 7z"/><path d="M12 7v13"/></svg></button>
   </div>
   <button class="btn" id="b-copy" title="Copy the whole note to the clipboard">Copy all</button>
   <button class="btn" id="b-type" title="Font, size, page width, theme">Aa</button>
-  <button class="btn" id="b-kb" title="Show or hide the keyboard">Keyboard</button>
-  <button class="btn" id="b-chars" title="Show or hide the character panel">Characters</button>
+  <button class="btn" id="b-kb" title="Show or hide the keyboard and characters">Keyboard</button>
 </header>
 
 <div class="main">
-  <nav class="side" id="side"></nav>
+  <nav class="side" id="side">
+    <div class="seg icons side-tabs" id="side-tabs">
+      <button data-sv="folder" data-tip="Folder" aria-label="Folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button
+        data-sv="outline" data-tip="Outline" aria-label="Outline"><svg viewBox="0 0 24 24" style="stroke-width:2"><path d="M4 6h.01M8 6h12M8 12h.01M12 12h8M8 18h.01M12 18h8"/></svg></button>
+    </div>
+    <div class="side-body" id="side-body"></div>
+  </nav>
   <section class="work">
     <div class="tabs" id="tabs"></div>
     <div class="panes" id="panes">
@@ -288,18 +363,27 @@ kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--rule)
       <article class="preview md" id="preview"></article>
     </div>
     <div class="dock" id="dock">
-      <div class="kb" id="kb"></div>
-      <div class="kb-read" id="kb-read"></div>
+      <div class="dock-row" id="dock-kb">
+        <div><div class="lab kcap">Mark keys · after the letter</div><div class="kb" id="kb"></div></div>
+        <div><div class="lab kcap">IPA keys · inside /slashes/ in Dialect</div><div class="kb-ipa" id="kb-ipa"></div></div>
+        <div><div class="lab kcap">Marks · click</div><div class="kb-set c3" id="kb-marks"></div></div>
+        <div><div class="lab kcap">Recent<button id="clear-recent" title="Forget the recent characters">clear</button></div><div class="kb-set c4" id="recent"></div></div>
+      </div>
+      <div class="dock-pane" id="dock-pane" hidden></div>
+      <div class="kb-foot">
+        <div class="seg" id="dock-seg" title="What the dock shows">
+          <button data-dm="kb">Keyboard</button><button data-dm="ipa">IPA</button><button data-dm="sym">Symbols</button>
+        </div>
+        <div id="dock-extra"></div>
+        <div class="kb-read" id="kb-read"></div>
+        <input id="csearch" type="search" placeholder="Find: schwa, esh, tilde…" autocomplete="off" spellcheck="false">
+        <span class="lab">Layout</span>
+        <div class="seg" id="layout-seg" title="Right Alt (tap it) or Ctrl+; switches">
+          <button data-layout="en">English</button><button data-layout="dia">Dialect</button>
+        </div>
+      </div>
     </div>
   </section>
-  <aside class="chars" id="chars">
-    <div class="ctabs" id="ctabs">
-      <button data-p="marks">Marks</button><button data-p="ipa">IPA</button><button data-p="sym">Symbols</button>
-    </div>
-    <div class="csearch"><input id="csearch" type="search" placeholder="Find: schwa, esh, tilde, voiceless…" autocomplete="off" spellcheck="false"></div>
-    <div class="clist" id="clist"></div>
-    <div class="cfoot" id="cfoot"></div>
-  </aside>
 </div>
 
 <footer class="status">
@@ -317,42 +401,44 @@ kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--rule)
 'use strict';
 
 /* ---------- combining marks ----------
-   key: the physical key (KeyboardEvent.code) that applies the mark with Alt held.
-   These are only defaults: the Marks panel can reassign any of them. */
+   Each mark is shown on a real letter, not a dotted circle. h is that host letter:
+   where the conlang corpus uses the mark, its most frequent host there (counted over
+   dictionary.md and examples.md: é, ǫ, ä, ṙ, ɾ̥, w̩ …); otherwise the letter of the
+   example. show overrides the whole label (the tie bars need a letter on each side). */
 const MARKS = [
   // accents for Latin-script languages (also the tone marks)
-  { c: '́', n: 'acute', g: 'acc', key: 'Quote', ex: 'á' },
-  { c: '̀', n: 'grave', g: 'acc', key: 'Backquote', ex: 'à' },
-  { c: '̂', n: 'circumflex', g: 'acc', key: 'Digit6', ex: 'â' },
-  { c: '̌', n: 'caron (háček)', g: 'acc', key: 'KeyV', ex: 'š' },
-  { c: '̃', n: 'tilde (nasal)', g: 'acc', key: 'KeyN', ex: 'ñ' },
-  { c: '̄', n: 'macron (long, mid tone)', g: 'acc', key: 'Minus', ex: 'ā' },
-  { c: '̈', n: 'diaeresis (umlaut; IPA centralized)', g: 'acc', key: 'Semicolon', ex: 'ä' },
-  { c: '̆', n: 'breve (extra-short)', g: 'acc', key: 'KeyB', ex: 'ă' },
-  { c: '̇', n: 'dot above', g: 'acc', key: 'KeyI', ex: 'ż' },
-  { c: '̊', n: 'ring above', g: 'acc', key: 'KeyO', ex: 'å' },
-  { c: '̋', n: 'double acute (extra-high tone)', g: 'acc', key: 'Digit2', ex: 'ő' },
+  { c: '́', n: 'acute', g: 'acc', h: 'e', ex: 'á' },
+  { c: '̀', n: 'grave', g: 'acc', h: 'e', ex: 'à' },
+  { c: '̂', n: 'circumflex', g: 'acc', h: 'e', ex: 'â' },
+  { c: '̌', n: 'caron (háček)', g: 'acc', h: 's', ex: 'š' },
+  { c: '̃', n: 'tilde (nasal)', g: 'acc', h: 'i', ex: 'ñ' },
+  { c: '̄', n: 'macron (long, mid tone)', g: 'acc', ex: 'ā' },
+  { c: '̈', n: 'diaeresis (umlaut; IPA centralized)', g: 'acc', h: 'a', ex: 'ä' },
+  { c: '̆', n: 'breve (extra-short)', g: 'acc', ex: 'ă' },
+  { c: '̇', n: 'dot above', g: 'acc', h: 'r', ex: 'ż' },
+  { c: '̊', n: 'ring above', g: 'acc', ex: 'å' },
+  { c: '̋', n: 'double acute (extra-high tone)', g: 'acc', ex: 'ő' },
   { c: '̏', n: 'double grave (extra-low tone)', g: 'acc', ex: 'ȁ' },
-  { c: '̉', n: 'hook above', g: 'acc', key: 'KeyH', ex: 'ả' },
-  { c: '̛', n: 'horn', g: 'acc', key: 'KeyR', ex: 'ơ' },
+  { c: '̉', n: 'hook above', g: 'acc', ex: 'ả' },
+  { c: '̛', n: 'horn', g: 'acc', ex: 'ơ' },
   { c: '̑', n: 'inverted breve', g: 'acc', ex: 'ȃ' },
-  { c: '̓', n: 'comma above', g: 'acc', ex: 'ἀ' },
-  { c: '̣', n: 'dot below', g: 'acc', key: 'Period', ex: 'ạ' },
-  { c: '̦', n: 'comma below', g: 'acc', key: 'Comma', ex: 'ș' },
-  { c: '̧', n: 'cedilla', g: 'acc', key: 'KeyC', ex: 'ç' },
-  { c: '̨', n: 'ogonek', g: 'acc', key: 'KeyQ', ex: 'ą' },
+  { c: '̓', n: 'comma above', g: 'acc', h: 'a', ex: 'ἀ' },
+  { c: '̣', n: 'dot below', g: 'acc', ex: 'ạ' },
+  { c: '̦', n: 'comma below', g: 'acc', ex: 'ș' },
+  { c: '̧', n: 'cedilla', g: 'acc', ex: 'ç' },
+  { c: '̨', n: 'ogonek', g: 'acc', h: 'o', ex: 'ą' },
   { c: '̱', n: 'macron below', g: 'acc', ex: 'ḇ' },
   // IPA diacritics
-  { c: '̥', n: 'voiceless (ring below)', g: 'ipa', key: 'Digit0', ex: 'n̥' },
+  { c: '̥', n: 'voiceless (ring below)', g: 'ipa', h: 'ɾ', ex: 'n̥' },
   { c: '̊', n: 'voiceless (ring above, for descenders)', g: 'ipa', ex: 'ŋ̊', dup: true },
   { c: '̬', n: 'voiced (caron below)', g: 'ipa', ex: 's̬' },
   { c: '̤', n: 'breathy voiced (diaeresis below)', g: 'ipa', ex: 'b̤' },
   { c: '̰', n: 'creaky voiced (tilde below)', g: 'ipa', ex: 'a̰' },
-  { c: '̩', n: 'syllabic (line below)', g: 'ipa', key: 'Digit1', ex: 'n̩' },
+  { c: '̩', n: 'syllabic (line below)', g: 'ipa', h: 'w', ex: 'n̩' },
   { c: '̍', n: 'syllabic (line above, for descenders)', g: 'ipa', ex: 'ŋ̍' },
   { c: '̯', n: 'non-syllabic (inverted breve below)', g: 'ipa', ex: 'e̯' },
   { c: '̃', n: 'nasalized (tilde)', g: 'ipa', ex: 'ẽ', dup: true },
-  { c: '̴', n: 'velarized or pharyngealized (tilde overlay)', g: 'ipa', ex: 'ɫ' },
+  { c: '̴', n: 'velarized or pharyngealized (tilde overlay)', g: 'ipa', h: 'l', ex: 'ɫ' },
   { c: '̪', n: 'dental (bridge below)', g: 'ipa', ex: 't̪' },
   { c: '̺', n: 'apical (inverted bridge below)', g: 'ipa', ex: 't̺' },
   { c: '̻', n: 'laminal (square below)', g: 'ipa', ex: 't̻' },
@@ -367,12 +453,33 @@ const MARKS = [
   { c: '̙', n: 'retracted tongue root (right tack below)', g: 'ipa', ex: 'e̙' },
   { c: '̽', n: 'mid-centralized (x above)', g: 'ipa', ex: 'e̽' },
   { c: '̚', n: 'no audible release (corner above)', g: 'ipa', ex: 'd̚' },
-  { c: '͡', n: 'tie bar above (affricate, double articulation)', g: 'ipa', ex: 't͡ʃ' },
-  { c: '͜', n: 'tie bar below', g: 'ipa', ex: 't͜ʃ' },
+  { c: '͡', n: 'tie bar above (affricate, double articulation)', g: 'ipa', show: 't͡s', ex: 't͡ʃ' },
+  { c: '͜', n: 'tie bar below', g: 'ipa', show: 't͜s', ex: 't͜ʃ' },
 ];
 const MARK_GROUPS = [['acc', 'Accents and tone marks'], ['ipa', 'IPA diacritics']];
 const markName = c => (MARKS.find(m => m.c === c && !m.dup) || MARKS.find(m => m.c === c) || {}).n || 'combining mark';
-const DEFAULT_KEYS = Object.fromEntries(MARKS.filter(m => m.key).map(m => [m.key, m.c]));
+const markGlyph = m => m.show || ((m.h || Array.from((m.ex || 'a').normalize('NFD'))[0]) + m.c).normalize('NFC');
+
+/* ---------- the mark keys (as in the workbench) ----------
+   The Dimples marks (orthography.md v4.0) typed the way Vietnamese Telex types tones:
+   the letter, then a mark key. The mark keys are letters the conlang never writes
+   (f j v), so there is no Alt, no Shift and no symbol row. f and j sit under the index
+   fingers: f for the tune above the letter, j for the nose below it. v puts the dot on
+   r and the diaeresis on a and o: the letter decides which, since the two never compete.
+     - a different key on the same side replaces the mark there (ä + f → á), and the two sides stack (ą + f → ą́)
+     - the same key twice takes the mark off and types the letter itself (a f f → af) */
+const TYPER_KEYS = {
+  f: { mark: '́', side: 'above', on: 'aeiouwy', job: 'tune: pitch accent or stress', ex: 'é ẃ ǫ́' },
+  j: { mark: '̨', side: 'below', on: 'aeiouwy', job: 'nose: nasal vowel or glide', ex: 'ǫ ę į w̨' },
+  v: { mark: { a: '̈', o: '̈', r: '̇' }, side: 'above', on: 'aor', job: 'ä /æ/, oö /oe/, ṙ /ɻ/', ex: 'ä oö ṙ' },
+};
+// The marks the current orthography writes, in the order the Marks tab shows them.
+const DIALECT_MARKS = ['́', '̨', '̈', '̇'];
+const keyForMark = c => Object.keys(TYPER_KEYS).find(k => { const m = TYPER_KEYS[k].mark; return typeof m === 'string' ? m === c : Object.values(m).includes(c); }) || null;
+// A "." between two letters becomes the interpunct when the second letter is typed.
+const INTERPUNCT = '·';
+// Combining marks that sit under the letter; everything else counts as above.
+const BELOW_MARK = /[̖-̙̜-̳̹-̼ͅ]/u;
 
 /* ---------- the IPA chart ----------
    Laid out like the tables on Wikipedia's "International Phonetic Alphabet" page:
@@ -525,18 +632,19 @@ const SYMBOLS = [
   ]],
 ];
 
-/* ---------- IPA cycling ----------
-   Alt+= after a letter swaps it for its IPA look-alikes, one step per press, and
-   back to the plain letter at the end. Inside /slashes/ plain = does the same. */
-const CYCLE_CODE = 'Equal';
+/* ---------- IPA keys (inside /slashes/) ----------
+   = after a letter swaps it for its IPA look-alikes, one step per press, and back to
+   the plain letter at the end. ' , : type the stress and length marks, and ~ 0 _ put
+   the nasal, voiceless and syllabic marks on the letter before. */
+const IPA_CYCLE_KEY = '=';
 const IPA_CYCLES = {
   a: 'ɑæɐʌɒɶ', e: 'ɛəɜɘɚɝ', i: 'ɪɨ', o: 'ɔøɵœɤ', u: 'ʊʉɯ', y: 'ʏʎ',
   b: 'βɓʙ', c: 'çɕ', d: 'ðɖɗ', g: 'ɡɣɢɠ', h: 'ʰɦħɥʜ', j: 'ʲʝɟʄ', l: 'ɫɬɮɭʟɺ', m: 'ɱ', n: 'ŋɲɳɴⁿ',
   p: 'ɸ', r: 'ɾɹɻɽʀʁ', s: 'ʃʂ', t: 'θʈ', v: 'ʋⱱ', w: 'ʷʍɰ', x: 'χ', z: 'ʒʐʑ',
   '?': 'ʔʕʡʢ', '|': '‖ǀǁ', '!': 'ǃ', ':': 'ːˑ', "'": 'ˈˌ',
 };
-// Inside /slashes/ these keys type IPA straight away.
-const SLASH_DIRECT = { "'": 'ˈ', ',': 'ˌ', ':': 'ː' };
+const IPA_DIRECT = { "'": 'ˈ', ',': 'ˌ', ':': 'ː' };
+const IPA_MARKS = { '~': '̃', '0': '̥', '_': '̩' };   // nasal, voiceless, syllabic
 
 function ipaCycle(g) {
   const lower = g.toLowerCase();
@@ -559,9 +667,13 @@ const FONTS = [
   { id: 'noto-sans', label: 'Noto Sans', css: '"Noto Sans"', g: 'Noto+Sans:ital,wght@0,400;0,700;1,400', note: 'sans' },
   { id: 'inter', label: 'Inter', css: '"InterX"', note: 'sans' },
   { id: 'segoe', label: 'Segoe UI', css: '"Segoe UI"', note: 'sans · Windows' },
+  { id: 'iosevka', label: 'Iosevka', css: '"IosevkaX"', note: 'mono · full IPA', scale: 1 },
+  { id: 'plex-mono', label: 'IBM Plex Mono', css: '"IBM Plex Mono"', g: 'IBM+Plex+Mono:ital,wght@0,400;0,600;1,400', note: 'mono · IPA from Brill' },
   { id: 'noto-mono', label: 'Noto Sans Mono', css: '"Noto Sans Mono"', g: 'Noto+Sans+Mono:wght@400;700', note: 'mono' },
   { id: 'cascadia', label: 'Cascadia Mono', css: '"Cascadia Mono", Consolas', note: 'mono · Windows' },
 ];
+// The editor defaults to a monospaced face, so writing looks unlike reading.
+const WRITE_FONTS = ['iosevka', 'noto-mono', 'plex-mono', 'cascadia', 'same'];
 const fontStack = f => `${f.css}, "BrillX", "Segoe UI", serif`;
 
 /* ---------- text helpers ---------- */
@@ -608,6 +720,89 @@ function inIpaSlashes(before) {
     else if (j === 0 || /[\s(\[{"“'‘—–=→>]/.test(before[j - 1])) inside = true;
   }
   return inside && !code;
+}
+
+// What the keys do at the caret: 'ipa', 'conlang' (the mark keys) or 'plain'.
+// layout: 'en' (every key types as printed) or 'dia' (the mark keys; the IPA keys inside /slashes/).
+function typingContext(value, pos, layout) {
+  if (layout !== 'dia') return 'plain';
+  const before = value.slice(value.lastIndexOf('\n', pos - 1) + 1, pos);
+  return inIpaSlashes(before) ? 'ipa' : 'conlang';
+}
+
+// The mark keys. Returns null (type the key normally) or { from, to, text, kind, mark }:
+// replace value[from..to) with text. kind: mark (a mark went on), escape (second press:
+// mark off, letter typed), dot (interpunct).
+function orthoKey(value, pos, key, norm) {
+  if (/^\p{L}$/u.test(key) && value[pos - 1] === '.') {
+    const before = graphemeBefore(value, pos - 1).g;
+    if (before && /\p{L}/u.test(before.normalize('NFD')[0])) return { from: pos - 1, to: pos, text: INTERPUNCT + key, kind: 'dot' };
+  }
+  const k = TYPER_KEYS[key];
+  if (!k) return null;
+  const { start, g } = graphemeBefore(value, pos);
+  if (!g) return null;
+  const d = Array.from(g.normalize('NFD'));
+  let base = d[0];
+  const marks = d.slice(1);
+  if (base === 'ı') base = 'i';   // a dotless i takes marks as a plain i
+  if (!k.on.includes(base.toLowerCase())) return null;
+  const mark = typeof k.mark === 'string' ? k.mark : k.mark[base.toLowerCase()];
+  if (marks.includes(mark))
+    return { from: start, to: pos, text: (base + marks.filter(m => m !== mark).join('')).normalize(norm) + key, kind: 'escape', mark };
+  const keep = marks.filter(m => (BELOW_MARK.test(m) ? 'below' : 'above') !== k.side);
+  return { from: start, to: pos, text: (base + keep.join('') + mark).normalize(norm), kind: 'mark', mark };
+}
+
+// The IPA keys inside /slashes/.
+function ipaKey(value, pos, key, norm) {
+  if (IPA_DIRECT[key]) return { from: pos, to: pos, text: IPA_DIRECT[key], kind: 'ipa' };
+  const { start, g } = graphemeBefore(value, pos);
+  if (!g) return null;
+  if (IPA_MARKS[key]) {
+    const m = IPA_MARKS[key];
+    if (!/\p{L}/u.test(g.normalize('NFD')[0]) || hasMark(g, m)) return null;
+    return { from: start, to: pos, text: (g + m).normalize(norm), kind: 'mark', mark: m };
+  }
+  if (key === IPA_CYCLE_KEY) {
+    const next = ipaCycle(g);
+    if (next) return { from: start, to: pos, text: next, kind: 'cycle' };
+  }
+  return null;
+}
+
+function typerApply(value, pos, key, layout, norm) {
+  const ctx = typingContext(value, pos, layout);
+  if (ctx === 'ipa') return ipaKey(value, pos, key, norm);
+  if (ctx === 'conlang') return orthoKey(value, pos, key, norm);
+  return null;
+}
+
+/* ---------- bracketed spans: {braces}, <angle brackets> or ⟨⟩, /slashes/ ----------
+   The page tints each kind in its own hue, in Write and in Read alike. Both sides look
+   at one line of text with the parts Read never shows (code, link targets, comments)
+   blanked out, so a span tinted in one view is tinted in the other. */
+const HL_SKIP_TAG = /^<(?:\/?(?:br|sup|sub|em|strong|i|b|u|small|kbd|mark|s|del|ins|details|summary)\s*\/?>|!--|https?:|mailto:)/i;
+const HL_RE = /\{[^{}\n]*\}|⟨[^⟨⟩\n]*⟩|<(?=[^\s<>=\-])[^<>\n]*[^\s<>]>|\/(?:[^\/\s]|[^\/\s][^\/\n]*?[^\/\s])\/(?![\p{L}\p{N}])/gu;
+const HL_OPEN = /[\s(\[{"“'‘—–=→>⟨*_]/u;   // what may stand before an opening slash
+const blankOut = m => '\u0007'.repeat(m.length);
+// Blank out, same length, what Read doesn't show as text: `code`, (link targets), <!-- comments -->.
+function maskMarkup(s) {
+  if (s.includes('`')) s = s.replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, blankOut);
+  if (s.includes('](')) s = s.replace(/\]\([^)\n]*\)/g, m => ']' + blankOut(m.slice(1)));
+  if (s.includes('<!--')) s = s.replace(/<!--[\s\S]*?(-->|$)/g, blankOut);
+  return s;
+}
+// [[from, to, kind]]: kind b (braces), a (angle brackets), s (slashes). The brackets are part of the span.
+function bracketSpans(s) {
+  const out = [];
+  HL_RE.lastIndex = 0;
+  for (let m; (m = HL_RE.exec(s));) {
+    const i = m.index, c = m[0][0];
+    if ((c === '/' && i > 0 && !HL_OPEN.test(s[i - 1])) || (c === '<' && HL_SKIP_TAG.test(m[0]))) { HL_RE.lastIndex = i + 1; continue; }
+    out.push([i, i + m[0].length, c === '{' ? 'b' : c === '/' ? 's' : 'a']);
+  }
+  return out;
 }
 
 /* ---------- markdown (preview only) ---------- */
@@ -680,30 +875,35 @@ function splitRow(line) {
   return cells;
 }
 
+// opt.base: the source line of lines[0]. Every block is tagged with its source line
+// (data-line), so the Read view and the editor can be scrolled to the same place.
 function blocks(lines, opt = {}) {
   let out = '', i = 0;
   const n = lines.length;
   const ids = opt.ids || (opt.ids = {});
+  const B = opt.base || 0;
+  const tag = (html, at) => html.replace(/^<(\w+)/, `<$1 data-line="${B + at}"`);
   while (i < n) {
     const l = lines[i];
     if (RE.blank.test(l)) { i++; continue; }
+    const at = i;
     let m;
     if ((m = l.match(RE.fence))) {
       const f = m[1], body = [];
       i++;
       while (i < n && !(new RegExp('^ {0,3}' + (f[0] === '`' ? '`' : '~') + '{' + f.length + ',}\\s*$').test(lines[i]))) body.push(lines[i++]);
       i++;
-      out += `<pre><code>${esc(body.join('\n'))}</code></pre>`;
+      out += tag(`<pre><code>${esc(body.join('\n'))}</code></pre>`, at);
       continue;
     }
     if ((m = l.match(RE.heading))) {
       const t = m[2].replace(/\s+#+\s*$/, '');
       let id = slugify(t);
       if (ids[id]) id += '-' + (++ids[id]); else ids[id] = 1;
-      out += `<h${m[1].length} id="${esc(id)}">${inline(t)}</h${m[1].length}>`;
+      out += tag(`<h${m[1].length} id="${esc(id)}">${inline(t)}</h${m[1].length}>`, at);
       i++; continue;
     }
-    if (RE.hr.test(l)) { out += '<hr>'; i++; continue; }
+    if (RE.hr.test(l)) { out += tag('<hr>', at); i++; continue; }
     if (/^ {0,3}<!--/.test(l)) {
       let j = i, acc = l;
       while (!acc.includes('-->') && j + 1 < n) acc += '\n' + lines[++j];
@@ -716,7 +916,7 @@ function blocks(lines, opt = {}) {
         if (!RE.quote.test(lines[i]) && (isList(lines[i]) || RE.heading.test(lines[i]) || RE.fence.test(lines[i]))) break;
         inner.push(lines[i].replace(/^ {0,3}> ?/, '')); i++;
       }
-      out += `<blockquote>${blocks(inner, { ...opt, tight: false })}</blockquote>`;
+      out += tag(`<blockquote>${blocks(inner, { ...opt, tight: false, base: B + at })}</blockquote>`, at);
       continue;
     }
     if (l.includes('|') && i + 1 < n && lines[i + 1].includes('|') && RE.tdelim.test(lines[i + 1])) {
@@ -724,13 +924,13 @@ function blocks(lines, opt = {}) {
       const align = splitRow(lines[i + 1]).map(c => /^:-+:$/.test(c) ? 'center' : /-:$/.test(c) ? 'right' : '');
       i += 2;
       const rows = [];
-      while (i < n && !RE.blank.test(lines[i]) && lines[i].includes('|')) rows.push(splitRow(lines[i++]));
-      const cell = (tag, c, k) => `<${tag}${align[k] ? ` style="text-align:${align[k]}"` : ''}>${inline(c)}</${tag}>`;
-      out += '<div class="tbl"><table><thead><tr>' + head.map((c, k) => cell('th', c, k)).join('') + '</tr></thead><tbody>'
-        + rows.map(r => '<tr>' + head.map((_, k) => cell('td', r[k] || '', k)).join('') + '</tr>').join('') + '</tbody></table></div>';
+      while (i < n && !RE.blank.test(lines[i]) && lines[i].includes('|')) { rows.push([splitRow(lines[i]), B + i]); i++; }
+      const cell = (t, c, k) => `<${t}${align[k] ? ` style="text-align:${align[k]}"` : ''}>${inline(c)}</${t}>`;
+      out += tag('<div class="tbl"><table><thead><tr>' + head.map((c, k) => cell('th', c, k)).join('') + '</tr></thead><tbody>'
+        + rows.map(([r, ln]) => `<tr data-line="${ln}">` + head.map((_, k) => cell('td', r[k] || '', k)).join('') + '</tr>').join('') + '</tbody></table></div>', at);
       continue;
     }
-    if (isList(l)) { const r = list(lines, i, opt); out += r.html; i = r.i; continue; }
+    if (isList(l)) { const r = list(lines, i, opt); out += tag(r.html, at); i = r.i; continue; }
     const para = [];
     while (i < n && !RE.blank.test(lines[i])) {
       const p = lines[i];
@@ -738,7 +938,7 @@ function blocks(lines, opt = {}) {
       para.push(p.replace(/^ +/, '')); i++;
     }
     const html = inline(para.join('\n'));
-    out += opt.tight ? html : `<p>${html}</p>`;
+    out += opt.tight ? html : tag(`<p>${html}</p>`, at);
     opt = { ...opt, tight: false };
   }
   return out;
@@ -759,6 +959,7 @@ function list(lines, i, opt) {
     const gap = m[3] ? Math.min(m[3].length, 4) : 1;
     const ci = m[1].length + m[2].length + gap;
     const item = [m[4] || ''];
+    item.at = i;   // each entry of item is one source line, starting here
     i++;
     while (i < n) {
       const l = lines[i];
@@ -788,15 +989,60 @@ function list(lines, i, opt) {
     let cls = '', box = '';
     const t = item[0].match(/^\[([ xX])\]\s+/);
     if (t) { cls = ' class="task"'; box = `<input type="checkbox" disabled${t[1] !== ' ' ? ' checked' : ''}>`; item[0] = item[0].slice(t[0].length); }
-    return `<li${cls}>${box}${blocks(item, { ...opt, tight: !loose })}</li>`;
+    const ln = (opt.base || 0) + item.at;
+    return `<li${cls} data-line="${ln}">${box}${blocks(item, { ...opt, tight: !loose, base: ln })}</li>`;
   }).join('');
   const html = ordered ? `<ol${start !== 1 ? ` start="${start}"` : ''}>${lis}</ol>` : `<ul>${lis}</ul>`;
   return { html, i };
 }
 
 function renderMarkdown(src) {
-  const body = src.replace(/^---\n[\s\S]*?\n---\n/, '');   // drop YAML front matter
-  return blocks(body.replace(/\t/g, '    ').split('\n'), {});
+  const fm = src.match(/^---\n[\s\S]*?\n---\n/);   // drop YAML front matter
+  const body = fm ? src.slice(fm[0].length) : src;
+  return blocks(body.replace(/\t/g, '    ').split('\n'), { base: fm ? fm[0].split('\n').length - 1 : 0 });
+}
+
+/* ---------- from the rendered page back to the source ----------
+   Finds, in the Markdown, text a reader selected in Read. Both sides drop whitespace
+   and markup characters, so *italics*, `code` and link targets don't get in the way,
+   and where the text occurs more than once the occurrence nearest its place wins. */
+const MARKUP = /[\s*_`~=#>|\[\]\\<]/;
+function stripMarkup(s, withMap) {
+  let out = '';
+  const map = [];
+  for (let i = 0; i < s.length; i++) {
+    if (withMap && s[i] === ']' && s[i + 1] === '(') { const j = s.indexOf(')', i + 2); if (j > 0) { i = j; continue; } }   // a link target
+    if (MARKUP.test(s[i])) continue;
+    out += s[i];
+    if (withMap) map.push(i);
+  }
+  return withMap ? { s: out, map } : out;
+}
+function nearestIndex(hay, needle, want, from = 0) {
+  let best = -1;
+  for (let k = hay.indexOf(needle, from); k >= 0; k = hay.indexOf(needle, k + 1)) {
+    if (best < 0 || Math.abs(k - want) < Math.abs(best - want)) best = k;
+    if (k > want) break;   // later ones only get farther away
+  }
+  return best;
+}
+// line: the source line of the block the selection starts in; before: the block's text
+// up to the selection; selected: the selected text. Returns { start, end } in src.
+function locateInSource(src, line, before, selected) {
+  let base = 0;
+  for (let k = 0; k < line; k++) { const nl = src.indexOf('\n', base); if (nl < 0) break; base = nl + 1; }
+  const seg = stripMarkup(src.slice(base), true);
+  const pre = stripMarkup(before), sel = stripMarkup(selected);
+  const at = i => i < seg.map.length ? base + seg.map[i] : src.length;            // at the i-th character
+  const after = i => i > 0 ? base + seg.map[Math.min(i, seg.map.length) - 1] + 1 : at(0);   // just past it
+  let start = -1;
+  if (sel) start = nearestIndex(seg.s, sel.slice(0, 24), pre.length);
+  if (start < 0 && pre) { const t = pre.slice(-24), k = nearestIndex(seg.s, t, pre.length - t.length); if (k >= 0) start = k + t.length; }
+  if (start < 0) start = Math.min(pre.length, seg.s.length);
+  if (!sel) { const p = after(start); return { start: p, end: p }; }
+  const t = sel.slice(-24), k = nearestIndex(seg.s, t, start + sel.length - t.length, start);
+  const end = k >= 0 ? k + t.length : Math.min(start + sel.length, seg.s.length);
+  return { start: at(start), end: after(end) };
 }
 </script>
 
@@ -813,12 +1059,16 @@ const SKIP_DIRS = /^(\.|node_modules$|__pycache__$|dist$|build_tmp$)/;
 const PICK_TYPES = [{ description: 'Markdown or text', accept: { 'text/markdown': ['.md', '.markdown'], 'text/plain': ['.txt'] } }];
 
 /* ---------- preferences ---------- */
-const DEFAULTS = { font: 'brill', size: 18, lh: 1.6, width: 'medium', theme: 'auto', norm: 'NFC', slashIpa: true, spell: false,
-  kb: true, chars: true, side: true, view: 'edit', panel: 'marks', ipaSet: 'all' };
-const P = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('np.prefs') || '{}') };
+const DEFAULTS = { font: 'brill', wfont: 'iosevka', size: 18, lh: 1.6, width: 'medium', theme: 'auto', norm: 'NFC', layout: 'en', spell: false,
+  kb: true, dock: 'kb', side: true, sideView: 'folder', view: 'edit', ipaSet: 'all', hl: true, readPage: 'amber', fontv: 2 };
+const SAVED = JSON.parse(localStorage.getItem('np.prefs') || '{}');
+const P = { ...DEFAULTS, ...SAVED };
+if (SAVED.readv !== 1) { P.readPage = 'amber'; P.readv = 1; }   // Amber became the default Read page
+if (P.view === 'split') P.view = 'edit';   // Split is gone
+delete P.typer; delete P.chars; delete P.panel; delete P.markSet;   // the right-hand character panel is gone too
+if (P.fontv !== 2) { if (P.wfont === 'plex-mono') P.wfont = 'iosevka'; P.fontv = 2; }   // Plex was the default before Iosevka
 const savePrefs = () => localStorage.setItem('np.prefs', JSON.stringify(P));
-let KEYMAP = JSON.parse(localStorage.getItem('np.keys') || 'null') || { ...DEFAULT_KEYS };
-const saveKeys = () => localStorage.setItem('np.keys', JSON.stringify(KEYMAP));
+localStorage.removeItem('np.keys');   // the old Alt-key map
 let RECENT = JSON.parse(localStorage.getItem('np.recent') || '[]');
 const WIDTHS = { narrow: '36rem', medium: '46rem', wide: '64rem', full: '200rem' };
 
@@ -826,7 +1076,7 @@ const WIDTHS = { narrow: '36rem', medium: '46rem', wide: '64rem', full: '200rem'
 const S = {
   docs: [], cur: null, seq: 0,
   root: null, pendingRoot: null, tree: [], flat: [], openDirs: new Set(JSON.parse(localStorage.getItem('np.open') || '[]')),
-  alt: false, latch: false, last: null, picking: null, imgCache: new Map(),
+  last: null, imgCache: new Map(),
 };
 const cur = () => S.cur;
 const curTa = () => S.cur && !S.cur.locked ? S.cur.ta : null;
@@ -881,27 +1131,56 @@ function applyLook() {
   loadGoogleFont(f);
   const r = document.documentElement.style;
   r.setProperty('--f-text', fontStack(f));
+  const wf = P.wfont === 'same' ? f : FONTS.find(x => x.id === P.wfont) || FONTS.find(x => x.id === 'iosevka');
+  loadGoogleFont(wf);
+  r.setProperty('--f-write', P.wfont === 'same' ? fontStack(f) : `${wf.css}, "Cascadia Mono", Consolas, "BrillX", monospace`);
   r.setProperty('--size', P.size + 'px');
+  // Most monospaced letters run wide, so the editor sets them a little smaller than the page (Iosevka is narrow).
+  r.setProperty('--wsize', (P.wfont === 'same' ? P.size : Math.round(P.size * (wf.scale || 0.9))) + 'px');
   r.setProperty('--lh', P.lh);
   r.setProperty('--measure', WIDTHS[P.width] || WIDTHS.medium);
   const dark = P.theme === 'dark' || (P.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   $('#side').hidden = !P.side;
-  $('#chars').hidden = !P.chars;
-  $('#dock').hidden = !P.kb;
+  // Read is for reading: the dock comes back with Write.
+  const reading = P.view === 'read', amber = P.readPage === 'amber';
+  $('#dock').hidden = !P.kb || reading;
+  $('#b-kb').disabled = reading;
   $('#b-kb').setAttribute('aria-pressed', P.kb);
-  $('#b-chars').setAttribute('aria-pressed', P.chars);
   $('#b-side').setAttribute('aria-pressed', P.side);
-  $('#panes').className = 'panes' + (P.view === 'split' ? ' split' : P.view === 'read' ? ' v-read' : '');
+  $('#panes').className = 'panes' + (reading ? ' v-read' : '') + (amber ? ' amber' : '');
+  $('.work').classList.toggle('m-read', reading);
+  $('.work').classList.toggle('amber', amber);
+  showLayout();
   $$('#view-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === P.view));
   for (const d of S.docs) d.ta.spellcheck = P.spell;
-  if (P.view !== 'edit') renderPreview();
+  S.pvTops = null;
+  if (P.view !== 'edit') renderPreview(); else hlRead();
+  hlUpdate();
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyLook);
 
+// Switching views keeps your place: the line at the top of the pane you leave goes to
+// the top of the pane you arrive at. Text selected (or a click) in Read becomes the
+// selection (or the cursor) in the editor.
 function setView(v) {
+  const from = P.view, ta = curTa();
+  if (v === from) { if (v !== 'read') ta?.focus(); return; }
+  const line = ta ? (from === 'read' ? pvTopLine() : taTopLine(ta)) : null;
+  const sel = ta && from === 'read' ? previewSelection() : null;
   P.view = v; savePrefs(); applyLook();
-  if (v !== 'read') curTa()?.focus();
+  if (!ta) return;
+  if (v !== 'edit') renderPreviewNow();
+  if (v !== 'read') {
+    ta.focus({ preventScroll: true });
+    if (sel) ta.setSelectionRange(sel.start, sel.end);
+    if (line != null) setTaTop(ta, line);
+    if (sel) revealSelection(ta);
+  }
+  if (v !== 'edit' && line != null) setPvTop(line);
+  updateOutlineCur();
+  updateStatus(true);
+  if (v === 'edit') updateKb();
 }
 
 /* ---------- the Aa popover ---------- */
@@ -909,7 +1188,12 @@ function renderPop() {
   const seg = (name, opts) => `<div class="seg" data-pref="${name}">${opts.map(([v, l]) =>
     `<button data-v="${v}" aria-pressed="${String(P[name]) === String(v)}">${l}</button>`).join('')}</div>`;
   $('#pop').innerHTML = `
-    <h4>Font</h4>
+    <h4>Writing font</h4>
+    <div class="fonts">${WRITE_FONTS.map(id => { const f = FONTS.find(x => x.id === id);
+      return `<button data-wfont="${id}" aria-pressed="${id === P.wfont}">${f
+        ? `<span class="sample" style="font-family:${esc(fontStack(f))}">${esc(f.label)} · bąeą́ ṙ</span><small>${esc(f.note)}</small>`
+        : `<span class="sample">Same as the reading font</span>`}</button>`; }).join('')}</div>
+    <h4>Reading font</h4>
     <div class="fonts">${FONTS.map(f => `<button data-font="${f.id}" aria-pressed="${f.id === P.font}">
       <span class="sample" style="font-family:${esc(fontStack(f))}">${esc(f.label)} · ɛ̃ ŋ ʃ ǫ́ ệ</span><small>${esc(f.note)}</small></button>`).join('')}</div>
     <h4>Page</h4>
@@ -917,8 +1201,12 @@ function renderPop() {
     <div class="row"><span>Line spacing</span><input type="range" min="1.2" max="2.2" step="0.05" value="${P.lh}" data-range="lh"><b>${P.lh}</b></div>
     <div class="row"><span>Width</span>${seg('width', [['narrow', 'Narrow'], ['medium', 'Medium'], ['wide', 'Wide'], ['full', 'Full']])}</div>
     <div class="row"><span>Theme</span>${seg('theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']])}</div>
+    <div class="row"><span>Read page</span>${seg('readPage', [['amber', 'Amber'], ['neutral', 'Neutral']])}</div>
+    <p class="cnote"><i>Amber</i> is Write's dark theme inverted: an orange page in blue letters, with little blue light. <i>Neutral</i> follows the theme.</p>
+    <div class="row"><label><input type="checkbox" data-check="hl"${P.hl ? ' checked' : ''}> Tint <span style="background:var(--hl-b)">{braces}</span> <span style="background:var(--hl-a)">&lt;angles&gt;</span> <span style="background:var(--hl-s)">/slashes/</span></label></div>
     <h4>Typing</h4>
-    <div class="row"><label><input type="checkbox" data-check="slashIpa"${P.slashIpa ? ' checked' : ''}> IPA keys inside /slashes/</label></div>
+    <div class="row"><span>Layout</span>${seg('layout', [['en', 'English'], ['dia', 'Dialect']])}</div>
+    <p class="cnote">In <i>English</i> every key types what is printed on it. In <i>Dialect</i>, <kbd>f</kbd> <kbd>j</kbd> <kbd>v</kbd> put marks on the letter before, and inside /slashes/ the IPA keys work. Tap <kbd>Right Alt</kbd>, or press Ctrl+;, to switch.</p>
     <div class="row"><label><input type="checkbox" data-check="spell"${P.spell ? ' checked' : ''}> Spell check</label></div>
     <div class="row"><span>Accents stored</span>${seg('norm', [['NFC', 'Composed'], ['NFD', 'Separate']])}</div>
     <p class="cnote">Composed (NFC) stores é as one character where Unicode has one; Separate (NFD) always stores e + ◌́. Composed is what most software expects.</p>
@@ -931,8 +1219,10 @@ document.addEventListener('mousedown', e => { if (!$('#pop').hidden && !e.target
 $('#pop').addEventListener('click', e => {
   const f = e.target.closest('[data-font]');
   if (f) { P.font = f.dataset.font; savePrefs(); applyLook(); renderPop(); return; }
+  const wf = e.target.closest('[data-wfont]');
+  if (wf) { P.wfont = wf.dataset.wfont; savePrefs(); applyLook(); renderPop(); return; }
   const b = e.target.closest('.seg[data-pref] button');
-  if (b) { P[b.parentElement.dataset.pref] = b.dataset.v; savePrefs(); applyLook(); renderPop(); return; }
+  if (b) { P[b.parentElement.dataset.pref] = b.dataset.v; savePrefs(); applyLook(); renderPop(); updateStatus(); S.last = null; updateKb(); return; }
   if (e.target.id === 'b-normalize') {
     const ta = curTa(); if (!ta) return;
     const t = ta.value.normalize(P.norm);
@@ -982,7 +1272,7 @@ function switchTo(d) {
     L.querySelector('button').onclick = () => unlock(d);
     $('#editors').append(L);
   } else if (P.view !== 'read') d.ta.focus();
-  renderTabs(); renderTree(); renderPreview(); updateStatus(); updateKb(); saveSession();
+  renderTabs(); renderTree(); renderOutline(); renderPreview(); updateStatus(); updateKb(); hlUpdate(); saveSession();
   document.title = (isDirty(d) && !d.untitled ? '● ' : '') + d.name + ' · Notepad';
 }
 
@@ -1021,8 +1311,9 @@ async function closeDoc(d) {
 let inputTimer;
 function onInput(d) {
   if (!S.converting) S.last = null;
+  if (d === S.cur) hlUpdate();
   clearTimeout(inputTimer);
-  inputTimer = setTimeout(() => { renderTabs(); if (P.view !== 'edit') renderPreview(); updateStatus(); saveSession(); }, 180);
+  inputTimer = setTimeout(() => { renderTabs(); renderOutline(); if (P.view !== 'edit') renderPreview(); updateStatus(); saveSession(); }, 180);
   const t = (isDirty(d) && !d.untitled ? '● ' : '') + d.name + ' · Notepad';
   if (document.title !== t) { document.title = t; renderTabs(); }
   scheduleCaret();
@@ -1206,7 +1497,9 @@ async function scanRoot() {
 }
 
 function renderSide() {
-  const side = $('#side');
+  $$('#side-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sv === P.sideView));
+  if (P.sideView === 'outline') return renderOutline();
+  const side = $('#side-body');
   if (S.root) {
     side.innerHTML = `<div class="side-head"><b title="${esc(S.root.name)}">${esc(S.root.name)}</b>
         <button id="s-new" title="New note in this folder">+ Note</button><button id="s-refresh" title="Re-read the folder">⟳</button></div>
@@ -1251,9 +1544,14 @@ $('#side').addEventListener('toggle', e => {
   localStorage.setItem('np.open', JSON.stringify([...S.openDirs]));
 }, true);
 $('#side').addEventListener('click', e => {
+  const t = e.target.closest('#side-tabs button');
+  if (t) { P.sideView = t.dataset.sv; savePrefs(); renderSide(); return; }
+  const h = e.target.closest('a[data-h]');
+  if (h) { jumpToLine(S.outline[+h.dataset.h].line); return; }
   const a = e.target.closest('a[data-path]');
   if (a) openPath(a.dataset.path);
 });
+$('#side').addEventListener('mousedown', e => { if (e.target.closest('a[data-h]')) e.preventDefault(); });   // keep the cursor in the editor
 async function openPath(path) {
   const n = S.flat.find(f => f.path === path);
   if (!n) { toast(`Not found in the folder: ${path}`); return; }
@@ -1357,44 +1655,47 @@ function undoLast(ta) {
   return true;
 }
 
-function applyMark(ta, mark, code) {
+// A clicked mark (in the dock): on or off the letter before the cursor, or every letter selected.
+function applyMark(ta, mark, key) {
   const { selectionStart: a, selectionEnd: b, value: v } = ta;
   const name = markName(mark);
   if (a !== b) {
     const t = markSelection(v.slice(a, b), mark, P.norm);
     replaceRange(ta, a, b, t);
     ta.setSelectionRange(a, a + t.length);
-    kbFire(code);
+    kbFire(key);
     kbSay(`${name} on every letter of the selection, or off if they all had it.`);
     return;
   }
   const { start, g } = graphemeBefore(v, a);
   if (!canTakeMark(g)) {
-    kbSay(`<b>${esc(name)}</b> goes on a letter: put the cursor just after one, then press the key.`);
+    kbSay(`<b>${esc(name)}</b> goes on a letter: put the cursor just after one, then click it.`);
     return;
   }
   const r = toggleMark(g, mark, P.norm);
   convert(ta, start, a, r.text, g);
-  kbFire(code);
+  kbFire(key);
   kbSay(`<span class="o">${esc(g)}</span> → <span class="o new">${esc(r.text)}</span> · ${esc(name)} ${r.on ? 'on' : 'off'} · <kbd>⌫</kbd> undoes`);
 }
 
-function applyCycle(ta, code) {
-  if (ta.selectionStart !== ta.selectionEnd) return;
-  const pos = ta.selectionStart;
-  const { start, g } = graphemeBefore(ta.value, pos);
-  const next = g && ipaCycle(g);
-  if (!next) { kbSay('<kbd>=</kbd> cycles IPA letters: put the cursor after a letter like e, a, n, r, s, t or ?'); return; }
-  convert(ta, start, pos, next, g);
-  kbFire(code);
-  const base = IPA_CYCLES[g.toLowerCase()] ? g.toLowerCase() : Object.keys(IPA_CYCLES).find(b => IPA_CYCLES[b].includes(g)) || g;
-  kbSay(`<span class="o">${esc(g)}</span> → <span class="o new">${esc(next)}</span> · ${esc(ipaName(next))} · next: ${Array.from(IPA_CYCLES[base] || '').map(c => `<span class="o">${esc(c)}</span>`).join(' ')} ${esc(base)}`);
+// Put in what a mark key or IPA key made, and show it on the keyboard. Backspace straight
+// after gives back the literal keys (e f → é, then ⌫ → ef), or for a click the letter as it was.
+function applyKey(ta, key, r, typed = true) {
+  const was = ta.value.slice(r.from, r.to);
+  convert(ta, r.from, r.to, r.text, was + (typed ? key : ''));
+  kbFire(r.kind === 'dot' ? '.' : key);
+  let what = r.kind === 'escape' ? 'mark off' : r.kind === 'dot' ? 'interpunct' : r.mark ? markName(r.mark) : ipaName(r.text);
+  if (r.kind === 'cycle') {
+    const g = was, base = IPA_CYCLES[g.toLowerCase()] ? g.toLowerCase() : Object.keys(IPA_CYCLES).find(b => IPA_CYCLES[b].includes(g)) || g;
+    what += ` · <kbd>=</kbd> again: ${Array.from(IPA_CYCLES[base] || '').map(c => `<span class="o">${esc(c)}</span>`).join(' ')} ${esc(base)}`;
+  }
+  kbSay(`${was ? `<span class="o">${esc(was)}</span> ` : ''}<kbd>${esc(key)}</kbd> → <span class="o new">${esc(r.text)}</span>${what ? ` · ${r.kind === 'cycle' ? what : esc(what)}` : ''} · <kbd>⌫</kbd> undoes`);
 }
 
 function insertText(ch) {
   const ta = curTa();
   if (!ta) { navigator.clipboard?.writeText(ch).then(() => toast(`Copied ${ch}`, 1000)); return; }
-  if (/^\p{M}/u.test(ch)) { applyMark(ta, ch, codeForMark(ch)); addRecent(ch); return; }
+  if (/^\p{M}/u.test(ch)) { applyMark(ta, ch, keyForMark(ch)); addRecent(ch); return; }
   replaceRange(ta, ta.selectionStart, ta.selectionEnd, ch);
   S.last = null;
   addRecent(ch);
@@ -1435,30 +1736,41 @@ function indentLines(ta, out) {
   else ta.setSelectionRange(ls, ls + t.length);
 }
 
-function setAlt(on) {
-  if (S.alt === on) return;
-  S.alt = on;
-  updateKb();
+/* ---------- keyboard layout: English or Dialect, switched like an OS input method ---------- */
+function showLayout() {
+  $$('#layout-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.layout === P.layout));
+  $('#editors').classList.toggle('dia', P.layout === 'dia');
 }
-function setLatch(on) { S.latch = on; updateKb(); }
+function setLayout(l, say) {
+  if (l === P.layout) return;
+  P.layout = l; savePrefs(); S.last = null;
+  showLayout(); updateStatus(true); updateKb();
+  if (say) toast(l === 'dia' ? 'Dialect layout: f j v type marks' : 'English layout', 1200);
+}
+const toggleLayout = () => setLayout(P.layout === 'dia' ? 'en' : 'dia', true);
+$('#layout-seg').onclick = e => { const b = e.target.closest('button'); if (b) { setLayout(b.dataset.layout); curTa()?.focus(); } };
+$('#st-mode').onclick = e => { if (e.target.closest('.lay')) { toggleLayout(); curTa()?.focus(); } };
+// A tap of Right Alt on its own switches. Held with another key it does nothing here (AltGr keeps working).
+let altTap = false;
+document.addEventListener('keydown', e => {
+  altTap = e.code === 'AltRight' && !e.repeat;
+  if (altTap) e.preventDefault();
+}, true);
+document.addEventListener('keyup', e => {
+  if (e.code !== 'AltRight') return;
+  e.preventDefault();   // and don't let the browser put the focus on its menu
+  if (altTap && P.view !== 'read') toggleLayout();
+  altTap = false;
+}, true);
+window.addEventListener('blur', () => { altTap = false; });
 
 $('#editors').addEventListener('keydown', e => {
   const ta = e.target;
   if (ta.tagName !== 'TEXTAREA') return;
-  if (S.picking?.mark) return;
   const mod = e.ctrlKey || e.metaKey;
-  if (e.key === 'Alt') { e.preventDefault(); setAlt(true); return; }
-  if (e.key.length > 1 && !['Backspace', 'Shift', 'Control', 'Meta', 'CapsLock'].includes(e.key)) S.last = null;   // arrows, Home, Enter…
+  if (e.key.length > 1 && !['Backspace', 'Shift', 'Control', 'Meta', 'CapsLock', 'Alt'].includes(e.key)) S.last = null;   // arrows, Home, Enter…
   if (e.key === 'Backspace' && !mod && !e.altKey && undoLast(ta)) { e.preventDefault(); return; }
   if (e.isComposing) return;
-  const altLayer = (e.altKey && !mod) || S.latch;
-  if (altLayer && e.code) {
-    if (e.code === CYCLE_CODE) { e.preventDefault(); applyCycle(ta, e.code); setLatch(false); return; }
-    const mark = KEYMAP[e.code];
-    if (mark) { e.preventDefault(); applyMark(ta, mark, e.code); setLatch(false); return; }
-    if (S.latch && !['Shift', 'Control', 'Meta', 'CapsLock'].includes(e.key)) setLatch(false);
-    if (e.altKey) return;
-  }
   if (mod && !e.altKey) {
     const k = e.key.toLowerCase();
     if (k === 'b') { e.preventDefault(); wrapSel(ta, '**'); }
@@ -1467,36 +1779,23 @@ $('#editors').addEventListener('keydown', e => {
   }
   if (e.key === 'Tab') { e.preventDefault(); indentLines(ta, e.shiftKey); return; }
   if (e.key === 'Enter' && !e.shiftKey && continueList(ta)) { e.preventDefault(); return; }
-  if (e.key.length !== 1 || e.altKey) return;
-  if (P.slashIpa && ta.selectionStart === ta.selectionEnd && inIpaSlashes(lineBefore(ta))) {
-    const pos = ta.selectionStart;
-    if (SLASH_DIRECT[e.key]) {
-      e.preventDefault();
-      convert(ta, pos, pos, SLASH_DIRECT[e.key], e.key);
-      kbFire(e.code);
-      kbSay(`IPA inside /slashes/: <kbd>${esc(e.key)}</kbd> → <span class="o new">${SLASH_DIRECT[e.key]}</span> · <kbd>⌫</kbd> gives the plain ${esc(e.key)}`);
-      return;
-    }
-    if (e.key === '=') {
-      const { g } = graphemeBefore(ta.value, pos);
-      if (g && ipaCycle(g)) { e.preventDefault(); applyCycle(ta, e.code); return; }
-    }
-  }
+  if (e.key.length !== 1 || e.altKey || ta.selectionStart !== ta.selectionEnd) return;
+  const r = typerApply(ta.value, ta.selectionStart, e.key, P.layout, P.norm);
+  if (r) { e.preventDefault(); applyKey(ta, e.key, r); }
 });
-$('#editors').addEventListener('keyup', e => { if (e.key === 'Alt') { e.preventDefault(); setAlt(false); } });
 // Global shortcuts (work wherever the focus is).
 document.addEventListener('keydown', e => {
-  if (S.picking) return pickKey(e);
   const mod = e.ctrlKey || e.metaKey;
-  if (e.code) kbDown(e.code, true);
+  if (e.key.length === 1) kbDown(e.key, true);
   if (!mod || e.altKey) return;
   const k = e.key.toLowerCase();
   if (k === 's') { e.preventDefault(); if (S.cur) saveDoc(S.cur, e.shiftKey); }
   else if (k === 'o') { e.preventDefault(); openFiles(); }
-  else if (k === 'e') { e.preventDefault(); setView(P.view === 'edit' ? 'split' : P.view === 'split' ? 'read' : 'edit'); }
+  else if (k === 'e') { e.preventDefault(); setView(P.view === 'edit' ? 'read' : 'edit'); }
+  else if (k === ';') { e.preventDefault(); toggleLayout(); }
 });
-document.addEventListener('keyup', e => { if (e.code) kbDown(e.code, false); if (e.key === 'Alt') setAlt(false); });
-window.addEventListener('blur', () => { setAlt(false); $$('.k.down').forEach(k => k.classList.remove('down')); });
+document.addEventListener('keyup', e => { if (e.key.length === 1) kbDown(e.key, false); });
+window.addEventListener('blur', () => $$('.kk.down').forEach(k => k.classList.remove('down')));
 
 /* ---------- caret readout + status ---------- */
 let caretRaf = 0;
@@ -1525,8 +1824,11 @@ function updateStatus(caretOnly) {
   const sel = ta.selectionEnd - ta.selectionStart;
   if (sel > 0 && sel <= 12) $('#st-char').innerHTML = 'Selection: ' + Array.from(SEG.segment(ta.value.slice(ta.selectionStart, ta.selectionEnd)), s => describe(s.segment)).join('  ');
   else $('#st-char').innerHTML = sel ? `${sel} characters selected` : describe(graphemeBefore(ta.value, ta.selectionStart).g);
-  const ipa = P.slashIpa && sel === 0 && inIpaSlashes(lineBefore(ta));
-  $('#st-mode').innerHTML = ipa ? `<span class="mode">IPA keys</span> ' ˈ · , ˌ · : ː · = cycle` : '';
+  const ctx = typingContext(ta.value, ta.selectionStart, P.layout);
+  const lay = `<button class="lay${P.layout === 'dia' ? ' on' : ''}" title="Keyboard layout. Tap Right Alt, or Ctrl+;, to switch">${P.layout === 'dia' ? 'Dialect' : 'English'}</button>`;
+  $('#st-mode').innerHTML = (ctx === 'ipa' ? `<span class="mode">IPA keys</span> ' ˈ · , ˌ · : ː · ~ 0 _ · = cycle `
+    : ctx === 'conlang' ? 'f tune · j nose · v ä ṙ ' : '') + lay;
+  if (P.view === 'read') $('#st-mode').innerHTML = $('#st-char').innerHTML = '';   // nothing to type in Read
   if (caretOnly) return;
   clearTimeout(countTimer);
   countTimer = setTimeout(() => {
@@ -1542,16 +1844,23 @@ function updateStatus(caretOnly) {
 let previewTimer;
 function renderPreview() {
   clearTimeout(previewTimer);
-  previewTimer = setTimeout(() => {
-    if (P.view === 'edit' || !S.cur) return;
-    const pv = $('#preview');
-    const text = S.cur.locked ? '' : S.cur.ta.value;
-    pv.innerHTML = text.trim() ? renderMarkdown(text) : '<p class="empty">Nothing to show yet.</p>';
-    for (const a of pv.querySelectorAll('a[data-href]')) if (!resolveRel(a.dataset.href)) a.classList.add('missing');
-    for (const a of pv.querySelectorAll('a[data-wiki]')) if (!findWiki(a.dataset.wiki)) a.classList.add('missing');
-    loadImages(pv);
-    syncScroll(S.cur);
-  }, 60);
+  previewTimer = setTimeout(renderPreviewNow, 60);
+}
+function renderPreviewNow() {
+  clearTimeout(previewTimer);
+  if (P.view === 'edit' || !S.cur) return;
+  const pv = $('#preview');
+  // Re-rendering the same note keeps the reader's place.
+  const keep = P.view === 'read' && pv.dataset.doc === String(S.cur.id) && pv.scrollTop > 0 ? pvTopLine() : null;
+  const text = S.cur.locked ? '' : S.cur.ta.value;
+  pv.innerHTML = text.trim() ? renderMarkdown(text) : '<p class="empty">Nothing to show yet.</p>';
+  pv.dataset.doc = S.cur.id;
+  S.pvTops = null;
+  for (const a of pv.querySelectorAll('a[data-href]')) if (!resolveRel(a.dataset.href)) a.classList.add('missing');
+  for (const a of pv.querySelectorAll('a[data-wiki]')) if (!findWiki(a.dataset.wiki)) a.classList.add('missing');
+  loadImages(pv);
+  hlRead();
+  if (keep != null) setPvTop(keep);
 }
 function resolveRel(href) {
   if (!S.root) return null;
@@ -1583,6 +1892,7 @@ async function loadImages(pv) {
         url = URL.createObjectURL(await (await dir.getFileHandle(parts.at(-1))).getFile());
         S.imgCache.set(key, url);
       }
+      img.onload = () => { S.pvTops = null; };
       img.src = url;
     } catch { img.replaceWith(Object.assign(document.createElement('span'), { className: 'img-ph', textContent: `[image not found: ${rel}]` })); }
   }
@@ -1596,233 +1906,463 @@ $('#preview').addEventListener('click', e => {
   if (f) openHandle(f.handle, f.path);
   else toast(S.root ? 'That note isn’t in the open folder.' : 'Open the folder to follow links between notes.');
 });
-let syncing = false;
-function syncScroll(d) {
-  if (P.view !== 'split' || d !== S.cur || syncing) return;
-  const ta = d.ta, pv = $('#preview');
-  const ratio = ta.scrollTop / Math.max(1, ta.scrollHeight - ta.clientHeight);
-  syncing = true;
-  pv.scrollTop = ratio * (pv.scrollHeight - pv.clientHeight);
-  requestAnimationFrame(() => syncing = false);
+/* ---------- keeping Write and Read on the same line ----------
+   Both panes are mapped to source lines. In Read, every block carries the line it
+   came from (data-line). In the editor, a hidden copy of the text with one div per
+   line, laid out at the editor's width and font, gives each line's pixel top. The
+   copy is rebuilt only when the text, the width or the font changes. */
+const mirror = document.createElement('div');
+mirror.setAttribute('aria-hidden', 'true');
+mirror.style.cssText = 'position:absolute;left:-99999px;top:0;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;box-sizing:border-box;';
+document.body.append(mirror);
+let taTopsCache = null;
+function taTops(ta) {
+  const cs = getComputedStyle(ta);
+  // Longhands only: the computed font shorthand comes back empty for a textarea.
+  const props = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontStretch', 'fontVariantLigatures', 'lineHeight', 'letterSpacing', 'wordSpacing', 'tabSize', 'paddingLeft', 'paddingRight', 'paddingTop'];
+  const sig = ta.clientWidth + '|' + props.map(p => cs[p]).join('|');
+  const c = taTopsCache;
+  if (c && c.ta === ta && c.value === ta.value && c.sig === sig) return c.tops;
+  for (const p of props) mirror.style[p] = cs[p];
+  mirror.style.width = ta.clientWidth + 'px';
+  const frag = document.createDocumentFragment();
+  for (const line of ta.value.split('\n')) { const div = document.createElement('div'); div.textContent = line || '​'; frag.append(div); }
+  mirror.replaceChildren(frag);
+  const tops = Array.from(mirror.children, el => el.offsetTop);
+  tops.push(mirror.scrollHeight);
+  mirror.replaceChildren();
+  taTopsCache = { ta, value: ta.value, sig, tops };
+  return tops;
+}
+// The (fractional) source line at the top edge of the editor.
+function taTopLine(ta) {
+  if (!ta.clientWidth) return 0;
+  const tops = taTops(ta), y = ta.scrollTop;
+  let lo = 0, hi = tops.length - 2;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (tops[mid] <= y) lo = mid; else hi = mid - 1; }
+  const span = tops[lo + 1] - tops[lo];
+  return lo + (span > 0 ? Math.min(1, Math.max(0, (y - tops[lo]) / span)) : 0);
+}
+function setTaTop(ta, line, pad = 0) {
+  if (!ta.clientWidth) return;
+  const tops = taTops(ta), i = Math.max(0, Math.min(tops.length - 2, Math.floor(line)));
+  ta.scrollTop = tops[i] + (line - i) * (tops[i + 1] - tops[i]) - pad;
 }
 
-/* ---------- the on-screen keyboard ---------- */
-// [code, legend, width]. Legends follow a US layout; the codes are physical keys.
-const KB = [
-  [['Backquote', '`'], ['Digit1', '1'], ['Digit2', '2'], ['Digit3', '3'], ['Digit4', '4'], ['Digit5', '5'], ['Digit6', '6'], ['Digit7', '7'], ['Digit8', '8'], ['Digit9', '9'], ['Digit0', '0'], ['Minus', '-'], ['Equal', '='], ['Backspace', '⌫', 2]],
-  [['Tab', 'Tab', 1.5], ['KeyQ', 'q'], ['KeyW', 'w'], ['KeyE', 'e'], ['KeyR', 'r'], ['KeyT', 't'], ['KeyY', 'y'], ['KeyU', 'u'], ['KeyI', 'i'], ['KeyO', 'o'], ['KeyP', 'p'], ['BracketLeft', '['], ['BracketRight', ']'], ['Backslash', '\\', 1.5]],
-  [['CapsLock', 'Caps', 1.75], ['KeyA', 'a'], ['KeyS', 's'], ['KeyD', 'd'], ['KeyF', 'f'], ['KeyG', 'g'], ['KeyH', 'h'], ['KeyJ', 'j'], ['KeyK', 'k'], ['KeyL', 'l'], ['Semicolon', ';'], ['Quote', "'"], ['Enter', 'Enter', 2.25]],
-  [['ShiftLeft', 'Shift', 2.25], ['KeyZ', 'z'], ['KeyX', 'x'], ['KeyC', 'c'], ['KeyV', 'v'], ['KeyB', 'b'], ['KeyN', 'n'], ['KeyM', 'm'], ['Comma', ','], ['Period', '.'], ['Slash', '/'], ['ShiftRight', 'Shift', 2.75]],
-  [['ControlLeft', 'Ctrl', 1.5], ['AltLeft', 'Alt', 1.5], ['Space', '', 9], ['AltRight', 'Alt', 1.5], ['ControlRight', 'Ctrl', 1.5]],
-];
-const LEGEND = Object.fromEntries(KB.flat().map(([c, l]) => [c, l]));
-const MODKEYS = new Set(['Backspace', 'Tab', 'CapsLock', 'Enter', 'ShiftLeft', 'ShiftRight', 'ControlLeft', 'ControlRight', 'AltLeft', 'AltRight', 'Space']);
-const codeForMark = c => Object.keys(KEYMAP).find(k => KEYMAP[k] === c) || null;
-const keyLabel = code => code === 'Space' ? 'Space' : LEGEND[code] || code.replace(/^(Key|Digit)/, '');
-const onCircle = m => '◌' + m;
+// Read: [{ line, y }] for every tagged block, in order.
+function pvTops() {
+  if (S.pvTops) return S.pvTops;
+  const pv = $('#preview');
+  const origin = pv.getBoundingClientRect().top - pv.scrollTop;
+  const out = [{ line: 0, y: 0 }];
+  for (const el of pv.querySelectorAll('[data-line]')) {
+    const line = +el.dataset.line, y = el.getBoundingClientRect().top - origin, last = out[out.length - 1];
+    if (line > last.line && y >= last.y) out.push({ line, y });
+  }
+  const lines = S.cur && !S.cur.locked ? S.cur.ta.value.split('\n').length : 0;
+  out.push({ line: Math.max(lines, out[out.length - 1].line + 1), y: pv.scrollHeight });
+  return (S.pvTops = out);
+}
+function pvTopLine() {
+  const pv = $('#preview');
+  if (!pv.clientHeight) return 0;
+  const t = pvTops(), y = pv.scrollTop;
+  let i = 0;
+  while (i < t.length - 2 && t[i + 1].y <= y) i++;
+  const a = t[i], b = t[i + 1];
+  return a.line + (b.y > a.y ? Math.min(1, Math.max(0, (y - a.y) / (b.y - a.y))) : 0) * (b.line - a.line);
+}
+function setPvTop(line, pad = 0) {
+  const pv = $('#preview');
+  if (!pv.clientHeight) return;
+  const t = pvTops();
+  let i = 0;
+  while (i < t.length - 2 && t[i + 1].line <= line) i++;
+  const a = t[i], b = t[i + 1];
+  pv.scrollTop = a.y + (b.line > a.line ? Math.min(1, (line - a.line) / (b.line - a.line)) : 0) * (b.y - a.y) - pad;
+}
+document.fonts.addEventListener('loadingdone', () => { taTopsCache = null; S.pvTops = null; });
+window.addEventListener('resize', () => { S.pvTops = null; });
+
+function syncScroll(d) { if (d === S.cur) { if (HL.ta === d.ta) HL.el.scrollTop = d.ta.scrollTop; scheduleOutlineCur(); } }
+$('#preview').addEventListener('scroll', scheduleOutlineCur);
+
+// The text selected in Read (or the spot clicked), as a range of the Markdown source.
+function previewSelection() {
+  const s = getSelection(), pv = $('#preview');
+  if (!s.rangeCount || !pv.contains(s.anchorNode) || !S.cur || S.cur.locked) return null;
+  const r = s.getRangeAt(0);
+  const B = (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement)?.closest('[data-line]');
+  if (!B || !pv.contains(B)) return null;
+  const pre = document.createRange();
+  pre.setStart(B, 0); pre.setEnd(r.startContainer, r.startOffset);
+  return locateInSource(S.cur.ta.value, +B.dataset.line, pre.toString(), r.toString());
+}
+// Scroll the editor so the selection is in view, a third of the way down, if it isn't already.
+function revealSelection(ta) {
+  const tops = taTops(ta);
+  const y = tops[ta.value.slice(0, ta.selectionStart).split('\n').length - 1];
+  if (y < ta.scrollTop + 8 || y > ta.scrollTop + ta.clientHeight - 60) ta.scrollTop = y - ta.clientHeight / 3;
+}
+
+/* ---------- tints for {braces}, <angle brackets> and /slashes/ ----------
+   Write: a copy of the text sits behind the transparent editor, one div per line, in
+   invisible ink, with the bracketed spans coloured. Only the lines that changed are
+   rebuilt, so long notes stay quick. Read: the same spans, found in the rendered text,
+   are painted with the CSS Custom Highlight API, so a span may cross *italics*. */
+const HL = { el: document.createElement('div'), ta: null, keys: [] };
+HL.el.className = 'hl-back';
+HL.el.setAttribute('aria-hidden', 'true');
+$('#editors').prepend(HL.el);
+// One line of the copy. key: a flag (\u0001 inside a code fence, \u0002 not) and the line.
+function hlLine(key) {
+  const line = key.slice(1);
+  if (!line) return '​';
+  if (key[0] === '\u0001') return esc(line);
+  const sp = bracketSpans(maskMarkup(line));
+  let h = '', p = 0;
+  for (const [f, t, k] of sp) { h += esc(line.slice(p, f)) + `<span class="hl-${k}">${esc(line.slice(f, t))}</span>`; p = t; }
+  return h + esc(line.slice(p));
+}
+function hlUpdate() {
+  const ta = curTa(), on = P.hl && !!ta && P.view !== 'read';
+  HL.el.hidden = !on;
+  if (!on) { HL.ta = null; HL.keys = []; HL.el.replaceChildren(); return; }
+  if (HL.ta !== ta) { HL.ta = ta; HL.keys = []; HL.el.replaceChildren(); }
+  const lines = ta.value.split('\n'), keys = new Array(lines.length);
+  let fence = null;
+  for (let i = 0; i < lines.length; i++) {
+    const f = lines[i].match(/^ {0,3}(`{3,}|~{3,})/);
+    let code = !!fence;
+    if (f) { code = true; if (!fence) fence = f[1][0]; else if (f[1][0] === fence) fence = null; }
+    keys[i] = (code ? '\u0001' : '\u0002') + lines[i];
+  }
+  // Rebuild only the run of lines between the unchanged head and the unchanged tail.
+  const old = HL.keys, kids = HL.el.children;
+  let a = 0, b = 0;
+  while (a < old.length && a < keys.length && old[a] === keys[a]) a++;
+  while (b < old.length - a && b < keys.length - a && old[old.length - 1 - b] === keys[keys.length - 1 - b]) b++;
+  for (let k = old.length - b - 1; k >= a; k--) kids[k].remove();
+  const frag = document.createDocumentFragment();
+  for (let k = a; k < keys.length - b; k++) { const div = document.createElement('div'); div.innerHTML = hlLine(keys[k]); frag.append(div); }
+  HL.el.insertBefore(frag, kids[a] || null);
+  HL.keys = keys;
+  hlSize();
+}
+// The copy is as wide as the editor's text area (its scroll bar left out) and scrolled with it.
+function hlSize() { const ta = HL.ta; if (ta) { HL.el.style.width = ta.clientWidth + 'px'; HL.el.scrollTop = ta.scrollTop; } }
+new ResizeObserver(hlSize).observe($('#editors'));
+
+const HL_BLOCK = 'p, li, h1, h2, h3, h4, h5, h6, td, th, pre, blockquote';
+function hlRead() {
+  if (!window.CSS?.highlights) return;
+  CSS.highlights.clear();
+  if (!P.hl || P.view !== 'read') return;
+  const R = { b: [], a: [], s: [] };
+  let block, text = '', nodes = [];
+  // A text position in this block, as (node, offset). end: a span ending there ends in the node before.
+  const at = (x, end) => { for (let i = nodes.length - 1; i >= 0; i--) if (end ? nodes[i][1] < x : nodes[i][1] <= x) return [nodes[i][0], x - nodes[i][1]]; return [nodes[0][0], 0]; };
+  const flush = () => {
+    if (nodes.length) for (const [f, t, k] of bracketSpans(text)) {
+      const r = document.createRange();
+      r.setStart(...at(f, false)); r.setEnd(...at(t, true));
+      R[k].push(r);
+    }
+    text = ''; nodes = [];
+  };
+  const w = document.createTreeWalker($('#preview'), NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) {
+    const p = n.parentElement, blk = p.closest(HL_BLOCK);
+    if (blk !== block) { flush(); block = blk; }
+    nodes.push([n, text.length]);
+    text += p.closest('code, pre') ? blankOut(n.data) : n.data;
+  }
+  flush();
+  for (const k in R) if (R[k].length) CSS.highlights.set('hl-' + k, new Highlight(...R[k]));
+}
+
+/* ---------- outline: the left pane's other view ---------- */
+function headingsOf(text) {
+  const out = [], lines = text.split('\n');
+  let i = 0, fence = null;
+  if (lines[0] === '---') { i = lines.indexOf('---', 1) + 1 || 0; }   // skip YAML front matter
+  for (; i < lines.length; i++) {
+    const l = lines[i], f = l.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (f) { if (!fence) fence = f[1][0]; else if (f[1][0] === fence) fence = null; continue; }
+    if (fence) continue;
+    const m = l.match(/^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$/);
+    if (m && m[2]) out.push({ level: m[1].length, line: i, text: m[2].replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g, '$2').replace(/[*_`]|\\(?=.)/g, '') });
+  }
+  return out;
+}
+function renderOutline() {
+  const body = $('#side-body'), d = S.cur;
+  if (!body || P.sideView !== 'outline') return;
+  const hs = S.outline = d && !d.locked ? headingsOf(d.ta.value) : [];
+  const head = `<div class="side-head"><b title="${esc(d?.name || '')}">${esc(d?.name || 'Outline')}</b></div>`;
+  if (!hs.length) {
+    body.innerHTML = head + `<div class="side-empty"><p>${d?.locked ? 'Reopen the note to see its headings.' : 'No headings in this note yet. Lines that start with <code>#</code> show up here.'}</p></div>`;
+    return;
+  }
+  const min = Math.min(...hs.map(h => h.level));
+  body.innerHTML = head + '<div class="tree outline" id="outline">' + hs.map((h, k) =>
+    `<a data-h="${k}" class="h${h.level}" style="padding-left:${8 + (h.level - min) * 14}px" title="${esc(h.text)}">${esc(h.text)}</a>`).join('') + '</div>';
+  S.outlineCur = -1;
+  updateOutlineCur();
+}
+// Mark the heading whose section is at the top of the page.
+function updateOutlineCur() {
+  const O = $('#outline');
+  if (!O || !S.outline?.length) return;
+  const ta = curTa();
+  const line = (P.view === 'read' ? pvTopLine() : ta ? taTopLine(ta) : 0) + 0.5;
+  let k = -1;
+  for (let j = 0; j < S.outline.length && S.outline[j].line <= line; j++) k = j;
+  if (k === S.outlineCur) return;
+  S.outlineCur = k;
+  O.querySelector('a.cur')?.classList.remove('cur');
+  const a = k >= 0 && O.querySelector(`a[data-h="${k}"]`);
+  if (a) { a.classList.add('cur'); a.scrollIntoView({ block: 'nearest' }); }
+}
+let outlineRaf = 0;
+function scheduleOutlineCur() { if (!outlineRaf) outlineRaf = requestAnimationFrame(() => { outlineRaf = 0; updateOutlineCur(); }); }
+// Go to a heading: the cursor moves to it in the editor, and both panes scroll to it.
+function jumpToLine(line) {
+  const ta = curTa();
+  if (!ta) return;
+  if (P.view !== 'read') {
+    let off = 0;
+    for (let k = 0; k < line; k++) { const nl = ta.value.indexOf('\n', off); if (nl < 0) break; off = nl + 1; }
+    ta.focus({ preventScroll: true });
+    ta.setSelectionRange(off, off);
+    S.last = null;
+    setTaTop(ta, line, 16);
+  }
+  if (P.view !== 'edit') setPvTop(line, 16);
+  S.outlineCur = null;
+  updateOutlineCur();
+}
+
+/* ---------- the on-screen keyboard ----------
+   Mirrors the physical keyboard while you type: keys press down, a mark key flashes
+   when it puts a mark on, and the mark keys that fit the letter before the cursor
+   light up and show what they would make. Clicking a key types it, and a clicked
+   mark or IPA key always applies, whatever the context. */
+const KB_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm.'];
+const KB_START = [1, 2, 4];   // grid column where each row starts (half-key units), for the stagger
+// The IPA keys, live inside /slashes/: [key, mark it puts on or symbol it types, what it does]
+const IPA_KB = [["'", 'ˈ', 'primary stress'], [',', 'ˌ', 'secondary stress'], [':', 'ː', 'long'], ['=', '', 'cycle IPA look-alikes: e → ɛ → ə …, n → ŋ, ? → ʔ'],
+  ['~', '̃', 'nasalized'], ['0', '̥', 'voiceless'], ['_', '̩', 'syllabic']];
+const mkOf = c => MARKS.find(m => m.c === c && !m.dup);
+let KEY_FACE = {};
 
 function buildKb() {
-  $('#kb').innerHTML = KB.map(row => `<div class="kr">${row.map(([code, leg, w = 1]) => {
-    const mod = MODKEYS.has(code);
-    return `<button class="k${mod ? ' mod' : ''}${code.startsWith('Alt') ? ' altk' : ''}" data-code="${code}" tabindex="-1" style="flex-grow:${w}"><span class="leg">${esc(leg)}</span><span class="big"></span></button>`;
-  }).join('')}</div>`).join('');
+  const t = TYPER_KEYS;
+  KEY_FACE = { f: markGlyph(mkOf(t.f.mark)), j: markGlyph(mkOf(t.j.mark)), v: 'äṙ', '.': '·', '=': 'ɛ↻' };
+  for (const [k, s] of IPA_KB) if (s) KEY_FACE[k] = /^\p{M}/u.test(s) ? markGlyph(mkOf(s)) : s;
+  $('#kb').innerHTML = KB_ROWS.map((row, r) => Array.from(row).map((ch, c) => {
+    const m = t[ch], dot = ch === '.';
+    const title = m ? `${ch} · ${m.job} (${m.ex})` : dot ? '. between two letters gives the interpunct · (s·h)' : '';
+    return `<button class="kk${m || dot ? ' mark' : ''}" data-k="${esc(ch)}" tabindex="-1" title="${esc(title)}" style="grid-column:${KB_START[r] + c * 2} / span 2;grid-row:${r + 1}">`
+      + (m || dot ? `<span class="leg">${esc(ch)}</span><span class="big"></span>` : esc(ch)) + '</button>';
+  }).join('')).join('');
+  $('#kb-ipa').innerHTML = IPA_KB.map(([k, , job]) => `<button class="kk mark" data-k="${esc(k)}" tabindex="-1" title="${esc(`${k} · ${job}`)}"><span class="leg">${esc(k)}</span><span class="big"></span></button>`).join('');
   updateKb();
 }
-// Fill each key: its mark (or, with Alt held, what the letter before the cursor would become).
+const kbKey = k => k && k.length === 1 ? $(`#dock .kk[data-k="${CSS.escape(k.toLowerCase())}"]`) : null;
+
+// Light the keys that would act on the letter before the cursor, and show what they'd make.
 function updateKb() {
-  const kb = $('#kb');
-  if (!kb.firstChild || $('#dock').hidden) return;
-  const altMode = S.alt || S.latch;
-  kb.classList.toggle('alt', altMode);
-  kb.classList.toggle('picking', !!S.picking);
+  if (!$('#kb').firstChild || $('#dock').hidden) return;
+  if ($('#dock-kb').hidden) { if (Date.now() > sayUntil && !hoverIns) kbSay(); return; }
   const ta = curTa();
-  const g = ta && ta.selectionStart === ta.selectionEnd ? graphemeBefore(ta.value, ta.selectionStart).g : '';
-  const base = canTakeMark(g) ? g : '';
-  for (const el of kb.querySelectorAll('.k')) {
-    const code = el.dataset.code, mark = KEYMAP[code], big = el.querySelector('.big');
-    el.classList.toggle('pick', !!S.picking?.mark && KEYMAP[code] === S.picking.mark);
-    if (code.startsWith('Alt')) { el.classList.toggle('on', altMode); continue; }
-    if (MODKEYS.has(code)) continue;
-    let content = '', cls = false;
-    if (mark) { cls = true; content = altMode && base ? toggleMark(base, mark, P.norm).text : onCircle(mark); }
-    else if (code === CYCLE_CODE) { cls = true; content = altMode && base && ipaCycle(base) ? ipaCycle(base) : 'ɑ↻'; }
-    el.classList.toggle('m', cls);
-    el.classList.toggle('plain', !cls);
-    big.textContent = content;
-    el.title = mark ? `Alt+${keyLabel(code)} · ${markName(mark)}` : code === CYCLE_CODE ? 'Alt+= · cycle IPA look-alikes (e → ɛ → ə …)' : '';
+  const pos = ta && ta.selectionStart === ta.selectionEnd ? ta.selectionStart : -1;
+  const ctx = ta ? typingContext(ta.value, ta.selectionStart, P.layout) : 'plain';
+  $('#kb').classList.toggle('live', ctx === 'conlang');
+  $('#kb-ipa').classList.toggle('live', ctx === 'ipa');
+  for (const el of $$('#dock .kk.mark')) {
+    const k = el.dataset.k, big = el.querySelector('.big');
+    let r = null;
+    if (pos >= 0 && k !== '.') r = TYPER_KEYS[k] ? ctx === 'conlang' && orthoKey(ta.value, pos, k, P.norm) : ctx === 'ipa' && ipaKey(ta.value, pos, k, P.norm);
+    const ready = !!r && r.kind !== 'ipa';
+    const face = ready ? (r.kind === 'escape' ? r.text.slice(0, -1) : r.text) : KEY_FACE[k];
+    el.classList.toggle('ready', ready);
+    big.classList.toggle('two', Array.from(SEG.segment(face)).length > 1);
+    big.textContent = face;
   }
-  if (Date.now() > sayUntil) kbSay();
+  if (Date.now() > sayUntil && !hoverIns) kbSay();
 }
-function kbDown(code, on) {
-  const el = $(`#kb .k[data-code="${code}"]`);
-  if (el) el.classList.toggle('down', on);
-}
-function kbFire(code) {
-  const el = code && $(`#kb .k[data-code="${code}"]`);
+function kbDown(k, on) { kbKey(k)?.classList.toggle('down', on); }
+function kbFire(k) {
+  const el = kbKey(k);
   if (!el) return;
   el.classList.remove('fade'); el.classList.add('fired'); clearTimeout(el._t);
   el._t = setTimeout(() => { el.classList.add('fade'); el.classList.remove('fired'); el._t = setTimeout(() => el.classList.remove('fade'), 450); }, 350);
 }
-let sayUntil = 0, sayTimer;
+let sayUntil = 0, sayTimer, hoverIns = null;
 function kbSay(html) {
   const R = $('#kb-read');
   if (html == null) {
-    if (S.picking && !S.picking.mark) html = 'Changing keys: click a mark in the Marks panel. <kbd>Esc</kbd> stops.';
-    else if (S.picking) html = `Press or click the key that should type <b>${esc(markName(S.picking.mark))}</b> with Alt. <kbd>Esc</kbd> cancels, <kbd>Delete</kbd> leaves it without a key.`;
-    else if (S.latch) html = 'Alt is latched: the next key you press or click puts its mark on.';
-    else if (S.alt) html = 'Press a yellow key to put its mark on the letter before the cursor. The same key again takes it off.';
-    else html = 'Hold <kbd>Alt</kbd> and press a yellow key to put that mark on the letter before the cursor; again to take it off. <kbd>Alt</kbd>+<kbd>=</kbd> cycles IPA letters.';
-    R.innerHTML = html; return;
+    const ta = curTa();
+    const ctx = ta ? typingContext(ta.value, ta.selectionStart, P.layout) : 'plain';
+    R.innerHTML = !ta ? ''
+      : ctx === 'conlang' ? 'Type the letter, then its mark key: <kbd>f</kbd> tune · <kbd>j</kbd> nose · <kbd>v</kbd> ä oö ṙ. The key twice types the letter and the key.'
+      : ctx === 'ipa' ? 'IPA keys: <kbd>\'</kbd> ˈ <kbd>,</kbd> ˌ <kbd>:</kbd> ː · <kbd>~</kbd> nasal <kbd>0</kbd> voiceless <kbd>_</kbd> syllabic · <kbd>=</kbd> after a letter cycles (e → ɛ → ə).'
+      : 'English layout: every key types what is printed on it. Tap <kbd>Right Alt</kbd> (or Ctrl+;) for Dialect.';
+    return;
   }
   R.innerHTML = html;
   sayUntil = Date.now() + 3500;
   clearTimeout(sayTimer); sayTimer = setTimeout(() => { sayUntil = 0; kbSay(); }, 3600);
 }
-$('#kb').addEventListener('mousedown', e => { if (e.target.closest('.k')) e.preventDefault(); });   // keep the cursor in the editor
-$('#kb').addEventListener('click', e => {
-  const el = e.target.closest('.k');
+$('#dock').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });   // keep the cursor in the editor
+$('#dock').addEventListener('click', e => {
+  if (e.target.closest('#clear-recent')) { RECENT = []; localStorage.setItem('np.recent', '[]'); renderRecent(); return; }
+  const dm = e.target.closest('#dock-seg button');
+  if (dm) { P.dock = dm.dataset.dm; S.setEdit = false; savePrefs(); $('#csearch').value = ''; renderDock(); return; }
+  const sb = e.target.closest('#ipaset button');
+  if (sb) { P.ipaSet = sb.dataset.set; S.setEdit = false; savePrefs(); renderDock(); return; }
+  const se = e.target.closest('#set-edit, #set-done');
+  if (se) { S.setEdit = se.id === 'set-edit' && !S.setEdit; rerenderKeepScroll(); return; }
+  if (e.target.closest('#set-reset')) {
+    SETS[P.ipaSet] = new Set(IPA_SETS[P.ipaSet].chars.map(c => c.normalize('NFC'))); saveSets(); rerenderKeepScroll();
+    toast(`${IPA_SETS[P.ipaSet].label} is back to its default symbols.`); return;
+  }
+  const ins = e.target.closest('[data-ins]');
+  if (ins) {
+    if (S.setEdit && P.dock === 'ipa' && !$('#csearch').value.trim() && ins.closest('#dock-pane')) {
+      const set = SETS[P.ipaSet], c = ins.dataset.ins.normalize('NFC');
+      set.has(c) ? set.delete(c) : set.add(c);
+      saveSets(); rerenderKeepScroll(); return;
+    }
+    insertText(ins.dataset.ins);
+    return;
+  }
+  const el = e.target.closest('.kk[data-k]');
   if (!el) return;
-  const code = el.dataset.code;
-  if (S.picking) { if (S.picking.mark && !MODKEYS.has(code)) assignKey(code); else if (!S.picking.mark) toast('First click a mark in the Marks panel.'); return; }
-  if (code.startsWith('Alt')) { setLatch(!S.latch); return; }
   const ta = curTa();
   if (!ta) return;
+  const k = el.dataset.k;
   el.classList.add('down'); setTimeout(() => el.classList.remove('down'), 110);
-  if (code === 'Backspace') { if (!undoLast(ta)) { ta.focus(); document.execCommand('delete'); } return; }
-  if (code === 'Enter') { if (!continueList(ta)) replaceRange(ta, ta.selectionStart, ta.selectionEnd, '\n'); return; }
-  if (code === 'Space') { replaceRange(ta, ta.selectionStart, ta.selectionEnd, ' '); return; }
-  if (code === 'Tab') { indentLines(ta, false); return; }
-  if (MODKEYS.has(code)) { ta.focus(); return; }
-  // A clicked mark key always means its mark; the = key cycles; other keys type their letter.
-  setLatch(false);
-  if (KEYMAP[code]) { applyMark(ta, KEYMAP[code], code); return; }
-  if (code === CYCLE_CODE) { applyCycle(ta, code); return; }
-  replaceRange(ta, ta.selectionStart, ta.selectionEnd, LEGEND[code]);
+  if (ta.selectionStart !== ta.selectionEnd) ta.setSelectionRange(ta.selectionEnd, ta.selectionEnd);
+  const pos = ta.selectionStart;
+  const isMark = !!TYPER_KEYS[k], isIpa = IPA_KB.some(x => x[0] === k);
+  const r = isMark ? orthoKey(ta.value, pos, k, P.norm) : isIpa ? ipaKey(ta.value, pos, k, P.norm) : typerApply(ta.value, pos, k, P.layout, P.norm);
+  if (r) { applyKey(ta, k, r, false); return; }
+  ta.focus();
+  if (isMark) { kbSay(`<kbd>${k}</kbd> marks ${Array.from(TYPER_KEYS[k].on).join(' ')}: put the cursor right after one.`); return; }
+  if (isIpa) { kbSay('Put the cursor right after a letter first.'); return; }
+  replaceRange(ta, pos, pos, k);
   S.last = null;
 });
 
-/* ---------- remapping keys ---------- */
-// Two steps: "Change keys" arms it (S.picking = { mark: null }), clicking a mark chooses it,
-// then the next key pressed or clicked becomes that mark's Alt key.
-function armPick() {
-  S.picking = { mark: null };
-  if (P.panel !== 'marks') { P.panel = 'marks'; savePrefs(); }
-  renderChars(); updateKb(); kbSay();
-}
-function startPick(mark) {
-  S.picking = { mark };
-  if (!P.kb) { P.kb = true; savePrefs(); applyLook(); }
-  renderChars(); updateKb(); kbSay();
-}
-function endPick() { S.picking = null; renderChars(); updateKb(); kbSay(); curTa()?.focus(); }
-function pickKey(e) {
-  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return endPick(); }
-  if (!S.picking.mark) return;
-  if (['Alt', 'Shift', 'Control', 'Meta', 'CapsLock'].includes(e.key)) { e.preventDefault(); return; }
-  e.preventDefault(); e.stopPropagation();
-  if (e.key === 'Delete' || e.key === 'Backspace') {
-    const old = codeForMark(S.picking.mark);
-    if (old) delete KEYMAP[old];
-    saveKeys(); toast(`${markName(S.picking.mark)} has no key now.`); return endPick();
-  }
-  if (MODKEYS.has(e.code) || !LEGEND[e.code]) { toast('Pick a letter, digit or punctuation key.'); return; }
-  assignKey(e.code);
-}
-function assignKey(code) {
-  if (code === CYCLE_CODE) { toast('= is kept for IPA cycling. Pick another key.'); return; }
-  const mark = S.picking.mark;
-  const old = codeForMark(mark);
-  if (old) delete KEYMAP[old];
-  const bumped = KEYMAP[code];
-  KEYMAP[code] = mark;
-  saveKeys();
-  toast(`Alt+${keyLabel(code)} now types ${markName(mark)}${bumped ? ` (it was ${markName(bumped)}, which now has no key)` : ''}.`, 4000);
-  endPick();
-}
-
-/* ---------- character panel ---------- */
+/* ---------- characters in the dock: marks, recent, IPA, symbols ---------- */
 function addRecent(ch) {
   RECENT = [ch, ...RECENT.filter(c => c !== ch)].slice(0, 20);
   localStorage.setItem('np.recent', JSON.stringify(RECENT));
-  if (P.chars) renderRecent();
+  renderRecent();
 }
 const chBtn = (c, name, sub = '', extraCls = '', shown) =>
   `<button class="ch${Array.from(c).length > 2 ? ' wide' : ''}${extraCls}" data-ins="${esc(c)}" title="${esc(name ? name + ' · ' : '')}${cps(c)}">${esc(shown || c)}${sub ? `<sub>${esc(sub)}</sub>` : ''}</button>`;
 function markBtn(m, extra = '') {
-  const code = codeForMark(m.c);
-  const pick = S.picking && S.picking.mark === m.c ? ' pick' : '';
-  return chBtn(m.c, `${m.n}${code ? ` · Alt+${keyLabel(code)}` : ''} · e.g. ${m.ex}`, code ? keyLabel(code) : '', ' mk' + pick + extra, onCircle(m.c));
+  const key = DIALECT_MARKS.includes(m.c) ? keyForMark(m.c) : null;
+  return chBtn(m.c, `${m.n}${key ? ` · mark key ${key}` : ''} · e.g. ${m.ex}`, key || '', ' mk' + extra, markGlyph(m));
 }
 function groupHtml(label, inner, extra = '') { return `<div class="cg"><span class="lab">${esc(label)}</span>${extra}</div><div class="keys">${inner}</div>`; }
-function renderRecent() {
-  const R = $('#recent');
-  if (R) R.innerHTML = RECENT.length ? groupHtml('Recent', RECENT.map(c => /^\p{M}/u.test(c) ? markBtn(MARKS.find(m => m.c === c) || { c, n: markName(c), ex: '' }) : chBtn(c, ipaName(c))).join(''), '<button id="clear-recent">clear</button>') : '';
-}
-function renderChars() {
-  if (!P.chars) return;
-  $$('#ctabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === P.panel));
-  const q = $('#csearch').value.trim().toLowerCase();
-  const L = $('#clist');
-  L.classList.toggle('picking', !!S.picking);
-  const ipaMarks = MARKS.filter(m => m.g === 'ipa');
-  if (q) {
-    // Rank: the character itself, then whole-word name matches (esh), then any substring (horseshoe).
-    const word = new RegExp(`(^|[^\\p{L}])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u');
-    const rank = (c, n) => c === q ? 0 : word.test(n.toLowerCase()) ? 1 : n.toLowerCase().includes(q) || c.includes(q) ? 2 : -1;
-    const hits = [];
-    for (const m of MARKS) { const r = rank(m.c, m.n); if (r >= 0) hits.push([r, markBtn(m)]); }
-    for (const { c, n } of IPA_ITEMS) { const r = rank(c, n); if (r >= 0) hits.push([r, chBtn(c, n)]); }
-    for (const [, items] of SYMBOLS) for (const [c, n, shown] of items) { const r = rank(c, n); if (r >= 0) hits.push([r, chBtn(c, n, '', '', shown)]); }
-    const html = [...new Set(hits.sort((a, b) => a[0] - b[0]).map(h => h[1]))];
-    L.innerHTML = html.length ? groupHtml(`Matches for “${q}”`, html.join('')) : '<div class="cnone">Nothing matches. Try a name like schwa, eng, esh, tilde, retroflex, click.</div>';
-    $('#cfoot').innerHTML = '';
-    return;
-  }
-  let html = '<div id="recent"></div>';
-  if (P.panel === 'marks') {
-    html += `<p class="cnote">Click a mark to put it on the letter before the cursor (or on every letter you selected). The small label is its Alt key.</p>`;
-    for (const [g, label] of MARK_GROUPS) html += groupHtml(label, MARKS.filter(m => m.g === g).map(markBtn).join(''));
-    $('#cfoot').innerHTML = S.picking
-      ? `<span>${S.picking.mark ? `Now press a key for <b>${esc(markName(S.picking.mark))}</b>…` : 'Click the mark whose key you want to change.'}</span><button class="btn" id="pick-cancel">Done</button>`
-      : `<button class="btn" id="pick-start" title="Choose which Alt key types each mark">Change keys</button><button class="btn" id="keys-reset">Reset keys</button>`;
-  } else if (P.panel === 'ipa') {
-    const set = SETS[P.ipaSet], label = IPA_SETS[P.ipaSet]?.label;
-    const vis = c => !set || S.setEdit || set.has(c.normalize('NFC'));
-    html += `<div class="setbar"><div class="seg" id="ipaset">${[['english', 'English'], ['dialect', 'Dialect'], ['all', 'All']].map(([k, l]) =>
-      `<button data-set="${k}" aria-pressed="${P.ipaSet === k}">${l}</button>`).join('')}</div>${set ? `<button class="btn" id="set-edit">${S.setEdit ? 'Done' : 'Edit set'}</button>` : ''}</div>`;
-    if (S.setEdit) html += `<p class="cnote">Click symbols to put them in <b>${esc(label)}</b> or take them out. Highlighted ones are in it.</p>`;
-    const chart = chartHtml(vis), vowels = vowelHtml(vis);
-    if (chart) html += `<div class="cg"><span class="lab">Consonants</span></div><div class="chart-wrap">${chart}</div>`;
-    if (vowels) html += `<div class="cg"><span class="lab">Vowels</span></div>${vowels}`;
-    for (const [g, items] of IPA_EXTRA) {
-      const shown = items.filter(([c]) => vis(c));
-      if (shown.length) html += groupHtml(g, shown.map(([c]) => ipaBtn(c)).join(''));
-    }
-    const marks = [['Diacritics', ipaMarks], ['Tone diacritics', TONE_MARKS.map(c => MARKS.find(m => m.c === c && m.g === 'acc'))]];
-    for (const [g, ms] of marks) {
-      const shown = ms.filter(m => vis(m.c));
-      if (shown.length) html += groupHtml(g, shown.map(m => markBtn(m, editCls(m.c))).join(''));
-    }
-    $('#cfoot').innerHTML = S.setEdit
-      ? `<button class="btn" id="set-reset">Reset ${esc(label)} to the default</button><button class="btn" id="set-done">Done</button>`
-      : `<span>Tip: <kbd>Alt</kbd>+<kbd>=</kbd> after e gives ɛ, then ə…; inside /slashes/ plain <kbd>'</kbd> <kbd>,</kbd> <kbd>:</kbd> type ˈ ˌ ː.</span>`;
-  } else {
-    for (const [label, items] of SYMBOLS) html += groupHtml(label, items.map(([c, n, shown]) => chBtn(c, n, '', '', shown)).join(''));
-    $('#cfoot').innerHTML = '';
-  }
-  L.innerHTML = html;
-  renderRecent();
-  fitChars();
-}
-// The IPA tab widens the panel to fit its chart (up to half the window); the other tabs use the normal width.
-function fitChars() {
-  const C = $('#chars');
-  const t = P.panel === 'ipa' && !$('#csearch').value.trim() ? $('#clist .ipa-chart') : null;
-  C.style.width = t ? Math.min(Math.max(t.offsetWidth, 300) + 40, Math.round(innerWidth * 0.48)) + "px" : "";
-}
-window.addEventListener('resize', fitChars);
 
-function rerenderKeepScroll() { const L = $('#clist'), t = L.scrollTop, l = L.scrollLeft; renderChars(); L.scrollTop = t; L.scrollLeft = l; }
+// The marks the dialect spells with (orthography.md v4.0), as keys beside the keyboard: [character, what it does, its key].
+const DIALECT_BTNS = [
+  ['́', 'acute: the tune, a pitch accent or stress (é ẃ ǫ́)', 'f'],
+  ['̨', 'ogonek: the nose, a nasal vowel or glide (ǫ ę į w̨)', 'j'],
+  ['̈', 'diaeresis: ä /æ/ and the diphthong oö', 'v'],
+  ['̇', 'dot above: ṙ /ɻ/', 'v'],
+  ['·', 'interpunct: an optional break (r·r s·sh); or type . between the two letters', '.'],
+];
+// A key-sized button that puts a character in (a mark goes on the letter before the cursor).
+function insKey(c, title, leg = '') {
+  const m = /^\p{M}/u.test(c) ? mkOf(c) || MARKS.find(x => x.c === c) : null;
+  const face = m ? markGlyph(m) : c;
+  return `<button class="kk ins${leg ? '' : ' nl'}" data-ins="${esc(c)}" tabindex="-1" title="${esc(title)} · ${cps(c)}">${leg ? `<span class="leg">${esc(leg)}</span>` : ''}`
+    + `<span class="big${Array.from(SEG.segment(face)).length > 1 ? ' two' : ''}">${esc(face)}</span></button>`;
+}
+function renderMarkKeys() { $('#kb-marks').innerHTML = DIALECT_BTNS.map(([c, job, k]) => insKey(c, `${job} · key ${k}`, k)).join(''); }
+function renderRecent() {
+  $('#recent').innerHTML = RECENT.length ? RECENT.slice(0, 12).map(c => insKey(c, /^\p{M}/u.test(c) ? markName(c) : ipaName(c) || c)).join('')
+    : '<div class="kempty">What you click in IPA or Symbols comes back here.</div>';
+  $('#clear-recent').hidden = !RECENT.length;
+}
+
+// The dock shows the keyboard, the IPA or the symbols; a search shows its matches instead.
+function renderDock() {
+  $$('#dock-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.dm === P.dock));
+  const q = $('#csearch').value.trim().toLowerCase(), D = $('#dock-pane');
+  const kb = P.dock === 'kb' && !q;
+  $('#dock-kb').hidden = !kb;
+  D.hidden = kb;
+  $('#dock-extra').innerHTML = P.dock === 'ipa' && !q ? ipaSetBar() : '';
+  if (kb) { renderRecent(); updateKb(); return; }
+  if (q) { D.className = 'dock-pane sym-dock'; D.innerHTML = searchHtml(q); }
+  else if (P.dock === 'ipa') { D.className = 'dock-pane ipa-dock'; D.innerHTML = ipaDockHtml(); }
+  else { D.className = 'dock-pane sym-dock'; D.innerHTML = symHtml(); }
+  updateKb();
+}
+function searchHtml(q) {
+  // Rank: the character itself, then whole-word name matches (esh), then any substring (horseshoe).
+  const word = new RegExp(`(^|[^\\p{L}])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u');
+  const rank = (c, n) => c === q ? 0 : word.test(n.toLowerCase()) ? 1 : n.toLowerCase().includes(q) || c.includes(q) ? 2 : -1;
+  const hits = [];
+  for (const m of MARKS) { const r = rank(m.c, m.n); if (r >= 0) hits.push([r, markBtn(m)]); }
+  for (const { c, n } of IPA_ITEMS) { const r = rank(c, n); if (r >= 0) hits.push([r, chBtn(c, n)]); }
+  for (const [, items] of SYMBOLS) for (const [c, n, shown] of items) { const r = rank(c, n); if (r >= 0) hits.push([r, chBtn(c, n, '', '', shown)]); }
+  const html = [...new Set(hits.sort((a, b) => a[0] - b[0]).map(h => h[1]))];
+  return html.length ? `<div class="grp-b wide">${groupHtml(`Matches for “${q}” · Enter puts in the first`, html.join(''))}</div>`
+    : '<div class="cnone">Nothing matches. Try a name like schwa, eng, esh, tilde, retroflex, click.</div>';
+}
+function symHtml() {
+  const grp = (label, inner) => `<div class="grp-b">${groupHtml(label, inner)}</div>`;
+  return grp('Accents and tone marks · on the letter before the cursor', MARKS.filter(m => m.g === 'acc').map(m => markBtn(m)).join(''))
+    + SYMBOLS.map(([label, items]) => grp(label, items.map(([c, n, shown]) => chBtn(c, n, '', '', shown)).join(''))).join('');
+}
+function ipaSetBar() {
+  return `<div class="seg" id="ipaset" title="Which symbols the IPA view shows">${[['english', 'English'], ['dialect', 'Dialect'], ['all', 'All']].map(([k, l]) =>
+    `<button data-set="${k}" aria-pressed="${P.ipaSet === k}">${l}</button>`).join('')}</div>${SETS[P.ipaSet] ? `<button class="btn" id="set-edit">${S.setEdit ? 'Done' : 'Edit set'}</button>` : ''}`;
+}
+// Vowels on the left, consonants on the right, everything else between.
+function ipaDockHtml() {
+  const set = SETS[P.ipaSet], label = IPA_SETS[P.ipaSet]?.label;
+  const vis = c => !set || S.setEdit || set.has(c.normalize('NFC'));
+  const extra = name => { const shown = IPA_EXTRA.find(g => g[0] === name)[1].filter(([c]) => vis(c)); return shown.length ? groupHtml(name, shown.map(([c]) => ipaBtn(c)).join('')) : ''; };
+  const vowels = vowelHtml(vis), chart = chartHtml(vis);
+  let mid = S.setEdit ? `<p class="cnote">Click symbols to put them in <b>${esc(label)}</b> or take them out. Highlighted ones are in it.</p>`
+    + `<div class="setbar"><button class="btn" id="set-reset">Reset ${esc(label)} to the default</button><button class="btn" id="set-done">Done</button></div>` : '';
+  for (const [g] of IPA_EXTRA) if (g !== 'Other vowels' && g !== 'Other consonants') mid += extra(g);
+  const marks = [['Diacritics', MARKS.filter(m => m.g === 'ipa')], ['Tone diacritics', TONE_MARKS.map(c => MARKS.find(m => m.c === c && m.g === 'acc'))]];
+  for (const [g, ms] of marks) { const shown = ms.filter(m => vis(m.c)); if (shown.length) mid += groupHtml(g, shown.map(m => markBtn(m, editCls(m.c))).join('')); }
+  if (!S.setEdit) mid += `<p class="cnote">Inside /slashes/ in Dialect: <kbd>=</kbd> after e gives ɛ, then ə…; <kbd>'</kbd> <kbd>,</kbd> <kbd>:</kbd> type ˈ ˌ ː; <kbd>~</kbd> <kbd>0</kbd> <kbd>_</kbd> nasal, voiceless, syllabic.</p>`;
+  return `<div class="icol">${vowels ? `<div class="cg"><span class="lab">Vowels</span></div>${vowels}` : ''}${extra('Other vowels')}</div>`
+    + `<div class="icol">${mid}</div>`
+    + `<div class="icol">${chart ? `<div class="cg"><span class="lab">Consonants</span></div>${chart}` : ''}${extra('Other consonants')}</div>`;
+}
+function rerenderKeepScroll() {
+  const els = () => [$('#dock-pane'), ...$$('#dock-pane .icol')];
+  const keep = els().map(el => [el.scrollTop, el.scrollLeft]);
+  renderDock();
+  els().forEach((el, i) => { if (keep[i]) [el.scrollTop, el.scrollLeft] = keep[i]; });
+}
+// Hovering a character names it in the dock's readout.
+$('#dock').addEventListener('mouseover', e => {
+  const b = e.target.closest('[data-ins]');
+  if (b === hoverIns) return;
+  hoverIns = b;
+  if (b) $('#kb-read').innerHTML = `<span class="o">${esc(b.querySelector('.big')?.textContent ?? b.firstChild.textContent)}</span> ${esc(b.title)}`;
+  else if (Date.now() > sayUntil) kbSay();
+});
+$('#dock').addEventListener('mouseleave', () => { hoverIns = null; if (Date.now() > sayUntil) kbSay(); });
+$('#csearch').oninput = renderDock;
+$('#csearch').onkeydown = e => {
+  if (e.key === 'Escape') { e.target.value = ''; renderDock(); curTa()?.focus(); }
+  if (e.key === 'Enter') { const b = $('#dock-pane [data-ins]'); if (b) insertText(b.dataset.ins); }
+};
 
 /* ---------- the IPA chart and trapezoid ---------- */
 let SETS = loadSets();
@@ -1872,36 +2412,6 @@ function vowelHtml(vis) {
   }).join('');
   return `<div class="vchart" style="width:${W + 2 * PX + 58}px;height:${H + PT + PB}px"><svg width="${W + 2 * PX}" height="${H + PT + PB}">${svg}</svg>${labels}${btns}</div>`;
 }
-$('#ctabs').onclick = e => { const b = e.target.closest('button'); if (b) { P.panel = b.dataset.p; savePrefs(); $('#csearch').value = ''; renderChars(); } };
-$('#csearch').oninput = renderChars;
-$('#csearch').onkeydown = e => {
-  if (e.key === 'Escape') { e.target.value = ''; renderChars(); curTa()?.focus(); }
-  if (e.key === 'Enter') { const b = $('#clist .ch'); if (b) { insertText(b.dataset.ins); } }
-};
-$('#chars').addEventListener('mousedown', e => { if (e.target.closest('.ch, .cg button, .cfoot button, .setbar button')) e.preventDefault(); });   // keep the cursor in the editor
-$('#chars').addEventListener('click', e => {
-  if (e.target.id === 'clear-recent') { RECENT = []; localStorage.setItem('np.recent', '[]'); renderRecent(); return; }
-  if (e.target.id === 'pick-start') { armPick(); return; }
-  if (e.target.id === 'pick-cancel') { endPick(); return; }
-  if (e.target.id === 'keys-reset') { KEYMAP = { ...DEFAULT_KEYS }; saveKeys(); renderChars(); updateKb(); toast('Keys are back to the defaults.'); return; }
-  const sb = e.target.closest('#ipaset button');
-  if (sb) { P.ipaSet = sb.dataset.set; S.setEdit = false; savePrefs(); renderChars(); return; }
-  if (e.target.id === 'set-edit' || e.target.id === 'set-done') { S.setEdit = !S.setEdit && e.target.id === 'set-edit'; rerenderKeepScroll(); return; }
-  if (e.target.id === 'set-reset') {
-    SETS[P.ipaSet] = new Set(IPA_SETS[P.ipaSet].chars.map(c => c.normalize('NFC'))); saveSets(); rerenderKeepScroll();
-    toast(`${IPA_SETS[P.ipaSet].label} is back to its default symbols.`); return;
-  }
-  const b = e.target.closest('.ch');
-  if (!b) return;
-  if (S.setEdit && P.panel === 'ipa' && !$('#csearch').value.trim()) {
-    const set = SETS[P.ipaSet], c = b.dataset.ins.normalize('NFC');
-    set.has(c) ? set.delete(c) : set.add(c);
-    saveSets(); rerenderKeepScroll(); return;
-  }
-  if (S.picking) { if (b.classList.contains('mk')) startPick(b.dataset.ins); else toast('Only marks get Alt keys. Click a mark, or Done.'); return; }
-  insertText(b.dataset.ins);
-});
-
 /* ---------- top bar ---------- */
 $('#b-new').onclick = newDoc;
 $('#b-open').onclick = openFiles;
@@ -1913,8 +2423,7 @@ $('#b-copy').onclick = async () => {
   const ta = curTa(); if (!ta) return;
   try { await navigator.clipboard.writeText(ta.value); toast('Copied the whole note.'); } catch { toast('The browser blocked the clipboard.'); }
 };
-$('#b-kb').onclick = () => { P.kb = !P.kb; savePrefs(); applyLook(); updateKb(); };
-$('#b-chars').onclick = () => { P.chars = !P.chars; savePrefs(); applyLook(); renderChars(); };
+$('#b-kb').onclick = () => { P.kb = !P.kb; savePrefs(); applyLook(); renderDock(); };
 $('#b-side').onclick = () => { P.side = !P.side; savePrefs(); applyLook(); };
 
 // Drop files onto the window to open them.
@@ -1936,7 +2445,8 @@ document.addEventListener('drop', async e => {
 /* ---------- boot ---------- */
 applyLook();
 buildKb();
-renderChars();
+renderMarkKeys();
+renderDock();
 renderSide();
 restore();
 </script>
