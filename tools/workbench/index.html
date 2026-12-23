@@ -17,6 +17,7 @@
 :root {
   --paper: #edf0ec; --page: #f9faf7; --ink: #1b2220; --muted: #5b6561; --rule: #c5ccc7;
   --accent: #3443a8; --hi: #e3e7f7; --code: #e6eae6;
+  --kb-mark: #fff1a6; --kb-edge: #d9b520; --kb-ready: #ffd60a; --kb-fire: #ff9500;
   --settled: #2f6b45; --provisional: #8a5a12; --open: #a2353a;
   --f-read: "EBG", "BrillX", "Iowan Old Style", Georgia, serif;
   --f-ui: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -25,6 +26,7 @@
 :root[data-theme="dark"] {
   --paper: #131816; --page: #1a201e; --ink: #e4e9e5; --muted: #95a09a; --rule: #2f3834;
   --accent: #9ba7ff; --hi: #262d44; --code: #232a27;
+  --kb-mark: #4a3f0c; --kb-edge: #8a7414; --kb-ready: #ffd60a; --kb-fire: #ff9500;
   --settled: #7cc596; --provisional: #e0b265; --open: #f08a8e;
   color-scheme: dark;
 }
@@ -144,11 +146,36 @@ li.task { list-style: none; }
 .keys { display: flex; flex-wrap: wrap; gap: 3px; }
 .key { min-width: 30px; height: 32px; padding: 0 5px; border: 1px solid var(--rule); background: var(--page); border-radius: 5px; font-family: var(--f-read); font-size: 18px; line-height: 1; }
 .key:hover { border-color: var(--accent); color: var(--accent); }
+/* the mini keyboard: QWERTY in half-key grid columns, so rows can stagger */
+.kb { display: grid; grid-template-columns: repeat(20, 1fr); grid-auto-rows: 25px; gap: 2px; }
+.kk { position: relative; padding: 0; min-width: 0; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; background: var(--page); color: var(--muted);
+  font-family: var(--f-ui); font-size: 12px; line-height: 1; cursor: pointer; transition: box-shadow .15s; }
+.kk.fade { transition: background .35s, color .35s, box-shadow .15s; }
+.kk b { font-weight: 500; }
+.kk b.dia { font-family: "BrillX", var(--f-read); font-size: 17px; font-weight: 400; color: var(--ink); line-height: 1; }
+.kk b.d1, .kk b.d2 { position: absolute; font-size: 14px; }
+.kk b.d1 { left: 2px; top: 1px; }
+.kk b.d2 { right: 2px; bottom: 2px; }
+.kk.mark { background: var(--kb-mark); border-color: var(--kb-edge); }
+.kb:not(.live) .kk.mark { opacity: .6; }
+.kb.live .kk.mark.ready { background: var(--kb-ready); border-color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+.kb.live .kk.mark.ready b.dia { color: #1b1a10; }
+.kk.down { transform: translateY(1px); border-bottom-width: 1px; background: var(--ink) !important; border-color: var(--ink) !important; color: var(--paper); transition: none; }
+.kk.fired { background: var(--kb-fire) !important; border-color: var(--ink) !important; color: #1b1a10; opacity: 1 !important; transition: none; }
+.kk.down b.dia { color: var(--paper) !important; }
+.kk.fired b.dia { color: #1b1a10 !important; }
+.kk.down.fired { background: var(--kb-fire) !important; }
+.kk.down.fired b.dia { color: #1b1a10 !important; }
+.kb-read { font-size: 12px; color: var(--muted); height: 22px; line-height: 22px; margin: 3px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kb-read .o { font-family: var(--f-read); font-size: 16px; color: var(--ink); }
+.kb-read .o.new { background: var(--kb-ready); color: #1b1a10; border-radius: 3px; padding: 0 3px; }
+.kb-read kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--rule); border-radius: 3px; padding: 0 3px; }
+
 .cheat { margin-top: 14px; font-size: 13px; }
 .cheat table { border-collapse: collapse; width: 100%; }
 .cheat td { padding: 2px 4px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .cheat td:first-child { font-family: var(--f-mono); white-space: nowrap; width: 3.5em; }
-.cheat td.o { font-family: var(--f-read); font-size: 16px; }
+.cheat .o, .cheat td.o { font-family: var(--f-read); font-size: 16px; }
 .cheat .on { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .cheat p { color: var(--muted); margin: 6px 0; }
 .cheat h4 { margin: 12px 0 4px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
@@ -196,10 +223,14 @@ li.task { list-style: none; }
   </main>
   <aside class="right">
     <div class="tabs" id="pad-tabs">
-      <button data-pad="letters" aria-pressed="true">Letters</button>
+      <button data-pad="keys" aria-pressed="true">Keys</button>
       <button data-pad="ipa" aria-pressed="false">IPA</button>
     </div>
-    <div id="pad"></div>
+    <div id="kbwrap">
+      <div class="kb" id="kb"></div>
+      <div class="kb-read" id="kb-read"></div>
+    </div>
+    <div id="pad" hidden></div>
     <div class="cheat" id="cheat"></div>
   </aside>
 </div>
@@ -220,15 +251,17 @@ li.task { list-style: none; }
 // types tones: the letter, then a mark key. The mark keys are letters the conlang
 // never uses (f g j v: none occurs in any dictionary or examples.md word), so there
 // is no Shift and no symbol row. f and j sit under the index fingers: f for the
-// tune above the letter, j for the nose below it.
+// tune above the letter, j for the nose below it. v puts the dot on r and the
+// diaeresis on a and o: the letter decides which, since the two never compete.
+// g is left free.
 //   - a different key on the same side replaces the mark there (ä + f → á), and the two sides stack (ą + f → ą́)
 //   - the same key twice takes the mark off and types the letter itself (a f f → af)
 const MARK_KEYS = {
-  f: { mark: '́', side: 'above', on: 'aeiouwy', name: 'acute', job: 'tune: pitch accent or stress', glyph: '´', ex: 'á ẃ' },
-  j: { mark: '̨', side: 'below', on: 'aeiouwy', name: 'ogonek', job: 'nose: nasal vowel or glide', glyph: '˛', ex: 'ą į w̨' },
-  g: { mark: '̇', side: 'above', on: 'r', name: 'dot', job: 'ṙ, the /ɻ/', glyph: '˙', ex: 'ṙ' },
-  v: { mark: '̈', side: 'above', on: 'ao', name: 'diaeresis', job: 'ä /æ/; oö /oe/', glyph: '¨', ex: 'ä oö' },
+  f: { mark: '́', side: 'above', on: 'aeiouwy', job: 'tune: pitch accent or stress', label: ['◌́'], ex: 'á ẃ' },
+  j: { mark: '̨', side: 'below', on: 'aeiouwy', job: 'nose: nasal vowel or glide', label: ['◌̨'], ex: 'ą į w̨' },
+  v: { mark: { a: '̈', o: '̈', r: '̇' }, side: 'above', on: 'aor', job: 'ä /æ/; oö /oe/; ṙ /ɻ/', label: ['◌̈', '◌̇'], ex: 'ä oö ṙ' },
 };
+const MARK_NAMES = { '́': 'acute', '̨': 'ogonek', '̈': 'diaeresis', '̇': 'dot' };
 // A '.' between two letters becomes the interpunct when the second letter is typed.
 const INTERPUNCT = '·';
 // Combining marks that sit under the letter; everything else counts as above.
@@ -563,10 +596,11 @@ function orthoKey(value, pos, key) {
   const marks = d.slice(1);
   if (base === 'ı') base = 'i';   // the retired dotless i takes marks as a plain i
   if (!k.on.includes(base.toLowerCase())) return null;
-  if (marks.includes(k.mark))
-    return { from: start, to: pos, text: (base + marks.filter(m => m !== k.mark).join('')).normalize('NFC') + key, kind: 'escape' };
+  const mark = typeof k.mark === 'string' ? k.mark : k.mark[base.toLowerCase()];
+  if (marks.includes(mark))
+    return { from: start, to: pos, text: (base + marks.filter(m => m !== mark).join('')).normalize('NFC') + key, kind: 'escape', mark };
   const keep = marks.filter(m => (BELOW_MARK.test(m) ? 'below' : 'above') !== k.side);
-  return { from: start, to: pos, text: (base + keep.join('') + k.mark).normalize('NFC'), kind: 'mark' };
+  return { from: start, to: pos, text: (base + keep.join('') + mark).normalize('NFC'), kind: 'mark', mark };
 }
 
 function ipaKey(value, pos, key) {
@@ -1043,6 +1077,8 @@ function openEditor(i) {
   ta.addEventListener('keydown', onEditorKey);
   ta.addEventListener('input', () => { S.edit.lastInput = Date.now(); growTa(); schedulePreview(); });
   ['keyup', 'click', 'focus', 'select'].forEach(ev => ta.addEventListener(ev, updateCtx));
+  ta.addEventListener('keyup', e => kbRelease(e.key));
+  ta.addEventListener('blur', () => kbRelease());
   ta.addEventListener('mousedown', () => { S.edit.last = null; });
   refreshEditorChrome();
   updatePreview();
@@ -1093,6 +1129,8 @@ function closeEditor(force) {
   S.edit = null;
   $('#st-save').textContent = '';
   updateCheat('plain');
+  kbRelease();
+  kbReady('plain', null);
   return true;
 }
 window.addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
@@ -1137,15 +1175,23 @@ function onEditorKey(e) {
   }
   if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
   if (e.key.length !== 1) { if (e.key !== 'Shift') E.last = null; return; }
+  kbPress(e.key);
   E.last = null;
   if (ta.selectionStart !== ta.selectionEnd) return;
-  const pos = ta.selectionStart;
-  const r = typerApply(ta.value, pos, e.key, S.typerMode, S.doc.file.name);
+  const r = typerApply(ta.value, ta.selectionStart, e.key, S.typerMode, S.doc.file.name);
   if (!r) return;
   e.preventDefault();
-  const original = ta.value.slice(r.from, r.to) + e.key;
+  applyKey(e.key, r);
+}
+
+// Replace the text a typer result names, remember it for backspace-undo, and show it on the keyboard.
+function applyKey(key, r) {
+  const E = S.edit, ta = E.ta;
+  const original = ta.value.slice(r.from, r.to) + key;
   replaceRange(ta, r.from, r.to, r.text);
   E.last = { from: r.from, end: r.from + r.text.length, text: r.text, original };
+  kbFire(r.kind === 'dot' ? '.' : key, original, r);
+  updateCtx();
 }
 
 function updateCtx() {
@@ -1156,8 +1202,9 @@ function updateCtx() {
   el.className = 'ed-ctx ' + c;
   el.textContent = c === 'conlang' ? 'conlang keys' : c === 'ipa' ? 'IPA keys' : S.typerMode === 'off' ? 'typer off' : 'plain';
   updateCheat(c);
-  const want = c === 'ipa' ? 'ipa' : c === 'conlang' ? 'letters' : padKind;
+  const want = c === 'ipa' ? 'ipa' : c === 'conlang' ? 'keys' : padKind;
   if (want !== padKind) { padKind = want; buildPad(); }
+  kbReady(c, ta);
 }
 
 async function saveEdit() {
@@ -1240,16 +1287,75 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ---------- key pad + cheat sheet ---------- */
+/* ---------- mini keyboard ----------
+   Mirrors the physical keyboard while you type: keys press down, a mark key flashes
+   when it puts a mark on, and the mark keys that fit the letter before the caret
+   get a ring. Clicking a key types it, and a clicked mark key always applies. */
+const KB_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm.'];
+const KB_START = [1, 2, 4];   // grid column where each row starts (half-key units), for the stagger
+function buildKeyboard() {
+  $('#kb').innerHTML = KB_ROWS.map((row, r) => Array.from(row).map((ch, c) => {
+    const m = MARK_KEYS[ch], dot = ch === '.';
+    const title = m ? `${ch} key — ${m.job} (${m.ex})` : dot ? '. between two letters gives the interpunct ·' : ch;
+    return `<button class="kk${m || dot ? ' mark' : ''}" data-k="${esc(ch)}" tabindex="-1" title="${esc(title)}"
+      style="grid-column:${KB_START[r] + c * 2} / span 2; grid-row:${r + 1}">${m ? m.label.map((l, n) => `<b class="dia${m.label.length > 1 ? ' d' + (n + 1) : ''}">${l}</b>`).join('') : dot ? '<b class="dia">·</b>' : `<b>${esc(ch)}</b>`}</button>`;
+  }).join('')).join('');
+  kbRead();
+}
+const kbKey = k => k && k.length === 1 ? document.querySelector(`#kb .kk[data-k="${CSS.escape(k.toLowerCase())}"]`) : null;
+function kbPress(k) { kbKey(k)?.classList.add('down'); }
+function kbRelease(k) { if (k) kbKey(k)?.classList.remove('down'); else document.querySelectorAll('#kb .kk.down').forEach(el => el.classList.remove('down')); }
+let fireTimer, holdUntil = 0;
+function kbFire(k, original, r) {
+  const el = kbKey(k);
+  if (el) {
+    el.classList.remove('fade'); el.classList.add('fired'); clearTimeout(el._t);
+    el._t = setTimeout(() => { el.classList.add('fade'); el.classList.remove('fired'); el._t = setTimeout(() => el.classList.remove('fade'), 400); }, 380);
+  }
+  const what = r.kind === 'escape' ? 'mark off' : r.kind === 'dot' ? 'interpunct' : MARK_NAMES[r.mark] || '';
+  kbRead(`<span class="o">${esc(original)}</span> → <span class="o new">${esc(r.text)}</span>${what ? ` · ${what}` : ''} <kbd>⌫</kbd> undoes`);
+  holdUntil = Date.now() + 4000;
+  clearTimeout(fireTimer);
+  fireTimer = setTimeout(() => kbRead(), 4000);
+}
+function kbRead(html) {
+  if (html == null) {
+    const c = S.edit ? typingContext(S.edit.ta.value, S.edit.ta.selectionStart, S.typerMode, S.doc.file.name) : null;
+    html = !S.edit ? 'Double-click the text to edit, then type.'
+      : c === 'conlang' ? 'Type the letter, then its mark key.'
+      : S.typerMode === 'off' ? 'Typer off (Ctrl+; turns it on).'
+      : 'Mark keys wake up in <i>*italics*</i>.';
+  }
+  $('#kb-read').innerHTML = html;
+}
+// Ring the mark keys that would act on the letter before the caret.
+function kbReady(ctx, ta) {
+  const kb = $('#kb');
+  kb.classList.toggle('live', ctx === 'conlang');
+  const g = ta ? lastGrapheme(ta.value, ta.selectionStart).g : '';
+  let base = g ? g.normalize('NFD')[0].toLowerCase() : '';
+  if (base === 'ı') base = 'i';
+  for (const [k, m] of Object.entries(MARK_KEYS)) kbKey(k).classList.toggle('ready', !!base && m.on.includes(base));
+  if (Date.now() > holdUntil) kbRead();
+}
+$('#kb').addEventListener('mousedown', e => { if (e.target.closest('.kk')) e.preventDefault(); });   // keep the caret in the editor
+$('#kb').addEventListener('click', e => {
+  const el = e.target.closest('.kk');
+  if (!el) return;
+  const k = el.dataset.k;
+  el.classList.add('down'); setTimeout(() => el.classList.remove('down'), 110);
+  if (!S.edit) { toast('Double-click the text to open an editor, then type or click keys.'); return; }
+  const ta = S.edit.ta;
+  if (ta.selectionStart !== ta.selectionEnd) ta.setSelectionRange(ta.selectionEnd, ta.selectionEnd);
+  // A clicked mark key always means the mark, whatever the context; a letter key types like the keyboard.
+  const r = MARK_KEYS[k] ? orthoKey(ta.value, ta.selectionStart, k) : typerApply(ta.value, ta.selectionStart, k, S.typerMode, S.doc.file.name);
+  if (r) applyKey(k, r);
+  else if (MARK_KEYS[k]) { holdUntil = Date.now() + 4000; kbRead(`<kbd>${k}</kbd> marks ${Array.from(MARK_KEYS[k].on).join(' ')} — put the caret right after one.`); ta.focus(); }
+  else { replaceRange(ta, ta.selectionStart, ta.selectionEnd, k); S.edit.last = null; updateCtx(); }
+});
+
+/* ---------- IPA pad + cheat sheet ---------- */
 const PADS = {
-  letters: [
-    ['Acute', 'á é í ó ú ý ẃ ś ŕ ń ḿ'],
-    ['Grave', 'à è ì ò ù ỳ ẁ'],
-    ['Circumflex', 'â ê î ô û ŷ ŵ'],
-    ['Diaeresis', 'ä ë ï ö ü ÿ'],
-    ['Nasal', 'ą ę ǫ ų ĩ ỹ w̃'],
-    ['Other', 'þ ð ı · ʔ š'],
-  ],
   ipa: [
     ['Stress, length, breaks', 'ˈ ˌ ː ‖ |'],
     ['Vowels', 'ɛ ɪ ɑ ə æ ʌ ɔ ʊ ɨ ɚ ɝ ı'],
@@ -1257,10 +1363,13 @@ const PADS = {
     ['Marks (attach to the letter before)', '◌̃ ◌̩ ◌̥ ʷ ʰ ʲ'],
   ],
 };
-let padKind = 'letters';
+let padKind = 'keys';
 function buildPad() {
   document.querySelectorAll('#pad-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pad === padKind));
-  $('#pad').innerHTML = PADS[padKind].map(([label, keys]) =>
+  $('#kbwrap').hidden = padKind !== 'keys';
+  $('#pad').hidden = padKind !== 'ipa';
+  if (padKind !== 'ipa') return;
+  $('#pad').innerHTML = PADS.ipa.map(([label, keys]) =>
     `<div class="pad-group"><span class="lab">${label}</span><div class="keys">` +
     keys.split(' ').map(k => `<button class="key" data-ins="${k.replace('◌', '')}" title="${k}">${k}</button>`).join('') + '</div></div>').join('');
 }
@@ -1286,22 +1395,21 @@ $('#pad').addEventListener('click', async e => {
 
 function updateCheat(ctx) {
   const on = c => (ctx === c ? ' class="on"' : '');
-  const rank = k => { const r = '`4^:~JVQ7'.indexOf(k); return r < 0 ? 99 : r; };   // number keys would otherwise sort first
-  const ortho = Object.entries(ORTHO_KEYS).sort((x, y) => rank(x[0]) - rank(y[0])).map(([k, v]) => {
-    const ex = v.insert ? 'a' + v.insert + 'b' : v.swap ? 'þ ð' : Array.from(v.letters).slice(0, 4).map(l => (l + v.mark).normalize('NFC')).join(' ');
-    return `<tr><td>${esc(k)}</td><td>${v.name}</td><td class="o">${ex}</td></tr>`;
-  }).join('');
+  const ortho = Object.entries(MARK_KEYS).map(([k, m]) => `<tr><td>${k}</td><td>${m.job}</td><td class="o">${m.ex}</td></tr>`).join('')
+    + `<tr><td>.</td><td>between two letters</td><td class="o">s·h</td></tr>`;
   const ipa = Object.entries(IPA_DIRECT).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v === 'ː' ? 'length' : v === 'ˈ' ? 'primary stress' : 'secondary stress'}</td><td class="o">${v}</td></tr>`).join('')
     + Object.entries(IPA_MARKS).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${{ '̃': 'nasal', '̥': 'voiceless', '̩': 'syllabic' }[v]}</td><td class="o">${('a' + v).normalize('NFC')}</td></tr>`).join('')
     + `<tr><td>${IPA_CYCLE_KEY}</td><td>cycle variants: e= ɛ, e== ə, r= ɾ, r== ɻ, ?= ʔ, t= θ</td><td></td></tr>`;
   $('#cheat').innerHTML =
-    `<h4>Conlang keys</h4><table${on('conlang')}>${ortho}</table>
-     <p>Type the letter, then the key. Backspace right after a change undoes it. ${DOTLESS_II ? 'In <i>ii</i>, the other i goes dotless.' : ''}</p>
+    `<h4>Dimples keys</h4><table${on('conlang')}>${ortho}</table>
+     <p>Type the letter, then its key: <i>o j f</i> → <span class="o">ǫ́</span>. The same key twice gives the letter itself (<i>a f f</i> → af). Backspace right after a change undoes it.</p>
+     <p><i>th dh nh mh rh ea x ss sh</i> are plain letters: no keys needed.</p>
      <h4>IPA keys (inside /slashes/)</h4><table${on('ipa')}>${ipa}</table>
      <p><b>Ctrl+;</b> cycles the typer: off, italics + IPA, everywhere.</p>`;
 }
 
 /* ---------- boot ---------- */
+buildKeyboard();
 buildPad();
 updateCheat('plain');
 setTyperMode(S.typerMode);

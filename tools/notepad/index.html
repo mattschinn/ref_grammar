@@ -195,7 +195,11 @@ input, select { font: inherit; color: inherit; }
    Alt; they work in the Dialect layout (Right Alt or Ctrl+; switches), the IPA keys
    inside /slashes/. IPA: vowels left, consonants right, the other symbols between.
    Symbols: accents and everything else. */
-.dock { border-top: 1px solid var(--rule); padding: 8px 12px 6px; background: var(--paper); }
+/* One face for the whole dock: the editor's, so a key shows exactly what lands in the text.
+   Iosevka (the default) draws every character the dock offers; the bundled Inter lacks a
+   third of them, which would fall back to Brill and mix faces again. */
+.dock { border-top: 1px solid var(--rule); padding: 8px 12px 6px; background: var(--paper); font-family: var(--f-write); }
+.dock kbd { font-family: inherit; text-transform: capitalize; }   /* key names as on the keycaps: F, Right Alt */
 .dock-row { display: flex; justify-content: center; align-items: flex-end; gap: 10px 22px; flex-wrap: wrap; user-select: none; }
 .kb { display: grid; grid-template-columns: repeat(20, 22px); grid-auto-rows: 42px; gap: 3px; }
 .kb-ipa, .kb-set { display: grid; grid-template-columns: repeat(4, 44px); grid-auto-rows: 42px; gap: 3px; }
@@ -205,10 +209,10 @@ input, select { font: inherit; color: inherit; }
 .kcap { margin: 0 0 4px 2px; font-size: 10.5px; }
 .kcap button { border: 0; background: none; padding: 0 0 0 6px; color: var(--accent); font-size: 10.5px; letter-spacing: 0; text-transform: none; }
 .kk { position: relative; padding: 0; min-width: 0; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px;
-  background: var(--page); color: var(--muted); font-family: var(--f-mono); font-size: 13px; line-height: 1; overflow: hidden; }
+  background: var(--page); color: var(--muted); font-size: 14px; line-height: 1; overflow: hidden; }
 .kk:hover { border-color: var(--accent); }
 .kk .leg { position: absolute; left: 4px; top: 3px; font-size: 11px; }
-.kk .big { font-family: var(--f-glyph); font-size: 25px; color: var(--ink); line-height: 1; position: relative; top: 4px; }
+.kk .big { font-size: 25px; color: var(--ink); line-height: 1; position: relative; top: 4px; }
 .kk .big.two { font-size: 19px; letter-spacing: 3px; }
 .kk.mark { background: var(--mk); border-color: var(--mk-edge); }
 .kb:not(.live) .kk.mark, .kb-ipa:not(.live) .kk.mark { opacity: .55; }
@@ -220,7 +224,6 @@ input, select { font: inherit; color: inherit; }
 .kk.fired .big, .kk.fired .leg { color: #1b1a10 !important; }
 .kk.fade { transition: background .4s; }
 /* Key-sized buttons that put a character in: the dialect's marks and the recent ones. */
-.kk.ins .big { font-family: var(--f-text), var(--f-glyph); }
 .kk.ins.nl .big { top: 0; }
 .kk.ins:hover .big { color: var(--accent); }
 .kb-foot { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
@@ -229,7 +232,7 @@ input, select { font: inherit; color: inherit; }
 #dock-extra:empty { display: none; }
 #csearch { width: 14rem; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--page); font-size: 12.5px; }
 .kb-read { flex: 1; min-height: 20px; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kb-read .o { font-family: var(--f-glyph); font-size: 16px; color: var(--ink); }
+.kb-read .o { font-size: 16px; color: var(--ink); }
 .kb-read .o.new { background: var(--ready); color: #1b1a10; border-radius: 3px; padding: 0 3px; }
 .dock-pane { max-height: min(44vh, 400px); overflow: auto; padding: 0 2px 2px; }
 .sym-dock { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2px 28px; }
@@ -259,12 +262,12 @@ kbd { font-family: var(--f-mono); font-size: 11px; border: 1px solid var(--rule)
 .cg button { border: 0; background: none; color: var(--accent); padding: 0; font-size: 12px; }
 .keys { display: flex; flex-wrap: wrap; gap: 3px; }
 .ch { position: relative; min-width: 34px; height: 36px; padding: 0 6px; border: 1px solid var(--rule); background: var(--page); border-radius: 5px;
-  font-family: var(--f-text), var(--f-glyph); font-size: 19px; line-height: 1; }
+  font-size: 19px; line-height: 1; }
 .ch:hover { border-color: var(--accent); color: var(--accent); }
 .ch.wide { font-size: 17px; }
-.ch sub { position: absolute; right: 2px; bottom: 1px; font-family: var(--f-mono); font-size: 9.5px; color: var(--muted); line-height: 1; }
+.ch sub { position: absolute; right: 2px; bottom: 1px; font-size: 9.5px; color: var(--muted); line-height: 1; }
 /* Marks show on a real letter (é, ǫ, n̥), big enough to see the mark itself. */
-.ch.mk { min-width: 50px; height: 52px; padding: 0 8px; font-family: var(--f-glyph); font-size: 29px; }
+.ch.mk { min-width: 50px; height: 52px; padding: 0 8px; font-size: 29px; }
 .ch.mk sub { font-size: 10.5px; right: 3px; bottom: 2px; }
 .setbar { display: flex; gap: 6px; align-items: center; margin: 6px 0 2px; }
 .setbar .btn { padding: 3px 10px; }
@@ -2150,6 +2153,8 @@ function jumpToLine(line) {
    mark or IPA key always applies, whatever the context. */
 const KB_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm.'];
 const KB_START = [1, 2, 4];   // grid column where each row starts (half-key units), for the stagger
+// Key names are capitals, as on real keycaps: a lone capital is bigger than a lowercase letter
+// at the same size, so it reads at a glance. What a key makes (é, ǫ, äṙ) stays lowercase.
 // The IPA keys, live inside /slashes/: [key, mark it puts on or symbol it types, what it does]
 const IPA_KB = [["'", 'ˈ', 'primary stress'], [',', 'ˌ', 'secondary stress'], [':', 'ː', 'long'], ['=', '', 'cycle IPA look-alikes: e → ɛ → ə …, n → ŋ, ? → ʔ'],
   ['~', '̃', 'nasalized'], ['0', '̥', 'voiceless'], ['_', '̩', 'syllabic']];
@@ -2164,7 +2169,7 @@ function buildKb() {
     const m = t[ch], dot = ch === '.';
     const title = m ? `${ch} · ${m.job} (${m.ex})` : dot ? '. between two letters gives the interpunct · (s·h)' : '';
     return `<button class="kk${m || dot ? ' mark' : ''}" data-k="${esc(ch)}" tabindex="-1" title="${esc(title)}" style="grid-column:${KB_START[r] + c * 2} / span 2;grid-row:${r + 1}">`
-      + (m || dot ? `<span class="leg">${esc(ch)}</span><span class="big"></span>` : esc(ch)) + '</button>';
+      + (m || dot ? `<span class="leg">${esc(ch.toUpperCase())}</span><span class="big"></span>` : esc(ch.toUpperCase())) + '</button>';
   }).join('')).join('');
   $('#kb-ipa').innerHTML = IPA_KB.map(([k, , job]) => `<button class="kk mark" data-k="${esc(k)}" tabindex="-1" title="${esc(`${k} · ${job}`)}"><span class="leg">${esc(k)}</span><span class="big"></span></button>`).join('');
   updateKb();
@@ -2282,7 +2287,7 @@ const DIALECT_BTNS = [
 function insKey(c, title, leg = '') {
   const m = /^\p{M}/u.test(c) ? mkOf(c) || MARKS.find(x => x.c === c) : null;
   const face = m ? markGlyph(m) : c;
-  return `<button class="kk ins${leg ? '' : ' nl'}" data-ins="${esc(c)}" tabindex="-1" title="${esc(title)} · ${cps(c)}">${leg ? `<span class="leg">${esc(leg)}</span>` : ''}`
+  return `<button class="kk ins${leg ? '' : ' nl'}" data-ins="${esc(c)}" tabindex="-1" title="${esc(title)} · ${cps(c)}">${leg ? `<span class="leg">${esc(leg.toUpperCase())}</span>` : ''}`
     + `<span class="big${Array.from(SEG.segment(face)).length > 1 ? ' two' : ''}">${esc(face)}</span></button>`;
 }
 function renderMarkKeys() { $('#kb-marks').innerHTML = DIALECT_BTNS.map(([c, job, k]) => insKey(c, `${job} · key ${k}`, k)).join(''); }

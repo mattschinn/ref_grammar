@@ -363,7 +363,7 @@ function convertCsv(src, file, K, log) {
 // ---------------------------------------------------------------- test against the explorer
 // The explorer's Dimples columns predate the 2026-11-21 rulings; apply those to its output.
 const nth = (s, orig, re, ore, f) => { const ot = [...orig.matchAll(ore)].map(m => m[0]); let n = 0; return s.replace(re, m => f(ot[n++], m)); };
-function ruled(orig, d) {
+export function ruled(orig, d) {
   if (OVERRIDES[NFC(orig)]) return OVERRIDES[NFC(orig)];
   let s = nth(d, orig, /ss/g, /ś|ss/g, o => o === 'ś' ? 's' : 'ss');
   s = nth(s, orig, /th/g, /þ|ð|th/g, o => o === 'ð' ? 'dh' : o === 'th' ? 't' : 'th');
