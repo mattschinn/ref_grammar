@@ -1,6 +1,6 @@
 # Language Reference: Working Sketch
 
-**Version:** v3.17 (November 2026)
+**Version:** v3.22 (December 2026)
 **Predecessor:** v2.7 and earlier — see §9 (Versioning Notes).
 
 A starting-point descriptive grammar for the conlang, an a priori language derived from General American English (GA) through a designed cascade of regular sound changes and grammaticalizations. Many features are still under analysis; this document captures current commitments and flags open questions. It is the top-level document of a set — see §8 for the full document hierarchy.
@@ -12,7 +12,7 @@ A starting-point descriptive grammar for the conlang, an a priori language deriv
 Conventions used throughout this document and its siblings:
 
 - **GA reconstructions** are written in italics with an asterisk (*sodium*), marking them as the proto-form. **Conlang surface forms** appear in plain italics (working orthography, diacritics included) or in slashes /…/ for phonological discussion.
-- **Status tags:** **[Settled]** — committed; downstream design depends on it. **[Provisional]** — current best analysis, expected to hold but open to revision. **[Open]** — explicitly undecided, flagged for future commitment.
+- **Status tags:** **[Settled]** — committed; downstream design depends on it. **[Provisional]** — current best analysis, expected to hold but open to revision. **[Open]** — explicitly undecided, flagged for future commitment. A section may open with a **Status** line giving its default: an untagged claim inherits it, and an inline tag marks an exception. In this document, read untagged description in a section without a Status line as **[Provisional]**; the sibling documents tag their claims individually.
 - **Examples** aim for a four-line format: conlang orthography, IPA, morpheme-by-morpheme gloss (Leipzig conventions), free translation. Where the conlang surface form is not yet derivable, a GA-calque stand-in is used and flagged `[Placeholder: …]` — unflagged calques are errors, not data.
 - **Co-speech gesture** is notated with the channel marker **χ** (Greek *kheir*, "hand"): in an interlinear example, a line prefixed χ after the gloss describes a conventionalized gesture accompanying the form. The convention is defined and used in `ideophones.md` §6.
 - **Glossing** uses the compact tags registered in `terminology-registry.md` (VOL, NVOL, REC, ITER, VIS, NVIS, HAP, SELF.BEN, THRESH, BACK, …). Running prose spells terms out; each spelled-out term and its gloss tag are paired in the registry.
@@ -49,7 +49,7 @@ The project's design goals — the relationship it cultivates to GA, and what co
 
 This section is more provisional than the phonology, though several pieces are now settled enough to commit. The verb system is treated as a sibling document (`verbal-system.md`); §3.4 below is its orientation stub.
 
-The noun-side subsections (§3.2 Nouns, §3.3 Adjectives, §3.5 Pronouns, §3.6 Adpositions, §3.7 Demonstratives and topic particles) currently live in this document. If they reach maturity together — most are still light or open — they may spin out into a sibling `nominal-system.md` parallel to `verbal-system.md`. §3.7 is the most developed of the set and the natural anchor for that future grouping; pending the spin-out, §3.7 is the *canonical home* for the visibility-particle system and is therefore deeper than this document's usual summary altitude.
+The noun-side subsections (§3.2 Nouns, §3.3 Adjectives, §3.5 Pronouns, §3.6 Adpositions, §3.7 Demonstratives and topic particles, §3.10 The side and end constructions) currently live in this document. Possession (§3.2.3), description (§3.3) and §3.10 share one pair of constructions and would move together. If they reach maturity together — most are still light or open — they may spin out into a sibling `nominal-system.md` parallel to `verbal-system.md`. §3.7 is the most developed of the set and the natural anchor for that future grouping; pending the spin-out, §3.7 is the *canonical home* for the visibility-particle system and is therefore deeper than this document's usual summary altitude.
 
 ### 3.1 Word-Class Inventory
 
@@ -65,12 +65,9 @@ Noun morphology in the working draft is light. Number marking is consistent and 
 
 GA's mass/count line is not inherited wholesale: some GA mass nouns are reanalyzed as **count**. *riųs* "news" takes the article and pluralizes on the "a news / the newses" pattern, behaving as an ordinary count noun. **[Provisional]** `[Lexicon: riųs pending]`
 
-Possession and case-like marking are still under design. Likely candidates for grammaticalization:
+Possession inside the noun phrase is described in §3.2.3. No case-like marking is expected: inherited GA prepositions fuse into the verb complex, not onto nominal heads, and the noun side has only a small innovated layer of spatial prepositions (§3.6, **[Open]**). The naming verb *obii* "go by (a name)" is possession-adjacent and awaits a dictionary entry. `[Lexicon: obii pending]`
 
-- A possessive marker from a fused GA *of*-construction. (Attested possession-adjacent items — *bauyǫ* "my own," *obii* "go by (a name)" — await dictionary entry. `[Lexicon: bauyǫ, obii pending]`)
-- A small innovated layer of noun-side spatial prepositions (§3.6). Inherited GA prepositions fuse into the verb complex, not onto nominal heads, so no fused case-like marking is expected here.
-
-These remain open pending further design work. A distributive element *-au* (from GA *all*) is attested fused onto object marking (*rheashiię·au* "cherishing it all"); its place in number marking is **[Open]**. `[Lexicon: -au pending]`
+A distributive element *-au* (from GA *all*) is attested fused onto object marking (*rheashiię·au* "cherishing it all"); its place in number marking is **[Open]**. `[Lexicon: -au pending]`
 
 #### 3.2.1 The recognitional and iterative markers
 
@@ -100,11 +97,122 @@ The result is a definiteness *ecology* rather than a definiteness *category*: no
 
 > *Origin.* GA *the* is an **etymological doublet** in the conlang: its referential use weakened and merged with *a* into the article *o*, while its recognitional use fused onto the nominal and kept its segmental integrity as *th ~ y* — divergent reduction paths from one etymon, on the pattern of Latin *ille* yielding both the Romance articles and the third-person pronouns. The recognitional marker is named from the determiner-typology literature (Himmelmann and others) for its "you-know-the-one" function; the path *definite article → recognitional marker* is well-attested cross-linguistically.
 
+#### 3.2.3 Possession
+
+**Status:** **[Provisional]**
+
+A possessor is linked to what it possesses by a construction chosen for the relation between them; there is no single possessive marker. Three **possession relations** **[Proposed term]** are distinguished — **kin and body**, **ownership** and **involvement** — and a fourth, **affiliation**, is **[Open]**. Switching relations changes the meaning:
+
+> *beikla bauyon* · *beikw bauyen* — `[Placeholder: working forms; segmentation pending]` `[Lexicon: beikla, bauyon, bauyen pending]`
+> vehicle-of my.own · vehicle my.end
+> "a vehicle of my own" · "the vehicle on my end" (the one I'm dealing with)
+
+If the affiliation relation holds, a third member joins the set: "the car on my dad's side," the family car from his line. `[Placeholder: conlang surface form pending]`
+
+**Forms.**
+
+| Relation | Covers | Construction | Attested form | Status |
+|---|---|---|---|---|
+| Kin and body | kin terms, body parts | the GA possessive, inherited as one frozen word with its noun (*my mom*, *my arm*) | none yet | **[Provisional]** |
+| Ownership (the default) | what the possessor owns, and any possession no other relation claims | *of my own*: a linker fused from GA *of* on the possessed noun, then *bauyǫ* | *bauyǫ* "my own" | **[Provisional]**; spelling **[Open]** |
+| Involvement | the possessor's part in an event or state | the end construction (§3.10) | *bauyen* "on my end" | **[Provisional]** |
+| Affiliation | lineage, allegiance | the side construction (§3.10) | none yet | **[Open]** |
+
+**Function.**
+
+- **Kin and body.** The closest relations keep the oldest form: the GA possessive phrase survives fused with its noun, as irregular plurals survive (§3.2). Membership beyond core kin terms and body parts is **[Open]**.
+- **Ownership** is the default relation. It asserts that the possessor owns the thing: *beikla bauyon* "a vehicle of my own," where the linker (*-la* in the working form) joins the possessed noun to *bauyǫ*. The linker's form and its spread to other modification are **[Open]**.
+- **Involvement** names the party a thing or state belongs to, without claiming ownership. It contrasts with ownership (*beikw bauyen* "the vehicle on my end"), covers a share of a joint task ("the paperwork on my end"), and is required where ownership makes no sense: no one owns an illness, so "my flu" is *the flu on my end*. `[Placeholder: conlang surface forms pending for the last two]`
+- **Affiliation** places the possessor's side of a division: a family line ("my cousin on my mom's side") or a camp ("she's on my side"). Whether the side construction carries possession at all is **[Open]**; without it, these meanings fall to paraphrase.
+
+**Distribution.**
+
+- **First-person singular possessors** use the stem *bauy-* "my" (*bauyen*, *bauyǫ*). Other persons are attested only in the strong-pronoun paradigm (§3.5); their ownership forms are unattested.
+- **Order:** outside the kin-and-body class, the possessor phrase follows the possessed noun (*beikla bauyon*, *beikw bauyen*). Kin-and-body forms keep GA order (*my mom*).
+- **Full-noun possessors** ("Báuyà's violin") have no attested construction. Candidates are the ownership linker with a noun possessor, the side and end constructions with a noun in the possessor slot, and the topic route below. **[Open]**
+
+**Interactions.**
+
+- **Predicative possession** (`verbal-system.md` §13). Having is verbal: *Rimmasea thlii* "(I) got the flu." Inside a noun phrase, the same flu takes the involvement relation.
+- **Strong pronouns** (§3.5). The strong pronoun's possessive reading, "mine," stands without a possessed noun. Built on *end*, it sits closest to involvement, but "mine" in GA also covers ownership ("the car is mine"); how it divides the work with *bauyǫ* is **[Open]**.
+- **Topic syntax** (§3.7; `verbal-system.md` §5.4). A possessor can stand outside the clause as a topic, the possessed noun inside it: "you know Báuyà — the violin got itself broken." `[Placeholder: conlang surface form pending]` Whether this is the default route for full-noun possessors is **[Open]**.
+
+> *Origin.* *bauy-* continues GA *my*: its onset /b/ is regular (onset /m/ → /b/, `phonology.md` §4.4.5), while its vowel is an outcome of the price splinter, the open /aɪ/ item in `phonology.md` §5.1, and the *bauyen ~ bayen* variation (§3.10) bears on it. *bauyǫ* < *my own*, *bauyen* < *(on) my end*. The kin-and-body forms are GA possessive phrases that the sound changes treated as single words.
+
+> *Analytical note.* Choosing the construction by relation follows the pattern of the Oceanic relational classifiers (Lichtenberk 1983). The tightest relation taking the shortest, oldest form matches the usual treatment of inalienable possession (Haiman 1983; Nichols 1988).
+
+**Open questions.**
+
+- Which nouns besides core kin terms and body parts join the kin-and-body class. **[Open]**
+- The spelling of "my own": *bauyǫ* or *bauyon*. **[Open]**
+- Whether the affiliation relation exists; "the car on my dad's side" above is the test. **[Open]**
+- The construction for full-noun possessors. **[Open]**
+- Whether *bauyǫ* can stand as a predicate ("the car is mine") beside the strong pronoun, and how the two divide "mine." **[Open]**
+- The load on the strong pronouns, which already carry emphatic, possessive and topic-frame readings and the antitopic tag (§3.5): whether context still separates the readings once they also serve attributive possession. **[Open]**
+- The ownership linker: its form, and whether it spreads to other modification. **[Open]**
+
 ### 3.3 Adjectives and Descriptive Modification
 
-Adjective forms inherit largely from GA. Comparative and superlative formation is open. Adjective ordering and stacking conventions are open.
+**Status:** **[Provisional]**
 
-**Adjectival predication** uses the "on the X side" pattern: *aų* X *hii* — attested in *piies aų nibii hii* "it appears on the nippy side." The pattern combines with both volition axes ("going ahead toward the sick side" vs. "got ourselves on the sick side" — deliberate decline vs. happenstance affliction). `[Placeholder: volition-axis examples pending conlang surface forms]` The closing element *hii* is plausibly the regular reflex of GA *side* (/s/ → /h/ debuccalization, /aɪ/ → *ii*, final /d/ elided), which would make it homophonous with the see-particle; an alternative reflex *sii* also appears in working notes. **[Open: analysis of predicative *hii/sii* and its homophony with the see-particle]** Because *hii* carries the phrase-final stress, the adjective itself escapes the usual final-stress pattern. `[New rule needed: adjective stress under the stress-bearing predicative element]`
+The adjective class is small and closed: dimension, age, value and a few physical properties. Internal states are expressed through verbs (`verbal-system.md` §6). Where the boundary falls is **[Open]**; a working diagnostic is that a property which blocks the go-ahead frame patterns with the verbs (`verbal-system.md` §6.4). Adjective forms inherit largely from GA; ordering and stacking are **[Open]**.
+
+**Two constructions predicate a property.** The side construction measures against a general expectation; the end construction places the thing among a specific set. Their forms, and their uses outside description, are at §3.10.
+
+<!-- example: E001 -->
+<!-- preview E001 · auto-generated from examples.md · do not edit -->
+> *Bémmo oų rįbii·hii rhe. Oų riis·hii o noé.*  
+> (a)bit-more on-the nippy-side today. On-the nice-side though (i)n-a-way.  
+> /bɛm:o õ: ɾɪbihi ɾ̥ɛ. õ: ɾis:i o no'ɛ/  
+> today\COP bit-CMPR on-DEF nippy-NMLZ ‖ on-DEF nice-NMLZ though in-DEF-way  
+> "It's a little more chillier today, in a pleasant kind of way."  
+<!-- /preview -->
+
+> *aų* cheap *en* — `[Placeholder: conlang surface form pending — the end construction with an adjective is unattested]`
+> on cheap END
+> "on the cheap end" — among the cheaper items of the set in view
+
+**The end construction needs a set.** With nothing to rank against, only the side construction is available:
+
+| Context | Side construction | End construction |
+|---|---|---|
+| The only restaurant in town, and its prices seem high | "on the pricey side" ✓ | "on the pricey end" ✗ |
+| Every dish costs more than it should; this one costs least | "on the cheap side" ✗ | "on the cheap end" ✓ |
+| Prices high for this neighborhood | "on the pricey side for here" ✓ — the set sets the expectation | "on the pricey end for here" ✓ — ranked among local places |
+
+`[Placeholder: conlang surface forms pending]` The meaning difference is **[Provisional]**; the judgements are GA-based and await confirmation in the conlang, and the end construction with an adjective is unattested.
+
+**Nesting.** Because the two measure against different things, one can take the other as its base, and the two orders differ in meaning:
+
+| Phrase | Built as | Meaning | Status |
+|---|---|---|---|
+| on the cheap end of the pricey side | ranked among the overpriced items | "overpriced, but the least overpriced of them" | **[Provisional]** |
+| on the pricey side of the cheap end | judged against what a budget item should cost | "a bit pricey for a budget option" | **[Open]** |
+
+`[Placeholder: conlang surface forms pending — depend on how the inner phrase attaches]` The inner phrase could attach through a linker fused from GA *of*, which keeps the two orders apart, or the set could be named as a fronted topic (§3.7): "the menu (see) — this one, on the cheap end; on the pricey side." **[Open]**
+
+**Comparison.** Comparative and superlative formation is **[Open]**, with four candidate sources:
+
+- **The end construction** with a two-member set: "of these two, this one's on the big end" means "this one is bigger."
+- ***Even more so*:** "A is X, B even more so."
+- **An *exceed* verb:** "A is X, goes ahead and exceeds B," the choice of frame adding color.
+- **An *out-* prefix:** "A goes ahead and out-Xes B."
+
+`[Placeholder: conlang surface forms pending for all four]` If the end construction becomes the comparative, a GA *-er* inside an end phrase is redundant, while inside a side phrase (*on the nippier side*) it adds emphasis. **[Open]**
+
+**Volition.** The side construction combines with both frames: "going ahead toward the sick side" is a deliberate decline, "got ourselves on the sick side" a happenstance affliction. `[Placeholder: volition-axis examples pending conlang surface forms]` The end construction is expected to favor the go-ahead frame when its set is a set of choices, since picking among options is the go-ahead frame's possession reading (`verbal-system.md` §13.1). **[Open]**
+
+**The side element *hii*.** *hii* is plausibly the regular reflex of GA *side* (/s/ → /h/ debuccalization, /aɪ/ → *ii*, final /d/ elided), which would make it homophonous with the see-particle. **[Open: analysis of predicative *hii/sii* and its homophony with the see-particle]** *hii* carries the phrase-final stress, so the adjective escapes the usual final-stress pattern (`phonology.md` §3.3, **[Provisional]**). Whether the end element *en* behaves the same way is **[Open]**.
+
+> *Analytical note.* Working notes also record a reflex *sii* for the side element. The *hii* analysis stays in this section, not in §3.10, because `phonology.md` §3.3 and §5.1 and the dictionary entry *osquihii* cite it here.
+
+**Open questions.**
+
+- The class boundary between adjectives and verb-expressed properties. **[Open]**
+- Ordering and stacking of attributive adjectives. **[Open]**
+- The conlang judgements behind the set diagnostic and the second nesting order. **[Open]**
+- Comparative and superlative formation among the four candidate sources, and the role of *-er*. **[Open]**
+- The analysis of *hii*, and the stress behavior of *en*. **[Open]**
 
 ### 3.4 Verbs
 
@@ -116,7 +224,55 @@ Adjective forms inherit largely from GA. Comparative and superlative formation i
 
 ### 3.5 Pronouns
 
-The pronominal system's canonical home is `verbal-system.md` §5: pronouns are aspect carriers — fusing aspect, modality, and negation — in weak (clitic) and strong (tonic) paradigms, with left dislocation and a resumptive pronoun as the route by which full noun phrases reach the system. No further content is held here; the §3.4 assembly directive covers the whole verbal-system document.
+**Status:** **[Provisional]**
+
+The language has two pronoun series. The **weak pronouns** are clitics that carry aspect, modality and negation; they belong to the verbal system and are described there, with left dislocation and the resumptive pronoun (`verbal-system.md` §5). The **strong pronouns**, described here, carry none of those fusions. They are the end construction (§3.10) with a pronoun, and they mark emphasis, possession and topic frames:
+
+<!-- example: E047 --><!-- preview E047 · auto-generated from examples.md · do not edit -->*enniip ounohean berhaumssm ą bauyen.* "I ended up promising, on my end."<!-- /preview -->
+
+**Forms.** The strong pronouns derive from GA *on [POSS] end*. The full paradigm is at `paradigms/pronoun-strong.csv`.
+
+| Person | GA source | Conlang form |
+|---|---|---|
+| 1SG | *on my end* | *bayen* |
+| 2SG | *on your end* | *yoen* |
+| 3SG.ANIM | *on their end* (sg) | *theren* |
+| 3SG.INANIM | *on its end* | *nitsen* |
+| 1PL | *on our end* | *nauen* |
+| 2PL | *on y'all's end* | *yoen* — syncretic 2SG |
+| 3PL | *on their end* (pl) | *theren* — syncretic 3SG.ANIM |
+
+2PL and 3PL are syncretic with their singular counterparts, the plural reading supplied by context or an overt plural NP. **[Provisional — GA source for 2PL is variable (*y'all's end* vs. *your all's end*); confirm]**
+
+The attested forms do not all match the table, and the variation is unresolved. **[Open]**
+
+- **1SG** is *bauyen* in E013, E047 and `verbal-system.md` §6.4, and *bayen* in the table and E004.
+- **3SG.ANIM** appears as *odheṙen* in `verbal-system.md` §12.4, beside the table's *theren*.
+- **The *on* element** surfaces as a separate word (*o* E004, *ą* E047, *a* `verbal-system.md` §6.4) in the three tokens where the pronoun follows the verb, and is absent in the one token where the pronoun opens the clause (*Bauyen,* E013). *nauen* and *nitsen* may instead contain the *n* of *on*. Four tokens do not establish a rule.
+
+**Function.** The GA source phrase had three pragmatic uses that survive as the strong pronoun's three readings:
+
+1. **Emphatic** — contrastive or focus emphasis on the subject. *bayen* = it's *me*.
+2. **Possessive** — free-standing possessive. *bayen* = mine.
+3. **Topic/frame** — discourse topic-frame. *bayen* = as far as I'm concerned; on my part.
+
+The three readings are not homonymy: context selects the reading. A strong pronoun sets a discourse frame that the clause's weak pronoun and frame fill in.
+
+A fourth use is **antitopic tagging**: a strong pronoun tags a topic postposed after the clause (right dislocation — `verbal-system.md` §5.4), and the same strong-pronoun phrases serve as boundary markers between layers in stacked matrix-particle constructions (`verbal-system.md` §11). **[Provisional]**
+
+**Distribution.** A strong pronoun can open the clause as a left-dislocated topic (E013) or follow the verb (E004, E047). Where the go-ahead frame leaves person unmarked, a following strong pronoun supplies it (`verbal-system.md` §11.3).
+
+**Interactions.**
+
+- **Weak pronouns** (`verbal-system.md` §5.2). The strong pronoun frames the clause; the weak pronoun inside it carries the fusions.
+- **Possession** (§3.2.3). How the possessive reading divides "mine" with *bauyǫ* "my own" is **[Open]**.
+- **Quotation** (`verbal-system.md` §12.4). A left-dislocated strong pronoun frames a quote as a conversational turn.
+- **Focus** (Appendix A.7). Voice alone is expected not to focus a weak-pronoun subject, so focus needs a strong pronoun, as French needs *moi*. **[Open]**
+
+**Open questions.**
+
+- The form variation listed under Forms. **[Open]**
+- Whether a side series of pronouns ("on my side") exists (§3.10). **[Open]**
 
 ### 3.6 Adpositions and Spatial Language
 
@@ -192,6 +348,7 @@ Pragmatic extensions of the know-particle toward "discourse-given" / "as-we've-b
 
 - **Recognitional-iterative nominal (`verbal-system.md` §7):** orthogonal. A topic constituent can independently bear REC and/or ITER on a deverbal nominal head. The particles do not select for or block them.
 - **Volition (`verbal-system.md` §2–3):** orthogonal. Topic-particle marking is on the topic noun phrase or clause, not on the predicate; volition is on the predicate's frame. They co-occur freely.
+- **Side and end constructions (§3.10):** not visibility particles, and free to co-occur with them. A fronted visibility-particle phrase can name the set an end phrase ranks against. **[Open]**
 - **Definiteness:** the visibility particles handle a substantial portion of what GA conveys with the definite article — referent-tracking and shared-reference signaling — but through a [±VIS] dimension rather than a [±DEFINITE] one. The conlang has no definite article and is not expected to develop one; the wider ecology is §3.2.2.
 - **Matrix particles (`verbal-system.md` §11):** the topic phrase precedes the matrix particle, and under the **guess particle** *res* (the general indirect evidential) the choice of visibility particle carries an **evidential division of labor** — *hiie ossii, res aų nibii hii* "look at the outside — it *looks* nippy" (perceptible evidence) versus *nou ossii, res aų nibii hii* "you know the outside — it *seems* nippy" (non-perceptible evidence). The GA *look*/*seem* contrast survives as this particle choice rather than as two verbs; *res* itself stays neutral between perception and inference, the topic particle supplying the perceptibility.
 
@@ -250,6 +407,71 @@ These join a clause to its neighbor (*…ṙishisben ei retmseto baurziį* "…w
 >
 > Ideophones are a productive expressive word class that depicts the manner of an event — paradigmatically a speech act — in vivid, often sound-symbolic form. The class is phonotactically marginal, able to break constraints binding on the core lexicon; verbalizable, its members taking a frame and concord to serve as predicates; and multimodal, its members pairing with conventionalized co-speech gesture. An ideophone is obligatory after the quotative verb when no words are quoted, and supplies onomatopoeia elsewhere. This document is the canonical reference for the class — its inventory, phonotactics, gesture notation, and grammatical interfaces; the quotative construction that hosts it is in `verbal-system.md` §12.
 
+### 3.10 The side and end constructions
+
+**Status:** **[Provisional]**
+
+Two constructions, from GA *on the X side* and *on the X end*, describe (§3.3), mark possession (§3.2.3) and frame topics. One difference in meaning runs through all three uses. The **side construction** **[Proposed term]** measures against a general expectation, a single point that divides the space in two. The **end construction** **[Proposed term]** places something among the members of a specific set.
+
+> *on the cheap end of the pricey side* — `[Placeholder: conlang surface form pending]`
+> "everything here costs more than it should, and this costs least"
+
+**Forms.**
+
+| | Side construction | End construction |
+|---|---|---|
+| With an adjective | *aų* X *hii*: *aų osquihii hii* "on the spotless side" | *aų* X *en* `[Placeholder: unattested]` |
+| With a pronoun | none attested | the strong pronouns: *bauyen* "on my end" (§3.5) |
+| With a noun | none attested | none attested |
+
+The attested shapes vary, and the variation is unresolved. **[Open]**
+
+- **The *on* element** is *aų* in *aų nibii hii* (§3.7.4) and *aų osquihii hii* (`dictionary.md`), and *oų* in both phrases of E001.
+- **The adjective** "nippy" itself varies: *nibii* in §3.7.4, *rįbii* in E001.
+- ***hii*** is written as a separate word in *aų nibii hii* and *aų osquihii hii*, and fused to the adjective in E001 (*rįbii·hii*, *riis·hii*).
+- **The pronoun forms** vary too; the variation is listed at §3.5.
+
+**Function.**
+
+| | Side: against a general expectation | End: among a specific set |
+|---|---|---|
+| Describing (§3.3) | more X than expected | more X than most of the set (form unattested) |
+| Possession (§3.2.3) | affiliation: which line or camp **[Open]** | involvement: whose part |
+| Topic frame | a facet of the matter | a party to the matter |
+
+The end construction's readings presuppose other members: other dishes on the menu, other parties to the transaction, other people in the household.
+
+**Topic frames.** Either construction can open or close a clause as a frame for it. `[Placeholder: conlang surface forms pending for both frames]`
+
+- **The end construction** frames the clause as one party's share or view: "on my end, it went through"; "on my end it looks fine," which limits the claim to what the speaker can see. With a pronoun this is the strong pronoun's topic-frame reading (§3.5). After the clause, the same phrase tags a right-dislocated topic (§3.7.3).
+- **The side construction** frames the clause by a facet of the matter: "on the money side of things." This overlaps the aboutness marker *-wiis* "moneywise" (§4); how the two divide the work is **[Open]**.
+
+**Distribution.**
+
+- A describing phrase serves as the predicate: *res aų nibii hii* "it looks nippy" (§3.7.4).
+- A possession phrase follows the possessed noun (§3.2.3).
+- A topic-frame phrase opens or closes the clause.
+- **Fixed expressions fall outside both constructions.** GA idioms built on *side* or *end* (*the short end of the stick*, *on the bright side*, *err on the side of caution*) do not follow the difference above; any that survive enter the dictionary as single items.
+
+**Interactions.**
+
+- **See-particle** (§3.7). If *hii* descends from *side* (§3.3), it is homophonous with the see-particle *hii*. The see-particle opens a topic; the side element closes a predicate.
+- **Topic syntax** (§3.7). The set an end phrase ranks against can be named as a fronted topic, with the visibility particle saying whether the set is present or known but absent. **[Open]**
+- **Strong pronouns and dislocation** (§3.5; `verbal-system.md` §5.4). The strong pronouns are the end construction with a pronoun; their emphatic reading and their use as boundary markers between stacked matrix particles are described there.
+
+> *Origin.* *en* continues GA *end*. The 1SG pronoun is derived at §3.2.3; the full pronoun paradigm with its GA sources is at §3.5. The *on* element continues GA *on the*, or *on* alone before a pronoun. For *hii* < *side*, see §3.3.
+
+> *Analytical note.* Degree semantics reads a plain adjective against a contextual standard (Kennedy 2007). The side construction hedges that comparison; the end construction replaces the standard with a set. Comparatives built on a location, "big on the others," are a recognized type (Stassen 1985).
+
+**Glossing.** The side and end elements are glossed SIDE and END **[Proposed]** (`terminology-registry.md`). E001 glosses fused *-hii* as NMLZ and E004 glosses *bayen* as `1SG.end`; both await reconciliation once the analysis of *hii* settles.
+
+**Open questions.**
+
+- Conlang judgements on the set diagnostic (§3.3) and the affiliation test (§3.2.3), which decide how far the meaning difference holds. **[Open]**
+- The attested shapes listed under Forms. **[Open]**
+- Whether a side series of pronouns ("on my side") exists. **[Open]**
+- The division of labor between the side construction's facet frame and *-wiis*. **[Open]**
+
 ---
 
 ## 4. Syntax
@@ -259,7 +481,7 @@ Largely deferred. Working assumptions:
 - Word order is broadly SVO, inherited from GA, but topic-prominent fronting may be more common than in GA.
 - Question formation beyond yes/no (see `verbal-system.md` §5.5), relative clauses, and complement clauses are open.
 - The interaction of volition marking with subordinate clauses is a question of particular interest — does an embedded verb inherit volition from the matrix, or carry its own? **[Open]** First adjacent data: a clause scaffolded by the end-up matrix particle keeps its own frame but surrenders its **aspect** to the particle's government (`verbal-system.md` §11.3).
-- **Periphery asymmetry:** left dislocation is marked with a visibility particle; right dislocation strips it and is tagged with the strong-pronoun *on-X-end* phrase (§3.7.3; `verbal-system.md` §5.4). **[Provisional]**
+- **Periphery asymmetry:** left dislocation is marked with a visibility particle; right dislocation strips it and is tagged with the strong-pronoun *on-X-end* phrase, the end construction (§3.10) with a pronoun (§3.7.3; `verbal-system.md` §5.4). **[Provisional]**
 - The argument structure of the frame: bare-nominal complements vs. preposition-mediated complements. **[Open]** See `verbal-system.md` §4.1.
 - **Reciprocity** has no dedicated marker in the first data: on a we-subject, the get-oneself frame carries the mutual reading by itself (*riauseto bekw* "we bickered with each other"; `verbal-system.md` §3). Whether reciprocity is ever overtly marked, and the fate of an *each other* exponent, is **[Open]**.
 
@@ -274,21 +496,10 @@ Two constructions are settled enough to commit:
 > EXIST rain  
 > "There is rain."  
 <!-- /preview -->
-<!-- preview E019 · auto-generated from examples.md · do not edit -->
-> *pons ṙeį.*  
-> (there's u)pon-us rain.  
-> EXIST rain  
-> "There is rain."  
-<!-- /preview -->
-<!-- preview E019 · auto-generated from examples.md · do not edit -->
-> *pons ṙeį.*  
-> EXIST rain  
-> "There is rain."  
-<!-- /preview -->
 
 This is the **unmarked** way to predicate of an inanimate or weather subject; casting such a subject as an active framed verb instead is never neutral, coloring the event with inconvenience, fate, or unexpectedness (`verbal-system.md` §4.1). `[Lexicon: pons pending]` `[New rule needed: irregular development of *pons* < *upon us* — grammatical-word quirk, phonology session]`
 
-**Information structure.** A **definite object resists the core object slot**: rather than sitting in situ, it is displaced to an information-structure position — fronted as a topic or appended as a clarification — with a resumptive element (the definite-object clitic *-et* "it," §3.2.2) holding the position in the clause. The pattern recurs across the transfer/possession construction: "I told her the news" keeps the definite *riųs* outside the object slot (`verbal-system.md` §13.2). **[Provisional]** Relatedly, the enclitic ***-wiis*** (< GA *-wise*) marks what a clause is *about* — "moneywise," "weatherwise" — backgrounding its host as the frame against which the comment is asserted. `[Lexicon: -wiis pending]` **[Provisional]**
+**Information structure.** A **definite object resists the core object slot**: rather than sitting in situ, it is displaced to an information-structure position — fronted as a topic or appended as a clarification — with a resumptive element (the definite-object clitic *-et* "it," §3.2.2) holding the position in the clause. The pattern recurs across the transfer/possession construction: "I told her the news" keeps the definite *riųs* outside the object slot (`verbal-system.md` §13.2). **[Provisional]** Relatedly, the enclitic ***-wiis*** (< GA *-wise*) marks what a clause is *about* — "moneywise," "weatherwise" — backgrounding its host as the frame against which the comment is asserted. It overlaps the side construction's facet frame (§3.10). `[Lexicon: -wiis pending]` **[Provisional]**
 
 ---
 
@@ -332,14 +543,15 @@ A small handful of attested derivations to anchor the system — **illustrative 
 
 Areas where the grammar is not yet committed:
 
-- **Pitch contrastiveness** (placement is settled); the `phonology.md` §5 backlog, including the /ai/ conditioning bucket and the compound-junction rules.
+- **Pitch contrastiveness** (placement is settled); **sentence intonation**, including whether pitch marks focus (Appendix A.7); the `phonology.md` §5 backlog, including the /ai/ conditioning bucket and the compound-junction rules.
 - **Number marking** and basic noun morphology. **Politeness register** and greeting forms. **Numerals.**
-- **Adjective system**, ordering, and modification.
+- **Adjectives:** the class boundary, ordering and stacking, and **comparative and superlative formation** among four candidate sources (§3.3).
+- **The side and end constructions:** their attested shapes, a possible side series of pronouns, and the division of labor with *-wiis* (§3.10).
 - **The innovated noun-side preposition layer** (§3.6); **motion verb morphology.**
 - **Imperatives**; sequential connectives (a first connective inventory is at §3.8; sequencing/then-words remain open).
-- **Nominal possession marking** (predicative possession is settled — `verbal-system.md` §13), **relative-clause-like constructions**, **descriptive extension.**
+- **Nominal possession:** the kin-and-body class, the ownership linker, the affiliation relation, and full-noun possessors (§3.2.3; predicative possession is settled — `verbal-system.md` §13). **Relative-clause-like constructions**, **descriptive extension.**
 - **Aspect system** in extended discourse.
-- **Volition paradigm refinement** (reading-inventory unification, self-benefit billing, stative-strategy frequency); **polarity reconciliation** with the cell × reading structure; the **concord affix feature inventory** (the *surface* forms are now settled — see below); **frame argument structure**; **nested negation glossing convention**. See `verbal-system.md` §9 and §10.
+- **Volition paradigm refinement** (reading-inventory unification, self-benefit billing, stative-strategy frequency, **frame markedness** — which frame, if either, is the neutral choice, `verbal-system.md` §9.6); **polarity reconciliation** with the cell × reading structure; the **concord affix feature inventory** (the *surface* forms are now settled — see below); **frame argument structure**; **nested negation glossing convention**. See `verbal-system.md` §9 and §10.
 - **Written register**, formal vs. casual contrasts.
 
 Each commitment, once made, is recorded in the affected document's §"Versioning Notes" entry with date and reasoning, and its consequences are propagated through the lexicon engine.
@@ -353,7 +565,7 @@ The project's current document set (the rationale for treating it as a working s
 - **`language_reference.md`** (this document) — top-level descriptive grammar. Carries the front matter, the design philosophy, orientation stubs for the sibling documents, and canonical content for topics without a sibling (nominal morphology, syntax, the lexicon framework, the visibility particles).
 - **`phonology.md`** — full phonological reference. Inventory, sound-change rules, derivational cascade, metrical analysis.
 - **`orthography.md`** — full orthographic reference. Diacritic conventions, length and gemination conventions, pitch and nasalization placement.
-- **`verbal-system.md`** — full reference for the verbal system. Go-ahead and get-oneself paradigms and frame forms (§2–§4); the pronominal system (§5); stative-domain strategies (§6); recognitional-iterative nominal (§7); verbs and the verbal system (§8); open questions (§9); polarity and negation (§10); matrix particles (§11); quotation (§12); possession construction (§13); mood (§14); assembled clauses (§15). Its verb-lexicon-building methodology has been folded into this document's Appendix B.
+- **`verbal-system.md`** — full reference for the verbal system. Go-ahead and get-oneself paradigms and frame forms (§2–§4); the weak pronouns and dislocation (§5; the strong pronouns are in this document's §3.5); stative-domain strategies (§6); recognitional-iterative nominal (§7); verbs and the verbal system (§8); open questions (§9); polarity and negation (§10); matrix particles (§11); quotation (§12); possession construction (§13); mood (§14); assembled clauses (§15). Its verb-lexicon-building methodology has been folded into this document's Appendix B.
 - **`ideophones.md`** — full reference for the expressive layer: the ideophone word class, its phonotactic marginality, the multimodal gesture convention (χ), and its grammatical interfaces. The youngest sibling.
 - **`terminology-registry.md`** — canonical registry of descriptive terminology: each term's shorthand, gloss tag, plain-language definition, status, and full naming history.
 - **`dictionary.md`** — the lexicon, with per-entry sound-change derivations and a running changelog.
@@ -368,7 +580,7 @@ The project's current document set (the rationale for treating it as a working s
 
 ## Appendix A: The Design and Construction of the Conlang
 
-The body of this document and its siblings describes the conlang synchronically, with diachronic development from General American English (GA) supplied in marked *Origin* and *Analytical note* blocks. This appendix collects material of a different kind — the project's design goals, its construction method, its typological models, its lexicon-design intentions, and its working theory of why form alone does not make a language. None of it is needed to use or learn the language; it is design context, gathered here so the descriptive body stays free of it.
+The body of this document and its siblings describes the conlang synchronically, with diachronic development from General American English (GA) supplied in marked *Origin* and *Analytical note* blocks. This appendix collects material of a different kind — the project's design goals, its construction method, its typological models, its lexicon-design intentions, its working theory of why form alone does not make a language, and how the volition frames press on information structure in translation. None of it is needed to use or learn the language; it is design context, gathered here so the descriptive body stays free of it.
 
 ### A.1 Design philosophy and goals
 
@@ -411,6 +623,23 @@ The combination most distinctive to the conlang — Polynesian-style vowel hiatu
 
 For a conlang fixed at a synchronic stage, this is no defect: the diachronic story supplies exactly the right origin — regular sound changes from a recognizable source, stopped before they ran to completion.
 
+**Locus of marking.** The precedents above concern the sound system. In the grammar, the conlang's clearest typological position is where it marks the relations between words. Nichols (1986) sorts languages by whether a relation is marked on the **head** of a phrase, the word the phrase is built around, or on its **dependent**. GA *the king's hat* marks the possessor *king*; Hungarian *a király kalap-ja* "the king hat-his" marks the possessed *hat*. In a clause the verb is the head: case on nouns is dependent-marking, and person agreement on the verb is head-marking. A language can mark both, or neither and rely on word order.
+
+**GA marks dependents, thinly.** Old English marked both. Nouns carried four cases (a fifth, the instrumental, survived in some pronoun and adjective forms), and the verb agreed with its subject in the singular (*ic hīere, þū hīerst, hē hīerþ* "I hear, you hear, he hears"; the plural had a single ending for all persons). Both systems eroded. GA keeps dependent-marking in pronoun case (*he/him, who/whom*) and in possessive *'s*, now a clitic on a whole phrase (*the king of England's hat*). It keeps head-marking only in third-person *-s* and the forms of *be*. The *World Atlas of Language Structures* still codes English as dependent-marking in the clause, in the possessive phrase and overall (Nichols & Bickel 2013), but word order and prepositions carry most of the load.
+
+**The conlang leans head-marking in the clause.** The non-volitional get-oneself frame agrees with its subject for full person and number (`verbal-system.md` §3.7): in *Rimmasea beikw* "I have a vehicle," the frame alone says "I". The volitional go-ahead frame agrees only for animacy, and only in the habitual (`verbal-system.md` §5.1), so in go-ahead clauses person rests on the weak pronoun. A full noun phrase never fills the subject position directly. It stands outside the clause as a dislocated topic, and a weak pronoun inside the clause refers back to it (`verbal-system.md` §5.4, **[Settled]**). How much the weak pronouns add depends on whether they are bound to the verb, and the frame's morphological status (clitic, affix or separate word) is **[Open]** (`verbal-system.md` §4.1). The get-oneself frame's agreement does not depend on that answer.
+
+Objects split by definiteness. An indefinite object stays in the clause with no marking of its own (*beikw* above). A definite object is displaced and resumed inside the verb by *-et* "it" (§4, **[Provisional]**). GA prepositions fuse into the verb complex, and nouns take no case (§3.6); a small innovated layer of noun-side prepositions (working candidate *tou* "toward") is the open exception (§3.6, **[Open]**). In *thil·tm·ę·aų·et* "I told her the news" (literally "filled them in on it"), the recipient, the "on" relation and the resumptive "it" sit inside the verb, with *riųs* "the news" outside it (`verbal-system.md` §13.2; the segmentation is pending confirmation).
+
+**Where the weak pronouns go next.** Givón (1976) traces subject agreement along a three-step path. A dislocated topic is picked up by a pronoun, the pronoun weakens into a clitic, and the clitic becomes agreement. Colloquial GA shows the first step (*my brother, he's…*), and spoken French has been argued to have taken the last (Culbertson 2010; disputed by De Cat 2005). The conlang's weak pronouns resume dislocated topics and are clitics (`verbal-system.md` §5.2, §5.4), which matches the middle step. Whether they go on to become agreement or settle into a different role is not committed. The get-oneself frame's agreement is a separate case: it comes from a pronoun of a different kind, the reflexive in *get oneself-* (`verbal-system.md` §5.1), not from a resumed topic. (On grammaticalization as the project's engine, see A.6.)
+
+**Against Nichols's head-marking profile.** Nichols (1986, 1992) found that head-marking travels with other traits. The associations are statistical and partly regional, with head-marking concentrated in the Americas and dependent-marking in Eurasia, so they are tendencies to test against.
+
+- **Fits.** Full subject noun phrases stand outside the clause, and the verb complex carries the subject and any definite object. The verb complex also absorbs particles and the object pronoun *it* (`verbal-system.md` §4.2.2).
+- **Open: dropping the pronoun.** Where a head-marking verb already marks the subject, an independent pronoun is added mainly for emphasis. In the conlang the weak pronoun doubles the get-oneself frame's agreement, and whether it can drop is **[Open]** (`verbal-system.md` §5.6). A first, preliminary corpus survey found it mostly absent where the frame marks person (A.7).
+- **Open: possession.** Head-marking languages tend to mark possession on the possessed noun, and where they do, kin terms and body parts are usually treated apart (Nichols 1988). The conlang treats kin and body parts apart (§3.2.3, **[Provisional]**). Its other relations place a phrase built on *own* or *end* after the possessed noun, and the default ownership construction adds a linker on the possessed noun itself (*beikla bauyon* "a vehicle of my own"). Whether that is dependent-marking, head-marking or a linker of the Persian ezafe type is **[Open]** (§3.2.3).
+- **A mild mismatch.** Nichols found verb-initial order favoring head-marking, and verb-medial and verb-final orders favoring dependent-marking. The conlang's broadly subject–verb–object order (§4) is verb-medial.
+
 ### A.4 Lexicon design
 
 #### A.4.1 Productive drift as identity
@@ -450,6 +679,39 @@ Most constructed languages are never spoken — not by a community, and not by t
 - **Translation exercises are prompted by function and social parameters, not by English sentences.** A prompt names a goal and a situation (who to whom, stakes, register) and lets the language's own architecture pick the constructions. Each prompt invites a *second rendering* with a genuinely different strategy, plus a note on when a speaker would choose each — redundancy and its social differentiation are manufactured deliberately. Dialogue and connected text outrank isolated sentences, because the highest-frequency material in speech (openings, closings, backchannels, repair) only surfaces there.
 - **The grammar gains a function-to-form route.** The reference chapters organize by form; a complementary layer organizes by task — how requests, questions, thanks, reference-tracking are done, each entry pointing back into the form chapters — and connected texts with running pragmatic commentary (why this construction here, what the alternative would have implied) become a first-class genre alongside paradigm tables.
 - **The dictionary treats formulas as first-class.** Routine formulae — greetings, closings, thanks, attention-getters, discourse connectives — get headword status, since they are the raw material of fluency (and, conveniently, future grammaticalization inputs for the cascade). Entries record register and near-synonym division of labor: a meaning served by exactly one word is the lexical version of the one-strategy signature.
+
+### A.7 When the volition frame disrupts focus, and how to repair it
+
+Once the verbal system settled, translation effort moved to choices the grammar does not yet record: whether to voice the subject pronoun, how to order the clause, whether to add a strong pronoun such as *bayen* "on my end" (§3.5). These are choices of **information structure**: how a clause packages what it is about (the topic), what it adds (new information), and what it singles out (the focus). The forms are documented. The rules for choosing among them are not, apart from the visibility particles (§3.7).
+
+**A working model.** A change in the system disrupts something speakers relied on, either by losing a distinction or by adding a meaning they did not intend. The repair draws on what GA speakers already do colloquially and on what fits the conlang's grammar and sound system. The model is a working hypothesis. It is tested by order in time, since a repair must postdate its driver, and by where repairs cluster.
+
+**GA hides it in the voice.** Phonology and morphology come with vocabulary a GA speaker half-owns from school grammar. Information structure mostly does not, because GA marks focus largely by intonation: *I'm walking to the STORE* and *I'M walking to the store* differ only in where the pitch falls. GA speakers rarely notice doing information structure, so the layer feels new when built on purpose, even where the intuitions behind it are old.
+
+**The conlang's intonation is undesigned.** Apart from the rising contour of questions (`verbal-system.md` §5.5), the conlang has no designed sentence intonation, and whether pitch can mark focus is an open design choice. The word prosody does not settle it. Stress falls in the word's final vowel run and the pitch accent is lexical (`phonology.md` §3.3–3.4), but Swedish, one of the conlang's resonances (A.3), pairs lexical word accents with a sentence accent on the focus. The one lead is an untested hypothesis that the pitch on a moved stress varies with emphasis or focus (`phonology.md` §5.4). **[Open]**
+
+**The pronouns fix one arrow.** Weak pronouns are always unstressed (`verbal-system.md` §5.2), so sentence intonation, whatever it becomes, should find nothing on them to land on. Subject focus is one of the strong pronoun's readings (§3.5): *I'M walking to the store* is expected to need *bayen*, as French needs *moi* for unstressable *je*. The strong pronoun is modeled on *moi* and built from colloquial GA *on my end*. That voice alone cannot focus a weak-pronoun subject is a working expectation, not yet a ruling. **[Open]**
+
+**Obligatory volition disrupts focus.** Every framed clause commits to the volitional go-ahead or the non-volitional get-oneself frame (`verbal-system.md` §1). *I'm walking to the store* never says whether the walk was deliberate; the conlang must. When volition is beside the point, the frame risks becoming the point.
+
+**Less marked is not unmarked.** The go-ahead frame carries one strong coloring, the event as a decision, and asserts it every time; the end-up particle (`verbal-system.md` §11) is marked wherever it appears. Their disruptions are sharp and occasional. The get-oneself frame carries several mild colorings: light self-benefit, some effort put in, an informal, folksy register (the GA reflexive of *got myself a truck*). None dominates, so a listener reads it loosely, and it jars least where volition is beside the point. It still jars, mildly and often, in ways easy to miss. Which frame, if either, is neutral stays open (`verbal-system.md` §9.6). **[Open]**
+
+**Three repairs recur.** Two work inside the clause:
+
+1. **Restore the context.** A GA sentence out of context has no information structure. In conversation it answers some question (*where are you going?*, *why aren't you driving?*), and each question may call for its own frame, word order and pronoun. This repair corrects the translation method, not the language; A.6's first commitment, translating situations rather than sentences, already makes it.
+2. **Move the focus.** With the focus elsewhere (on the destination, say), the frame should recede into what the clause takes for granted, its meaning unchanged. The expectation is borrowed from obligatory categories in other languages, such as evidentials and Slavic aspect; the corpus has not yet tested it.
+
+**The third changes what is said.** *I'm late* describes something that befalls the speaker, which pushes it toward the end-up particle. A translation can say *we gotta go!* instead, an intention the grammar states plainly. This is an ordinary translation shift: the grammar steering what gets said, which Slobin calls *thinking for speaking*. Because the reframing happens before the sentence exists, it leaves no trace in the grammar, which helps explain why the corpus shows little repair. Recurring reframings are also where set phrases, and later grammar, can form: (a) a speaker reframes or avoids the utterance, at once and invisibly; (b) reframings that recur settle into set phrases, the formulaic layer A.6 calls for; (c) set phrases grammaticalize. Many disruptions never get past (a).
+
+**A test for relexification.** A relexified English, GA grammar in new words, would almost never force a reframing. Each reframing the grammar forces is evidence that the conlang steers content as a language of its own, and their count is one rough measure of its distance from GA. Only grammar-driven reframings count: those forced by the frame, the pronoun system or another grammatical commitment. A lexical-gap reframing works around a missing word and belongs to the dictionary. A fluency reframing comes from a translator composing in GA who missed a direct rendering; it measures the translator.
+
+**Bookkeeping before pragmatics.** Not every choice that feels pragmatic is. A first survey of the example corpus (`examples.md`) found that weak-pronoun presence mostly follows the morphology. The pronoun appears where it carries a fusion (the *is/are* of the imperfect, the quotative) or is the clause's only mark of person. It drops where the get-oneself frame already marks person. The choices left over are where information structure actually works: an overt pronoun where the frame already names the subject, or *bayen* after a clause that is already first-person. Separating the bookkeeping from the remainder shrinks the problem to its real size.
+
+**What follows for the method.**
+
+- **Record the choice.** When a translation departs from the direct rendering, keep both renderings and the reason, and log every reframing with its cause: grammar, lexical gap or fluency. This is the running pragmatic commentary A.6 calls for, attached to the corpus entry, and the tally the relexification test reads.
+- **Elicit by context.** Put one proposition under several questions, vary frame, pronoun and order, and judge each variant three ways: ungrammatical, different meaning (say which), or free variation. Part B of translation exercise #4 (`drafts/translation_exercise_4_voice_and_clitics/`) is built on this method. One item to add: focus the subject of *I'M walking to the store* by voice alone, then with *bayen*.
+- **Formalize late.** The rules belong in the descriptive chapters (subject focus in §3.5, pro-drop in `verbal-system.md` §5.6, topic marking in §3.7), written once the minimal pairs exist to support them.
 
 ---
 
@@ -649,6 +911,42 @@ This is more apparatus than current dictionary entries carry, and most of it can
 ---
 
 ## 9. Versioning Notes
+
+### v3.22, December 2026 — strong pronouns moved here (§3.5)
+
+**§3.5 Pronouns**, formerly a two-line pointer, is now the canonical home of the strong pronouns, moved from `verbal-system.md` §5.3 (v2.20) at the author's request. The strong pronouns carry none of the weak pronouns' fusions, and their jobs (emphasis, possession, topic frames, antitopic tagging) are noun-side and discourse functions, now described with the end construction (§3.10). The weak pronouns stay in `verbal-system.md` §5. The paradigm table, the three readings, the antitopic use and the 2PL **[Provisional]** tag move verbatim; the section adds a Status line (**[Provisional]**), example E047, a Distribution note (position; supplying person under the go-ahead frame, from `verbal-system.md` §11.3) and an Interactions list.
+
+**Form variation rehomed.** The 1SG *bayen ~ bauyen* and *on*-with-a-pronoun bullets move from §3.10 to §3.5, which adds one more: *odheṙen* (`verbal-system.md` §12.4) beside the table's *theren*, and the possibility that *nauen* and *nitsen* contain the *n* of *on*. All **[Open]**; §3.10 points to §3.5.
+
+**References repointed** to §3.5: §3.2.3 (three), §3.10 (four), Appendix A.7 (three; the A.7 pointer to pro-drop now names `verbal-system.md` §5.6), and the §8 document-set entry. Versioning-note history keeps its original section numbers.
+
+### v3.21, December 2026 — possession, description and the side and end constructions
+
+Written from a 2026-12-23 design discussion. The author delegated the structural decisions; each is recorded here with its reasoning.
+
+**New §3.10, the side and end constructions**, the shared home for GA *on the X side* and *on the X end*. Its claim is one meaning difference across description, possession and topic frames: the side construction measures against a general expectation, the end construction against a specific set. The author proposed the expectation-versus-set reading and the nesting case (*on the cheap end of the pricey side*). The GA judgements behind the set diagnostic are Claude's and await the author's; hence **[Provisional]**, with the second nesting order, the comparative reading and all conlang shapes **[Open]**. §3.10 also lists, without resolving, the attested form variation: *aų ~ oų*, free versus fused *hii*, *bauyen ~ bayen*, and when *on* surfaces with a pronoun (four tokens). GA idioms on *side* and *end* are excluded from the constructions at the author's request. Gloss tags SIDE and END are proposed in `terminology-registry.md` v1.10.
+
+**New §3.2.3, possession.** It integrates the author's 2026-07-05 typology ruling (`planning/typology_exploration/00-synthesis-and-direction.md`, brief 02), which until now sat outside the grammar while §3.2 still called possession "under design." The ruling enters as **[Provisional]**, three-way as ruled: kin and body take frozen GA forms; ownership is the default, an *of*-linker on the possessed noun plus *bauyǫ* (working form *beikla bauyon*); involvement (the synthesis's "sphere of experience", working form *beikw bauyen*) takes the end construction. **One reinterpretation:** the ruling names the involvement form "on my end/side"; here *end* alone carries involvement, and *side* is assigned a possible fourth relation, affiliation (lineage, allegiance), tagged **[Open]**. The synthesis had suggested reserving *side* for description (its tension "*side* triple duty"); the expectation-versus-set split answers that tension by giving each use its own meaning, and the affiliation cell stays open until the author judges "the car on my dad's side." The strong pronoun's "mine" is left **[Open]** between involvement and ownership, and the strong-pronoun ambiguity load (synthesis tension T3) is carried into §3.2.3's open questions. §3.2's old possession bullets are reduced to a pointer; the `[Lexicon: …]` flag for *bauyǫ* is carried to §3.2.3 with *bauyen* and *beikla*.
+
+**§3.3 rewritten** with a Status line, the 2026-07-05 small-closed-class ruling (**[Provisional]**), the two descriptive constructions, the set diagnostic, nesting, the volition prediction for *end*, and a comparison paragraph listing four **[Open]** sources: the end construction plus ruling 04's three (*even more so*, an *exceed* verb, an *out-* prefix). The old "comparative and superlative formation is open" is kept there. The *sii* reflex moves to an analytical note, and the *hii* analysis stays in §3.3 rather than §3.10 because `phonology.md` and the dictionary cite it there. The stale `[New rule needed: adjective stress…]` flag becomes a pointer to the statement already in `phonology.md` §3.3. The example *piies aų nibii hii* is replaced by E001, because *piies* is retired (`terminology-registry.md`, superseded by *res*).
+
+**Status-line convention.** "How to read this document set" now defines a section-level **Status** line that untagged claims inherit, and, in this document only, reads untagged prose in sections without one as Provisional. §3.2.3, §3.3 and §3.10 carry the line; other sections gain it when next touched. The author asked whether to split the grammar into settled and working parts. One document with labels was kept instead: the boundary moves too often for a split, and each section's Open-questions stage already holds its working part.
+
+**Organization.** Function-first sections (possession, description) point to one shared home for the constructions; §3.10 is appended rather than inserted so that no section is renumbered. The strong-pronoun paradigm stays in `verbal-system.md` §5.3 (v2.19 adds pointers). The §3 opener notes that §3.2.3, §3.3 and §3.10 would move together in a noun-side spin-out.
+
+**Echoes.** §3.7.4 gains a side-and-end bullet; §4's periphery bullet and *-wiis* sentence point to §3.10; §7's adjective and possession items are rewritten and a side-and-end item is added; Appendix A.3's possession bullet now describes the relation system and leaves its marking type **[Open]**. New terms carry **[Proposed term]** at first use. `[Lexicon: obii pending]` stays in §3.2.
+
+### v3.20, December 2026 — Appendix A.3: locus of marking
+
+**Appendix A.3 extended** with the conlang's morphosyntactic position, after a December 2026 discussion of head- and dependent-marking (Nichols 1986). Design-meta only; no descriptive-body, status-tag or terminology change. Five bold-lead-in paragraphs follow "On stability" (the third runs to two paragraphs; the fifth introduces a short list): (1) **Locus of marking** defined, with a possessive illustration. (2) **GA marks dependents, thinly**: Old English marked case and singular subject agreement (its plural had one ending for all persons), and both eroded; GA keeps pronoun case, phrasal *'s*, third-person *-s* and *be*; WALS (Nichols & Bickel) still codes English as dependent-marking. (3) **The conlang leans head-marking in the clause**: get-oneself person agreement; go-ahead agreement for animacy only, leaving person to the weak pronoun; full subject noun phrases dislocated with resumptive weak pronouns (`verbal-system.md` §5.4); objects split by definiteness (indefinite unmarked in the clause, definite resumed by *-et*, **[Provisional]**); prepositions fused into the verb complex, with the innovated noun-side layer as the open exception. The weak pronouns' contribution is tied to the frame's open morphological status (`verbal-system.md` §4.1). (4) **Where the weak pronouns go next**: Givón's topic → pronoun → agreement path, with the weak pronouns at its clitic stage and their further course not committed; the get-oneself agreement is marked as a separate, reflexive-derived case, and French is cited as argued, not settled (Culbertson 2010; De Cat 2005). (5) **Against Nichols's head-marking profile**: one fit, two open questions (pro-drop, `verbal-system.md` §5.6, with A.7's survey cited as preliminary; nominal possession, §3.2/§7, with the *of*-candidate's attachment site left open), and a mild word-order mismatch. Nichols's correlations are hedged as statistical and areally skewed. Alignment is deliberately not taken up. No open question opened or closed. Open flags: `verbal-system.md` §3.7 gives get-oneself 1SG past as *rimase* while E002/E015 gloss *rimmase(a)* as 1SG past (the table assigns *remmase* to the progressive); *-et* is the "definite-object suffix" in §3.2.2 and §3.6 but the "definite-object clitic" in §4. Neither is resolved here.
+
+### v3.19, December 2026 — Appendix A.7 revised: intonation, markedness, reframing
+
+**Appendix A.7 revised** after a follow-up method discussion. Design-meta only; no descriptive-body or terminology change. (1) **The writing argument is dropped as unsound.** v3.18 held that written conlang text has no pitch, so focus work migrates into grammar; but written English loses intonation too and copes (readers supply the prosody silently; italics and clefts help). Kept: GA marks focus mostly by intonation, which is why the layer feels new when built on purpose. Added in its place: the conlang has no designed sentence intonation beyond the question rise (`verbal-system.md` §5.5); its word prosody does not rule out pitch-marked focus, since Swedish pairs lexical word accents with a focal sentence accent; `phonology.md` §5.4's variable-pitch hypothesis is the one lead. **[Open]** A claimed link between rigid word prosody and grammatical focus marking was considered and rejected as unsupported. (2) **One structural arrow kept:** weak pronouns are always unstressed (`verbal-system.md` §5.2), so subject focus is expected to need the strong pronoun, as French *je* needs *moi*, the strong pronoun's model. Held as a working expectation, **[Open]**, with a matching elicitation item. (3) **Markedness softened.** v3.18 called the get-oneself frame "the neutral choice" and let *I'm walking to the store* default to it. It is now less marked, not unmarked: several mild colorings, none dominant, still awkward at times, against the go-ahead frame's single strong coloring and the always-marked end-up particle. The result is two shapes of disruption, mild and frequent versus sharp and occasional. Still **[Open]** at `verbal-system.md` §9.6. (4) **Reframing added as the third repair**, which the author ranks most important: the translator changes what is said (*I'm late* → *we gotta go!*). It is a grammar-driven translation shift that leaves no trace in the grammar, which helps explain the corpus's thin repair record, and it is the first stage toward set phrases and grammaticalization. (5) **Relexification test added:** grammar-driven reframings, sorted apart from lexical-gap and fluency ones, give one rough measure of distance from a relexified English; "Record the choice" now logs every reframing with its cause. A short change → disruption → repair model, tested by order in time and clustering, opens the section. "Restore the context" is now marked as a translation-method correction, and "Move the focus" is hedged as borrowed and untested. **§7**: the frame-markedness gloss now reads "which frame, if either, is the neutral choice", and the pitch bullet gains *sentence intonation*. Companion edit: `verbal-system.md` v2.18. Open flag: the 1SG strong pronoun is *bayen* in `verbal-system.md` §5.3 and `data/paradigms/pronoun-strong.csv` but *bauyen* in E013, E047 and `verbal-system.md` §12.4; A.7 follows §5.3 pending a ruling.
+
+### v3.18, November 2026 — Appendix A.7: the volition frame and focus
+
+**New Appendix A.7 "When the volition frame disrupts focus, and how to repair it"**, from the 2026-11-25 method discussion. Design-meta, like A.6: once the verbal system settled, translation effort moved to information structure (pronoun presence, word order, the strong pronoun), whose choice rules the grammar does not record. The section gives two reasons the layer surfaces late (GA marks focus by intonation, which writing strips) and the tension behind it (obligatory volition makes the frame compete with focus), with two repairs: restore the context, move the focus. It records the author's working view that the get-oneself frame, not the go-ahead, is the neutral choice, routed as an open question to `verbal-system.md` §9.6 rather than resolved. A "bookkeeping before pragmatics" paragraph reports the first corpus survey (weak-pronoun presence mostly follows the morphology; the residue is information structure) and three method rules close it. Appendix A intro scope list extended; **§7** volition bullet gains *frame markedness*. No descriptive-body or terminology change. Companion edit: `verbal-system.md` v2.17.
 
 ### v3.17, November 2026 — Dimples respell
 

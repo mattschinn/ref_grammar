@@ -1,6 +1,6 @@
 # Terminology Registry
 
-**Version:** v1.8 (November 2026)
+**Version:** v1.11 (December 2026)
 **Status:** Canonical registry of the conlang's descriptive terminology. Maintained under `skills/reference-grammar-section-drafting-and-integration.md` §1.7. Prose in the reference documents must match the canonical terms here; this file is also the home for term history, so rejected alternatives never need to be re-litigated in body prose.
 
 ---
@@ -153,8 +153,9 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Gloss tags:** standard person/number tags.
 - **Definition:** Weak (clitic) pronouns are the default subject expression and carry the grammatical fusions (aspect, modal, negation) — they are the system's **aspect carriers**. Strong (tonic) pronouns, from GA *on [POSS] end*, carry emphatic, possessive, and topic-frame readings and take no fusions.
 - **Status:** **[Settled]**.
-- **Canonical home:** `verbal-system.md` §5.
+- **Canonical home:** weak pronouns `verbal-system.md` §5; strong pronouns `language_reference.md` §3.5 (moved from `verbal-system.md` §5.3 in v1.11).
 - **Addendum (v1.2):** a third strong-pronoun function identified 2026-06-11 — **antitopic tagging** in right dislocation (see §3), plus boundary-marking buffering in stacked matrix-particle constructions. Paradigm corrections recorded for Session V: 1SG weak = *e* (not *ea*); go-ahead habitual = *ouhen* (not *ohen*).
+- **Addendum (v1.10):** the strong pronouns are the **end construction** (§3) with a pronoun **[Proposed]**. How the possessive reading relates to the **possession relations** (§3), between involvement and ownership, is **[Open]**.
 
 ### Nested negation
 - **Definition:** Stacking a get-oneself negative over a go-ahead negative — "failing to deliberately decline" — to yield obligation ("must do").
@@ -313,6 +314,30 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Status:** phenomenon **[Settled 2026-06-18 — record]**; gloss tag `ABT` **[Settled]** (Batch III accepted 2026-06-20).
 - **Canonical home:** `language_reference.md` (information structure).
 
+### Side construction
+- **Shorthand:** *side* (after first use in a section). **Forms:** *aų* X *hii* (with an adjective); others unattested.
+- **Gloss tag:** SIDE (the closing element).
+- **Definition:** The construction from GA *on the X side*. It measures against a general expectation, a single point dividing the space in two: in description "more X than expected"; in possession, affiliation (line or camp); as a topic frame, a facet of the matter.
+- **Status:** **[Proposed]** (drafted 2026-12-23), term and gloss tag. The construction's meaning is **[Provisional]**; its possession use is **[Open]**.
+- **Canonical home:** `language_reference.md` §3.10.
+- **History & alternatives:** earlier prose called it "adjectival predication" or "the *aų* X *hii* pattern" (`language_reference.md` §3.3 to v3.20); E001 glosses the fused element NMLZ. The typology synthesis (2026-07) considered reserving *side* for description alone; the expectation-versus-set split replaced that proposal.
+
+### End construction
+- **Shorthand:** *end* (after first use in a section). **Forms:** the strong pronouns (*bauyen* "on my end"); *aų* X *en* unattested.
+- **Gloss tag:** END (the closing element); strong pronouns keep person + STR.
+- **Definition:** The construction from GA *on the X end*. It places something among the members of a specific set: in description "more X than most of the set"; in possession, involvement (whose part); as a topic frame, a party to the matter. With a pronoun it is the strong-pronoun paradigm.
+- **Status:** **[Proposed]** (drafted 2026-12-23), term and gloss tag. The meaning, including the descriptive reading, is **[Provisional]**; the descriptive form is unattested, and the comparative use is **[Open]**.
+- **Canonical home:** `language_reference.md` §3.10; the pronoun paradigm is at `language_reference.md` §3.5.
+- **History & alternatives:** prose has said "the strong-pronoun *on-X-end* phrase"; that wording remains correct for the pronoun case.
+
+### Possession relations
+- **Shorthand:** —. **Members:** **kin and body** (frozen GA possessives, *my mom*); **ownership**, the default (an *of*-linker on the possessed noun plus *bauyǫ*); **involvement** (the end construction); possibly **affiliation** (the side construction).
+- **Gloss tag:** none (constructional).
+- **Definition:** The relations by which attributive possession chooses its construction. Switching relations changes the meaning.
+- **Status:** **[Proposed]** (drafted 2026-12-23) as terms. The three-way system is **[Provisional]** (author ruling 2026-07-05); the affiliation member is an **[Open]** addition.
+- **Canonical home:** `language_reference.md` §3.2.3.
+- **History & alternatives:** *involvement* replaces the typology synthesis's *sphere of experience* (shorter, and it covers a share of a joint process as well as an experienced state). *Inalienable core* was the synthesis's name for kin and body; the plainer *kin and body* follows the descriptive-and-long rule.
+
 ### Reciprocity
 - **Shorthand:** —.
 - **Gloss tag:** none yet.
@@ -334,6 +359,22 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Definition:** The analysis of pitch as the F0 left behind on the GA etymon's stressed syllable after loudness and length moved into the word's final vowel run (`phonology.md` §3.3) — rather than an independently assigned prosodic feature.
 - **Status:** **[Settled]** as the analytical framing (placement settled; contrastiveness **[Open]**).
 - **Canonical home:** `phonology.md` §3.4.
+
+### Transparent consonant
+- **Shorthand:** —.
+- **Gloss tag:** none.
+- **Definition:** A consonant that doesn't break the final vowel run when it stands between two vowels: /w/, /j/, /ɻ/ `ṙ`, /h/, /ʔ/ `x`. The taps /ɾ/ `r` and /ɾ̥/ `rh` are not transparent.
+- **Status:** **[Proposed]** (drafted 2026-11-25); the class membership is an author ruling, 2026-11-23, **[Provisional]**.
+- **Canonical home:** `phonology.md` §3.3.
+- **History & alternatives:** technical synonym *[−consonantal] segment*. The class is the glides and laryngeals, joined by the approximant /ɻ/. *Transparent* is the standard term for segments a process sees past (as in vowel harmony).
+
+### Epenthetic final vowel
+- **Shorthand:** —.
+- **Gloss tag:** none.
+- **Definition:** A weak, extra-short /ĭ/ at the end of a word that lets its last consonant stand where it could not end a word (*bauṙi* /ˈbɑɻĭ/ "water"). It never takes stress or a pitch accent and is outside the final vowel run.
+- **Status:** **[Proposed]** (drafted 2026-11-25).
+- **Canonical home:** `phonology.md` §3.3.
+- **History & alternatives:** technical synonym *paragogic vowel* (traditional term for a vowel added at a word's end); related: French *voyelle d'appui*, "prop vowel". Not treated as part of the prosodic appendix, which holds syllabic consonants (author: "their own thing", 2026-11-23).
 
 ### Mora
 - **Definition:** The unit of syllable weight — roughly, one beat of vowel. A short vowel is one mora, a long vowel two, a syllabic consonant one.
@@ -399,6 +440,18 @@ Seeded from the May 2026 terminology state across `verbal-system.md` §14/§9.5,
 ---
 
 ## Versioning notes
+
+### v1.11, December 2026 — strong pronouns rehomed
+
+The strong-pronoun paradigm moved from `verbal-system.md` §5.3 to `language_reference.md` §3.5 (`language_reference.md` v3.22, `verbal-system.md` v2.20). The *weak pronoun / strong pronoun* entry now gives two canonical homes, and the *end construction* entry points to `language_reference.md` §3.5. No term changed.
+
+### v1.10, December 2026 — side and end constructions; possession relations proposed
+
+§3 gains three **[Proposed]** entries for `language_reference.md` v3.21: *side construction* (gloss SIDE), *end construction* (gloss END), and *possession relations* with its four members (*kin and body*, *ownership*, *involvement*, *affiliation*). *Involvement* is proposed in place of the planning notes' *sphere of experience*. The *weak pronoun / strong pronoun* entry gains an addendum tying the strong pronouns to the end construction. All three await the author's verdict.
+
+### v1.9, November 2026 — two stress-placement terms proposed
+
+§4 gains two **[Proposed]** entries from the `phonology.md` v4.16 stress restatement: *transparent consonant* (technical synonym *[−consonantal] segment*) and *epenthetic final vowel* (technical synonym *paragogic vowel*). Both await the author's verdict. *Pitch residue*'s definition still holds; the restatement moved the GA account into a §3.3 Origin subsection without changing it.
 
 ### v1.8, November 2026 — Dimples respell; *Pitch residue* wording
 

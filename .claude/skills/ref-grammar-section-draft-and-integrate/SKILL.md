@@ -5,7 +5,7 @@ description: Draft new sections for the descriptive reference grammar (language_
 
 # Reference Grammar: Section Drafting and Integration
 
-**Version:** v1 (June 2026)
+**Version:** v1.1 (December 2026: section Status lines; rulings from `planning/` enter as Provisional, §1.8)
 **Status:** Skill file. Lives in `.claude/skills/ref-grammar-section-draft-and-integrate/`. Invoked by the user; see Trigger.
 
 A single skill with two workflows — **Workflow A: Draft a section** and **Workflow B: Integrate a section** — sharing one house-style canon. The two workflows share the canon deliberately: drafting must anticipate integration (where the text will live, what terminology it uses, what depth it is written at), and integration must verify the same standards drafting wrote to. Splitting them into two skills would duplicate the canon and let the copies drift.
@@ -123,6 +123,8 @@ Rules:
 ## 1.8 Status tags and changelog protocol
 
 - **[Settled] / [Provisional] / [Open]** tags are used exactly as established. Every Open question lives in its section's Open-questions stage and, if grammar-wide, is also listed in `language_reference.md` §7.
+- **Section Status line.** A section opens with `**Status:** **[Provisional]**` (or another tag), which untagged claims inherit; inline tags mark exceptions. Add the line to every section drafted or substantially rewritten. In `language_reference.md` sections without one, untagged description reads as Provisional ("How to read this document set"); sibling documents tag claims individually.
+- **Rulings made outside the docs enter promptly.** An author ruling recorded in `planning/` or given in a session goes into the grammar as **[Provisional]** until translation work tests it, with its source cited in §Versioning Notes. Do not leave a ruling in `planning/` while the grammar still calls the topic undecided.
 - Contested decisions are recorded **with reasoning**, in a quarantine container — never silently resolved.
 - Every integration ends with a §Versioning Notes entry (date, summary, reasoning where a decision was made) and a propagation checklist (§B.7).
 

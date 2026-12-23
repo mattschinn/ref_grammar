@@ -102,7 +102,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Leipzig:** today\COP bit-CMPR on-DEF nippy-NMLZ ‖ on-DEF nice-NMLZ though in-DEF-way
 - **Translation:** "It's a little more chillier today, in a pleasant kind of way."
 - **Tags:** #weather #comparative #hedging
-- **Cited from:** `dictionary.md` (rhe)
+- **Cited from:** `dictionary.md` (rhe); `language_reference.md` §3.3
 - **Added:** 2026-05-10
 - **Revised:**
   - 2026-06-26: Re-encoded the Conlang and Etymological lines into `|`-aligned chunks (v0.2 format). Content, IPA, and analysis unchanged.
@@ -647,7 +647,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Conlang:** enniip | ounohean | berhaumssm | ą | bauyen.
 - **Translation:** "I ended up promising, on my end."
 - **Tags:** #matrix-particle #speech-act
-- **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§E.16.b)
+- **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§E.16.b); `language_reference.md` §3.5
 - **Added:** 2026-06-28
 - **Revised:** —
 - **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Ended up going ahead and promising on my end}. End-up particle *enniip* + the *on-X-end* phrase *ą bauyen* for person disambiguation. Reconciled *ounohen* → *ounohean*.

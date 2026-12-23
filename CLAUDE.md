@@ -73,7 +73,7 @@ Edits routinely require coordinated changes across documents. Before considering
 ## Conventions
 
 - **GA reconstructions** are written in italics with a leading asterisk: *sodium*, *go ahead and-*, *the*. **Conlang surface forms** appear in plain italics or in slashes for phonological discussion: *hoiom*, /ˈhoiom/.
-- **Status tags** `[Settled]`, `[Provisional]`, `[Open]` are used in `phonology.md` and `verbal-system.md` and downstream readers depend on them. Do not commit `[Open]` items to `[Settled]` without an explicit decision and a versioning-note entry.
+- **Status tags** `[Settled]`, `[Provisional]`, `[Open]` are used in `phonology.md` and `verbal-system.md` and downstream readers depend on them. Do not commit `[Open]` items to `[Settled]` without an explicit decision and a versioning-note entry. A section may open with a `**Status:**` line that its untagged claims inherit; author rulings recorded in `planning/` enter the grammar as `[Provisional]` (skill `ref-grammar-section-draft-and-integrate` §1.8).
 - **Glossing** follows Leipzig conventions where possible. New gloss conventions (e.g., for nested negation) are tracked as open questions — see `verbal-system.md` §8 / §9.
 - **Versioning is explicit.** Each major document has a header `**Version:**` line and a §"Versioning Notes" section at the end. Substantive edits update both — bump the version (e.g., v2 → v2.1), and add a dated changelog entry explaining what moved and why. Match the existing style; the changelogs are designed to be skimmable for designers returning months later.
 - **Open questions** are listed in `language_reference.md` §7. When closing a question, remove it from §7 and record the resolution in the §"Versioning Notes" entry of the affected doc.
