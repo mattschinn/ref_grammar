@@ -136,7 +136,7 @@ export function parseDictionary(md) {
       // token), any stray HTML comment, and the trailing " — " separator, so the
       // short def is the gloss rather than the example.
       const line = raw
-        .replace(/<!--\s*example:[^>]*-->(?:[ \t]*\n?<!--\s*preview\b[^>]*-->[\s\S]*?<!--\s*\/preview\s*-->)?/g, '')
+        .replace(/<!--\s*example:[^>]*-->(?:[ \t]*\r?\n?<!--\s*preview\b[^>]*-->[\s\S]*?<!--\s*\/preview\s*-->)?/g, '')
         .replace(/<!--[\s\S]*?-->/g, '')
         .replace(/\s*—\s*$/, '');
       const d = line.match(/^\s*1\.\s+(.+?)\s*$/);

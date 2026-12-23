@@ -127,16 +127,25 @@ function outsideCode(body, fn) {
   return out.join('\n');
 }
 
-// Match a token plus its (optional) existing preview, so sync can replace the
-// preview and the build can collapse the pair. Group 1 = eid, 2 = spec, 3 = the
-// preview region (incl. markers) if present. Multiline: a block preview spans lines.
-const TOKEN_WITH_PREVIEW = /<!--\s*example:\s*(E\d{3})\s*(?:\|\s*([^>]*?)\s*)?-->([ \t]*\n?<!--\s*preview\b[^>]*-->[\s\S]*?<!--\s*\/preview\s*-->)?/g;
+// Match a token plus its existing preview(s), so sync can replace the preview and
+// the build can collapse the pair. Group 1 = eid, 2 = spec, 3 = the preview region
+// (incl. markers) if present. Multiline: a block preview spans lines.
+//
+// Line endings: docs may be checked out with CRLF (core.autocrlf), so the gap
+// between token and preview is `\r?\n`. Before this was tolerated, a CRLF doc's
+// preview went unrecognized and each sync stacked a fresh one above it; the `+`
+// absorbs any such stale stack (same EID only), so one sync heals it.
+const TOKEN_WITH_PREVIEW = /<!--\s*example:\s*(E\d{3})\s*(?:\|\s*([^>]*?)\s*)?-->((?:[ \t]*\r?\n?<!--\s*preview\s+\1\b[^>]*-->[\s\S]*?<!--\s*\/preview\s*-->)+)?/g;
 
 // Regenerate (or insert) the preview after every token in `body`, from `examples`.
-// host is derived from the doc's path. Code fences/spans are skipped.
+// host is derived from the doc's path. Code fences/spans are skipped. The inserted
+// text follows the doc's own line ending, so a CRLF doc stays CRLF.
 export function syncBody(body, host, examples) {
+  const eol = body.includes('\r\n') ? '\r\n' : '\n';
   return outsideCode(body, (segment) =>
-    segment.replace(TOKEN_WITH_PREVIEW, (_m, eid, spec) => buildToken(eid, (spec || '').trim() || null, host, examples[eid]))
+    segment.replace(TOKEN_WITH_PREVIEW, (_m, eid, spec) =>
+      buildToken(eid, (spec || '').trim() || null, host, examples[eid]).replace(/\r?\n/g, eol)
+    )
   );
 }
 
@@ -146,8 +155,9 @@ export function syncBody(body, host, examples) {
 export function stripExamples(body) {
   return outsideCode(body, (segment) =>
     segment.replace(
-      /<!--\s*example:[^>]*-->[ \t]*\n?<!--\s*preview\b[^>]*-->([\s\S]*?)<!--\s*\/preview\s*-->/g,
-      '$1'
+      // Keep the first preview's body; drop any stale previews stacked after it.
+      /<!--\s*example:\s*(E\d{3})[^>]*-->[ \t]*\r?\n?<!--\s*preview\s+\1\b[^>]*-->([\s\S]*?)<!--\s*\/preview\s*-->(?:[ \t]*\r?\n?<!--\s*preview\s+\1\b[^>]*-->[\s\S]*?<!--\s*\/preview\s*-->)*/g,
+      '$2'
     )
     // A bare token with no preview yet (e.g. just authored, pre-sync): leave a marker.
     .replace(EXAMPLE_TOKEN_RE, (_m, eid) => `**[example ${eid} — run preview sync]**`)

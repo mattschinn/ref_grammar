@@ -23,12 +23,6 @@ An **ideophone** is a vivid, often sound-symbolic word that *depicts* rather tha
 > χ back-of-hand rhythmic clap  
 > "I said it — boom, boom, boom."  
 <!-- /preview -->
-<!-- preview E010 · auto-generated from examples.md · do not edit -->
-> *Beanheamm ṙenx, ṙemmemmem.*  
-> 1SG.VOL say.PRF, IDEO  
-> χ back-of-hand rhythmic clap  
-> "I said it — boom, boom, boom."  
-<!-- /preview -->
 
 Three properties set the class apart from the core lexicon and organize this document: it is **phonotactically marginal** (§5), **verbalizable** — a member can take a frame and concord and head its own clause (§4) — and **multimodal**, its members pairing with conventionalized co-speech gesture (§6).
 
@@ -66,12 +60,6 @@ A defining trait is **obligatoriness**: when the quotative verb *o* introduces n
 <!-- preview E003 · auto-generated from examples.md · do not edit -->
 > *Ṙii riausels rékriiahii nopiiem.*  
 > We got-our-selves yicketty-yacking in-the-P.M.  
-> 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  
-> χ wrist rotation, "and so on"  
-> "We were chatting in the evening."  
-<!-- /preview -->
-<!-- preview E003 · auto-generated from examples.md · do not edit -->
-> *Rhii riauset rékriiákm nopiiem.*  
 > 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  
 > χ wrist rotation, "and so on"  
 > "We were chatting in the evening."  
