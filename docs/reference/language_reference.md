@@ -1,6 +1,6 @@
 # Language Reference: Working Sketch
 
-**Version:** v3.25 (December 2026)
+**Version:** v3.26 (December 2026)
 **Predecessor:** v2.7 and earlier — see §9 (Versioning Notes).
 
 A starting-point descriptive grammar for the conlang, an a priori language derived from General American English (GA) through a designed cascade of regular sound changes and grammaticalizations. Many features are still under analysis; this document captures current commitments and flags open questions. It is the top-level document of a set — see §8 for the full document hierarchy.
@@ -48,11 +48,11 @@ The opening particle says that things turned out this way, the frame says that l
 | Area | GA | The conlang | Details |
 |---|---|---|---|
 | **The subject's involvement** | Optional, added by phrases such as *went ahead and* or *ended up* | Obligatory in every framed clause | `verbal-system.md` §1 |
-| **Time** | Tense in every full clause; one modal, the perfect and the progressive combine (*wouldn't have been reading*) | Mostly aspect, the shape of an event in time; a separate tense contrast survives only on some clause-initial particles | `verbal-system.md` §2–3, §11 |
+| **Time** | Tense in every full clause; one modal, the perfect and the progressive combine (*wouldn't have been reading*) | Mostly aspect, the shape of an event in time; the clearest tense contrast is on some clause-initial particles, and whether the frames' past forms mark tense or completion is **[Open]** | `verbal-system.md` §2–3, §9.7, §11 |
 | **Source of knowledge** | Optional phrases (*I guess*, *apparently*) | A small set of particles, including one for hearsay and inference | `verbal-system.md` §11 |
 | **Marking on the verb** | Little: third-person *-s*; objects and prepositions are separate words | More: get-oneself frames mark person and number, and "it" and prepositions can fuse into the verb | Appendix A.3 |
 | **Noun subjects** | Inside the clause (*my brother is late*) | Outside it, picked up by a pronoun, like colloquial *my brother, he's late* | `verbal-system.md` §5.4 |
-| **Description** | A large, open class of adjectives, some usable as nouns (*the weak*) | A small, closed class; a quality is often phrased as a location ("on the nippy side"), and internal states are verbs | §3.3 |
+| **Description** | A large, open class of adjectives, some usable as nouns (*the weak*) | A small, closed class; a quality is often phrased as a location ("on the nippier side"), and internal states are verbs | §3.3 |
 | **Emphasis and focus** | Largely intonation (*I'M walking*) | Word order, particles and strong pronouns; the role of intonation is **[Open]** | §3.5, §3.7, Appendix A.7 |
 | **Stress and pitch** | Bundled on one syllable, often early in the word | Usually apart: stress near the end, pitch where GA had its stress | `phonology.md` §3.3–3.4 |
 | **Sound sequences** | Consonant clusters at both ends of a syllable; few vowels in a row | Long clusters at the start, few consonants at the end, frequent runs of vowels (*hóiiǫ* "salt"), and strings of vowelless syllables after the stress (*hoxnxnts* "face") | `phonology.md` §3.1, §3.5 |
@@ -251,7 +251,7 @@ The adjective class is small and closed: dimension, age, value and a few physica
 
 > **Orientation abstract** — canonical content in `verbal-system.md`. This text is copied from that document's Abstract; edit it there, never here.
 >
-> The verbal system grammaticalizes the subject's relationship to the event: every framed verb commits to either the volitional go-ahead frame (the subject deliberately undertook the event) or the non-volitional get-oneself frame (the subject's relationship to the event is qualified in some other way). The go-ahead side is deliberately compact; the get-oneself side is richer, hosting four readings — happenstance, effortful self-benefit, threshold, and backdrop — selected jointly by frame aspect, concord shape, and the verb's own event structure. The frames do not stand alone: they combine with a pronominal system in which pronouns are aspect carriers, while the language's only tense lives in a small class of matrix particles that scaffold whole clauses with modal meaning. A possession construction derives having, getting, choosing, and giving from frame-plus-nominal combination, with the recognitional-iterative nominal as its deverbal special case; three stative-domain strategies carry the meanings the morphology cannot host. This document is the canonical reference for all of these systems; the verb-lexicon-building methodology lives in `language_reference.md` Appendix B.
+> The verbal system grammaticalizes the subject's relationship to the event: every framed verb commits to either the volitional go-ahead frame (the subject deliberately undertook the event) or the non-volitional get-oneself frame (the subject's relationship to the event is qualified in some other way). The go-ahead side is deliberately compact; the get-oneself side is richer, hosting four readings — happenstance, effortful self-benefit, threshold, and backdrop — selected jointly by frame aspect, concord shape, and the verb's own event structure. The frames do not stand alone: they combine with a pronominal system in which pronouns are aspect carriers, while the language's clearest tense contrast lives in a small class of matrix particles that scaffold whole clauses with modal meaning. A possession construction derives having, getting, choosing, and giving from frame-plus-nominal combination, with the recognitional-iterative nominal as its deverbal special case; three stative-domain strategies carry the meanings the morphology cannot host. This document is the canonical reference for all of these systems; the verb-lexicon-building methodology lives in `language_reference.md` Appendix B.
 
 ### 3.5 Pronouns
 
@@ -604,7 +604,7 @@ Areas where the grammar is not yet committed:
 - **Imperatives**; sequential connectives (a first connective inventory is at §3.8; sequencing/then-words remain open).
 - **Nominal possession:** the kin-and-body class, the ownership linker, possession read from the end construction, and full-noun possessors (§3.2.3; predicative possession is settled — `verbal-system.md` §13). **Relative-clause-like constructions**, **descriptive extension.**
 - **Aspect system** in extended discourse.
-- **Volition paradigm refinement** (reading-inventory unification, self-benefit billing, stative-strategy frequency, **frame markedness** — which frame, if either, is the neutral choice, `verbal-system.md` §9.6); **polarity reconciliation** with the cell × reading structure; the **concord affix feature inventory** (the *surface* forms are now settled — see below); **frame argument structure**; **nested negation glossing convention**. See `verbal-system.md` §9 and §10.
+- **Volition paradigm refinement** (reading-inventory unification, self-benefit billing, stative-strategy frequency, **frame markedness** — which frame, if either, is the neutral choice, `verbal-system.md` §9.6; **the past cell** — tense, perfective or perfect, `verbal-system.md` §9.7); **polarity reconciliation** with the cell × reading structure; the **concord affix feature inventory** (the *surface* forms are now settled — see below); **frame argument structure**; **nested negation glossing convention**. See `verbal-system.md` §9 and §10.
 - **Written register**, formal vs. casual contrasts.
 
 Each commitment, once made, is recorded in the affected document's §"Versioning Notes" entry with date and reasoning, and its consequences are propagated through the lexicon engine.
@@ -964,6 +964,10 @@ This is more apparatus than current dictionary entries carry, and most of it can
 ---
 
 ## 9. Versioning Notes
+
+### v3.26, December 2026 — the no-tense claim softened (§1.1, §3.4)
+
+**§1.1**'s time row and the regenerated **§3.4** abstract no longer say that tense survives only on the matrix particles. **§7** lists the meaning of the frames' past cell as an open question. This replaces the tension flagged in v3.24. Reasoning and tests: `verbal-system.md` §9.7 (v2.22). The description row now follows the *-er* rule of v3.25 ("on the nippier side").
 
 ### v3.25, December 2026 — author judgements on the side and end tests (§3.2.3, §3.3, §3.10)
 

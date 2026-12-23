@@ -1,9 +1,9 @@
 # The Verbal System
 
-**Version:** v2.21 (December 2026)
+**Version:** v2.22 (December 2026)
 **Status:** Sibling reference document, parallel to `phonology.md` and `orthography.md`. The language reference's §3.4 is a high-level summary that points here. Supersession history: §17.
 
-**Abstract.** The verbal system grammaticalizes the subject's relationship to the event: every framed verb commits to either the volitional go-ahead frame (the subject deliberately undertook the event) or the non-volitional get-oneself frame (the subject's relationship to the event is qualified in some other way). The go-ahead side is deliberately compact; the get-oneself side is richer, hosting four readings — happenstance, effortful self-benefit, threshold, and backdrop — selected jointly by frame aspect, concord shape, and the verb's own event structure. The frames do not stand alone: they combine with a pronominal system in which pronouns are aspect carriers, while the language's only tense lives in a small class of matrix particles that scaffold whole clauses with modal meaning. A possession construction derives having, getting, choosing, and giving from frame-plus-nominal combination, with the recognitional-iterative nominal as its deverbal special case; three stative-domain strategies carry the meanings the morphology cannot host. This document is the canonical reference for all of these systems; the verb-lexicon-building methodology lives in `language_reference.md` Appendix B.
+**Abstract.** The verbal system grammaticalizes the subject's relationship to the event: every framed verb commits to either the volitional go-ahead frame (the subject deliberately undertook the event) or the non-volitional get-oneself frame (the subject's relationship to the event is qualified in some other way). The go-ahead side is deliberately compact; the get-oneself side is richer, hosting four readings — happenstance, effortful self-benefit, threshold, and backdrop — selected jointly by frame aspect, concord shape, and the verb's own event structure. The frames do not stand alone: they combine with a pronominal system in which pronouns are aspect carriers, while the language's clearest tense contrast lives in a small class of matrix particles that scaffold whole clauses with modal meaning. A possession construction derives having, getting, choosing, and giving from frame-plus-nominal combination, with the recognitional-iterative nominal as its deverbal special case; three stative-domain strategies carry the meanings the morphology cannot host. This document is the canonical reference for all of these systems; the verb-lexicon-building methodology lives in `language_reference.md` Appendix B.
 
 This document describes the verbal system as it currently stands. Where a question is open, it is flagged; the document does not commit to interpretations the data has not yet supported.
 
@@ -22,7 +22,7 @@ The contrast cuts the action space differently from GA. The attested verb *beass
 
 The two sides are asymmetric, and the asymmetry is principled. Deliberateness is a single semantic value, so the go-ahead side does one thing and has a compact paradigm: three frame aspect cells, one concord shape. Non-straightforward agency fans out into several distinct values, so the get-oneself side has a richer paradigm — four frame aspect cells crossed with two concord shapes, hosting four **readings**: **happenstance** (it simply befell the subject), **effortful self-benefit** (the subject brought it about on their own behalf, with effort), **threshold** (the subject is on the approach to a tipping point), and **backdrop** (the activity is the ongoing scene against which something else happens). The go-ahead is the unmarked default — "the subject just did it" — and the get-oneself paradigm carries everything else the language wants to say about how an event and its subject relate. Translation practice contests which frame is unmarked: there, the get-oneself frame reads as the less marked choice, though not a neutral one (§9.6). **[Open]**
 
-Three further resources extend the system beyond the paradigm proper. When the meaning is a state rather than an event, speakers reach for one of three **stative-domain strategies** (§6). The frames combine directly with nominals in the **possession construction** (§13), which covers having, getting, choosing, and giving; its deverbal special case is the **recognitional-iterative nominal** (§7), marking shared-knowledge type reference and iteration. And above the clause sits a small class of **matrix particles** (§11) — the home of the language's only surviving tense — which scaffold the clause with modal and evidential meaning: that it merely ended up so, that the speaker knows it, needs it, gathers it to be so, or, in sum, that *in short* it is so.
+Three further resources extend the system beyond the paradigm proper. When the meaning is a state rather than an event, speakers reach for one of three **stative-domain strategies** (§6). The frames combine directly with nominals in the **possession construction** (§13), which covers having, getting, choosing, and giving; its deverbal special case is the **recognitional-iterative nominal** (§7), marking shared-knowledge type reference and iteration. And above the clause sits a small class of **matrix particles** (§11) — the home of the language's clearest tense contrast — which scaffold the clause with modal and evidential meaning: that it merely ended up so, that the speaker knows it, needs it, gathers it to be so, or, in sum, that *in short* it is so.
 
 > *Analytical note.* The paradigm-side names, the reading names, and their full naming history (including the retired terms *volitive*, *involitive*, *modulated*, *non-volitive*, and the abbreviations PH/AB/INC/PS) are maintained in `terminology-registry.md`. Prose here uses the registry's canonical terms; interlinear glosses use its compact gloss tags.
 
@@ -63,7 +63,7 @@ The GO-AHEAD frame agrees for animacy at the habitual cell only; all other cells
 
 **[Open: animate habitual form — the table's *ohean* parallels *osohean* exactly (the *goes* sibilant infixed), but a 2026-06-10 correction note reads *ouhen*; confirm one spelling before the next paradigm sweep]**
 
-The habitual cell covers both habitual and timeless/general statements. The imperfect form *ounohean* is the bare gerund shape of the frame; in this construction the pronoun carries the +be fusion (§5.2). The past cell is the preterite *went ahead and*, not a grammatical perfect (which is structurally absent — §2.2).
+The habitual cell covers both habitual and timeless/general statements. The imperfect form *ounohean* is the bare gerund shape of the frame; in this construction the pronoun carries the +be fusion (§5.2). The past cell comes from the preterite *went ahead and*; it is not a grammatical perfect (which is structurally absent — §2.2). Whether it marks past time or a completed event is **[Open]** (§9.7).
 
 ---
 
@@ -131,7 +131,7 @@ The GET-ONESELF frame agrees for full person and number across all cells. Three 
 | 2PL | *reshiseas* | *renyoseas* | *rishiseas* |
 | 3PL.ANIM | *retmseas* | *retmmseas* | *ritmseas* |
 
-GA sources: habitual from *get [oneself]-*, imperfect/progressive from *getting [oneself]-*, past from *got [oneself]-*. The morphology is discussed further in §5.2, alongside the pronominal paradigm with which GET-ONESELF combines. Inanimate 3SG (the *reatse* series) is restricted to inanimate subjects. Animate 3SG and 3PL share a GA source (*get/got themselves*) and are distinguished by the *-eas* plural suffix. **[Settled]**
+GA sources: habitual from *get [oneself]-*, imperfect/progressive from *getting [oneself]-*, past from *got [oneself]-*. The morphology is discussed further in §5.2, alongside the pronominal paradigm with which GET-ONESELF combines. Inanimate 3SG (the *reatse* series) is restricted to inanimate subjects. Whether the past cell marks past time, a completed event or a result that still holds is **[Open]** (§9.7). Animate 3SG and 3PL share a GA source (*get/got themselves*) and are distinguished by the *-eas* plural suffix. **[Settled]**
 
 ---
 
@@ -605,6 +605,34 @@ The terminology in this document is tracked in `terminology-registry.md`, which 
 
 The question wants elicitation that puts one clause under several contexts and compares the frames, and a count of the reframings each frame forces (`language_reference.md` Appendix A.7).
 
+### 9.7 Is the past cell tense or aspect? **[Open]**
+
+Both frames have a cell labelled *past* (*beąhen* "went ahead and," *rimase* "got myself"). The label leaves open what the cell means: that the event lies in the past (**tense**), that it is viewed as a completed whole (**perfective** aspect), or that its result still holds (**perfect** aspect). The two frames may not agree.
+
+The first evidence is a pair of author judgements on GA calques with *now*:
+
+| Calque | Judgement |
+|---|---|
+| "Now, I got myself home." | good |
+| "Now, I went ahead." | odd |
+
+*Now* suits a result that still holds and resists an event that is simply past. On this reading the get-oneself past can work like a perfect, while the go-ahead past cannot. That fits the go-ahead frame's lack of a perfect (§2.2). **[Provisional]**
+
+Three things keep the pair from settling the question. *Home* supplies a result, and "went ahead" has none, so the difference may lie in the verb phrase, not the frame. *Now* can also mean "next" in a story, where it accepts any past event. And the judgements are on GA, where *I got* doubles as a casual *I've got*; the conlang forms may have settled differently.
+
+**Tests.** Keep the verb phrase the same in both frames ("went ahead and got home" / "got myself home") and change only the time:
+
+| Context | If the form is accepted |
+|---|---|
+| "**Now** I …, so you can stop worrying" | the result still holds: perfect |
+| "**Yesterday at five** I …" | not a strict perfect, which GA *have* shows by refusing it (\**I have got home yesterday at five*) |
+| "**By this time tomorrow** I …" | completed, not past: aspect, not tense |
+| "I …, **but then I left again**" | the result need not hold: not a strict perfect |
+
+`[Placeholder: all test sentences are GA calques; conlang elicitation pending]`
+
+A form that passes both *now* and *yesterday* is an ordinary outcome: French *je suis rentré* covers both "I have come home" and "I came home." Mixed results would mean the cell combines tense and aspect, and that the two frames divide them differently. Until the tests are run, *past* stays as a label only.
+
 ---
 
 ## 10. Polarity and negation
@@ -657,7 +685,7 @@ A small class of particles places a whole clause inside a modal or evidential fr
 
 The class is defined **syntactically**, by two diagnostics: a matrix particle takes **clause scope** (it colors a whole clause, not one constituent) and a **fixed clause-initial position**. Membership does not turn on what the particle is made of — most members are eroded GA matrix clauses (*it ended up…, I know that…, what I need is…*), but at least one, the summary particle, descends from an adverbial phrase with no verb in it at all (§11.5).
 
-Two further facts matter. First, the class is the **home of the language's only surviving tense**: the verbal system otherwise runs on aspect, carried by the weak pronouns (§5.2), and the members descended from a finite GA clause carry a past/non-past contrast inherited from it — though, as the syntactic criterion implies, not every member does (the guess and summary particles are tenseless). Second, the particles are unmarked for **person** — *enniip* reports an outcome without saying whose.
+Two further facts matter. First, the class is the **home of the language's clearest tense contrast**. The rest of the verbal system runs mostly on aspect, carried by the weak pronouns (§5.2) and the frames, though the frames' past cells may carry some tense too (§9.7, **[Open]**). The members descended from a finite GA clause carry a past/non-past contrast inherited from it — though, as the syntactic criterion implies, not every member does (the guess and summary particles are tenseless). Second, the particles are unmarked for **person** — *enniip* reports an outcome without saying whose.
 
 ### 11.1 Forms
 
@@ -1006,6 +1034,12 @@ Negated clauses replace the bare pronoun with a not-quite fusion (§5.2.1); the 
 ---
 
 ## 17. Versioning notes
+
+### v2.22, December 2026 — the no-tense claim softened; what the past cell means (§9.7)
+
+The Abstract, **§1** and **§11** called the matrix particles the home of the *only* tense. They now say *clearest tense contrast*, because both frames also have a *past* cell. New **§9.7** **[Open]** asks whether that cell is tense, perfective or perfect, records the author's *now* judgements of 2026-12-23, and lists tests; **§2.4** and **§3.7** point to it. The author judged the "no tense" description too far-reaching and expects a mixed answer.
+
+**Effect on an earlier ruling.** On 2026-08-17 the author ruled that the frame cell *past* be renamed *perfective* (`planning/end-up-frame-promotion-plan.md`, §3). The rename was never applied here. The new judgements reopen its premise, since a get-oneself past that accepts *now* looks like a perfect, not a perfective. The label *past* stays until §9.7's tests are run. Companion edit: `language_reference.md` v3.26.
 
 ### v2.21, December 2026 — get-oneself commands are pushy; plain *get* (§13.2.1, §14)
 

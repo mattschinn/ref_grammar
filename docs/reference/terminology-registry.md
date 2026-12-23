@@ -1,6 +1,6 @@
 # Terminology Registry
 
-**Version:** v1.12 (December 2026)
+**Version:** v1.13 (December 2026)
 **Status:** Canonical registry of the conlang's descriptive terminology. Maintained under `skills/reference-grammar-section-drafting-and-integration.md` §1.7. Prose in the reference documents must match the canonical terms here; this file is also the home for term history, so rejected alternatives never need to be re-litigated in body prose.
 
 ---
@@ -57,6 +57,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Definition:** The tense/aspect cell carried by the frame: habitual, progressive, past, or (get-oneself only) perfect.
 - **Status:** **[Settled]** (accepted June 2026) — replaces *LVC.TAM* in prose.
 - **Canonical home:** `verbal-system.md` §2–3.
+- **Addendum (v1.13):** *past* is a label only; whether the cell is tense, perfective or perfect is **[Open]** (`verbal-system.md` §9.7).
 - **History & alternatives:** *LVC.TAM* (retired from prose: opaque acronym stack, and "TAM" is half-misleading — mood lives in the volition axis, not in these cells). The composite gloss notation (`LVC.VOL.HAB`) is unaffected.
 
 ### Habitual (frame aspect cell)
@@ -440,6 +441,10 @@ Seeded from the May 2026 terminology state across `verbal-system.md` §14/§9.5,
 ---
 
 ## Versioning notes
+
+### v1.13, December 2026 — *past* cell flagged
+
+*Frame aspect* gains an addendum: the *past* label does not settle whether the cell is tense or aspect (`verbal-system.md` §9.7). No term changes.
 
 ### v1.12, December 2026 — possession relations revised after author judgements
 
