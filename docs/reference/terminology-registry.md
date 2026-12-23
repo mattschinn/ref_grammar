@@ -1,6 +1,6 @@
 # Terminology Registry
 
-**Version:** v1.11 (December 2026)
+**Version:** v1.12 (December 2026)
 **Status:** Canonical registry of the conlang's descriptive terminology. Maintained under `skills/reference-grammar-section-drafting-and-integration.md` §1.7. Prose in the reference documents must match the canonical terms here; this file is also the home for term history, so rejected alternatives never need to be re-litigated in body prose.
 
 ---
@@ -155,7 +155,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Status:** **[Settled]**.
 - **Canonical home:** weak pronouns `verbal-system.md` §5; strong pronouns `language_reference.md` §3.5 (moved from `verbal-system.md` §5.3 in v1.11).
 - **Addendum (v1.2):** a third strong-pronoun function identified 2026-06-11 — **antitopic tagging** in right dislocation (see §3), plus boundary-marking buffering in stacked matrix-particle constructions. Paradigm corrections recorded for Session V: 1SG weak = *e* (not *ea*); go-ahead habitual = *ouhen* (not *ohen*).
-- **Addendum (v1.10):** the strong pronouns are the **end construction** (§3) with a pronoun **[Proposed]**. How the possessive reading relates to the **possession relations** (§3), between involvement and ownership, is **[Open]**.
+- **Addendum (v1.10):** the strong pronouns are the **end construction** (§3) with a pronoun **[Proposed]**. The possessive reading comes from the end construction's relevance; how it divides ownership "mine" with *bauyǫ* is **[Open]**.
 
 ### Nested negation
 - **Definition:** Stacking a get-oneself negative over a go-ahead negative — "failing to deliberately decline" — to yield obligation ("must do").
@@ -315,28 +315,28 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Canonical home:** `language_reference.md` (information structure).
 
 ### Side construction
-- **Shorthand:** *side* (after first use in a section). **Forms:** *aų* X *hii* (with an adjective); others unattested.
+- **Shorthand:** *side* (after first use in a section). **Forms:** *aų* X*-w* *hii* (with an adjective, which takes *-er*; working shape); pre-rule tokens lack the *-er*; others unattested.
 - **Gloss tag:** SIDE (the closing element).
-- **Definition:** The construction from GA *on the X side*. It measures against a general expectation, a single point dividing the space in two: in description "more X than expected"; in possession, affiliation (line or camp); as a topic frame, a facet of the matter.
-- **Status:** **[Proposed]** (drafted 2026-12-23), term and gloss tag. The construction's meaning is **[Provisional]**; its possession use is **[Open]**.
+- **Definition:** The construction from GA *on the X side*. It compares against a single point, an expectation or a dividing line: in description "more X than expected" (the expectation may come from a set); with a person, contrast ("my side" as against another); with a matter, a facet. A separate lineage use takes kin nouns ("my cousin on my mom's side"). It does not mark possession.
+- **Status:** **[Proposed]** (drafted 2026-12-23), term and gloss tag. The construction's meaning is **[Provisional]** (author judgements 2026-12-23); the possession use was withdrawn the same day.
 - **Canonical home:** `language_reference.md` §3.10.
 - **History & alternatives:** earlier prose called it "adjectival predication" or "the *aų* X *hii* pattern" (`language_reference.md` §3.3 to v3.20); E001 glosses the fused element NMLZ. The typology synthesis (2026-07) considered reserving *side* for description alone; the expectation-versus-set split replaced that proposal.
 
 ### End construction
-- **Shorthand:** *end* (after first use in a section). **Forms:** the strong pronouns (*bauyen* "on my end"); *aų* X *en* unattested.
+- **Shorthand:** *end* (after first use in a section). **Forms:** the strong pronouns (*bauyen* "on my end"); *aų* X*-w* *en* unattested.
 - **Gloss tag:** END (the closing element); strong pronouns keep person + STR.
-- **Definition:** The construction from GA *on the X end*. It places something among the members of a specific set: in description "more X than most of the set"; in possession, involvement (whose part); as a topic frame, a party to the matter. With a pronoun it is the strong-pronoun paradigm.
-- **Status:** **[Proposed]** (drafted 2026-12-23), term and gloss tag. The meaning, including the descriptive reading, is **[Provisional]**; the descriptive form is unattested, and the comparative use is **[Open]**.
+- **Definition:** The construction from GA *on the X end*. It places something among the members of a set, which may be left to the listener: in description "more X than most of the set" (with two members, a comparative); with a person, relevance ("what concerns me here"), often read as possession; with a matter, a party to it. With a pronoun it is the strong-pronoun paradigm.
+- **Status:** **[Proposed]** (drafted 2026-12-23), term and gloss tag. The meaning, including the descriptive and two-member comparative readings, is **[Provisional]** (author judgements 2026-12-23); the descriptive form is unattested, and whether the construction becomes *the* comparative is **[Open]**.
 - **Canonical home:** `language_reference.md` §3.10; the pronoun paradigm is at `language_reference.md` §3.5.
 - **History & alternatives:** prose has said "the strong-pronoun *on-X-end* phrase"; that wording remains correct for the pronoun case.
 
 ### Possession relations
-- **Shorthand:** —. **Members:** **kin and body** (frozen GA possessives, *my mom*); **ownership**, the default (an *of*-linker on the possessed noun plus *bauyǫ*); **involvement** (the end construction); possibly **affiliation** (the side construction).
+- **Shorthand:** —. **Members:** **kin and body** (frozen GA possessives, *my mom*); **ownership**, the default (an *of*-linker on the possessed noun plus *bauyǫ*).
 - **Gloss tag:** none (constructional).
 - **Definition:** The relations by which attributive possession chooses its construction. Switching relations changes the meaning.
-- **Status:** **[Proposed]** (drafted 2026-12-23) as terms. The three-way system is **[Provisional]** (author ruling 2026-07-05); the affiliation member is an **[Open]** addition.
+- **Status:** **[Proposed]** (drafted 2026-12-23) as terms. The two-way system is **[Provisional]**: the 2026-07-05 three-way ruling, revised by author judgement 2026-12-23.
 - **Canonical home:** `language_reference.md` §3.2.3.
-- **History & alternatives:** *involvement* replaces the typology synthesis's *sphere of experience* (shorter, and it covers a share of a joint process as well as an experienced state). *Inalienable core* was the synthesis's name for kin and body; the plainer *kin and body* follows the descriptive-and-long rule.
+- **History & alternatives:** **withdrawn 2026-12-23:** *involvement* (the end construction's possessive reading, now described as relevance through the topic, `language_reference.md` §3.10) and *affiliation* ("the car on my dad's side" judged off). Before withdrawal, *involvement* replaced the typology synthesis's *sphere of experience* (shorter, and it covers a share of a joint process as well as an experienced state). *Inalienable core* was the synthesis's name for kin and body; the plainer *kin and body* follows the descriptive-and-long rule.
 
 ### Reciprocity
 - **Shorthand:** —.
@@ -440,6 +440,10 @@ Seeded from the May 2026 terminology state across `verbal-system.md` §14/§9.5,
 ---
 
 ## Versioning notes
+
+### v1.12, December 2026 — possession relations revised after author judgements
+
+Following the author's judgements of 2026-12-23 (`language_reference.md` v3.25): *possession relations* shrinks to two members (*kin and body*, *ownership*); *involvement* and *affiliation* are withdrawn, recorded under History. *Side construction* and *end construction* definitions are rewritten: *side* compares against an expectation or dividing line (contrast with a person, a facet of a matter, a separate lineage use) and no longer marks possession; *end* ranks among a set that may be left to the listener, gives relevance with a person, and reads as a comparative with two members. Both note the *-er* form of the describing use. The *weak pronoun / strong pronoun* addendum is updated to match.
 
 ### v1.11, December 2026 — strong pronouns rehomed
 

@@ -1,6 +1,6 @@
 # Language Reference: Working Sketch
 
-**Version:** v3.24 (December 2026)
+**Version:** v3.25 (December 2026)
 **Predecessor:** v2.7 and earlier — see §9 (Versioning Notes).
 
 A starting-point descriptive grammar for the conlang, an a priori language derived from General American English (GA) through a designed cascade of regular sound changes and grammaticalizations. Many features are still under analysis; this document captures current commitments and flags open questions. It is the top-level document of a set — see §8 for the full document hierarchy.
@@ -133,54 +133,50 @@ The result is a definiteness *ecology* rather than a definiteness *category*: no
 
 **Status:** **[Provisional]**
 
-A possessor is linked to what it possesses by a construction chosen for the relation between them; there is no single possessive marker. Three **possession relations** **[Proposed term]** are distinguished — **kin and body**, **ownership** and **involvement** — and a fourth, **affiliation**, is **[Open]**. Switching relations changes the meaning:
+A possessor is linked to what it possesses in one of two ways, chosen by the relation between them; there is no single possessive marker. Kin terms and body parts keep frozen GA possessives, and everything else takes the ownership construction *of my own*. A thing can also be tied to a person with no claim of possession, through the end construction (§3.10), and that tie often reads as possession:
 
 > *beikla bauyon* · *beikw bauyen* — `[Placeholder: working forms; segmentation pending]` `[Lexicon: beikla, bauyon, bauyen pending]`
 > vehicle-of my.own · vehicle my.end
-> "a vehicle of my own" · "the vehicle on my end" (the one I'm dealing with)
+> "a vehicle of my own" · "the vehicle on my end" (the one that concerns me here)
 
-If the affiliation relation holds, a third member joins the set: "the car on my dad's side," the family car from his line. `[Placeholder: conlang surface form pending]`
-
-**Forms.**
+**Forms.** The two **possession relations** **[Proposed term]**:
 
 | Relation | Covers | Construction | Attested form | Status |
 |---|---|---|---|---|
 | Kin and body | kin terms, body parts | the GA possessive, inherited as one frozen word with its noun (*my mom*, *my arm*) | none yet | **[Provisional]** |
-| Ownership (the default) | what the possessor owns, and any possession no other relation claims | *of my own*: a linker fused from GA *of* on the possessed noun, then *bauyǫ* | *bauyǫ* "my own" | **[Provisional]**; spelling **[Open]** |
-| Involvement | the possessor's part in an event or state | the end construction (§3.10) | *bauyen* "on my end" | **[Provisional]** |
-| Affiliation | lineage, allegiance | the side construction (§3.10) | none yet | **[Open]** |
+| Ownership (the default) | everything else | *of my own*: a linker fused from GA *of* on the possessed noun, then *bauyǫ* | *bauyǫ* "my own" | **[Provisional]**; spelling **[Open]** |
 
 **Function.**
 
 - **Kin and body.** The closest relations keep the oldest form: the GA possessive phrase survives fused with its noun, as irregular plurals survive (§3.2). Membership beyond core kin terms and body parts is **[Open]**.
-- **Ownership** is the default relation. It asserts that the possessor owns the thing: *beikla bauyon* "a vehicle of my own," where the linker (*-la* in the working form) joins the possessed noun to *bauyǫ*. The linker's form and its spread to other modification are **[Open]**.
-- **Involvement** names the party a thing or state belongs to, without claiming ownership. It contrasts with ownership (*beikw bauyen* "the vehicle on my end"), covers a share of a joint task ("the paperwork on my end"), and is required where ownership makes no sense: no one owns an illness, so "my flu" is *the flu on my end*. `[Placeholder: conlang surface forms pending for the last two]`
-- **Affiliation** places the possessor's side of a division: a family line ("my cousin on my mom's side") or a camp ("she's on my side"). Whether the side construction carries possession at all is **[Open]**; without it, these meanings fall to paraphrase.
+- **Ownership** asserts that the possessor owns the thing: *beikla bauyon* "a vehicle of my own," where the linker (*-la* in the working form) joins the possessed noun to *bauyǫ*. The linker's form and its spread to other modification are **[Open]**.
+- **Relevance through the end construction.** *beikw bauyen* does not assert possession. It ties the vehicle to the speaker's concerns in the conversation, "the vehicle that matters to me here," and the hearer infers possession where it fits: one the speaker owns, borrowed or is dealing with. Things no one can own are tied to a person only this way: "my flu" is *the flu on my end*. `[Placeholder: conlang surface form pending]`
 
 **Distribution.**
 
 - **First-person singular possessors** use the stem *bauy-* "my" (*bauyen*, *bauyǫ*). Other persons are attested only in the strong-pronoun paradigm (§3.5); their ownership forms are unattested.
 - **Order:** outside the kin-and-body class, the possessor phrase follows the possessed noun (*beikla bauyon*, *beikw bauyen*). Kin-and-body forms keep GA order (*my mom*).
-- **Full-noun possessors** ("Báuyà's violin") have no attested construction. Candidates are the ownership linker with a noun possessor, the side and end constructions with a noun in the possessor slot, and the topic route below. **[Open]**
+- **Full-noun possessors** ("Báuyà's violin") have no attested construction. Candidates are the ownership linker with a noun possessor, the end construction with a noun ("on Báuyà's end"), and the topic route below. **[Open]**
 
 **Interactions.**
 
-- **Predicative possession** (`verbal-system.md` §13). Having is verbal: *Rimmasea thlii* "(I) got the flu." Inside a noun phrase, the same flu takes the involvement relation.
-- **Strong pronouns** (§3.5). The strong pronoun's possessive reading, "mine," stands without a possessed noun. Built on *end*, it sits closest to involvement, but "mine" in GA also covers ownership ("the car is mine"); how it divides the work with *bauyǫ* is **[Open]**.
+- **Predicative possession** (`verbal-system.md` §13). Having is verbal: *Rimmasea thlii* "(I) got the flu." Inside a noun phrase, the same flu is tied to its sufferer by the end construction.
+- **Strong pronouns** (§3.5). The strong pronoun's possessive reading, "mine," comes from the same relevance: built on *end*, it ties a thing to the speaker. "Mine" in GA also covers ownership ("the car is mine"); how the strong pronoun divides that with *bauyǫ* is **[Open]**.
 - **Topic syntax** (§3.7; `verbal-system.md` §5.4). A possessor can stand outside the clause as a topic, the possessed noun inside it: "you know Báuyà — the violin got itself broken." `[Placeholder: conlang surface form pending]` Whether this is the default route for full-noun possessors is **[Open]**.
+- **The side construction** (§3.10) does not mark possession. "The car on my side" contrasts the speaker's side with another, and "my cousin on my mom's side" is a separate lineage use.
 
-> *Origin.* *bauy-* continues GA *my*: its onset /b/ is regular (onset /m/ → /b/, `phonology.md` §4.4.5), while its vowel is an outcome of the price splinter, the open /aɪ/ item in `phonology.md` §5.1, and the *bauyen ~ bayen* variation (§3.10) bears on it. *bauyǫ* < *my own*, *bauyen* < *(on) my end*. The kin-and-body forms are GA possessive phrases that the sound changes treated as single words.
+> *Origin.* *bauy-* continues GA *my*: its onset /b/ is regular (onset /m/ → /b/, `phonology.md` §4.4.5), while its vowel is an outcome of the price splinter, the open /aɪ/ item in `phonology.md` §5.1, and the *bauyen ~ bayen* variation (§3.5) bears on it. *bauyǫ* < *my own*, *bauyen* < *(on) my end*. The kin-and-body forms are GA possessive phrases that the sound changes treated as single words.
 
-> *Analytical note.* Choosing the construction by relation follows the pattern of the Oceanic relational classifiers (Lichtenberk 1983). The tightest relation taking the shortest, oldest form matches the usual treatment of inalienable possession (Haiman 1983; Nichols 1988).
+> *Analytical note.* Possession inferred from a topic is familiar from topic-prominent languages: Japanese *zō wa hana ga nagai* "as for elephants, the nose is long" relates the nose to the elephant through the topic alone. The kin-and-body split matches the usual treatment of inalienable possession, where the tightest relation takes the shortest, oldest form (Haiman 1983; Nichols 1988).
 
 **Open questions.**
 
 - Which nouns besides core kin terms and body parts join the kin-and-body class. **[Open]**
 - The spelling of "my own": *bauyǫ* or *bauyon*. **[Open]**
-- Whether the affiliation relation exists; "the car on my dad's side" above is the test. **[Open]**
 - The construction for full-noun possessors. **[Open]**
 - Whether *bauyǫ* can stand as a predicate ("the car is mine") beside the strong pronoun, and how the two divide "mine." **[Open]**
-- The load on the strong pronouns, which already carry emphatic, possessive and topic-frame readings and the antitopic tag (§3.5): whether context still separates the readings once they also serve attributive possession. **[Open]**
+- Whether the end construction's tie can stand against ownership ("the car on my end isn't mine"). **[Open]**
+- The load on the strong pronouns, which already carry emphatic, possessive and topic-frame readings and the antitopic tag (§3.5): whether context still separates the readings. **[Open]**
 - The ownership linker: its form, and whether it spreads to other modification. **[Open]**
 
 ### 3.3 Adjectives and Descriptive Modification
@@ -189,7 +185,9 @@ If the affiliation relation holds, a third member joins the set: "the car on my 
 
 The adjective class is small and closed: dimension, age, value and a few physical properties. Internal states are expressed through verbs (`verbal-system.md` §6). Where the boundary falls is **[Open]**; a working diagnostic is that a property which blocks the go-ahead frame patterns with the verbs (`verbal-system.md` §6.4). Adjective forms inherit largely from GA; ordering and stacking are **[Open]**.
 
-**Two constructions predicate a property.** The side construction measures against a general expectation; the end construction places the thing among a specific set. Their forms, and their uses outside description, are at §3.10.
+**Two constructions predicate a property.** The side construction compares against an expectation; the end construction ranks among the members of a set. Their forms, and their uses outside description, are at §3.10.
+
+**The adjective takes the comparative.** In both constructions the adjective carries GA *-er*: "on the nippier side," "on the bigger end," never a bare "on the nippy side." The *-er* belongs to the describing use only; the constructions' other uses have no adjective to carry it (§3.10). The working shape is *aų* X*-w* *hii*. `[Placeholder: the reflex of *-er* is unconfirmed]` The attested tokens predate this rule and lack the *-er*: *aų nibii hii* (§3.7.4), *aų osquihii hii* (`dictionary.md`), and *rįbii·hii* and *riis·hii* in E001, below. They are to be revised. **[Provisional; forms [Open]]**
 
 <!-- example: E001 -->
 <!-- preview E001 · auto-generated from examples.md · do not edit -->
@@ -200,39 +198,39 @@ The adjective class is small and closed: dimension, age, value and a few physica
 > "It's a little more chillier today, in a pleasant kind of way."  
 <!-- /preview -->
 
-> *aų* cheap *en* — `[Placeholder: conlang surface form pending — the end construction with an adjective is unattested]`
-> on cheap END
-> "on the cheap end" — among the cheaper items of the set in view
+> *aų* cheap*-w* *en* — `[Placeholder: conlang surface form pending — the end construction with an adjective is unattested]`
+> on cheap-CMPR END
+> "on the cheaper end" — among the cheaper items of the set in view
 
-**The end construction needs a set.** With nothing to rank against, only the side construction is available:
+**Expectation against set.** The side construction compares against an expectation, whatever sets it: what prices usually are, or what this menu leads one to expect. The end construction ranks among the members of a set, which may be left to the listener:
 
 | Context | Side construction | End construction |
 |---|---|---|
-| The only restaurant in town, and its prices seem high | "on the pricey side" ✓ | "on the pricey end" ✗ |
-| Every dish costs more than it should; this one costs least | "on the cheap side" ✗ | "on the cheap end" ✓ |
-| Prices high for this neighborhood | "on the pricey side for here" ✓ — the set sets the expectation | "on the pricey end for here" ✓ — ranked among local places |
+| The only restaurant in town, and its prices seem high | "on the pricier side" ✓ | "on the pricier end" — only if the listener supplies a set, such as restaurants elsewhere |
+| Every dish costs more than it should; this one costs least | "on the cheaper side" ✓ — cheap for this menu | "on the cheaper end" ✓ |
+| Prices high for this neighborhood | "on the pricier side for here" ✓ | "on the pricier end for here" ✓ — ranked among local places |
 
-`[Placeholder: conlang surface forms pending]` The meaning difference is **[Provisional]**; the judgements are GA-based and await confirmation in the conlang, and the end construction with an adjective is unattested.
+`[Placeholder: conlang surface forms pending]` The judgements are for the GA phrases. The end construction is the narrower of the two: it needs a set, stated or understood, while the side construction needs only an expectation.
 
 **Nesting.** Because the two measure against different things, one can take the other as its base, and the two orders differ in meaning:
 
-| Phrase | Built as | Meaning | Status |
-|---|---|---|---|
-| on the cheap end of the pricey side | ranked among the overpriced items | "overpriced, but the least overpriced of them" | **[Provisional]** |
-| on the pricey side of the cheap end | judged against what a budget item should cost | "a bit pricey for a budget option" | **[Open]** |
+| Phrase | Built as | Meaning |
+|---|---|---|
+| on the cheaper end of the pricier side | ranked among the overpriced items | "overpriced, but the least overpriced of them" |
+| on the pricier side of the cheaper end | judged against what a budget item should cost | "a bit pricey for a budget option" |
 
-`[Placeholder: conlang surface forms pending — depend on how the inner phrase attaches]` The inner phrase could attach through a linker fused from GA *of*, which keeps the two orders apart, or the set could be named as a fronted topic (§3.7): "the menu (see) — this one, on the cheap end; on the pricey side." **[Open]**
+`[Placeholder: conlang surface forms pending — depend on how the inner phrase attaches]` The inner phrase could attach through a linker fused from GA *of*, which keeps the two orders apart, or the set could be named as a fronted topic (§3.7): "the menu (see) — this one, on the cheaper end; on the pricier side." **[Open]**
 
 **Comparison.** Comparative and superlative formation is **[Open]**, with four candidate sources:
 
-- **The end construction** with a two-member set: "of these two, this one's on the big end" means "this one is bigger."
+- **The end construction** with a two-member set: "of these two, this one's on the bigger end" means "this one is bigger." The reading is natural **[Provisional]**; whether the construction becomes the comparative is **[Open]**.
 - ***Even more so*:** "A is X, B even more so."
 - **An *exceed* verb:** "A is X, goes ahead and exceeds B," the choice of frame adding color.
 - **An *out-* prefix:** "A goes ahead and out-Xes B."
 
-`[Placeholder: conlang surface forms pending for all four]` If the end construction becomes the comparative, a GA *-er* inside an end phrase is redundant, while inside a side phrase (*on the nippier side*) it adds emphasis. **[Open]**
+`[Placeholder: conlang surface forms pending for all four]`
 
-**Volition.** The side construction combines with both frames: "going ahead toward the sick side" is a deliberate decline, "got ourselves on the sick side" a happenstance affliction. `[Placeholder: volition-axis examples pending conlang surface forms]` The end construction is expected to favor the go-ahead frame when its set is a set of choices, since picking among options is the go-ahead frame's possession reading (`verbal-system.md` §13.1). **[Open]**
+**Volition.** The side construction combines with both frames: "going ahead toward the sicker side" is a deliberate decline, "got ourselves on the sicker side" a happenstance affliction. `[Placeholder: volition-axis examples pending conlang surface forms]` The end construction is expected to favor the go-ahead frame when its set is a set of choices, since picking among options is the go-ahead frame's possession reading (`verbal-system.md` §13.1). **[Open]**
 
 **The side element *hii*.** *hii* is plausibly the regular reflex of GA *side* (/s/ → /h/ debuccalization, /aɪ/ → *ii*, final /d/ elided), which would make it homophonous with the see-particle. **[Open: analysis of predicative *hii/sii* and its homophony with the see-particle]** *hii* carries the phrase-final stress, so the adjective escapes the usual final-stress pattern (`phonology.md` §3.3, **[Provisional]**). Whether the end element *en* behaves the same way is **[Open]**.
 
@@ -242,8 +240,9 @@ The adjective class is small and closed: dimension, age, value and a few physica
 
 - The class boundary between adjectives and verb-expressed properties. **[Open]**
 - Ordering and stacking of attributive adjectives. **[Open]**
-- The conlang judgements behind the set diagnostic and the second nesting order. **[Open]**
-- Comparative and superlative formation among the four candidate sources, and the role of *-er*. **[Open]**
+- The reflex of *-er* in the describing constructions, and the revised forms of the attested tokens. **[Open]**
+- Conlang forms for the diagnostic and nesting phrases. **[Open]**
+- Comparative and superlative formation among the four candidate sources. **[Open]**
 - The analysis of *hii*, and the stress behavior of *en*. **[Open]**
 
 ### 3.4 Verbs
@@ -297,14 +296,14 @@ A fourth use is **antitopic tagging**: a strong pronoun tags a topic postposed a
 **Interactions.**
 
 - **Weak pronouns** (`verbal-system.md` §5.2). The strong pronoun frames the clause; the weak pronoun inside it carries the fusions.
-- **Possession** (§3.2.3). How the possessive reading divides "mine" with *bauyǫ* "my own" is **[Open]**.
+- **Possession** (§3.2.3). The possessive reading comes from relevance: built on *end*, the strong pronoun ties a thing to the speaker. How it divides ownership "mine" with *bauyǫ* "my own" is **[Open]**.
 - **Quotation** (`verbal-system.md` §12.4). A left-dislocated strong pronoun frames a quote as a conversational turn.
 - **Focus** (Appendix A.7). Voice alone is expected not to focus a weak-pronoun subject, so focus needs a strong pronoun, as French needs *moi*. **[Open]**
 
 **Open questions.**
 
 - The form variation listed under Forms. **[Open]**
-- Whether a side series of pronouns ("on my side") exists (§3.10). **[Open]**
+- The forms of the side construction with a pronoun ("on my side," §3.10). **[Open]**
 
 ### 3.6 Adpositions and Spatial Language
 
@@ -461,45 +460,49 @@ These join a clause to its neighbor (*…ṙishisben ei retmseto baurziį* "…w
 
 **Status:** **[Provisional]**
 
-Two constructions, from GA *on the X side* and *on the X end*, describe (§3.3), mark possession (§3.2.3) and frame topics. One difference in meaning runs through all three uses. The **side construction** **[Proposed term]** measures against a general expectation, a single point that divides the space in two. The **end construction** **[Proposed term]** places something among the members of a specific set.
+Two constructions, from GA *on the X side* and *on the X end*, describe things (§3.3), relate things and clauses to a person, and frame topics. One difference in meaning runs through all three uses. The **side construction** **[Proposed term]** compares against a single point, an expectation or a dividing line, so that one side stands against the other. The **end construction** **[Proposed term]** places something among the members of a set, which may be left to the listener.
 
-> *on the cheap end of the pricey side* — `[Placeholder: conlang surface form pending]`
+> *on the cheaper end of the pricier side* — `[Placeholder: conlang surface form pending]`
 > "everything here costs more than it should, and this costs least"
 
 **Forms.**
 
 | | Side construction | End construction |
 |---|---|---|
-| With an adjective | *aų* X *hii*: *aų osquihii hii* "on the spotless side" | *aų* X *en* `[Placeholder: unattested]` |
+| With an adjective (takes *-er*, §3.3) | *aų* X*-w* *hii* `[Placeholder: working shape]`; pre-rule token *aų osquihii hii* "on the spotless side" | *aų* X*-w* *en* `[Placeholder: unattested]` |
 | With a pronoun | none attested | the strong pronouns: *bauyen* "on my end" (§3.5) |
-| With a noun | none attested | none attested |
+| With a noun | kin nouns only (lineage): "on my mom's side" `[Placeholder: unattested]` | none attested |
 
 The attested shapes vary, and the variation is unresolved. **[Open]**
 
 - **The *on* element** is *aų* in *aų nibii hii* (§3.7.4) and *aų osquihii hii* (`dictionary.md`), and *oų* in both phrases of E001.
-- **The adjective** "nippy" itself varies: *nibii* in §3.7.4, *rįbii* in E001.
+- **The adjective** "nippy" itself varies: *nibii* in §3.7.4, *rįbii* in E001. All attested adjective tokens predate the comparative rule (§3.3).
 - ***hii*** is written as a separate word in *aų nibii hii* and *aų osquihii hii*, and fused to the adjective in E001 (*rįbii·hii*, *riis·hii*).
 - **The pronoun forms** vary too; the variation is listed at §3.5.
 
 **Function.**
 
-| | Side: against a general expectation | End: among a specific set |
+| | Side: against a point | End: among a set |
 |---|---|---|
-| Describing (§3.3) | more X than expected | more X than most of the set (form unattested) |
-| Possession (§3.2.3) | affiliation: which line or camp **[Open]** | involvement: whose part |
-| Topic frame | a facet of the matter | a party to the matter |
+| Describing (§3.3) | more X than expected | more X than most of the set; with two members, the X-er one |
+| With a person | contrast: my side as against the other | relevance: what concerns me here, often read as possession (§3.2.3) |
+| With a matter | a facet: "on the money side of things" | a party: "on the shipping end" |
 
-The end construction's readings presuppose other members: other dishes on the menu, other parties to the transaction, other people in the household.
+The end construction's readings presuppose other members: other dishes on the menu, other parties to the transaction, other people in the household. When none is named, the listener supplies one. The side construction's contrast is two-way: "my side" implies another side.
 
-**Topic frames.** Either construction can open or close a clause as a frame for it. `[Placeholder: conlang surface forms pending for both frames]`
+**With a person.** `[Placeholder: conlang surface forms pending for all three uses]`
 
-- **The end construction** frames the clause as one party's share or view: "on my end, it went through"; "on my end it looks fine," which limits the claim to what the speaker can see. With a pronoun this is the strong pronoun's topic-frame reading (§3.5). After the clause, the same phrase tags a right-dislocated topic (§3.7.3).
-- **The side construction** frames the clause by a facet of the matter: "on the money side of things." This overlaps the aboutness marker *-wiis* "moneywise" (§4); how the two divide the work is **[Open]**.
+- **The end construction** relates a thing or a clause to a person's concerns. As a topic frame it gives one party's share or view: "on my end, it went through"; "on my end it looks fine," which limits the claim to what the speaker can see. Attached to a noun it gives a relevance that reads as possession (*beikw bauyen* "the vehicle on my end," §3.2.3). With a pronoun this is the strong pronoun's topic-frame reading (§3.5). After the clause, the same phrase tags a right-dislocated topic (§3.7.3).
+- **The side construction** sets a person's side against another: "the car on my side," as against the one on yours; "she's on my side." It does not mark possession: "the car on my dad's side" is out.
+- **Lineage** is a separate use of the side construction with a kin noun: "my cousin on my mom's side" names a branch of a family.
+
+**With a matter.** "On the money side of things" frames a clause by one facet of the matter; "on the shipping end" by one party to it. `[Placeholder: conlang surface forms pending]` The facet frame overlaps the aboutness marker *-wiis* "moneywise" (§4); how the two divide the work is **[Open]**.
 
 **Distribution.**
 
-- A describing phrase serves as the predicate: *res aų nibii hii* "it looks nippy" (§3.7.4).
-- A possession phrase follows the possessed noun (§3.2.3).
+- A describing phrase serves as the predicate: *res aų nibii hii* "it looks nippy" (§3.7.4; a pre-rule form).
+- Only the describing use carries the comparative *-er*. With a person or a matter, the constructions have no adjective to carry it.
+- An end phrase related to a noun follows it (§3.2.3).
 - A topic-frame phrase opens or closes the clause.
 - **Fixed expressions fall outside both constructions.** GA idioms built on *side* or *end* (*the short end of the stick*, *on the bright side*, *err on the side of caution*) do not follow the difference above; any that survive enter the dictionary as single items.
 
@@ -511,16 +514,16 @@ The end construction's readings presuppose other members: other dishes on the me
 
 > *Origin.* *en* continues GA *end*. The 1SG pronoun is derived at §3.2.3; the full pronoun paradigm with its GA sources is at §3.5. The *on* element continues GA *on the*, or *on* alone before a pronoun. For *hii* < *side*, see §3.3.
 
-> *Analytical note.* Degree semantics reads a plain adjective against a contextual standard (Kennedy 2007). The side construction hedges that comparison; the end construction replaces the standard with a set. Comparatives built on a location, "big on the others," are a recognized type (Stassen 1985).
+> *Analytical note.* Degree semantics reads a plain adjective against a contextual standard (Kennedy 2007). The side construction places the thing past that standard; the end construction replaces the standard with a set. Comparatives built on a location, "big on the others," are a recognized type (Stassen 1985).
 
 **Glossing.** The side and end elements are glossed SIDE and END **[Proposed]** (`terminology-registry.md`). E001 glosses fused *-hii* as NMLZ and E004 glosses *bayen* as `1SG.end`; both await reconciliation once the analysis of *hii* settles.
 
 **Open questions.**
 
-- Conlang judgements on the set diagnostic (§3.3) and the affiliation test (§3.2.3), which decide how far the meaning difference holds. **[Open]**
-- The attested shapes listed under Forms. **[Open]**
-- Whether a side series of pronouns ("on my side") exists. **[Open]**
-- The division of labor between the side construction's facet frame and *-wiis*. **[Open]**
+- Conlang forms for every use; the judgements so far are for the GA phrases. **[Open]**
+- The attested shapes listed under Forms, and the reflex of *-er*. **[Open]**
+- The forms of the side construction with a pronoun ("on my side"). **[Open]**
+- The division of labor between the facet frame and *-wiis*. **[Open]**
 
 ---
 
@@ -595,11 +598,11 @@ Areas where the grammar is not yet committed:
 
 - **Pitch contrastiveness** (placement is settled); **sentence intonation**, including whether pitch marks focus (Appendix A.7); the `phonology.md` §5 backlog, including the /ai/ conditioning bucket and the compound-junction rules.
 - **Number marking** and basic noun morphology. **Politeness register** and greeting forms. **Numerals.**
-- **Adjectives:** the class boundary, ordering and stacking, and **comparative and superlative formation** among four candidate sources (§3.3).
-- **The side and end constructions:** their attested shapes, a possible side series of pronouns, and the division of labor with *-wiis* (§3.10).
+- **Adjectives:** the class boundary, ordering and stacking, and **comparative and superlative formation** among four candidate sources, and the *-er* form inside the describing constructions (§3.3).
+- **The side and end constructions:** their attested shapes, the side construction's pronoun forms, and the division of labor with *-wiis* (§3.10).
 - **The innovated noun-side preposition layer** beyond the goal words *outo* and *outou* (§3.6); **motion verb morphology.**
 - **Imperatives**; sequential connectives (a first connective inventory is at §3.8; sequencing/then-words remain open).
-- **Nominal possession:** the kin-and-body class, the ownership linker, the affiliation relation, and full-noun possessors (§3.2.3; predicative possession is settled — `verbal-system.md` §13). **Relative-clause-like constructions**, **descriptive extension.**
+- **Nominal possession:** the kin-and-body class, the ownership linker, possession read from the end construction, and full-noun possessors (§3.2.3; predicative possession is settled — `verbal-system.md` §13). **Relative-clause-like constructions**, **descriptive extension.**
 - **Aspect system** in extended discourse.
 - **Volition paradigm refinement** (reading-inventory unification, self-benefit billing, stative-strategy frequency, **frame markedness** — which frame, if either, is the neutral choice, `verbal-system.md` §9.6); **polarity reconciliation** with the cell × reading structure; the **concord affix feature inventory** (the *surface* forms are now settled — see below); **frame argument structure**; **nested negation glossing convention**. See `verbal-system.md` §9 and §10.
 - **Written register**, formal vs. casual contrasts.
@@ -687,7 +690,7 @@ Objects split by definiteness. An indefinite object stays in the clause with no 
 
 - **Fits.** Full subject noun phrases stand outside the clause, and the verb complex carries the subject and any definite object. The verb complex also absorbs particles and the object pronoun *it* (`verbal-system.md` §4.2.2).
 - **Open: dropping the pronoun.** Where a head-marking verb already marks the subject, an independent pronoun is added mainly for emphasis. In the conlang the weak pronoun doubles the get-oneself frame's agreement, and whether it can drop is **[Open]** (`verbal-system.md` §5.6). A first, preliminary corpus survey found it mostly absent where the frame marks person (A.7).
-- **Open: possession.** Head-marking languages tend to mark possession on the possessed noun, and where they do, kin terms and body parts are usually treated apart (Nichols 1988). The conlang treats kin and body parts apart (§3.2.3, **[Provisional]**). Its other relations place a phrase built on *own* or *end* after the possessed noun, and the default ownership construction adds a linker on the possessed noun itself (*beikla bauyon* "a vehicle of my own"). Whether that is dependent-marking, head-marking or a linker of the Persian ezafe type is **[Open]** (§3.2.3).
+- **Open: possession.** Head-marking languages tend to mark possession on the possessed noun, and where they do, kin terms and body parts are usually treated apart (Nichols 1988). The conlang treats kin and body parts apart (§3.2.3, **[Provisional]**). Everything else takes the ownership construction, a phrase built on *own* after the possessed noun with a linker on the possessed noun itself (*beikla bauyon* "a vehicle of my own"). Whether that is dependent-marking, head-marking or a linker of the Persian ezafe type is **[Open]** (§3.2.3). Beyond possession proper, the end construction relates a thing to a person through relevance, the topic-prominent route (§3.10).
 - **A mild mismatch.** Nichols found verb-initial order favoring head-marking, and verb-medial and verb-final orders favoring dependent-marking. The conlang's broadly subject–verb–object order (§4) is verb-medial.
 
 ### A.4 Lexicon design
@@ -961,6 +964,20 @@ This is more apparatus than current dictionary entries carry, and most of it can
 ---
 
 ## 9. Versioning Notes
+
+### v3.25, December 2026 — author judgements on the side and end tests (§3.2.3, §3.3, §3.10)
+
+The author judged the four tests left open in v3.21 (2026-12-23).
+
+**Set test (§3.3).** *End* needs a set: "on the pricier end" fails for the only restaurant in town unless the listener supplies one, and the author notes that listeners always will. *Side* is broader than v3.21 said: "on the cheaper side" is fine for the least overpriced dish, the menu setting the expectation. So *side* compares against an expectation from any source, *end* ranks among a set's members, and *end* is the narrower construction. The diagnostic table is corrected to match.
+
+**Nesting (§3.3).** The second order, "on the pricier side of the cheaper end" ("a bit pricey for a budget option"), is natural. It is promoted from **[Open]** to the section's **[Provisional]**, so both orders are now in force.
+
+**Possession (§3.2.3).** The author reads *on my end* as a topic frame that can yield possession, like Japanese *wa*: "the car that is relevant to me in this conversation." The involvement relation is therefore withdrawn as a possession relation, and the end construction's possessive reading is described as relevance, inferred where it fits. "The car on my dad's side" is off, so the **[Open]** affiliation relation is withdrawn. "On my side" is contrastive (my side as against another), consistent with the side construction's two-way meaning; lineage ("my cousin on my mom's side") is kept as a separate, legitimate use (§3.10). Possession proper is now two relations: kin and body, and ownership. This revises the 2026-07-05 three-way ruling, whose involvement cell becomes the topic route.
+
+**Comparison (§3.3).** "Of these two, this one's on the bigger end" reads naturally as a comparative; that reading is **[Provisional]**, while the construction's status as *the* comparative stays **[Open]**. **New rule (author ruling):** the adjective in both describing constructions takes the comparative *-er* ("on the nippier side," "on the bigger end"); the topic and person uses have no adjective and take none. This closes the earlier open question on *-er* as redundant or emphatic. The attested tokens (*aų nibii hii*, *aų osquihii hii*, E001's *rįbii·hii* and *riis·hii*) predate the rule and are flagged for revision; the reflex of *-er* (working shape *-w*) is **[Open]**.
+
+**Echoes.** §3.5's possession bullet and open question, §7's adjective, side-and-end and possession items, and Appendix A.3's possession bullet updated. `terminology-registry.md` v1.12 withdraws *involvement* and *affiliation*; E001's notes in `examples.md` flag the pre-rule forms.
 
 ### v3.24, December 2026 — comparison with GA added to the introduction (§1.1)
 
