@@ -1,32 +1,34 @@
 # Chapter 1 · Lesson 2: choosing a flavor ("going ahead with…").
-# Flavor names first (drag, then type); then the first sentence pattern,
+# Flavor names first (drag, then the letter board); then the first sentence pattern,
 # met as the shopkeeper (listen, then scoop) and used as the customer (say it).
 # Author's sketch: drafts/chapter-1-ice-cream-sketch.md. Art: src/lib/scene-art.ts.
 #
-# CANON STATUS: as in c1-l1. Flavor forms are from the author's sketch; four
-# differ from existing dictionary entries (vanilla, mint, coconut; see
-# planning/lessons-plan.md §14). *Ounahe eth* is not yet a corpus sentence.
+# CANON STATUS: as in c1-l1. Flavor forms are from the author's sketch, respelt
+# into Dimples on 2026-11-22: the author's own forms for coconut, hazelnut and
+# vanilla, marks-only for the rest (see planning/lessons-plan.md §14.2). Three
+# differ from existing dictionary entries (vanilla, mint, coconut; §14).
+# *Ounahe eth* is not yet a corpus sentence.
 chapter: 1
 lesson: 2
 chapterTitle: "At the ice cream shop"
 title: "Choosing a flavor"
 blurb: "Nine flavors, one big decision, and your first sentence."
-cover: { set: counter, actors: [ { who: bear, at: 590, look: left }, { who: pup, at: 220, look: up-right, mood: think } ] }
+cover: { set: counter, actors: [ { who: keeper, at: 400, look: left }, { who: lady, at: 82, look: up-right, mood: think } ] }
 
 words:
-  - { id: vanilla,    kind: flavor, form: "bãuxiiä",    gloss: "vanilla",    root: "vanilla",    note: "Listen for the little catch in the throat." }
+  - { id: vanilla,    kind: flavor, form: "bąuiiä",     gloss: "vanilla",    root: "vanilla" }
   - { id: chocolate,  kind: flavor, form: "etyauklt",   gloss: "chocolate",  root: "chocolate",  note: "An extra sound slips in." }
-  - { id: coconut,    kind: flavor, form: "hohont",     gloss: "coconut",    root: "coconut" }
+  - { id: coconut,    kind: flavor, form: "hóhońt",     gloss: "coconut",    root: "coconut",    note: "The ń is a syllable all by itself." }
   - { id: mint,       kind: flavor, form: "benh",       gloss: "mint",       root: "mint" }
-  - { id: strawberry, kind: flavor, form: "thrạweii",   gloss: "strawberry", root: "strawberry" }
-  - { id: pistachio,  kind: flavor, form: "bessạssyi",  gloss: "pistachio",  root: "pistachio" }
-  - { id: oreo,       kind: flavor, form: "ọriio",      gloss: "cookies & cream (Oreo)", root: "Oreo" }
-  - { id: mango,      kind: flavor, form: "bẹĩyo",      gloss: "mango",      root: "mango" }
-  - { id: hazelnut,   kind: flavor, form: "rheiznlt",   gloss: "hazelnut",   root: "hazelnut",   note: "Two sounds swap places." }
+  - { id: strawberry, kind: flavor, form: "thráweii",   gloss: "strawberry", root: "strawberry" }
+  - { id: pistachio,  kind: flavor, form: "bessássyi",  gloss: "pistachio",  root: "pistachio" }
+  - { id: oreo,       kind: flavor, form: "óriio",      gloss: "cookies & cream (Oreo)", root: "Oreo" }
+  - { id: mango,      kind: flavor, form: "béįyo",      gloss: "mango",      root: "mango" }
+  - { id: hazelnut,   kind: flavor, form: "rhéizńt",    gloss: "hazelnut",   root: "hazelnut",   note: "Like coconut: the ń is a syllable all by itself." }
   - { id: go-ahead,   form: "Ouhe!",  gloss: "go ahead!", root: "go ahead!" }
   - { id: thanks,     form: "O!",     gloss: "thanks!",   root: "owe (you)!" }
 
-# The sentence pattern: frame + flavour. Learners type the whole thing.
+# The sentence pattern: frame + flavor. On the letter board, learners spell the whole thing.
 pattern:
   frame: "Ounahe eth"
   gloss: "(I'm) going ahead with …"
@@ -56,7 +58,7 @@ steps:
   - { type: flavor-name, flavor: oreo,     mode: drag, options: [oreo, coconut, hazelnut] }
   - { type: flavor-name, flavor: mango,    mode: drag, options: [mango, strawberry, oreo] }
 
-  - { type: phase, icon: "⌨️", label: "Now type them" }
+  - { type: phase, icon: "🔤", label: "Now spell them on the board" }
   - { type: flavor-name, flavor: mint,       mode: type }
   - { type: flavor-name, flavor: mango,      mode: type }
   - { type: flavor-name, flavor: chocolate,  mode: type }
@@ -64,17 +66,17 @@ steps:
   - { type: flavor-name, flavor: strawberry, mode: type }
 
   - { type: phase, icon: "🧑‍🍳", label: "You're the shopkeeper. Listen, then scoop." }
-  - { type: order-listen, customer: pup, flavor: pistachio, ponder: [mint, chocolate, mango] }
-  - { type: order-listen, customer: kit, flavor: mango,     ponder: [strawberry, vanilla, oreo] }
-  - { type: order-listen, customer: bun, flavor: hazelnut,  ponder: [coconut, chocolate, pistachio] }
-  - { type: order-listen, customer: pup, flavor: oreo,      ponder: [vanilla, mint, hazelnut] }
+  - { type: order-listen, customer: lady, flavor: pistachio, ponder: [mint, chocolate, mango] }
+  - { type: order-listen, customer: boy, flavor: mango,     ponder: [strawberry, vanilla, oreo] }
+  - { type: order-listen, customer: girl, flavor: hazelnut,  ponder: [coconut, chocolate, pistachio] }
+  - { type: order-listen, customer: lady, flavor: oreo,      ponder: [vanilla, mint, hazelnut] }
 
   - { type: phase, icon: "🙋", label: "Now you're the customer. Say what you want." }
-  - { type: order-say, customer: kit, flavor: strawberry, ponder: [mango, mint],          mode: drag, distractors: [go-ahead, vanilla, mango] }
-  - { type: order-say, customer: kit, flavor: coconut,    ponder: [vanilla, hazelnut],    mode: drag, distractors: [thanks, oreo, chocolate] }
-  - { type: order-say, customer: bun, flavor: mint,       ponder: [pistachio, chocolate], mode: type }
-  - { type: order-say, customer: pup, flavor: chocolate,  ponder: [hazelnut, oreo],       mode: type }
-  - { type: order-say, customer: kit, flavor: vanilla,    ponder: [mango, coconut, oreo], mode: type }
+  - { type: order-say, customer: boy, flavor: strawberry, ponder: [mango, mint],          mode: drag, distractors: [go-ahead, vanilla, mango] }
+  - { type: order-say, customer: boy, flavor: coconut,    ponder: [vanilla, hazelnut],    mode: drag, distractors: [thanks, oreo, chocolate] }
+  - { type: order-say, customer: girl, flavor: mint,       ponder: [pistachio, chocolate], mode: type }
+  - { type: order-say, customer: lady, flavor: chocolate,  ponder: [hazelnut, oreo],       mode: type }
+  - { type: order-say, customer: boy, flavor: vanilla,    ponder: [mango, coconut, oreo], mode: type }
 
   - { type: phase, icon: "🌱", label: "Where the words come from" }
   - { type: roots, words: [vanilla, chocolate, coconut, mint, strawberry, pistachio, oreo, mango, hazelnut], pattern: true }

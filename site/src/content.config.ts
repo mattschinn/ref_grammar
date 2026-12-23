@@ -65,7 +65,11 @@ const actor = z.object({
 	mood: mood.optional(),
 	look: look.optional(),
 	holds: z.string().optional(), // "cone:mint" or "cone:mint+mango"
+	// moments only: walk on from / off to this side the first time the moment is shown
+	enter: z.enum(['left', 'right']).optional(),
+	exit: z.enum(['left', 'right']).optional(),
 });
+// drag: word tiles into the bubble; type: spell it on the felt letter board
 const mode = z.enum(['drag', 'type']);
 const pictureLessons = defineCollection({
 	loader: glob({ pattern: '**/*.yaml', base: './src/content/picture-lessons' }),

@@ -1,4 +1,4 @@
-/* GENERATED from site/design/presets/neutral-260716.json on 2026-07-16 — do not edit by hand.
+/* GENERATED from site/design/presets/neutral-260716.json on 2026-11-23 — do not edit by hand.
    Single source of truth for site design. Edit the preset + re-run site/scripts/apply-design.mjs.
    Other stylesheets consume these --cl-* tokens; the bridge at the bottom maps Starlight's
    --sl-* variables onto them. */
@@ -7,7 +7,7 @@
   /* — fonts — */
   --cl-font-body: 'EB Garamond', Brill, Georgia, serif;
   --cl-font-heading: 'DM Sans', 'IBM Plex Sans', sans-serif;
-  --cl-font-ui: var(--cl-font-body);
+  --cl-font-ui: 'DM Sans', 'IBM Plex Sans', sans-serif;
   --cl-font-code: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
   --cl-font-conlang: 'EB Garamond', serif;
   --cl-font-etym: var(--cl-font-body);

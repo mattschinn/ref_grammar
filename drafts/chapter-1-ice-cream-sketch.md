@@ -1,7 +1,7 @@
 # Chapter 1 lesson sketch: At the ice cream shop
 
 **Source:** the author's lesson sketch, pasted into a Claude Code session on 2026-11-16. Kept nearly verbatim (list formatting and a few typos fixed; dashes normalized) as the design record behind `site/src/content/picture-lessons/c1-l1.yaml` and `c1-l2.yaml`.
-**Status:** built as picture lessons (see `planning/lessons-plan.md` §14). The word forms are **not yet canon**; §14 lists where they differ from the dictionary.
+**Status:** built as picture lessons (see `planning/lessons-plan.md` §14). The word forms are **not yet canon**; §14 lists where they differ from the dictionary. Revised by `drafts/chapter-1-revisions-round-2.md` (letter board, thought-bubble reel, the Tenpenny Creamery restyle, walking; §14.1).
 
 Theme: whimsical, carefree ice cream shop, summer. Modelled on Rosetta Stone, using vector graphics: lots of visuals, little text.
 

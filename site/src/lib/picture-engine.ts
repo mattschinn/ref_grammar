@@ -1,14 +1,28 @@
 // Client runtime for picture lessons: a step machine over one stage (an SVG
-// scene from scene-art.ts plus an HTML overlay for bubbles). Drag-and-drop
-// uses pointer events (mouse + touch); tapping a tile or pressing Enter on it
-// does the same. Typing is lenient about diacritics: the right base letters
-// pass, and the bubble then shows the proper spelling.
+// scene from scene-art.ts plus an HTML overlay for bubbles).
+//
+// Two ways to answer:
+// - Word tiles (drag mode): drag a tile into the empty bubble, or tap it.
+// - The spelling board (type mode): letter tiles on a wooden rack, spelled
+//   out on a game-board strip (BOARD_LOOK 'tiles'; the round-2 felt letter
+//   board is kept as 'felt'). The rack holds the letters the answer needs "and
+//   then some" (the bare letter beside each accented one, and a few strays).
+//   Drag or tap them into the board's squares; a physical keyboard works too.
+//   Wrong letters pop back out; right ones stay put, a little off-kilter.
+//
+// Drops are forgiving: a word tile counts as dropped if it lands anywhere on
+// the picture, and a letter tile goes to the nearest square within reach.
+//
+// People walk on and off with procedural walking (gait.ts, via scene-art's
+// makeWalker). Deciding customers think in a slot-machine thought bubble.
 
-import { renderScene, coneIcon, W, H, type ActorState, type SceneSpec } from './scene-art';
+import { renderScene, coneIcon, makeWalker, W, H, FLOOR, SIZE, SPOTS, type ActorState, type SceneSpec } from './scene-art';
 
 type Word = { id: string; kind: 'word' | 'flavor'; form: string; gloss: string; root?: string; note?: string };
 type Line = { who: string; say: string } & Partial<ActorState>;
-type Moment = { set: 'street' | 'counter'; actors: ActorState[]; lines: Line[] };
+type Side = 'left' | 'right';
+type MActor = ActorState & { enter?: Side; exit?: Side };
+type Moment = { set: 'street' | 'counter'; actors: MActor[]; lines: Line[] };
 interface Data {
   id: string;
   words: Record<string, Word>;
@@ -20,17 +34,28 @@ interface Data {
   next: { href: string; title: string } | null;
 }
 
-const KEEPER: ActorState = { who: 'bear', at: 590, look: 'left' };
-const CUSTOMER_AT = 220;
+const KEEPER: ActorState = { who: 'keeper', at: SPOTS.counter.keeper, look: 'left' };
+const CUSTOMER_AT = SPOTS.counter.left;
+const OFF = { left: -70, right: W + 70 };
 
-/* ---------------------------------------------------------- text matching */
+/* ---------------------------------------------------------- letters */
 
-const PUNCT = /[!?.,;:"“”‘’'¡¿…]/g;
-/** Exact comparison: case/punctuation/spacing-insensitive, diacritics count. */
-export const exactNorm = (s: string) => s.normalize('NFC').toLowerCase().replace(PUNCT, '').replace(/\s+/g, ' ').trim();
-/** Lenient comparison: also drops diacritics, the dotless ı and the interpunct. */
-export const fold = (s: string) =>
-  exactNorm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i').replace(/·/g, '').replace(/\s+/g, ' ').trim();
+const PUNCT = /[!?.,;:"“”‘’'¡¿…·\-]/;
+/** The board's letters are capitals; compare by NFC capital. */
+const cap = (s: string) => s.normalize('NFC').toUpperCase();
+const baseOf = (c: string) => c.normalize('NFD')[0];
+
+/** The spelling board's look: 'tiles' (letter tiles, round 3) or 'felt' (the felt letter board, round 2). */
+const BOARD_LOOK: 'tiles' | 'felt' = 'tiles';
+const LT_CLASS = BOARD_LOOK === 'tiles' ? 'is-tile' : 'is-felt';
+/** A tile set down by hand never lands square: a small random tilt and nudge. */
+function tilt(t: HTMLElement, deg: number, px: number) {
+  if (BOARD_LOOK !== 'tiles') return;
+  const r = (n: number) => ((Math.random() * 2 - 1) * n).toFixed(2);
+  t.style.setProperty('--tilt', `${r(deg)}deg`);
+  t.style.setProperty('--nx', `${r(px)}px`);
+  t.style.setProperty('--ny', `${r(px)}px`);
+}
 
 const shuffle = <T,>(a: T[]) => a.map((v) => [Math.random(), v] as const).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -48,7 +73,14 @@ export function mount(root: HTMLElement) {
 
   const W_ = (id: string) => data.words[id];
   const flavorWords = Object.values(data.words).filter((w) => w.kind === 'flavor');
+  const menu = flavorWords.map((w) => w.form);
   const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, reduce ? Math.min(ms, 350) : ms));
+  /** Every capital letter the lesson's words use: the pool for stray letters in the tray. */
+  const LESSON_TEXT = [...cap(Object.values(data.words).map((w) => w.form).join('') + (data.pattern?.frame ?? ''))].filter((c) => /\p{L}/u.test(c));
+  const ALPHABET = [...new Set(LESSON_TEXT)];
+  /** A tile's point value: the rarer the letter in this lesson's words, the more it's worth (1–5). */
+  const LETTER_COUNT = LESSON_TEXT.reduce((m, c) => m.set(c, (m.get(c) ?? 0) + 1), new Map<string, number>());
+  const points = (c: string) => { const n = LETTER_COUNT.get(c) ?? 0; return n >= 9 ? 1 : n >= 5 ? 2 : n >= 3 ? 3 : n >= 2 ? 4 : 5; };
 
   /* ----------------------------------------------------------- sound */
   let muted = localStorage.getItem('pl-mute') === '1';
@@ -82,6 +114,7 @@ export function mount(root: HTMLElement) {
   }
   const ding = () => tone([660, 990]);
   const bonk = () => tone([196, 165], 0.13, 'triangle', 0.08);
+  const click = () => tone([1800], 0.018, 'square', 0.025); // a letter pressed into felt; a reel ticking past
   function play(key: string) {
     const url = data.audio[key];
     if (url && !muted) new Audio(url).play().catch(() => {});
@@ -97,7 +130,7 @@ export function mount(root: HTMLElement) {
   let anchors: Record<string, { x: number; y: number; headHalf: number }> = {};
   let tagAt: { x: number; y: number } | undefined;
   function paint(spec: SceneSpec, title = '') {
-    const r = renderScene(spec, { title, animate: !reduce });
+    const r = renderScene(spec, { title, animate: !reduce, menu });
     host.innerHTML = r.svg;
     anchors = r.anchors;
     tagAt = r.tag;
@@ -147,8 +180,9 @@ export function mount(root: HTMLElement) {
     const a = anchors[who];
     const b = document.createElement('div');
     b.className = 'pl-thought';
-    b.dataset.ax = String(a.x - 40);
-    b.dataset.ay = String(a.y - 18);
+    // float toward the middle of the frame, puffs trailing back to the thinker
+    b.dataset.ax = String(a.x < W / 2 ? a.x + 46 : a.x - 46);
+    b.dataset.ay = String(a.y - 14);
     b.innerHTML = '<span class="pl-thought-in"></span>';
     overlay.append(b);
     layout();
@@ -165,6 +199,41 @@ export function mount(root: HTMLElement) {
     el.classList.add('is-pop');
   };
 
+  /* --------------------------------------------------------- walking */
+  type Mover = { actor: ActorState; from: number; to: number };
+  /**
+   * Walk people across the set (side view), then hand the frame back to the
+   * standing front view. `others` stay put while the movers walk.
+   */
+  async function walk(set: 'street' | 'counter', others: ActorState[], movers: Mover[], title = '') {
+    if (reduce || !movers.length) return;
+    paint({ set, actors: others }, title);
+    const svg = host.querySelector('svg')!;
+    const layer = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    svg.append(layer);
+    const size = SIZE[set], floor = FLOOR[set];
+    const PACE = 1.3; // a touch brisker than life: lessons shouldn't wait on walking
+    const ws = movers.map((m) => ({ m, wk: makeWalker(m.actor.who, size, { holds: m.actor.holds, mood: m.actor.mood }), dir: Math.sign(m.to - m.from) || 1, dist: Math.abs(m.to - m.from) }));
+    await new Promise<void>((res) => {
+      const t0 = performance.now();
+      const frame = (now: number) => {
+        const sec = (now - t0) / 1000;
+        let html = '', done = 0;
+        for (const w of ws) {
+          const t = sec * w.wk.gait.freq * PACE;
+          const travelled = w.wk.gait.at(t).X * size;
+          if (travelled >= w.dist) { done++; if (w.m.to > -40 && w.m.to < W + 40) html += w.wk.frame(null, w.m.to, floor, w.dir); continue; }
+          html += w.wk.frame(t, w.m.from + w.dir * travelled, floor, w.dir);
+        }
+        layer.innerHTML = html;
+        if (done === ws.length) res();
+        else requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+    await wait(120);
+  }
+
   /* ------------------------------------------------------- controls */
   function nextButton(label = '→'): Promise<void> {
     return new Promise((res) => {
@@ -178,12 +247,93 @@ export function mount(root: HTMLElement) {
     });
   }
 
+  type DropZone = {
+    /** The area that counts as "on" a target: the target itself by default. */
+    zone?: (target: Element) => Element | null;
+    /** How far (px) outside that area a drop still counts. */
+    reach?: number;
+    /** A drop that hits nothing: fly back by default. */
+    onMiss?: (ghost: HTMLElement) => void;
+  };
+  /**
+   * Make `src` draggable onto elements matching `sel`. A short press is a tap.
+   * The target is the one nearest the dragged tile's centre (or the pointer),
+   * within `reach` of its zone, so near misses still land.
+   * onDrop gets the target and the ghost; it must remove the ghost or fly it back.
+   */
+  function draggable(src: HTMLElement, sel: string, can: () => boolean, onTap: () => void, onDrop: (target: Element, ghost: HTMLElement) => void, dz: DropZone = {}) {
+    const reach = dz.reach ?? 24;
+    const nearest = (pts: { x: number; y: number }[]) => {
+      let best: Element | null = null, bd = Infinity;
+      for (const el of document.querySelectorAll(sel)) {
+        const z = (dz.zone?.(el) ?? el).getBoundingClientRect();
+        for (const p of pts) {
+          const d = Math.hypot(Math.max(z.left - p.x, 0, p.x - z.right), Math.max(z.top - p.y, 0, p.y - z.bottom));
+          // inside two zones at once (nested): prefer the one whose centre is closer
+          const tie = d === 0 ? Math.hypot(p.x - (z.left + z.right) / 2, p.y - (z.top + z.bottom) / 2) / 1e4 : 0;
+          if (d + tie < bd) { bd = d + tie; best = el; }
+        }
+      }
+      return bd <= reach ? best : null;
+    };
+    src.addEventListener('click', (e) => { if (e.detail === 0 && can()) onTap(); }); // keyboard Enter/Space
+    src.addEventListener('pointerdown', (e) => {
+      if (e.button > 0 || !can()) return;
+      e.preventDefault();
+      const r = src.getBoundingClientRect();
+      const off = { x: e.clientX - r.left, y: e.clientY - r.top };
+      const start = { x: e.clientX, y: e.clientY };
+      let ghost: HTMLElement | null = null;
+      let over: Element | null = null;
+      const move = (ev: PointerEvent) => {
+        if (!ghost && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 6) {
+          ghost = src.cloneNode(true) as HTMLElement;
+          ghost.classList.remove('is-placed', 'is-wrong');
+          ghost.classList.add('pl-ghost');
+          ghost.style.width = `${r.width}px`;
+          ghost.style.height = `${r.height}px`;
+          ghost.style.font = getComputedStyle(src).font; // the ghost lives outside the lesson's styles
+          document.body.append(ghost);
+          src.classList.add('is-lifted');
+        }
+        if (!ghost) return;
+        const gx = ev.clientX - off.x, gy = ev.clientY - off.y;
+        ghost.style.left = `${gx}px`;
+        ghost.style.top = `${gy}px`;
+        const under = nearest([{ x: gx + r.width / 2, y: gy + r.height / 2 }, { x: ev.clientX, y: ev.clientY }]);
+        if (under !== over) { over?.classList.remove('is-over'); under?.classList.add('is-over'); over = under; }
+      };
+      const up = (ev: PointerEvent) => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        over?.classList.remove('is-over');
+        if (!ghost) { if (ev.type === 'pointerup') onTap(); return; }
+        src.classList.remove('is-lifted');
+        if (over) onDrop(over, ghost);
+        else if (dz.onMiss) dz.onMiss(ghost);
+        else flyBack(ghost, src);
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    });
+  }
+  async function flyBack(ghost: HTMLElement, to: HTMLElement) {
+    const r = to.getBoundingClientRect();
+    ghost.style.transition = 'left .22s ease, top .22s ease';
+    ghost.style.left = `${r.left}px`;
+    ghost.style.top = `${r.top}px`;
+    await wait(230);
+    ghost.remove();
+  }
+
   type DropResult = 'ok' | 'no' | 'keep';
   /**
    * Word tiles. Drag one onto the active `.pl-drop`, or tap it / press Enter.
    * onPick decides: 'ok' (tile is used up), 'no' (bounce back), 'keep' (accepted, stays available).
    */
-  function tileBank(items: { key: string; label: string; icon?: string }[], onPick: (key: string) => Promise<DropResult> | DropResult) {
+  function tileBank(items: { key: string; label: string }[], onPick: (key: string) => Promise<DropResult> | DropResult) {
     const bank = document.createElement('div');
     bank.className = 'pl-bank';
     let busy = false;
@@ -199,142 +349,272 @@ export function mount(root: HTMLElement) {
         if (res === 'no') { shake(tile); bonk(); }
         if (ghost) await flyBack(ghost, tile);
       }
-      tile.classList.remove('is-lifted');
       busy = false;
     };
     for (const it of items) {
       const t = document.createElement('button');
       t.className = 'pl-tile';
       t.dataset.key = it.key;
-      t.innerHTML = (it.icon ?? '') + `<span class="pl-cl">${esc(it.label)}</span>`;
-      t.addEventListener('click', (e) => { if (e.detail === 0) handle(t, null); }); // keyboard
-      t.addEventListener('pointerdown', (e) => {
-        if (t.disabled || busy || e.button > 0) return;
-        e.preventDefault();
-        const r = t.getBoundingClientRect();
-        const off = { x: e.clientX - r.left, y: e.clientY - r.top };
-        const start = { x: e.clientX, y: e.clientY };
-        let ghost: HTMLElement | null = null;
-        let over: Element | null = null;
-        const move = (ev: PointerEvent) => {
-          if (!ghost && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 6) {
-            ghost = t.cloneNode(true) as HTMLElement;
-            ghost.classList.add('pl-ghost');
-            ghost.style.width = `${r.width}px`;
-            document.body.append(ghost);
-            t.classList.add('is-lifted');
-          }
-          if (!ghost) return;
-          ghost.style.left = `${ev.clientX - off.x}px`;
-          ghost.style.top = `${ev.clientY - off.y}px`;
-          ghost.hidden = true;
-          const under = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.pl-drop.is-active') ?? null;
-          ghost.hidden = false;
-          if (under !== over) { over?.classList.remove('is-over'); under?.classList.add('is-over'); over = under; }
-        };
-        const up = (ev: PointerEvent) => {
-          window.removeEventListener('pointermove', move);
-          window.removeEventListener('pointerup', up);
-          window.removeEventListener('pointercancel', up);
-          over?.classList.remove('is-over');
-          if (!ghost) { if (ev.type === 'pointerup') handle(t, null); return; } // a tap
-          if (over) handle(t, ghost);
-          else flyBack(ghost, t).then(() => t.classList.remove('is-lifted'));
-        };
-        window.addEventListener('pointermove', move);
-        window.addEventListener('pointerup', up);
-        window.addEventListener('pointercancel', up);
-      });
+      t.innerHTML = `<span class="pl-cl">${esc(it.label)}</span>`;
+      // there is one blank at a time, so the whole picture is the drop zone
+      draggable(t, '.pl-drop.is-active', () => !t.disabled && !busy, () => handle(t, null), (_o, ghost) => handle(t, ghost), { zone: (el) => el.closest('.pl-stage'), reach: 0 });
       bank.append(t);
     }
     below.append(bank);
     return bank;
   }
-  async function flyBack(ghost: HTMLElement, tile: HTMLElement) {
-    const r = tile.getBoundingClientRect();
-    ghost.style.transition = 'left .22s ease, top .22s ease';
-    ghost.style.left = `${r.left}px`;
-    ghost.style.top = `${r.top}px`;
-    await wait(230);
-    ghost.remove();
+
+  /* ---------------------------------------------------- letter board */
+
+  /**
+   * The tray's letters, sorted like a letter box: enough to spell `base` plus
+   * `need`, or `base` plus any of the `alts` (so a wrong order can really be
+   * spelled); the bare letter beside each accented one; and a few strays.
+   */
+  function supplyFor(need: string, alts: string[] = [], base = '') {
+    const letters = (s: string) => [...cap(s)].filter((c) => /\p{L}/u.test(c));
+    const count = (cs: string[]) => cs.reduce((m, c) => m.set(c, (m.get(c) ?? 0) + 1), new Map<string, number>());
+    const most = new Map<string, number>();
+    for (const w of [need, ...alts]) for (const [c, k] of count(letters(w))) most.set(c, Math.max(most.get(c) ?? 0, k));
+    const bag = letters(base);
+    for (const [c, k] of most) for (let i = 0; i < k; i++) bag.push(c);
+    for (const c of new Set(bag)) { const b = baseOf(c); if (b !== c && !bag.includes(b)) bag.push(b); }
+    const strays = shuffle(ALPHABET.filter((c) => !bag.includes(c)));
+    bag.push(...strays.slice(0, Math.max(3, Math.round(letters(base + need).length * 0.3))));
+    return bag.sort((a, b) => baseOf(a).localeCompare(baseOf(b)) || a.localeCompare(b));
   }
 
-  /** Special letters this lesson's answers use, as tap-to-insert keys. */
-  const SPECIALS = [...new Set([...Object.values(data.words).map((w) => w.form).join('')].filter((c) => /[^\x00-\x7F]/.test(c) && c !== '·'))];
-
-  /** A type-in box inside `container`. Resolves when check() returns true. */
-  function typeBox(container: HTMLElement, check: (text: string) => Promise<boolean> | boolean, placeholder = '…') {
-    return new Promise<void>((res) => {
-      const form = document.createElement('form');
-      form.className = 'pl-typebox';
-      form.innerHTML = `<input class="pl-cl" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the words" placeholder="${esc(placeholder)}"/><button type="submit" aria-label="Check">✓</button>`;
-      container.append(form);
-      const input = form.querySelector('input')!;
-      if (SPECIALS.length) {
-        const keys = document.createElement('div');
-        keys.className = 'pl-keys';
-        keys.setAttribute('aria-label', 'Special letters');
-        for (const c of SPECIALS) {
-          const k = document.createElement('button');
-          k.type = 'button';
-          k.className = 'pl-key pl-cl';
-          k.textContent = c;
-          k.addEventListener('click', () => {
-            const s = input.selectionStart ?? input.value.length, e = input.selectionEnd ?? s;
-            input.value = input.value.slice(0, s) + c + input.value.slice(e);
-            input.focus();
-            input.setSelectionRange(s + c.length, s + c.length);
-          });
-          keys.append(k);
-        }
-        below.append(keys);
-      }
-      layout();
-      input.focus({ preventScroll: true });
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!input.value.trim()) return;
-        if (await check(input.value)) {
-          form.remove();
-          below.querySelector('.pl-keys')?.remove();
-          res();
+  type Slot = { el: HTMLElement; want: string | null; tile: HTMLButtonElement | null; locked: boolean; free: boolean };
+  interface BoardSpec {
+    /** Fixed rows spell a known answer (one slot per letter). A free row takes up to `free` letters, any word. */
+    rows: ({ text: string } | { free: number })[];
+    supply: string[];
+    /** Free boards are submitted with the bell. Return true when the board is done. */
+    onSubmit?: (freeText: string) => Promise<boolean> | boolean;
+  }
+  /** A felt letter board and its tray of letters. Resolves when the answer is up. */
+  function letterBoard(spec: BoardSpec) {
+    return new Promise<void>((resolve) => {
+      const wrap = document.createElement('div');
+      wrap.className = `pl-boardwrap ${BOARD_LOOK === 'tiles' ? 'is-tiles' : 'is-felt'}`;
+      const board = document.createElement('div');
+      board.className = 'pl-board';
+      board.setAttribute('role', 'group');
+      board.setAttribute('aria-label', 'Letter board');
+      const felt = document.createElement('div');
+      felt.className = 'pl-felt';
+      board.append(felt);
+      const slots: Slot[] = [];
+      const hasFree = spec.rows.some((r) => 'free' in r);
+      for (const row of spec.rows) {
+        const r = document.createElement('div');
+        r.className = 'pl-groove';
+        if ('free' in row) {
+          r.classList.add('is-free');
+          for (let i = 0; i < row.free; i++) {
+            const s = document.createElement('span');
+            s.className = 'pl-slot';
+            r.append(s);
+            slots.push({ el: s, want: null, tile: null, locked: false, free: true });
+          }
         } else {
-          shake(form);
-          input.select();
+          for (const word of row.text.split(/\s+/)) {
+            const wd = document.createElement('span');
+            wd.className = 'pl-word';
+            for (const ch of word.normalize('NFC')) {
+              const s = document.createElement('span');
+              if (PUNCT.test(ch)) {
+                s.className = 'pl-slot is-fixed';
+                s.innerHTML = `<span class="pl-lt ${BOARD_LOOK === 'tiles' ? 'is-punct' : LT_CLASS} is-placed is-locked">${esc(ch)}</span>`;
+              } else {
+                s.className = 'pl-slot';
+                slots.push({ el: s, want: cap(ch), tile: null, locked: false, free: false });
+              }
+              wd.append(s);
+            }
+            r.append(wd);
+          }
         }
+        felt.append(r);
+      }
+      const tray = document.createElement('div');
+      tray.className = 'pl-tray';
+      tray.setAttribute('aria-label', 'Letters');
+      wrap.append(board, tray);
+      let bell: HTMLButtonElement | null = null;
+      if (hasFree) {
+        bell = document.createElement('button');
+        bell.className = 'pl-bell';
+        bell.textContent = '🛎️';
+        bell.setAttribute('aria-label', 'Order');
+        wrap.append(bell);
+      }
+      below.append(wrap);
+
+      let busy = false, misses = 0;
+      const home = new Map<HTMLButtonElement, HTMLElement>();
+      const fixed = slots.filter((s) => !s.free), free = slots.filter((s) => s.free);
+      const slotOf = (el: Element) => slots.find((s) => s.el === el);
+      const nextEmpty = () => fixed.find((s) => !s.tile) ?? free.find((s) => !s.tile);
+
+      const toTray = (t: HTMLButtonElement) => {
+        const s = slots.find((x) => x.tile === t);
+        if (s) s.tile = null;
+        t.classList.remove('is-placed', 'is-wrong');
+        tilt(t, 1.5, 0);
+        home.get(t)!.append(t);
+        packFree();
+      };
+      const toSlot = (t: HTMLButtonElement, s: Slot) => {
+        if (s.locked) return;
+        if (s.tile && s.tile !== t) toTray(s.tile);
+        const prev = slots.find((x) => x.tile === t);
+        if (prev) prev.tile = null;
+        s.tile = t;
+        s.el.append(t);
+        t.classList.add('is-placed');
+        tilt(t, 5, 2);
+        click();
+        packFree();
+        changed();
+      };
+      // a free row has no gaps: letters slide left
+      function packFree() {
+        const tiles = free.map((s) => s.tile).filter(Boolean) as HTMLButtonElement[];
+        free.forEach((s, i) => { s.tile = tiles[i] ?? null; if (s.tile) s.el.append(s.tile); });
+      }
+      function changed() {
+        if (!hasFree && fixed.every((s) => s.tile)) {
+          busy = true;
+          setTimeout(check, 320);
+        }
+      }
+      function ghosts(all: boolean) {
+        for (const s of fixed) {
+          if (s.locked) continue;
+          s.el.dataset.ghost = s.want!;
+          if (!all) break;
+        }
+      }
+      async function check() {
+        let wrong = 0;
+        for (const s of fixed) {
+          if (!s.tile) { wrong++; continue; }
+          if (s.tile.dataset.ch === s.want) {
+            s.locked = true;
+            s.tile.classList.add('is-locked');
+            s.el.classList.add('is-locked');
+            delete s.el.dataset.ghost;
+          } else {
+            wrong++;
+            s.tile.classList.add('is-wrong');
+          }
+        }
+        if (wrong) {
+          bonk();
+          shake(board);
+          misses++;
+          await wait(450);
+          for (const s of fixed) if (s.tile && !s.locked) toTray(s.tile);
+          if (misses >= 2) ghosts(misses >= 3);
+          busy = false;
+          return;
+        }
+        if (hasFree) {
+          const text = free.map((s) => s.tile?.dataset.ch ?? '').join('');
+          if (!text) { shake(board); busy = false; return; }
+          const ok = await spec.onSubmit!(text);
+          if (!ok) { busy = false; return; }
+        }
+        // done: every letter gives a little press, in reading order
+        slots.forEach((s, i) => s.tile && setTimeout(() => pop(s.tile!), i * 40));
+        document.removeEventListener('keydown', onKey);
+        await wait(500 + slots.length * 40);
+        wrap.remove();
+        resolve();
+      }
+
+      // the tray: one compartment per letter, so an empty compartment shows where a letter lives
+      // (a drop within ~¾ of a square of a square lands in it)
+      const reach = Math.max(20, (slots[0]?.el.offsetWidth ?? 40) * 0.75);
+      for (const ch of spec.supply) {
+        const cell = document.createElement('span');
+        cell.className = 'pl-cell';
+        const t = document.createElement('button');
+        t.className = `pl-lt ${LT_CLASS}`;
+        t.dataset.ch = ch;
+        t.textContent = ch;
+        if (BOARD_LOOK === 'tiles') {
+          t.insertAdjacentHTML('beforeend', `<span class="pl-pts" aria-hidden="true">${points(ch)}</span>`);
+          tilt(t, 1.5, 0);
+        }
+        t.setAttribute('aria-label', ch);
+        cell.append(t);
+        tray.append(cell);
+        home.set(t, cell);
+        const tap = () => {
+          if (busy) return;
+          const s = slots.find((x) => x.tile === t);
+          if (s) { if (!s.locked) { toTray(t); click(); } return; }
+          const e = nextEmpty();
+          if (e) toSlot(t, e);
+        };
+        draggable(t, '.pl-slot:not(.is-fixed):not(.is-locked)', () => !busy && !slots.find((x) => x.tile === t)?.locked, tap, async (target, ghost) => {
+          ghost.remove();
+          const s = slotOf(target);
+          if (!s || s.locked) return;
+          if (s.free && !s.tile) toSlot(t, free.find((x) => !x.tile) ?? s);
+          else toSlot(t, s);
+        }, {
+          reach,
+          // a placed tile dragged off the board goes back to the rack
+          onMiss: (ghost) => {
+            if (slots.some((x) => x.tile === t)) { ghost.remove(); toTray(t); click(); }
+            else flyBack(ghost, t);
+          },
+        });
+      }
+
+      // a physical keyboard types too: a key picks its letter from the tray (the bare one first)
+      const onKey = (e: KeyboardEvent) => {
+        if (busy || e.ctrlKey || e.metaKey || e.altKey) return;
+        if ((e.target as HTMLElement)?.closest?.('input, textarea')) return;
+        if (e.key === 'Backspace') {
+          const last = [...slots].reverse().find((s) => s.tile && !s.locked);
+          if (last) { e.preventDefault(); toTray(last.tile!); click(); }
+          return;
+        }
+        if (e.key === 'Enter' && bell) { e.preventDefault(); bell.click(); return; }
+        if (e.key.length !== 1 || !/\p{L}/u.test(e.key)) return;
+        const k = cap(e.key);
+        const inTray = [...tray.querySelectorAll<HTMLButtonElement>('.pl-lt')];
+        const t = inTray.find((x) => x.dataset.ch === k) ?? inTray.find((x) => baseOf(x.dataset.ch!) === baseOf(k));
+        const s = nextEmpty();
+        if (t && s) { e.preventDefault(); toSlot(t, s); }
+      };
+      document.addEventListener('keydown', onKey);
+      bell?.addEventListener('click', () => {
+        if (busy) return;
+        busy = true;
+        tone([1320, 1980], 0.09, 'sine', 0.05);
+        check();
       });
+
+      // the bubble above stays blank while the board is up
+      layout();
+      (tray.querySelector('.pl-lt') as HTMLElement | null)?.focus({ preventScroll: true });
+      // expose hinting for free rows (used by orders)
+      (wrap as any).hintFree = (text: string) => {
+        [...cap(text)].forEach((c, i) => { if (free[i]) free[i].el.dataset.ghost = c; });
+      };
     });
   }
-
-  /** Tell the learner how it's really spelled when they skipped the marks. */
-  function spellingNote(typed: string, answer: string) {
-    if (exactNorm(typed) === exactNorm(answer)) return;
-    const n = document.createElement('p');
-    n.className = 'pl-note';
-    n.innerHTML = `✓ <span class="pl-cl">${esc(answer)}</span>`;
-    below.append(n);
-  }
-
-  /** Hints escalate on repeated misses: first letters, then the whole answer. */
-  function hinter(answer: string) {
-    let misses = 0;
-    const el = document.createElement('p');
-    el.className = 'pl-hint';
-    return {
-      miss() {
-        misses++;
-        bonk();
-        if (misses === 2) el.innerHTML = `💡 <span class="pl-cl">${esc(answer.slice(0, Math.max(2, Math.ceil(answer.length / 3))))}…</span>`;
-        if (misses >= 3) el.innerHTML = `💡 <span class="pl-cl">${esc(answer)}</span>`;
-        if (misses >= 2 && !el.isConnected) below.append(el);
-      },
-    };
-  }
+  const currentBoard = () => below.querySelector<HTMLElement>('.pl-boardwrap') as any;
 
   /* ------------------------------------------------------------ steps */
 
   function actorsAt(m: Moment, i: number): ActorState[] {
-    const st = m.actors.map((a) => ({ ...a }));
+    const st: ActorState[] = m.actors.map(({ enter, exit, ...a }) => ({ ...a }));
     for (let k = 0; k <= i; k++) {
       const { who, say, ...over } = m.lines[k];
       const a = st.find((x) => x.who === who)!;
@@ -342,11 +622,18 @@ export function mount(root: HTMLElement) {
     }
     return st;
   }
-  const altFor = (m: Moment) => (m.set === 'street' ? 'Outside the ice cream shop' : 'At the ice cream counter');
+  const altFor = (m: Moment) => (m.set === 'street' ? 'Outside the Tenpenny Creamery, on the wharf' : 'Inside the creamery, at the dipping cabinet');
   const bubbleText = (w: Word) => `<span class="pl-cl">${esc(w.form)}</span>${speakerBtn(w.id)}`;
 
   async function present(s: any) {
     const m = data.moments[s.moment];
+    // people with somewhere to come from walk on first
+    const enter = m.actors.filter((a) => a.enter);
+    if (enter.length) {
+      clearOverlay();
+      const still = actorsAt(m, -1).filter((a) => !enter.some((e) => e.who === a.who));
+      await walk(m.set, still, enter.map((a) => ({ actor: { who: a.who, at: a.at, holds: a.holds }, from: OFF[a.enter!], to: a.at })), altFor(m));
+    }
     for (let i = 0; i < m.lines.length; i++) {
       paint({ set: m.set, actors: actorsAt(m, i) }, altFor(m));
       clearOverlay();
@@ -355,6 +642,15 @@ export function mount(root: HTMLElement) {
       pop(b);
       play(m.lines[i].say);
       if (i < m.lines.length - 1) await wait(1900);
+    }
+    const exit = m.actors.filter((a) => a.exit);
+    if (exit.length) {
+      await wait(1500);
+      clearOverlay();
+      const end = actorsAt(m, m.lines.length - 1);
+      const still = end.filter((a) => !exit.some((e) => e.who === a.who));
+      await walk(m.set, still, exit.map((a) => { const now = end.find((x) => x.who === a.who)!; return { actor: { who: a.who, at: now.at, holds: now.holds }, from: now.at, to: OFF[a.exit!] }; }), altFor(m));
+      paint({ set: m.set, actors: still }, altFor(m));
     }
     await nextButton();
   }
@@ -388,12 +684,9 @@ export function mount(root: HTMLElement) {
         });
       });
     } else {
-      const h = hinter(answer.form);
-      await typeBox(b, (t) => {
-        if (fold(t) === fold(answer.form)) { spellingNote(t, answer.form); return true; }
-        h.miss();
-        return false;
-      });
+      b.innerHTML = '<span class="pl-wait" aria-hidden="true">…</span>';
+      layout();
+      await letterBoard({ rows: [{ text: answer.form }], supply: supplyFor(answer.form) });
       fill();
     }
     await wait(1300);
@@ -452,50 +745,96 @@ export function mount(root: HTMLElement) {
         });
       });
     } else {
-      const h = hinter(w.form);
-      await typeBox(t, (x) => {
-        if (fold(x) === fold(w.form)) { spellingNote(x, w.form); return true; }
-        h.miss();
-        return false;
-      });
+      t.innerHTML = '<span class="pl-wait" aria-hidden="true">…</span>';
+      layout();
+      await letterBoard({ rows: [{ text: w.form }], supply: supplyFor(w.form) });
       fill();
     }
     await wait(1300);
   }
 
-  /** The customer makes up their mind: flavours flick through a thought bubble, then lock. */
+  /**
+   * The customer makes up their mind: flavours scroll through the thought
+   * bubble like a slot machine, slow down, and stop. The one in the middle is
+   * the decision. `ponder` are the near misses, shown just before it lands.
+   */
   async function deliberate(customer: string, ponder: string[], target: string) {
     const th = thought(customer);
     const inner = th.querySelector<HTMLElement>('.pl-thought-in')!;
-    const seq = [...ponder, target];
-    for (let i = 0; i < seq.length; i++) {
-      inner.innerHTML = coneIcon([seq[i]], 54);
-      layout();
-      if (i < seq.length - 1) await wait(760);
+    const pool = shuffle(flavorWords.map((w) => w.id).filter((f) => f !== target && !ponder.includes(f)));
+    const fill = Array.from({ length: 7 }, (_, i) => pool[i % Math.max(1, pool.length)] ?? ponder[i % ponder.length]);
+    const seq = [...fill, ...ponder, target, pool[0] ?? ponder[0]];
+    const ti = seq.length - 2;
+    inner.innerHTML = `<span class="pl-reel"><span class="pl-reel-strip">${seq.map((f, i) => `<span class="pl-reel-item" data-i="${i}">${coneIcon([f], 44)}</span>`).join('')}</span></span>`;
+    layout();
+    const strip = inner.querySelector<HTMLElement>('.pl-reel-strip')!;
+    const win = inner.querySelector<HTMLElement>('.pl-reel')!;
+    const items = [...strip.children] as HTMLElement[];
+    const ih = items[0].offsetHeight || 50;
+    const centre = (win.clientHeight - ih) / 2;
+    const yFor = (i: number) => centre - i * ih;
+    if (reduce) {
+      strip.style.transform = `translateY(${yFor(ti)}px)`;
+    } else {
+      const anim = strip.animate([{ transform: `translateY(${yFor(0)}px)` }, { transform: `translateY(${yFor(ti)}px)` }], {
+        duration: 2900, easing: 'cubic-bezier(.12,.62,.2,1)', fill: 'forwards',
+      });
+      // tick as each cone passes the middle
+      let last = 0;
+      const tick = () => {
+        const m = new DOMMatrixReadOnly(getComputedStyle(strip).transform);
+        const i = Math.round((centre - m.m42) / ih);
+        if (i !== last) { last = i; click(); }
+        if (anim.playState === 'running') requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      await anim.finished;
+      strip.style.transform = `translateY(${yFor(ti)}px)`;
+      anim.cancel();
     }
+    items[ti].classList.add('is-chosen');
     th.classList.add('is-locked');
     tone([523, 659, 784], 0.08);
-    await wait(1100);
+    await wait(1200);
     th.classList.add('is-gone');
     await wait(reduce ? 0 : 320);
     th.remove();
   }
+  /** The decided thought, held still (the 💭 peek). */
+  function decidedThought(customer: string, flavor: string) {
+    const th = thought(customer);
+    th.querySelector('.pl-thought-in')!.innerHTML = `<span class="pl-reel"><span class="pl-reel-strip"><span class="pl-reel-item is-chosen">${coneIcon([flavor], 44)}</span></span></span>`;
+    th.classList.add('is-locked', 'is-still');
+    layout();
+    return th;
+  }
   const sentence = (flavorId: string) => `${data.pattern!.frame} ${W_(flavorId).form}`;
 
-  /** Keeper hands over a cone; the customer reacts. Returns once the scene settles. */
-  async function serve(customer: ActorState, flavor: string, happy: boolean, extra: ActorState[] = []) {
-    paint({ set: 'counter', actors: [{ ...KEEPER, pose: 'offer', holds: `cone:${flavor}` }, { ...customer, mood: 'happy' }, ...extra] });
+  /** The shopkeeper hands over a cone; the customer reacts. */
+  async function serve(customer: ActorState, flavor: string, happy: boolean) {
+    paint({ set: 'counter', actors: [{ ...KEEPER, pose: 'offer', holds: `cone:${flavor}` }, { ...customer, mood: 'happy' }] });
     await wait(800);
     paint({
       set: 'counter',
-      actors: [{ ...KEEPER, mood: happy ? 'joy' : 'puzzled' }, { ...customer, pose: 'hold', holds: `cone:${flavor}`, mood: happy ? 'joy' : 'sad', look: happy ? 'right' : 'down' }, ...extra],
+      actors: [{ ...KEEPER, mood: happy ? 'happy' : 'puzzled' }, { ...customer, pose: 'hold', holds: `cone:${flavor}`, mood: happy ? 'joy' : 'sad', look: happy ? 'right' : 'down' }],
     });
     happy ? ding() : bonk();
+  }
+  /** A served customer walks off with their cone. */
+  async function leave(customer: ActorState, flavor: string) {
+    await walk('counter', [KEEPER], [{ actor: { who: customer.who, at: customer.at, holds: `cone:${flavor}`, mood: 'joy' }, from: customer.at, to: OFF.left }]);
+    paint({ set: 'counter', actors: [KEEPER] }, 'The shopkeeper, waiting for the next customer');
+  }
+  /** The next customer walks up to the cabinet. */
+  async function arrive(customer: string) {
+    clearOverlay();
+    await walk('counter', [KEEPER], [{ actor: { who: customer, at: CUSTOMER_AT }, from: OFF.left, to: CUSTOMER_AT }], 'A customer comes in');
   }
 
   async function orderListen(s: any) {
     const cust: ActorState = { who: s.customer, at: CUSTOMER_AT, look: 'up-right', mood: 'think' };
-    paint({ set: 'counter', actors: [KEEPER, cust] }, 'A customer at the counter, thinking');
+    await arrive(s.customer);
+    paint({ set: 'counter', actors: [KEEPER, cust] }, 'A customer at the cabinet, thinking');
     clearOverlay();
     await deliberate(s.customer, s.ponder, s.flavor);
     const calm: ActorState = { ...cust, look: 'right', mood: 'happy' };
@@ -543,39 +882,41 @@ export function mount(root: HTMLElement) {
       stage.addEventListener('click', onClick);
       stage.addEventListener('keydown', onKey);
     });
-    await wait(1500);
+    await wait(1300);
+    cue.remove();
+    await leave(calm, s.flavor);
   }
 
   async function orderSay(s: any) {
     const cust: ActorState = { who: s.customer, at: CUSTOMER_AT, look: 'up-right', mood: 'think', you: true };
     const calm: ActorState = { ...cust, look: 'right', mood: 'happy' };
+    await arrive(s.customer);
     paint({ set: 'counter', actors: [KEEPER, cust] }, 'You are the customer, deciding');
     clearOverlay();
     await deliberate(s.customer, s.ponder, s.flavor);
     const frameTokens = data.pattern!.frame.split(/\s+/);
-    const answer = sentence(s.flavor);
 
-    for (;;) {
-      paint({ set: 'counter', actors: [KEEPER, calm] }, 'Your turn to order');
-      clearOverlay();
-      const b = speech(s.customer, '', 'is-blank is-you');
+    const peekBtn = () => {
       const peek = document.createElement('button');
       peek.className = 'pl-peek';
       peek.textContent = '💭';
       peek.setAttribute('aria-label', 'What did I decide?');
       peek.addEventListener('click', async () => {
-        const th = thought(s.customer);
-        th.querySelector('.pl-thought-in')!.innerHTML = coneIcon([s.flavor], 54);
-        th.classList.add('is-locked');
-        layout();
+        const th = decidedThought(s.customer, s.flavor);
         await wait(1400);
         th.remove();
         layout();
       });
       below.append(peek);
+      return peek;
+    };
 
-      let said: string | null = null; // flavour id actually ordered
-      if (s.mode === 'drag') {
+    if (s.mode === 'drag') {
+      for (;;) {
+        paint({ set: 'counter', actors: [KEEPER, calm] }, 'Your turn to order');
+        clearOverlay();
+        const b = speech(s.customer, '', 'is-blank is-you');
+        const peek = peekBtn();
         b.innerHTML = '<span class="pl-said"></span><span class="pl-drop is-active" aria-label="Next word"></span>';
         layout();
         const saidEl = b.querySelector<HTMLElement>('.pl-said')!;
@@ -584,7 +925,7 @@ export function mount(root: HTMLElement) {
           { key: s.flavor, label: W_(s.flavor).form },
           ...(s.distractors ?? []).map((k: string) => ({ key: k, label: W_(k).form })),
         ];
-        said = await new Promise<string>((res) => {
+        const said = await new Promise<string>((res) => {
           let idx = 0;
           tileBank(shuffle(items), (k) => {
             if (idx < frameTokens.length) {
@@ -602,39 +943,67 @@ export function mount(root: HTMLElement) {
             return 'ok';
           });
         });
-      } else {
-        const h = hinter(answer);
-        await typeBox(b, (t) => {
-          const typed = fold(t), frame = fold(data.pattern!.frame);
-          const rest = typed.startsWith(frame + ' ') ? typed.slice(frame.length + 1) : null;
-          const f = rest !== null ? flavorWords.find((w) => fold(w.form) === rest) : undefined;
+        b.classList.remove('is-blank');
+        layout();
+        pop(b);
+        peek.remove();
+        below.querySelector('.pl-bank')?.remove();
+        await wait(700);
+        const right = said === s.flavor;
+        await serve(calm, said, right);
+        if (right) break;
+        await wait(1200);
+        await nextButton('↻');
+      }
+    } else {
+      // the letter board: the frame on the top row, the flavour in a free row below, then ring the bell
+      paint({ set: 'counter', actors: [KEEPER, calm] }, 'Your turn to order');
+      clearOverlay();
+      let b = speech(s.customer, '<span class="pl-wait" aria-hidden="true">…</span>', 'is-blank is-you');
+      const peek = peekBtn();
+      const decoy = s.ponder[s.ponder.length - 1];
+      const maxLen = Math.max(...flavorWords.map((w) => [...w.form].length)) + 2;
+      let tries = 0;
+      let said = '';
+      await letterBoard({
+        rows: [{ text: data.pattern!.frame }, { free: maxLen }],
+        supply: supplyFor(W_(s.flavor).form, [W_(decoy).form], data.pattern!.frame),
+        onSubmit: async (text) => {
+          const f = flavorWords.find((w) => cap(w.form) === text);
+          clearOverlay();
           if (!f) {
-            // the keeper didn't understand
+            // the shopkeeper didn't catch that
             paint({ set: 'counter', actors: [{ ...KEEPER, mood: 'puzzled' }, calm] });
-            setTimeout(() => paint({ set: 'counter', actors: [KEEPER, calm] }), 1300);
-            h.miss();
+            b = speech(s.customer, `<span class="pl-cl">${esc(data.pattern!.frame)} ${esc(text.toLowerCase())}?</span>`, 'is-you is-dim');
+            bonk();
+            if (++tries >= 2) currentBoard()?.hintFree(W_(s.flavor).form);
+            await wait(1300);
+            paint({ set: 'counter', actors: [KEEPER, calm] });
+            clearOverlay();
+            b = speech(s.customer, '<span class="pl-wait" aria-hidden="true">…</span>', 'is-blank is-you');
             return false;
           }
           said = f.id;
-          if (f.id === s.flavor) spellingNote(t, answer);
-          return true;
-        }, '…');
-        b.innerHTML = `<span class="pl-cl">${esc(sentence(said!))}</span>`;
-      }
-      b.classList.remove('is-blank');
-      layout();
-      pop(b);
+          b = speech(s.customer, `<span class="pl-cl">${esc(sentence(f.id))}</span>`, 'is-you');
+          pop(b);
+          await wait(700);
+          const right = f.id === s.flavor;
+          await serve(calm, f.id, right);
+          if (right) return true;
+          // the wrong cone: sad, but the board is still up: fix the flavour and ring again
+          if (++tries >= 2) currentBoard()?.hintFree(W_(s.flavor).form);
+          await wait(1600);
+          paint({ set: 'counter', actors: [KEEPER, calm] });
+          clearOverlay();
+          b = speech(s.customer, '<span class="pl-wait" aria-hidden="true">…</span>', 'is-blank is-you');
+          return false;
+        },
+      });
       peek.remove();
-      below.querySelector('.pl-bank')?.remove();
-      await wait(700);
-      const right = said === s.flavor;
-      await serve(calm, said!, right);
-      if (right) break;
-      await wait(1200);
-      await nextButton('↻');
-      below.querySelectorAll('.pl-note, .pl-hint').forEach((n) => n.remove());
+      void said;
     }
-    await wait(1500);
+    await wait(1300);
+    await leave(calm, s.flavor);
   }
 
   async function roots(s: any) {
@@ -689,8 +1058,17 @@ export function mount(root: HTMLElement) {
   }
 
   async function finish() {
-    paint({ set: 'street', actors: [{ who: 'bun', at: 270, pose: 'up', mood: 'joy', look: 'right', holds: 'cone:strawberry+mint+mango' }, { who: 'kit', at: 530, pose: 'wave', mood: 'joy', look: 'left' }] }, 'Lesson complete');
+    const S = SPOTS.street;
     clearOverlay();
+    const pair: ActorState[] = [
+      { who: 'girl', at: S.left, pose: 'up', mood: 'joy', look: 'right', holds: 'cone:strawberry+mint+mango' },
+      { who: 'boy', at: S.right, pose: 'wave', mood: 'joy', look: 'left' },
+    ];
+    await walk('street', [], [
+      { actor: { who: 'girl', at: S.left, holds: 'cone:strawberry+mint+mango', mood: 'joy' }, from: OFF.left, to: S.left },
+      { actor: { who: 'boy', at: S.right, mood: 'joy' }, from: OFF.right, to: S.right },
+    ]);
+    paint({ set: 'street', actors: pair }, 'Lesson complete');
     const p = document.createElement('div');
     p.className = 'pl-phase is-done';
     p.innerHTML = `<span class="pl-phase-icon" aria-hidden="true">🎉</span>`;
@@ -726,6 +1104,7 @@ export function mount(root: HTMLElement) {
     }
     below.innerHTML = '';
     barFill.style.width = '100%';
+    root.dataset.step = 'finish';
     await finish();
   })();
 }

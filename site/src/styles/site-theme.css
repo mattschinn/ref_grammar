@@ -10,6 +10,12 @@
   font-size: var(--cl-size-body);
 }
 
+/* Navigation (the left sidebar, the site's table of contents) takes the ui font
+   role. Starlight has no hook for it either. */
+nav.sidebar {
+  font-family: var(--cl-font-ui);
+}
+
 /* Headings: Starlight has no heading-font hook of its own, so the heading
    tokens are applied here. Sizes multiply Starlight's responsive --sl-text-h*
    variables rather than replacing them, so the mobile/desktop step survives. */

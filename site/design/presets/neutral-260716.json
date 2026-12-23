@@ -79,7 +79,14 @@
         "serif"
       ]
     },
-    "ui": {},
+    "ui": {
+      "family": "DM Sans",
+      "source": "google",
+      "fallbacks": [
+        "IBM Plex Sans",
+        "sans-serif"
+      ]
+    },
     "code": {
       "family": "IBM Plex Mono",
       "source": "google",

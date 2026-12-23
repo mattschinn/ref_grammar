@@ -23,7 +23,8 @@ const next = nextEntry
 const data = preparePictureLesson(entry.id, d, base, next);
 const title = `Chapter ${d.chapter} · Lesson ${d.lesson}: ${d.title}`;
 // static first frame, shown until the script takes over (and if it never does)
-const cover = renderScene(d.cover, { title: d.blurb, animate: false }).svg;
+const menu = d.words.filter((w) => w.kind === 'flavor').map((w) => w.form);
+const cover = renderScene(d.cover, { title: d.blurb, animate: false, menu }).svg;
 ---
 
 <StarlightPage frontmatter={{ title, tableOfContents: false, pagefind: false, prev: false, next: false }}>
