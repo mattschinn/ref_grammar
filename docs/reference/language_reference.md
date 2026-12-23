@@ -1,6 +1,6 @@
 # Language Reference: Working Sketch
 
-**Version:** v3.22 (December 2026)
+**Version:** v3.23 (December 2026)
 **Predecessor:** v2.7 and earlier — see §9 (Versioning Notes).
 
 A starting-point descriptive grammar for the conlang, an a priori language derived from General American English (GA) through a designed cascade of regular sound changes and grammaticalizations. Many features are still under analysis; this document captures current commitments and flags open questions. It is the top-level document of a set — see §8 for the full document hierarchy.
@@ -276,7 +276,25 @@ A fourth use is **antitopic tagging**: a strong pronoun tags a topic postposed a
 
 ### 3.6 Adpositions and Spatial Language
 
-GA prepositions fuse into the **verb complex** (see `verbal-system.md` §13), not onto nouns; no nominal case system is emerging. Noun-side relations are carried by information-structure marking (topic syntax, the visibility particles, the definite-object suffix) and by a small **innovated preposition layer** — new noun-side prepositions grammaticalized from GA material whose semantic space does not match the GA originals (e.g. a general goal/allative from GA *toward*, working form *tou*, without GA *to*'s arrival entailment). The innovated layer is **[Open]** — candidates under exploration, none yet committed.
+GA prepositions fuse into the **verb complex** (see `verbal-system.md` §13), not onto nouns; no nominal case system is emerging. Noun-side relations are carried by information-structure marking (topic syntax, the visibility particles, the definite-object suffix) and by a small **innovated preposition layer** — new noun-side prepositions grammaticalized from GA material whose semantic space does not match the GA originals. The first two members are the goal words below. The rest of the layer is **[Open]**: candidates are under exploration, none yet committed.
+
+**Goal: *outo* and *outou*. [Provisional]** Two words mark the place a movement heads for, and they differ only in the length of the last vowel:
+
+| Form | GA source | Meaning |
+|---|---|---|
+| *outo* | *over to* | to a place, and the mover arrives |
+| *outou* | *over toward* | toward a place, with arrival left unsaid |
+
+> went-ahead-and walked *outo* the store — "walked to the store," and got there
+> went-ahead-and walked *outou* the store — "walked toward the store," perhaps not getting there
+
+`[Placeholder: only the goal words are conlang surface; full clauses await elicitation]`
+
+- **Scope.** Both take places. A recipient goes in the *get*-slot instead (*Ritm o ṙémstwé* "got them a book"; `verbal-system.md` §13.2), and the *-to* before a verb belongs to concord (`verbal-system.md` §4.2).
+- **With the deictics.** *Oudhea* "over there" already contains *over* and follows the frame directly (*reshise oudhea* "go there"). *Ṙeiiém* "here," literally "where I am," contains none and is expected to take a goal word: *outo ṙeiiém* "over to where I am."
+- **The pattern extends. [Provisional]** The contrast sits in the endings *-to* (arrival) and *-tou* (direction), so other place words are expected to form pairs the same way: "up to / up toward," "back to / back toward." `[Placeholder: no further pairs derived yet]`
+- **A partial parallel.** Longer for unfinished also describes some get-oneself frame forms, where the ongoing form has the longer consonant: *remase* habitual, *remmase* ongoing (`verbal-system.md` §3.7). The two have separate sources, GA *toward* and GA *-ing*, so this is a resemblance, not a shared rule.
+- **Open.** Whether the length difference stays audible in running speech; the IPA and stress of both forms. **[Open]** `[Lexicon: outo, outou not yet entered]`
 
 A specific case worth flagging: *with* in the frame's complement structure (see `verbal-system.md` §13) appears to have grammaticalized from a preposition into a verbal-complementizer-like role. Whether this generalizes to other prepositions, and whether a productive case-like system emerges, is **[Open]**.
 
@@ -547,7 +565,7 @@ Areas where the grammar is not yet committed:
 - **Number marking** and basic noun morphology. **Politeness register** and greeting forms. **Numerals.**
 - **Adjectives:** the class boundary, ordering and stacking, and **comparative and superlative formation** among four candidate sources (§3.3).
 - **The side and end constructions:** their attested shapes, a possible side series of pronouns, and the division of labor with *-wiis* (§3.10).
-- **The innovated noun-side preposition layer** (§3.6); **motion verb morphology.**
+- **The innovated noun-side preposition layer** beyond the goal words *outo* and *outou* (§3.6); **motion verb morphology.**
 - **Imperatives**; sequential connectives (a first connective inventory is at §3.8; sequencing/then-words remain open).
 - **Nominal possession:** the kin-and-body class, the ownership linker, the affiliation relation, and full-noun possessors (§3.2.3; predicative possession is settled — `verbal-system.md` §13). **Relative-clause-like constructions**, **descriptive extension.**
 - **Aspect system** in extended discourse.
@@ -911,6 +929,10 @@ This is more apparatus than current dictionary entries carry, and most of it can
 ---
 
 ## 9. Versioning Notes
+
+### v3.23, December 2026 — goal words *outo* and *outou* (§3.6)
+
+**§3.6** gains the first two members of the innovated preposition layer, both **[Provisional]** on author rulings of 2026-12-23: *outo* (< *over to*), with arrival, and *outou* (< *over toward*), without. *Outou* replaces the uncommitted working form *tou* (< *toward*); adding *over* leaves the pair distinguished by final vowel length alone. The author likened the contrast to perfect and imperfect; the text says *arrival* instead, because *perfect* already names a frame aspect. *Outo* came from commands: *get where I am* fails where *get over to where I am* works. A wider *over*-family (*over by* "at") was suggested and set aside by the author. The parallel with *remase ~ remmase* comes from a search of the dictionary, paradigm tables and corpus, which found no other pair marking completion by vowel length. The author endorsed extending *-to ~ -tou* to other place words; no further forms are coined. **§7** updated. Companion edit: `verbal-system.md` v2.21.
 
 ### v3.22, December 2026 — strong pronouns moved here (§3.5)
 

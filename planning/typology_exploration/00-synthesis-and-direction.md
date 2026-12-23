@@ -66,7 +66,7 @@ Converbs, built-out conditional, and switch-reference from the pronoun system al
 
 ### 10 Imperatives & directives — **A default; C, D, E in; B demoted to register**
 Default command = **bare stem (Option A)**: short, snappy, minimal. "Real quick" as command marker/softener (E). Go-ahead frame = permission/encouragement/underspecified command ("do it / go! / c'mon") (C). *Ea* as **contextual hortative** (D): "morning joe at all?" = "want any coffee?" / "should we go get coffee?".
-**Get-oneself commands (2026-07-05):** alive but **[Open]** — likely survives as a **polite register**, not the default. This is also the author's leaning on canon-tension item 5 (the TX#2 MOTION directives): soft-command register, pending the imperative design session. Noted in `drafts/canon-tensions-typology-round.md`.
+**Get-oneself commands (2026-07-05):** alive but **[Open]** — likely survives as a **polite register**, not the default. This is also the author's leaning on canon-tension item 5 (the TX#2 MOTION directives): soft-command register, pending the imperative design session. Noted in `drafts/canon-tensions-typology-round.md`. **Superseded 2026-12-23:** get-oneself commands are pushy; plain *get* is the softer form (`verbal-system.md` §14).
 
 ### 11 Voice & valency — **leaning Bundle 1 (no passive module); autopsy pending**
 A passive form crept into a translation exercise, prompting second thoughts. **Kept open (2026-07-05).** Pending autopsy: (a) locate the triggering TX sentence; (b) diagnose — true semantic gap or European reflex?; (c) sweep for other gaps. House alternatives to test against: inanimate-subject get-oneself (an anticausative/adversative passive in all but name — and *get*-descended, so the boundary with the GA get-passive is genuinely blurry), colloquial-GA impersonal *they* ("they towed my car"), topicalization + *-et*. Diagnostic: if the TX sentence needed a *by*-phrase, something is genuinely missing; if not, the frame covers it.
@@ -158,7 +158,7 @@ The design principle (now canon, langref §3.6 v3.12): inherited GA prepositions
 
 | Candidate | GA etymon | Target semantic space | How it differs from the GA original |
 |---|---|---|---|
-| *tou* (working form) | *toward(s)* | General goal/allative | **No arrival entailment** — motion-toward is atelic; attainment migrates to the frame system (threshold reading). GA *to* conflates direction + arrival; this splits them. |
+| *tou* (working form; **now *outou*, paired with *outo* < *over to*, [Provisional] in langref §3.6, 2026-12-23**) | *toward(s)* | General goal/allative | **No arrival entailment** — motion-toward is atelic; attainment migrates to the frame system (threshold reading). GA *to* conflates direction + arrival; this splits them. |
 | — | *off (of)* | General source/ablative | Absorbs *from / out of / off*; adds a provenance/acquisition flavor GA *from* lacks ("bought it off a guy"). |
 | — | *over by* | General locative ("at/near") | Replaces the phonologically doomed *at*; inherently **proximal-vague** — "at" precision is not recoverable, which suits an intimate-oral register. |
 | — | *up at / down at* | **Elevational locative series** | Grammaticalizes colloquial GA vertical deixis ("up at the lake," "down at Mona's") into topographic marking (Alpine German, Caucasian, Himalayan type). GA has the collocations but no grammatical category. **Flagged for testing.** |

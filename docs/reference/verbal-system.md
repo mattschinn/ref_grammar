@@ -1,6 +1,6 @@
 # The Verbal System
 
-**Version:** v2.20 (December 2026)
+**Version:** v2.21 (December 2026)
 **Status:** Sibling reference document, parallel to `phonology.md` and `orthography.md`. The language reference's §3.4 is a high-level summary that points here. Supersession history: §17.
 
 **Abstract.** The verbal system grammaticalizes the subject's relationship to the event: every framed verb commits to either the volitional go-ahead frame (the subject deliberately undertook the event) or the non-volitional get-oneself frame (the subject's relationship to the event is qualified in some other way). The go-ahead side is deliberately compact; the get-oneself side is richer, hosting four readings — happenstance, effortful self-benefit, threshold, and backdrop — selected jointly by frame aspect, concord shape, and the verb's own event structure. The frames do not stand alone: they combine with a pronominal system in which pronouns are aspect carriers, while the language's only tense lives in a small class of matrix particles that scaffold whole clauses with modal meaning. A possession construction derives having, getting, choosing, and giving from frame-plus-nominal combination, with the recognitional-iterative nominal as its deverbal special case; three stative-domain strategies carry the meanings the morphology cannot host. This document is the canonical reference for all of these systems; the verb-lexicon-building methodology lives in `language_reference.md` Appendix B.
@@ -898,6 +898,25 @@ The extension resists a topic-marked definite object; explicit-volition *rib* wi
 
 The go-ahead frame matches the deliberateness of informing. The same **definite-object restriction** seen above recurs on the abstract possessum: definite *riųs* "the news" does not occupy the theme slot — that is filled by the clitic *-et* "it" — and the possessum is supplied separately, as an appended clarification. A second attestation of the constraint, now on an abstract possessum, strengthens it. **[Open]** `[Lexicon: thilnn pending — senses: inform / replace-substitute / intransitive "read the room"; dictionary batch D4]`
 
+#### 13.2.1 Plain *get* **[Provisional]**
+
+*Get* also occurs without *-self*, before a place, a thing or a recipient. Its forms are the get-oneself forms (§3.7) minus the reflexive, with the same vowels: *re-* habitual, *ri-* past.
+
+| | Habitual, command | Past | Evidence |
+|---|---|---|---|
+| *get* | *rex* | *rix* | author ruling: final /t/ is /ʔ/, also before a vowel-initial word |
+| *get it* | *reax* | — | attested (E056) |
+| *get them* | *retm* | *ritm* | past attested (E016) |
+| *get us* | *reus* | *rius* | past attested before *-to* (E045) |
+| *get me* | *remii* | *rimii* | derived; *mii* "me" is attested in *reato mii* "get it to me" |
+| *get you* | *reshi* | *rishi* | derived |
+
+> *Rex outo ṙeiiém ṙilqui?* — "Get over here real quick?" `[Placeholder: constructed]`
+
+Subtraction alone gives the right form where the reflexive contains an object pronoun (*retmse* "get themselves" gives *retm*; *reatse* "get itself" gives *reat*, word-final *reax*). It does not where the reflexive contains a possessive (*my-self*, *our-selves*), so *me* and *us* take their object forms.
+
+- **Open.** The ongoing forms (*getting*), for which *retnaseas* suggests *retn-*; the unconfirmed past of *get it*; and *rius* "got us," identical to *rius* "juice." **[Open]** `[Lexicon: rex and its series not yet entered]`
+
 ### 13.3 The deverbal special case and the helper-verb question
 
 A deverbal nominal in the construction is the recognitional-iterative nominal of §7, distinguished by the recognitional exponent (*th ~ y* for merged *o*) and by **helper-verb support** on the get-oneself side (*Rimmase ię th rishs* — §7.2).
@@ -930,7 +949,12 @@ A deverbal nominal in the construction is the recognitional-iterative nominal of
 
 Beyond the go-ahead/get-oneself contrast (which arguably is mood), the system likely includes:
 
-- **Imperative** — formation and inventory not yet committed. **[Open]**
+- **Imperative** — formation and inventory not yet committed. **[Open]** One contrast is: a command in the get-oneself frame is **pushy**, or intimate, because *-self* puts the listener's own effort in the spotlight. *Get* without *-self* is softer, and *ṙilqui* "real quick" and question intonation soften it further. **[Provisional]**
+
+  > *reshise outo ṙeiiém ṙilqui* — "get yourself over here real quick": pushy. `[Placeholder: constructed; the attested form is reshiseto ṙeiiém ṙilqui, E051]`
+  > *rex outo ṙeiiém ṙilqui?* — "get over here real quick?": softer. `[Placeholder: constructed; plain get is described in §13.2.1]`
+
+  A request for a thing uses the same plain *get* with a recipient, the volition-neutral transfer extension of §13.2: *remii…* "get me the salt real quick?" **[Provisional]** The goal word *outo* is described in `language_reference.md` §3.6.
 - **Optative / desiderative** — the desiderative territory is carried by the really-need particle (§11); whether a separate *want to*-derived optative also exists is **[Open]**.
 - **Evidential distinctions** — partly carried at the matrix layer (the appears and know-that particles, with the visibility particles dividing perceptible from non-perceptible evidence — §11.4); whether further evidential machinery exists is **[Open]**.
 
@@ -982,6 +1006,10 @@ Negated clauses replace the bare pronoun with a not-quite fusion (§5.2.1); the 
 ---
 
 ## 17. Versioning notes
+
+### v2.21, December 2026 — get-oneself commands are pushy; plain *get* (§13.2.1, §14)
+
+**§14** records, as **[Provisional]**, the author's judgments of 2026-12-23: commands with *-self* are pushy with or without *outo*, plain *get* is softer, and requests for things use *get* + recipient. This replaces the July 2026 leaning, held only in `planning/`, that get-oneself commands might survive as a polite register. The imperative as a whole stays **[Open]**. New **§13.2.1** records plain *get*, **[Provisional]**: the author ruled that its forms follow the get-oneself forms minus the reflexive and that the final /t/ is a glottal stop, giving *rex*. *Retm/ritm* and *reax* fall out of the rule and match attested forms; *remii* and *reshi* are derived and unconfirmed. Open flag: §3.7 writes `t` before a nasal (*retmse*), where `orthography.md` §2.7 expects `x` if the sound is /ʔ/. Companion edit: `language_reference.md` v3.23.
 
 ### v2.20, December 2026 — strong pronouns moved to the language reference (§5, §5.3)
 
