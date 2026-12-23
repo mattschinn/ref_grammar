@@ -1,6 +1,6 @@
 # Language Reference: Working Sketch
 
-**Version:** v3.23 (December 2026)
+**Version:** v3.24 (December 2026)
 **Predecessor:** v2.7 and earlier — see §9 (Versioning Notes).
 
 A starting-point descriptive grammar for the conlang, an a priori language derived from General American English (GA) through a designed cascade of regular sound changes and grammaticalizations. Many features are still under analysis; this document captures current commitments and flags open questions. It is the top-level document of a set — see §8 for the full document hierarchy.
@@ -23,11 +23,43 @@ Conventions used throughout this document and its siblings:
 
 ---
 
-## 1. Design Philosophy
+## 1. Introduction
 
 The conlang is an a priori language derived from GA through a designed cascade of regular sound changes and grammaticalizations: sound shifts handle the vocabulary, which is therefore *latent* rather than novel, while the intellectual ambition lives in the grammar, which reshapes the semantic space. The phonology is largely settled in its rule set; the grammar is more open and is being refined as design proceeds.
 
 The project's design goals — the relationship it cultivates to GA, and what counts as success — are collected in **Appendix A.1**.
+
+### 1.1 The language at a glance: a comparison with GA
+
+**Status:** **[Provisional]**
+
+GA makes a speaker say when an event happened and leaves the subject's part in it optional. The conlang makes a speaker say how the subject was involved, and says less about time. A GA speaker can add that someone *went ahead and* left, or *ended up* leaving; in the conlang, every clause built on a verb frame chooses between a deliberate act and something less than one. One verb can therefore cover what GA splits in two: *beassou* (< *pass out*) is "go to bed" in the volitional go-ahead frame and "fall asleep" in the non-volitional get-oneself frame.
+
+<!-- example: E005 -->
+<!-- preview E005 · auto-generated from examples.md · do not edit -->
+> *Enniip ounohean splitn.*  
+> Ended-up going-ahead-and splitting.  
+> MP.ENDUP.PST LVC.VOL.IPFV split-CONCORD  
+> "It ended up that (they) went ahead and left."  
+<!-- /preview -->
+
+The opening particle says that things turned out this way, the frame says that leaving was deliberate, and no word names who left.
+
+| Area | GA | The conlang | Details |
+|---|---|---|---|
+| **The subject's involvement** | Optional, added by phrases such as *went ahead and* or *ended up* | Obligatory in every framed clause | `verbal-system.md` §1 |
+| **Time** | Tense in every full clause; one modal, the perfect and the progressive combine (*wouldn't have been reading*) | Mostly aspect, the shape of an event in time; a separate tense contrast survives only on some clause-initial particles | `verbal-system.md` §2–3, §11 |
+| **Source of knowledge** | Optional phrases (*I guess*, *apparently*) | A small set of particles, including one for hearsay and inference | `verbal-system.md` §11 |
+| **Marking on the verb** | Little: third-person *-s*; objects and prepositions are separate words | More: get-oneself frames mark person and number, and "it" and prepositions can fuse into the verb | Appendix A.3 |
+| **Noun subjects** | Inside the clause (*my brother is late*) | Outside it, picked up by a pronoun, like colloquial *my brother, he's late* | `verbal-system.md` §5.4 |
+| **Description** | A large, open class of adjectives, some usable as nouns (*the weak*) | A small, closed class; a quality is often phrased as a location ("on the nippy side"), and internal states are verbs | §3.3 |
+| **Emphasis and focus** | Largely intonation (*I'M walking*) | Word order, particles and strong pronouns; the role of intonation is **[Open]** | §3.5, §3.7, Appendix A.7 |
+| **Stress and pitch** | Bundled on one syllable, often early in the word | Usually apart: stress near the end, pitch where GA had its stress | `phonology.md` §3.3–3.4 |
+| **Sound sequences** | Consonant clusters at both ends of a syllable; few vowels in a row | Long clusters at the start, few consonants at the end, frequent runs of vowels (*hóiiǫ* "salt"), and strings of vowelless syllables after the stress (*hoxnxnts* "face") | `phonology.md` §3.1, §3.5 |
+
+**The verbal system is differently complex, not simpler.** It lacks GA's long auxiliary chains, but its get-oneself frame distinguishes four relations between subject and event: it befell them, they worked for it, they are on the verge of it, or it is the background to something else (`verbal-system.md` §3.3).
+
+**What stays close to GA.** The vocabulary is inherited, though sound change disguises it, nouns still form plurals from GA *-s* and the irregular plurals (§3.2), and word order inside the clause is broadly subject–verb–object (§4).
 
 ---
 
@@ -580,7 +612,7 @@ Each commitment, once made, is recorded in the affected document's §"Versioning
 
 The project's current document set (the rationale for treating it as a working specification is **Appendix A.5**):
 
-- **`language_reference.md`** (this document) — top-level descriptive grammar. Carries the front matter, the design philosophy, orientation stubs for the sibling documents, and canonical content for topics without a sibling (nominal morphology, syntax, the lexicon framework, the visibility particles).
+- **`language_reference.md`** (this document) — top-level descriptive grammar. Carries the front matter, the introduction and comparison with GA (§1), orientation stubs for the sibling documents, and canonical content for topics without a sibling (nominal morphology, syntax, the lexicon framework, the visibility particles).
 - **`phonology.md`** — full phonological reference. Inventory, sound-change rules, derivational cascade, metrical analysis.
 - **`orthography.md`** — full orthographic reference. Diacritic conventions, length and gemination conventions, pitch and nasalization placement.
 - **`verbal-system.md`** — full reference for the verbal system. Go-ahead and get-oneself paradigms and frame forms (§2–§4); the weak pronouns and dislocation (§5; the strong pronouns are in this document's §3.5); stative-domain strategies (§6); recognitional-iterative nominal (§7); verbs and the verbal system (§8); open questions (§9); polarity and negation (§10); matrix particles (§11); quotation (§12); possession construction (§13); mood (§14); assembled clauses (§15). Its verb-lexicon-building methodology has been folded into this document's Appendix B.
@@ -929,6 +961,12 @@ This is more apparatus than current dictionary entries carry, and most of it can
 ---
 
 ## 9. Versioning Notes
+
+### v3.24, December 2026 — comparison with GA added to the introduction (§1.1)
+
+**New §1.1**, a one-page comparison of the conlang with GA, written at the author's request from a comparison they sketched on 2026-12-23. **§1** is retitled from *Design Philosophy* to *Introduction*, since the design goals already live in Appendix A.1; no section is renumbered. The section summarizes and points: it commits no new grammar. Three points of the sketch were adjusted to match the canonical sections. GA auxiliaries chain, but only one modal is allowed per clause. The conlang's verbal system is described as differently complex, not leveled. The contrast in pragmatic coloring is stated for emphasis and focus only, with intonation left **[Open]** (Appendix A.7).
+
+**Tension flagged, not resolved.** `verbal-system.md` §11 calls the matrix particles the home of the only surviving tense, while both frames have a *past* cell classed as frame aspect (`verbal-system.md` §2.4, `verbal-system.md` §3.7). §1.1 therefore says "a *separate* tense contrast."
 
 ### v3.23, December 2026 — goal words *outo* and *outou* (§3.6)
 
