@@ -34,11 +34,14 @@ import { makeView, projectPose, newProjection, headTurn, drawFigure } from '../.
 import { makeIndividual, LOOKS } from '../../vendor/characters/lib/species.js';
 import { twinkleAt, TWINKLE_SECONDS, EXPRESSIONS } from '../../vendor/characters/lib/face.js';
 import { Recorder, Pencil, PENCIL_DEFAULTS, FrameCache, drawFrame, boilState } from '../../vendor/characters/lib/pencil.js';
+import { getWash } from '../../vendor/characters/lib/wash.js';
 import * as PoseLib from '../../vendor/characters/lib/pose.js';
 import { FRAME_FACES, LESSON_LOOK, type Frame } from '../frame-faces';
 import { SET_W, SET_H, GEOM, drawBack, drawFront, drawCone, type SetName } from './sets';
 import { CAST, LAB_POSE, LAB_VARIANT, MOOD_POSE, POSE_ARM, type CastId, type CastMember } from './cast';
 import { labCharacter } from './customise';
+
+getWash(); // start compiling the watercolour shaders at once, so the first scene waits less
 
 const { makePoser, POSES, DEFAULT_VARIANTS, POSE_JOINTS, between, screenTilt, drawing: fullDrawing } = PoseLib as any;
 /** lab helper for walking with one arm held (lib/pose.js `carry`), when the vendored copy has it */

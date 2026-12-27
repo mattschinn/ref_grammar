@@ -304,6 +304,7 @@ Source: the author's notes in a Claude Code session, 2026-12-26. Where this sect
 - **"See it again"** replays the decision (or the order) at any time, including after a miss and with the letter board up.
 - **Skipping:** the top bar has back, Skip, and a Sections menu. A lesson is ticked off only if at least half its steps were played.
 - **Icons** are graphite-and-watercolour drawings, not emoji: `iconHTML()` in `site/src/lib/lesson-icons.ts`, drawn in `site/src/lib/icon-art/`, rendered by `node scripts/lesson-icons.mjs`. A phase's `icon:` is one of their names.
+- **First visit:** the watercolour shader is split into smaller versions (in the lab's `lib/wash.js`, synced here) and starts compiling when the page loads. In a fresh Edge profile on the author's laptop, lesson 1's counter scene is painted about 0.9 s after opening. Phones, Firefox and Safari are untested.
 - **Cast:** the customers are kids now: four rabbits (pink, Dutch, lop-eared, woolly) and the puffin. The moose keeps the shop. Animals are imported and customised in layers (lab character, then shared presets, then tweaks); see `site/src/lib/stage/README.md`.
 
 ## 15. Characters from the scratch lab: the link, the style, the frame faces (decided 2026-12-23)

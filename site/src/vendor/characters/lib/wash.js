@@ -30,6 +30,12 @@
        TEXTURES, a feathered edge, its own edge / mottle / wobble settings and
        clip shapes. Washes without one paint exactly as before.
 
+   The main shader comes in four VERSIONS: plain or textured, each with or without
+   flicker. As one shader it took the graphics driver seconds to compile, which
+   froze a page's first visit (docs/performance-notes.md). The plain and the
+   textured one compile beside the page from getWash() on, so calling that early
+   helps; end() waits for the versions it paints with.
+
    One WebGL context per page: getWash() makes it on first use and shares it.
    It works in boxes: begin(w, h, …) sizes the box (device px); the canvas only
    grows. end() returns the canvas and the part of it that holds the box.
@@ -40,7 +46,10 @@ import { markOn } from "./contrast.js";
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const rng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const up = (v, k) => Math.ceil(v / k) * k;
-const MAXP = 10, EW = 2048;
+const MAXP = 10, EW = 2048, TAPS = 24;
+/* h2() of the shader, for the soft edge's fixed scatter: per tap, offset xy, step, and which taps flicker */
+const h2 = (x, y, s) => { let n = Math.imul(x, 1597334677) ^ Math.imul(y, 3812015801) ^ Math.imul(s, 2798796415); n = Math.imul(n ^ n >>> 15, 2246822519); n ^= n >>> 13; return (n & 0xffffff) / 16777215; };
+const TAP = Float32Array.from({ length: 4 * TAPS }, (_, i) => h2(i >> 2, (i & 3) + 1, 9));
 
 /* the wash knobs, shared with lib/pencil.js's options */
 export const WASH_DEFAULTS = { rate: 12, flow: 0.3, load: 1, wWob: 0.65, fringe: 0.35, edge: 0.6, mottle: 0.7, grain: 0.35, glaze: 0.35, through: 0.04, bleed: 0, pool: 0, bloom: 0 };
@@ -52,47 +61,60 @@ const NOFX = { soft: 0, tex: 0, clip: null };
 const VS = `#version 300 es
 uniform vec4 uB;uniform vec2 uR;out vec2 p;
 void main(){p=mix(uB.xy,uB.zw,vec2(gl_VertexID&1,gl_VertexID>>1));gl_Position=vec4(p/uR*2.-1.,0,1);}`;
-const FM = `#version 300 es
+/* the main shader; version() puts TEX (1: textured) and MIX (1: flicker) in front. Compile time counts here, so
+   loops run to uTaps or uThree: always the same numbers, but the compiler can't see that and doesn't write the
+   loop out; and the noise functions are called from as few places as possible */
+const FM = `
 precision highp float;precision highp int;
 uniform sampler2D N,E;uniform int uN,uKind;uniform ivec2 uS[${MAXP}];uniform vec4 uF[${MAXP}],uQ[${MAXP}]; // uF: origin, axis   uQ: scale, seed xy
-uniform vec3 uAbs,uMix;uniform vec2 uJa,uJb;uniform int uC,uTK,uOnly;uniform vec3 uAb2;uniform vec4 uTF,uTP,uTB;uniform float uSoft,uTS; // uTF: texture origin, axis   uTP: unit px, amount, softness, seed   uTB: first shape's bounds
+uniform vec3 uAbs,uMix;uniform vec2 uJ[3];uniform int uC,uTK,uOnly,uTaps,uThree;uniform vec4 uTap[${TAPS}];uniform vec3 uAb2;uniform vec4 uTF,uTP,uTB;uniform float uSoft,uTS; // uTF: texture origin, axis   uTP: unit px, amount, softness, seed   uTB: first shape's bounds
 uniform vec3 uCool,uWarm,uWet; // the neighbours of uAbs; bleed, pool, bloom
 uniform float uAmt,uFade, uLoad,uWob,uFri,uEdge,uMot,uGra,uGla,uThr,uPx;
 in vec2 p;out vec4 o;
 float h2(ivec2 i,int s){uint n=uint(i.x)*1597334677u^uint(i.y)*3812015801u^uint(s)*2798796415u;n=(n^(n>>15))*2246822519u;n^=n>>13;return float(n&0xffffffu)/16777215.;}
 float vn(vec2 q,int s){ivec2 i=ivec2(floor(q));vec2 f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h2(i,s),h2(i+ivec2(1,0),s),f.x),mix(h2(i+ivec2(0,1),s),h2(i+ivec2(1,1),s),f.x),f.y);}
 vec4 T0(vec2 u){return textureLod(N,u,0.);}
-// uMix: how much pinned, current and upcoming paint; squares sum to 1
-vec4 T(vec2 u){vec4 v=uMix.x*T0(u);if(uMix.y>0.)v+=uMix.y*T0(u+uJa);if(uMix.z>0.)v+=uMix.z*T0(u+uJb);return v;}
+#if MIX
+// uMix: how much pinned, current and upcoming paint; squares sum to 1. uJ: where each is looked up.
+vec4 T(vec2 u){return uMix.x*T0(u)+uMix.y*T0(u+uJ[1])+uMix.z*T0(u+uJ[2]);}
+#else
+vec4 T(vec2 u){return T0(u);}
+#endif
 float v2(vec2 q,int s){return .6*vn(q,s)+.4*vn(q*2.+57.,s+1)-.5;}
-float V(vec2 q,int s){float v=uMix.x*v2(q,s);if(uMix.y>0.)v+=uMix.y*v2(q+floor(uJa*4096.),s);if(uMix.z>0.)v+=uMix.z*v2(q+floor(uJb*4096.),s);return v+.5;}
+#if MIX
+float V(vec2 q,int s){float v=0.;for(int i=0;i<uThree;i++)if(uMix[i]>0.)v+=uMix[i]*v2(q+floor(uJ[i]*4096.),s);return v+.5;}
+#else
+float V(vec2 q,int s){return v2(q,s)+.5;}
+#endif
 float wn(vec2 q){q/=9.;return clamp(.5+.145*(T0(mat2(.8,.6,-.6,.8)*q+uTP.w).r+T0(mat2(.39,-.92,.92,.39)*q*1.13+uTP.w+.5).r),0.,1.);} // two turned copies, so the lattice doesn't show
+#if TEX
 /* how much of the second pigment is here, 0…1 */
 float tex2(){
   vec2 g=p-uTF.xy,q=vec2(dot(g,uTF.zw),dot(g,vec2(-uTF.w,uTF.z)))/uTP.x;
   vec2 b=(p-.5*(uTB.xy+uTB.zw))/max(.5*(uTB.zw-uTB.xy),vec2(1.));
   float A=uTP.y,s=max(uTP.z,.02);int sd=int(uTP.w*977.);
   vec2 w=vec2(T0(q/22.+uTP.w).r,T0(q/22.+uTP.w+.4).r)*.12;
-  if(uTK==1)return smoothstep(-s,s,wn(q)-1.+A);
-  if(uTK==2||uTK==5){float m=0.;ivec2 c=ivec2(floor(q));
-    for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){ivec2 k=c+ivec2(i,j);if(h2(k,sd)>A)continue;
-      vec2 d=q+w-vec2(k)-.5-.55*(vec2(h2(k,sd+1),h2(k,sd+2))-.5);d.x*=.8+.5*h2(k,sd+4);float r=.2+.24*h2(k,sd+3),l=length(d);
+  if(uTK==1||uTK==9||uTK==10){float n=wn(q); // bleed, fade, rim
+    return smoothstep(-s,s,uTK==1?n-1.+A:uTK==9?dot(b,vec2(-uTF.w,uTF.z))*.5+.5-1.+A+.16*(n-.5):length(b)-1.+A*.7+.3*(n-.5));}
+  if(uTK==11){vec2 c=vec2(q.x+.5*mod(floor(q.y),2.),q.y),f=fract(c);float d0=length(vec2(f.x-.5,f.y))-.62;return clamp((1.-smoothstep(.02,.02+s*.6,abs(d0)))*A*1.3,0.,1.);}
+  if(uTK==2||uTK==5||uTK==6){float m=0.,a=9.,z=9.;vec2 qq=q+w;ivec2 c=ivec2(floor(uTK==6?qq:q)); // dots, rosette, net: the nine cells around
+    for(int i=0;i<3*uThree;i++){ivec2 k=c+ivec2(i%3-1,i/3-1);vec2 j=vec2(h2(k,sd+1),h2(k,sd+2))-.5;
+      if(uTK==6){float d=length(qq-vec2(k)-.5-.7*j);if(d<a){z=a;a=d;}else if(d<z)z=d;continue;}
+      if(h2(k,sd)>A)continue;
+      vec2 d=qq-vec2(k)-.5-.55*j;d.x*=.8+.5*h2(k,sd+4);float r=.2+.24*h2(k,sd+3),l=length(d);
       if(uTK==5){r=.3+.1*h2(k,sd+3);float an=atan(d.y,d.x);m=max(m,(1.-smoothstep(.07,.07+s*.5,abs(l-r)))*smoothstep(-.75,-.45,sin(an*2.+6.*h2(k,sd+5))));m=max(m,.4*(1.-smoothstep(r-.1,r,l)));}
       else m=max(m,1.-smoothstep(r-s*.5,r+s*.5,l));}
-    return m;}
-  if(uTK==3){float v=.65*vn(vec2(q.x,q.y*.13),sd)+.35*vn(vec2(q.x*2.3,q.y*.3),sd+1);return smoothstep(1.-A-s,1.-A+s,v);}
-  if(uTK==4){float v=.5+.5*sin(6.2832*(q.y+w.x*2.+.25*(vn(q*vec2(.35,.8),sd)-.5)));return smoothstep(1.-A-s,1.-A+s,v);}
-  if(uTK==6||uTK==11){
-    if(uTK==11){vec2 c=vec2(q.x+.5*mod(floor(q.y),2.),q.y),f=fract(c);float m=0.;float d0=length(vec2(f.x-.5,f.y))-.62;m=max(m,1.-smoothstep(.02,.02+s*.6,abs(d0)));return clamp(m*A*1.3,0.,1.);}
-    float a=9.,z=9.;ivec2 c=ivec2(floor(q+w));vec2 qq=q+w;
-    for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){ivec2 k=c+ivec2(i,j);float d=length(qq-vec2(k)-.5-.7*(vec2(h2(k,sd+1),h2(k,sd+2))-.5));if(d<a){z=a;a=d;}else if(d<z)z=d;}
-    return 1.-smoothstep(A*.3,A*.3+s,z-a);}
-  if(uTK==7){float lon=asin(clamp(b.x/sqrt(max(1.-b.y*b.y,.05)),-1.,1.));float v=.6*vn(vec2(lon*9./uTS,b.y*1.1),sd)+.4*vn(vec2(lon*23./uTS,b.y*2.),sd+1);return smoothstep(1.-A-s,1.-A+s,v);}
-  if(uTK==8){float l=length(g)/uTP.x;vec2 d=g/max(length(g),1.);float v=.6*vn(d*5./uTS+20.,sd)+.4*vn(d*13./uTS+20.,sd+1)+.15*(vn(vec2(l*.6),sd+2)-.5);return smoothstep(1.-A-s,1.-A+s,v);}
-  if(uTK==9)return smoothstep(-s,s,dot(b,vec2(-uTF.w,uTF.z))*.5+.5-1.+A+.16*(wn(q)-.5));
-  if(uTK==10)return smoothstep(-s,s,length(b)-1.+A*.7+.3*(wn(q)-.5));
-  return 0.;
+    return uTK==6?1.-smoothstep(A*.3,A*.3+s,z-a):m;}
+  vec4 e=vec4(0);vec2 e2=vec2(0);vec3 f=vec3(0); // the rest are bands of stretched noise: up to three layers, at e.xy, e.zw, e2, by f
+  if(uTK==3){e=vec4(q.x,q.y*.13,q.x*2.3,q.y*.3);f=vec3(.65,.35,0.);}
+  else if(uTK==4){e.xy=q*vec2(.35,.8);f.x=1.;}
+  else if(uTK==7){float lon=asin(clamp(b.x/sqrt(max(1.-b.y*b.y,.05)),-1.,1.));e=vec4(lon*9./uTS,b.y*1.1,lon*23./uTS,b.y*2.);f=vec3(.6,.4,0.);}
+  else if(uTK==8){float l=length(g)/uTP.x;vec2 d=g/max(length(g),1.);e=vec4(d*5./uTS+20.,d*13./uTS+20.);e2=vec2(l*.6);f=vec3(.6,.4,.15);}
+  float v=0.;for(int i=0;i<uThree;i++)if(f[i]>0.)v+=f[i]*(vn(i==0?e.xy:i==1?e.zw:e2,sd+i)-(i==2?.5:0.));
+  if(uTK==4)v=.5+.5*sin(6.2832*(q.y+w.x*2.+.25*(v-.5)));
+  return smoothstep(1.-A-s,1.-A+s,v);
 }
+#endif
 void main(){
   float sd[${MAXP}];vec2 nr[${MAXP}];float D=-1e9;int b=0;
   float Dc=-1e9;
@@ -126,7 +148,13 @@ void main(){
   float e=D+.045*R*uWob*base+fr,lim=.065*R*uWob+1.5,cov=0.;
   if(uSoft>0.)cov=smoothstep(-.8*uSoft*R,uSoft*R,e+.1*uSoft*R*base);
   else if(e>.035*R+lim)cov=1.;
-  else if(e>-lim){for(int i=0;i<24;i++){vec2 q=vec2(h2(ivec2(i,1),9),h2(ivec2(i,2),9));cov+=clamp((e-.035*R*h2(ivec2(i,3),9)+T0(L/4.+sv+q+(h2(ivec2(i,4),9)<uAmt?(h2(ivec2(i,5),9)<uFade?uJb:uJa):vec2(0))).g*.018*R*uWob)*.6+.5,0.,1.);}cov/=24.;}
+  else if(e>-lim){
+    for(int i=0;i<uTaps;i++){vec4 t=uTap[i];vec2 q=L/4.+sv+t.xy;
+#if MIX
+      if(t.w<uAmt)q+=h2(ivec2(i,5),9)<uFade?uJ[2]:uJ[1];
+#endif
+      cov+=clamp((e-.035*R*t.z+T0(q).g*.018*R*uWob)*.6+.5,0.,1.);}
+    cov/=float(uTaps);}
   if(cov<=0.)discard;
   float inset=e-.0175*R,ring=inset>0.?exp(-inset/(.075*R)):1.,ang=(.3+.7*clamp(rim*.5+.5,0.,1.))*(1.-min(1.,uSoft*4.));
   float lift=cov*(1.-uThr),dn=.55*max(.12,1.+uMot*2.2*(mot-.5));
@@ -145,9 +173,12 @@ void main(){
     float k=n1*.6-n3*.8+.10*T0(L/2.5+sv).r-.75; // > 0 inside a back-run
     dn*=1.+uWet.z*(k>0.?-.45*smoothstep(0.,.5,k):.75*exp(k/.07));
   }
+#if TEX
   if(uTK>0){float m=clamp(tex2(),0.,1.);if(uOnly==1){dn*=m;lift*=m;}else{col=mix(uAbs,uAb2,m);dn*=1.+.5*m*(1.-m);}}
+#endif
   o=vec4(col*dn,lift);
 }`;
+const version = (tex, mix) => `#version 300 es\n#define TEX ${tex}\n#define MIX ${mix}` + FM;
 /* density → colour on paper; uG = paper grain: offset (device px), 1/q, strength */
 const FF = `#version 300 es
 precision highp float;uniform sampler2D N,G;uniform vec3 uPap;uniform vec2 uR;uniform vec4 uG;in vec2 p;out vec4 o;
@@ -162,23 +193,40 @@ export function getWash() { return SHARED || (SHARED = createWash()); }
 function createWash() {
   const cv = document.createElement("canvas"), gl = cv.getContext("webgl2", { antialias: false, premultipliedAlpha: true });
   let ok = !!(gl && gl.getExtension("EXT_color_buffer_float"));
-  let PM, PF, noise, edges, dens, dfb, grainTex = null, grainSrc = null;
+  let PF, noise, edges, dens, dfb, grainTex = null, grainSrc = null;
   let CW = 0, CH = 0, edgeRows = 0;           // allocated canvas / density size, edge texture rows
   let W = 0, H = 0, q = 1, dpr = 1, opts = WASH_DEFAULTS;
   let EDGE = new Float32Array(EW * 2 * 4), elen = 0;
   const groups = []; let ng = 0;
-  const RES = { canvas: cv, sw: 0, sh: 0 };
+  const J = new Float32Array(6), RES = { canvas: cv, sw: 0, sh: 0 };
 
-  const prog = (v, f) => {
-    const p = gl.createProgram();
-    for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); }
-    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
-    const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n.replace("[0]", "")] = gl.getUniformLocation(p, n); }
-    return { p, u };
+  /* start compiling: the driver works on it while the page goes on. Asking anything about the program waits for it */
+  const start = (v, f) => {
+    const p = gl.createProgram(), sh = [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].map(([t, s]) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(p, o); return o; });
+    gl.linkProgram(p); gl.flush(); return { p, sh };
   };
+  const finish = ({ p, sh }) => {
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(sh.map((o) => gl.getShaderInfoLog(o)).join("") + gl.getProgramInfoLog(p));
+    for (const o of sh) gl.deleteShader(o);
+    const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n.replace("[0]", "")] = gl.getUniformLocation(p, n); }
+    return { p, u, frame: 0 };
+  };
+  /* the versions of the main shader, by key (1: textured, +2: flicker): compiling ({ p, sh }), ready ({ p, u }), or null (failed) */
+  let PM = [], frame = 0;
+  const keyOf = (kind, fx, flick) => (kind === 1 ? 0 : (fx.tex ? 1 : 0) + (flick ? 2 : 0));   // reserved white looks nothing up
+  const want = (k) => { if (PM[k] === undefined) PM[k] = start(VS, version(k & 1, k >> 1)); };
+  function main(k) {
+    want(k); const m = PM[k]; if (!m || m.u) return m;
+    try { PM[k] = finish(m); gl.useProgram(PM[k].p); gl.uniform1i(PM[k].u.uTaps, TAPS); gl.uniform1i(PM[k].u.uThree, 3); gl.uniform4fv(PM[k].u.uTap, TAP); }
+    catch (e) { console.error(e); PM[k] = null; if (!k) ok = false; }
+    return PM[k];
+  }
+  const usable = () => ok && !!main(0) && ok;   // the plain version has to work; the rest can be done without
   const par = (f, w) => { for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, f); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, w); };
   function init() {
-    PM = prog(VS, FM); PF = prog(VS, FF); gl.bindVertexArray(gl.createVertexArray());
+    PM = []; want(0); const pf = start(VS, FF);
+    if (gl.getExtension("KHR_parallel_shader_compile") && navigator.hardwareConcurrency >= 4) want(1);   // the first character is rarely far behind; elsewhere it waits until a wash asks
+    gl.bindVertexArray(gl.createVertexArray());
     // tileable noise with unit variance: r = outline and mottle, g = per-layer detail, b = slow envelopes
     const S = 512, d = new Float32Array(S * S * 4), r = rng(99);
     [[0.5, 6], [0.62, 6], [0.5, 2]].forEach(([gain, oct], ch) => {
@@ -195,11 +243,12 @@ function createWash() {
     edges = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, edges); par(gl.NEAREST, gl.CLAMP_TO_EDGE);
     dens = gl.createTexture(); dfb = gl.createFramebuffer();
     CW = CH = edgeRows = 0; grainTex = null; grainSrc = null;
+    PF = finish(pf);
   }
   if (ok) try { init(); } catch (e) { console.error(e); ok = false; }
   // if the graphics driver resets, report no wash (callers fall back to flat colour) and pick it up again when it returns
   cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); ok = false; });
-  cv.addEventListener("webglcontextrestored", () => { try { ok = !!gl.getExtension("EXT_color_buffer_float"); if (ok) init(); } catch (e) { console.error(e); ok = false; } if (ok) dispatchEvent(new Event("washrestored")); });
+  cv.addEventListener("webglcontextrestored", () => { try { ok = !!gl.getExtension("EXT_color_buffer_float"); if (ok) init(); } catch (e) { console.error(e); ok = false; } if (usable()) dispatchEvent(new Event("washrestored")); });
 
   /* grow the canvas and the density buffer to hold a w×h box (wash px) */
   function fit(w, h) {
@@ -245,7 +294,7 @@ function createWash() {
   }
 
   return {
-    get ok() { return ok; },
+    get ok() { return usable(); },
     /** start a frame: a w×h box in device px at density px (the wash is painted at 0.7× above 1.25) */
     begin(w, h, px = 1, o = WASH_DEFAULTS) {
       ng = 0; elen = 0; opts = o; dpr = px; q = px > 1.25 ? 0.7 : 1;    // washes are soft: paint them a little below screen resolution
@@ -265,9 +314,10 @@ function createWash() {
      *   mottle / grain / glaze to override the page's settings }
      */
     wash(shapes, count, style, kind = 0, load = 1, through, flick = 0, fx = null) {
-      if (!ok) return;
+      if (!usable()) return;
       const abs = absorb(style), thr = through ?? opts.through;
       const F = fx || NOFX, nc = F.clip ? Math.min(4, F.clip.length) : 0, room = MAXP - nc;
+      if (count > 0) want(keyOf(kind, F, flick));
       const wet = kind === 0 && !F.only && (opts.bleed > 0 || opts.pool > 0 || opts.bloom > 0);
       for (let i = 0; i < count; i += room) {
         const g = group(); ng++;
@@ -306,7 +356,7 @@ function createWash() {
      * Returns { canvas, sw, sh }: the box is canvas (0, 0, sw, sh); draw it at the box's size.
      */
     end(time = 0, grain = null) {
-      if (!ok) return null;
+      if (!usable()) return null;
       const O = opts, rows = Math.max(1, Math.ceil(elen / 2 / EW));
       if (EDGE.length < rows * EW * 2) { const nb = new Float32Array(rows * EW * 2); nb.set(EDGE.subarray(0, elen)); EDGE = nb; }
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, edges);
@@ -315,17 +365,22 @@ function createWash() {
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, noise);
       gl.bindFramebuffer(gl.FRAMEBUFFER, dfb); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0);
       gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, W, H); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.SCISSOR_TEST);
-      const u = PM.u; gl.useProgram(PM.p); gl.uniform1i(u.N, 0); gl.uniform1i(u.E, 1); gl.uniform2f(u.uR, W, H);
-      gl.uniform1f(u.uPx, dpr * q);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       // the repaint "places": where fresh paint is looked up at beat n and n+1
       const beat = time * O.rate, n = Math.floor(beat);
-      let r = rng(1 + n * 7919); r(); const ja0 = r(), ja1 = r();
-      r = rng(1 + (n + 1) * 7919); r(); const jb0 = r(), jb1 = r();
+      let r = rng(1 + n * 7919); r(); J[2] = r(); J[3] = r();
+      r = rng(1 + (n + 1) * 7919); r(); J[4] = r(); J[5] = r();
       const x = O.flow > 0 ? clamp((beat - n - 1 + O.flow) / O.flow, 0, 1) : 0, fade = x * x * (3 - 2 * x);
-      gl.uniform2f(u.uJa, ja0, ja1); gl.uniform2f(u.uJb, jb0, jb1); gl.uniform1f(u.uFade, fade);
+      let at = null; frame++;
       for (let i = 0; i < ng; i++) {
-        const g = groups[i], X = g.fx;
+        const g = groups[i], X = g.fx, M = main(keyOf(g.kind, X, g.flick)) || (X.only ? null : main(0));   // a version that failed: paint it plain, or leave the marking out
+        if (!M) continue;
+        const u = M.u;
+        if (at !== M) { at = M; gl.useProgram(M.p); }
+        if (M.frame !== frame) {   // its first wash of this drawing
+          M.frame = frame; gl.uniform1i(u.N, 0); gl.uniform1i(u.E, 1); gl.uniform2f(u.uR, W, H); gl.uniform1f(u.uPx, dpr * q);
+          gl.uniform2fv(u.uJ, J); gl.uniform1f(u.uFade, fade);
+        }
         gl.uniform1f(u.uWob, X.wWob ?? O.wWob); gl.uniform1f(u.uFri, X.fringe ?? O.fringe); gl.uniform1f(u.uEdge, X.edge ?? O.edge); gl.uniform1f(u.uMot, X.mottle ?? O.mottle);
         gl.uniform1f(u.uGra, X.grain ?? O.grain); gl.uniform1f(u.uGla, X.glaze ?? O.glaze);
         gl.uniform1i(u.uC, g.nc); gl.uniform1f(u.uSoft, X.soft); gl.uniform1i(u.uTK, X.tex); gl.uniform1i(u.uOnly, X.only ? 1 : 0);

@@ -12,7 +12,7 @@ fingerprint (`site/src/lib/picture-lessons.ts`).
 `../scratch-explore-characters` from the rickety-yack root; `CHARACTERS_DIR` (relative
 to that root) or a path argument (relative to the current directory) overrides it. The
 script refuses to copy while the lab's `lib/` or `icons/` have uncommitted changes,
-unless `--allow-dirty` is given. Files that no longer exist upstream are removed.
+unless `--allow-dirty` is given. `--cast-only` rewrites just `cast.json` from this copy. Files that no longer exist upstream are removed.
 
 **Need a change?** Write a request in the lab; don't patch the copy here. The lab knows
 nothing about grammar: the frame → face mapping lives in `site/src/lib/frame-faces.ts`.

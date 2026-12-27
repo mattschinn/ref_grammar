@@ -3,7 +3,7 @@
   "lab": "../scratch-explore-characters",
   "commit": "867458740d8255ccf4f17534b701b5469064ebbf",
   "dirty": true,
-  "copied": "2026-12-26",
+  "copied": "2026-12-27",
   "files": {
     "lib/contrast.js": "28e4a1101abe810db93c9421007577f54cd7ba893cb64b3fde53eb786e4074e8",
     "lib/face.js": "102c964161d19ed345fd7058c825b99eb664a8fa4bd3a440347d006fd4c80e79",
@@ -39,7 +39,7 @@
     "lib/svg-ctx.js": "9c3d525a5eff283b60fccb407b3cfcd579f43d5a233048b46e0981aac6cde2a5",
     "lib/talker.js": "7305482e7fc4f6934da2b63e77e8b67946fbff953530ad3cbc1216d4dc6a8da4",
     "lib/visemes.js": "e2732db12d008f7dadd252ac155ca14b323ae5abf561bd71121587361cf40b19",
-    "lib/wash.js": "f383d04fa48b6dd167260d8e476b2a23e5e58d54a63a6570cd62f42f00490884",
+    "lib/wash.js": "dc7c9b37c9db71cc19e68142dd8e9a4b6b5e40d9f996e9d163ec937b353cc4a2",
     "icons/face-beaming.svg": "d7e9a1710a58bd87e86d85cf5e36810dda2bc9e415eaaaa723c5770e0faa2a00",
     "icons/face-content.svg": "359cecd511290fc8f5c4b94b9994628dc4ab8c38d9d410a2f83ea56a55dab874",
     "icons/face-neutral.svg": "86545a7b4e60f7f5ac15a6e7862f3d10bd5081f438a368aa9cc68b2658e8d58d",
