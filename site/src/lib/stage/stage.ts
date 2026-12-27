@@ -1,0 +1,734 @@
+// The canvas stage for picture lessons (planning/lessons-plan.md §15): the
+// lab's animals on a pencil-outline, watercolour-fill set, drawn frame by frame
+// at a low rate (6–12 fps, default 8), like cels on twos or threes.
+//
+// Grown out of the one-scene prototype (stage-test.ts) and its performance
+// rules (§15, "Performance rules for the stage"):
+// - a set is recorded through a pencil Recorder and painted ONCE into two
+//   bitmaps, a back layer and a front layer (the counter's cabinet, which hides
+//   the keeper's legs); painted sets are kept (a few, LRU) so lessons that go
+//   back and forth between sets don't repaint them;
+// - figure drawings live in a FrameCache; each actor plays a "clip" (a list of
+//   held drawings built once when its state changes, never per tick); a held
+//   pose is one drawing per boil state, and a walk is 8–16 drawings;
+// - line boil cycles three fixed states; each tick repaints only the union of
+//   the boxes that changed; the loop stops while the tab is hidden;
+// - pixel density is capped by a quality setting (1.5 / 1 / 0.7): phones start
+//   Sharp, desktops Normal, and a device that can't keep up steps down by itself
+//   (the first few cache-miss drawings are timed against a budget) and
+//   remembers it.
+//
+// Faces are neutral. A framed line spoken by its subject is ACTED (§15): the
+// frame's face, its saturation eased in and out on the speaker only, and its body
+// language (go-ahead: ponder with arms crossed, then resolve with the hand on the
+// hip and the fist pumping; end-up: a shrug; get-oneself: a small jostle). The
+// mapping frame → face lives in frame-faces.ts; frame → body here.
+//
+// Coordinates: the stage's callers (picture-engine.ts) work in the old scene
+// space, 800 × 450; sets are drawn in set units, 1600 × 900 (sets.ts).
+//
+// Debug URL params: ?q=sharp|normal|fast, ?fps=6|8|12, ?log=1 (paint times).
+
+import { makeGait, GAITS } from '../../vendor/characters/lib/gait.js';
+import { makeView, projectPose, newProjection, headTurn, drawFigure } from '../../vendor/characters/lib/figure.js';
+import { makeIndividual, LOOKS } from '../../vendor/characters/lib/species.js';
+import { twinkleAt, TWINKLE_SECONDS, EXPRESSIONS } from '../../vendor/characters/lib/face.js';
+import { Recorder, Pencil, PENCIL_DEFAULTS, FrameCache, drawFrame, boilState } from '../../vendor/characters/lib/pencil.js';
+import * as PoseLib from '../../vendor/characters/lib/pose.js';
+import { FRAME_FACES, LESSON_LOOK, type Frame } from '../frame-faces';
+import { SET_W, SET_H, GEOM, drawBack, drawFront, drawCone, type SetName } from './sets';
+import { CAST, LAB_POSE, LAB_VARIANT, MOOD_POSE, POSE_ARM, labCharacter, type CastId, type CastMember } from './cast';
+
+const { makePoser, POSES, DEFAULT_VARIANTS, POSE_JOINTS, between, screenTilt, drawing: fullDrawing } = PoseLib as any;
+/** lab helper for walking with one arm held (lib/pose.js `carry`), when the vendored copy has it */
+const carry: ((...a: any[]) => void) | undefined = (PoseLib as any).carry;
+
+/* ------------------------------------------------------------------ types */
+
+/** The old scene space the lesson engine works in. */
+export const W = 800, H = 450;
+const K = SET_W / W; // set units per scene unit
+
+export type Look = 'left' | 'right' | 'up' | 'down' | 'center' | 'up-left' | 'up-right';
+export interface ActorState {
+  who: string;
+  at: number;             // x, scene units
+  pose?: string;          // a lesson pose (cast.ts LAB_POSE)
+  mood?: string;          // cast.ts MOOD_POSE; other moods stand plainly
+  look?: Look;
+  holds?: string;         // 'cone:mint+mango'
+  you?: boolean;          // the learner plays this one (no effect on the drawing)
+}
+export interface SceneSpec { set: SetName; actors?: ActorState[]; flavor?: string; pickable?: boolean }
+export interface Anchors { anchors: Record<string, { x: number; y: number; headHalf: number }>; tag?: { x: number; y: number } }
+export type Mover = { actor: ActorState; from: number; to: number };
+
+/* -------------------------------------------------------------- constants */
+
+const QUALITY: Record<string, number> = { sharp: 1.5, normal: 1, fast: 0.7 };
+const LEVELS = ['sharp', 'normal', 'fast'];
+const BUDGET_MS = 24;          // a figure drawing (a cache miss) slower than this (median) means step down:
+                               // a scene change can draw three at once, inside one 125 ms tick at 8 fps
+const BASE_S = 3.1;            // set units per world unit (lib/gait.js units) for a figure at k = 1
+const CONE_K = 0.78;           // held cones are one size, whoever holds them
+const EPS = 0.18;              // camera elevation, rad
+const PHI_WALK = 0.5;          // a walk is seen nearly side-on…
+const PHI_TURN = 0.8;          // …a turn passes through here…
+const PHI_3Q = 64 * Math.PI / 180;   // …to the three-quarter view (the right arm nearest)
+const TURN_MIN = 0.3;          // a facing change bigger than this gets a breakdown drawing
+const LOOK_HEAD = 0.6;         // how far a standing head turns toward the viewer (0…1)
+const SAY = 2.6, EASE = 0.375; // a framed line's acted beat, and its colour easing
+
+const EXPR = ['neutral', 'resolute', 'pondering', 'content', 'resigned'];
+const X_NEUTRAL = 0, X_PONDERING = 2;
+const exprIndex = (name: string) => Math.max(0, EXPR.indexOf(name));
+
+/** frame → the body that acts it (the face and saturation come from frame-faces.ts) */
+const FRAME_BODY: Record<Frame, { pose: string }> = {
+  'go-ahead': { pose: 'hip-and-pump' },
+  'end-up': { pose: 'shrug' },
+  'get-oneself': { pose: 'jostle' },
+};
+
+const STAND_GAIT = { hipAmp: 0, kneeAmp: 0, ankleAmp: 0, armSwing: 0, elbowSw: 0, pelvRot: 0, list: 0, sway: 0, bounce: 0, lean: 0, stepW: 3, armOut: 9, elbow: 14 };
+
+/* --------------------------------------------------------------- drawings */
+
+/** a pose's variant: the chosen one, else the lab default, else the first */
+function variantOf(pose: string, v?: string) {
+  const P = POSES[pose] ?? POSES.stand;
+  return P.variants[v ?? DEFAULT_VARIANTS[pose]] ?? P.variants[DEFAULT_VARIANTS[pose]] ?? Object.values(P.variants)[0];
+}
+const hasPose = (p: string) => !!POSES[p];
+const standDrawing = () => variantOf('stand').frames[0];
+
+/** ids for drawing objects (lab drawings are stable objects; derived ones are memoised) */
+const DRAW_ID = new WeakMap<object, number>();
+let nextDrawId = 1;
+const idOf = (d: object) => { let i = DRAW_ID.get(d); if (!i) DRAW_ID.set(d, (i = nextDrawId++)); return i; };
+const DERIVED = new Map<string, any>();
+/** mirror a drawing (facing left, so the arm that acts stays nearest the camera), tip the head, give one hand a held arm */
+function derive(d: any, o: { mirror?: boolean; nod?: number; hold?: { side: 'R' | 'L'; arm: any } | null }) {
+  if (!o.mirror && !o.nod && !o.hold) return d;
+  const key = `${idOf(d)}|${o.mirror ? 1 : 0}|${o.nod ?? 0}|${o.hold ? o.hold.side + idOf(o.hold.arm) : ''}`;
+  let r = DERIVED.get(key);
+  if (r) return r;
+  r = { ...d, R: d.R, L: d.L };
+  if (o.hold) r[o.hold.side] = o.hold.arm;
+  if (o.mirror) { const R = r.R; r.R = r.L; r.L = R; r.tilt = -r.tilt; r.side = -r.side; r.twist = -r.twist; }
+  if (o.nod) r.nod = (r.nod ?? 0) + o.nod;
+  DERIVED.set(key, r);
+  return r;
+}
+
+/** facing for a look: the camera orbit, whether drawings mirror, and a head tip */
+function facing(look: Look | undefined, keeper: boolean) {
+  const turn = keeper ? 0.45 : Math.PI / 2 - PHI_3Q; // the keeper turns less, toward a customer
+  switch (look) {
+    case 'right': return { phi: Math.PI / 2 - turn, mirror: false, nod: 0 };
+    case 'up-right': return { phi: Math.PI / 2 - turn, mirror: false, nod: -12 };
+    case 'left': return { phi: Math.PI / 2 + turn, mirror: true, nod: 0 };
+    case 'up-left': return { phi: Math.PI / 2 + turn, mirror: true, nod: -12 };
+    case 'down': return { phi: Math.PI / 2, mirror: false, nod: 16 };
+    case 'up': return { phi: Math.PI / 2, mirror: false, nod: -12 };
+    default: return { phi: Math.PI / 2, mirror: false, nod: 0 };
+  }
+}
+
+/** the lab's held arm (a fist at chest height: the hold-close arm), for a hand with a prop */
+const HOLD_POSE = 'hold-close';
+// the lab exports it as a partial arm; fill in the rest of an arm's fields the way drawing() does
+const HOLD_ARM = (PoseLib as any).HOLD_ARM ? fullDrawing({ R: (PoseLib as any).HOLD_ARM }).R : null;
+const other = (s: 'R' | 'L'): 'R' | 'L' => (s === 'R' ? 'L' : 'R');
+/**
+ * Where a held cone goes in a pose (before mirroring): a gripping hand holds it as
+ * posed; otherwise the arm the pose doesn't act with takes the held arm.
+ */
+function holding(pose: string): { prop: 'R' | 'L'; hold: { side: 'R' | 'L'; arm: any } | null } {
+  const pa = POSE_ARM[pose];
+  if (pa?.grips) return { prop: pa.arm, hold: null };
+  const side = pa ? other(pa.arm) : 'R';
+  return { prop: side, hold: HOLD_ARM ? { side, arm: HOLD_ARM } : null };
+}
+
+/* ------------------------------------------------------------------ clips */
+
+const WALK = 0, POSE = 1;
+type Draw = { kind: number; t: number; d: any; phi: number; mirror: boolean; prop: 'R' | 'L' | null };
+type Entry = { draw: number; x: number; expr: number; sat: number; tw: number; t1: number; keys: string[] | null };
+type Actor = {
+  who: string; cast: CastMember; head: any; hue: number; k: number; behind: boolean;
+  walk: any; stand: any; poser: any; view: any; PP: any; Pj: any; PjP: any;
+  draws: Draw[]; drawIx: Map<string, number>;
+  clip: Entry[]; start: number; ei: number; satTo: number; holds: string; flavors: string[];
+  sig: string; phi: number; sp: number; mirror: boolean; x: number; gone: boolean; uid: number; placed: number;
+  waits: { t: number; res: () => void }[];
+  // tick state
+  key: string; f: any; dx: number; pdx: number; bx0: number; by0: number; bx1: number; by1: number; shadow: number[];
+};
+
+export interface Stage {
+  /** show a scene: the set, and everyone in it in their (new) state; returns where bubbles point */
+  show(spec: SceneSpec, title?: string): Anchors;
+  /** walk people on or off; `others` stand still. Resolves when everyone has arrived. */
+  walk(set: SetName, others: ActorState[], movers: Mover[], title?: string): Promise<void>;
+  /** the first beat of the go-ahead frame, before the line: arms crossed, the pondering face, still facing as before */
+  ponder(who: string): void;
+  /** act a framed line by its subject; resolves when the line's beat is over (the body then eases back) */
+  act(who: string, frame: Frame): Promise<void>;
+  /** the tub buttons (counter, when pickable) */
+  tubs(): HTMLElement[];
+  /** jump every clip to its end (covers, reduced motion) */
+  settle(): void;
+  /** the current picture as a canvas, with the set's HTML lettering drawn in (cover export) */
+  snapshot(): HTMLCanvasElement;
+}
+
+/* ================================================================== stage */
+
+export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): Stage {
+  const q = new URLSearchParams(location.search);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const log = q.get('log') === '1';
+  let fps = Number(q.get('fps')) || 8; if (![6, 8, 12].includes(fps)) fps = 8;
+  const small = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, innerWidth) < 700;
+  let stored: string | null = null;
+  try { stored = localStorage.getItem('pl-stage-q'); } catch {}
+  let quality = q.get('q') && QUALITY[q.get('q')!] ? q.get('q')! : stored && QUALITY[stored] ? stored : small ? 'sharp' : 'normal';
+  const pinned = !!q.get('q');
+
+  /* DOM: the canvas, a layer for the set's lettering, a layer for tub buttons */
+  host.innerHTML = '';
+  const cv = document.createElement('canvas');
+  cv.className = 'stg-canvas';
+  cv.setAttribute('role', 'img');
+  const text = document.createElement('div'); text.className = 'stg-text'; text.setAttribute('aria-hidden', 'true');
+  const hits = document.createElement('div'); hits.className = 'stg-hits';
+  host.append(cv, text, hits);
+  const ctx = cv.getContext('2d')!;
+  const N = (n: number) => n / K; // set units → scene units
+
+  /* drawing state */
+  let Wpx = 0, U = 1, dpr = 1, cw = 0, chh = 0;
+  let set: SetName | null = null, flavor = '', pickable = false;
+  const figPen = new Pencil({ dpr: 1, opts: { ...PENCIL_DEFAULTS, ...LOOKS.watercolour.pencil } }), rec = new Recorder();
+  const cache = new FrameCache(96);
+  const HT = { psi: 0, gaze: 0, faceDrop: 0 };
+  const FIG: any = { params: null, head: null, hue: 0, sat: 1, expression: 'neutral', faceLook: LESSON_LOOK, twinkle: 0, blink: 0, psi: 0, gaze: 0, faceDrop: 0, hands: null };
+  const RO: any = { scale: 1, boil: 0, flick: 0, shadow: null };
+  const actors: Actor[] = [];
+  let nextUid = 1;
+  let full = true;
+
+  /* painted sets, kept */
+  type Painted = { key: string; back: HTMLCanvasElement; front: any; ms: number };
+  const painted: Painted[] = [];
+  let cur: Painted | null = null;
+
+  function paintSet() {
+    if (!set || !cw) return;
+    const key = `${set}|${flavor}|${cw}x${chh}|${dpr}`;
+    const hit = painted.findIndex((p) => p.key === key);
+    if (hit >= 0) { cur = painted[hit]; painted.splice(hit, 1); painted.unshift(cur); return; }
+    const t0 = performance.now();
+    const back = document.createElement('canvas'); back.width = cw; back.height = chh;
+    const bctx = back.getContext('2d')!;
+    const pen = new Pencil({ dpr });
+    const S = BASE_S * U;
+    const r = new Recorder();
+    r.reset(dpr); r.scale(U, U); drawBack(r, set, { flavor: flavor || undefined });
+    pen.begin(cw, chh); pen.background(bctx);
+    pen.replay(r, { scale: S });
+    pen.finish(bctx, 0, 0, { grainOver: true });
+    r.reset(dpr); r.scale(U, U); drawFront(r, set, {});
+    let front: any = null;
+    if (r.nops) {
+      const b = r.bounds(Math.ceil(16 * dpr));
+      const f = pen.renderDrawing(r, { scale: S, box: { x: b.x, y: b.y, w: b.w, h: b.h }, paperX: b.x, paperY: b.y });
+      // keep a copy: the pen (and its buffers) is dropped after this
+      const c = document.createElement('canvas'); c.width = f.w; c.height = f.h;
+      c.getContext('2d')!.drawImage(f.canvas as unknown as HTMLCanvasElement, 0, 0, f.w, f.h, 0, 0, f.w, f.h);
+      front = { canvas: c, x: f.x, y: f.y, w: f.w, h: f.h };
+    }
+    cur = { key, back, front, ms: performance.now() - t0 };
+    painted.unshift(cur);
+    if (painted.length > 4) painted.pop();
+    if (log) console.log(`[stage] set ${key}: ${cur.ms.toFixed(0)} ms`);
+  }
+
+  /* the set's lettering (menu rows, the sign) and tub buttons, as HTML in % of the stage */
+  const pct = (r: { x: number; y: number; w: number; h: number }) =>
+    `left:${(r.x / SET_W) * 100}%;top:${(r.y / SET_H) * 100}%;width:${(r.w / SET_W) * 100}%;height:${(r.h / SET_H) * 100}%`;
+  function letter() {
+    text.innerHTML = ''; hits.innerHTML = '';
+    if (!set) return;
+    const g = GEOM[set];
+    if (g.menu && opts.menu) {
+      g.menu.rows.forEach((r, i) => {
+        if (!opts.menu![i]) return;
+        const s = document.createElement('span'); s.className = 'stg-menu-row'; s.style.cssText = pct(r); s.textContent = opts.menu![i].toUpperCase();
+        text.append(s);
+      });
+    }
+    for (const l of g.labels ?? []) {
+      const s = document.createElement('span'); s.className = `stg-label is-${l.role}`; s.style.cssText = pct(l.rect); s.textContent = l.text;
+      text.append(s);
+    }
+    if (pickable && g.tubs) {
+      g.tubs.forEach((t, i) => {
+        const b = document.createElement('button');
+        b.className = 'ry-tub'; b.dataset.flavor = t.flavor; b.style.cssText = pct(t.rect);
+        b.setAttribute('aria-label', `Tub ${i + 1}`);
+        hits.append(b);
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------- actors */
+
+  function makeActor(who: string): Actor {
+    const c = CAST[who as CastId];
+    if (!c) throw new Error(`stage: unknown cast id "${who}"`);
+    // no seed: the middle of the animal's ranges, so it is the same individual everywhere
+    const A: any = makeIndividual(labCharacter(c), { gait: c.gait }), head = A.head;
+    const walk = makeGait({ ...A.params, look: 0.5 });
+    const stand = makeGait({ ...A.params, ...STAND_GAIT, look: LOOK_HEAD });
+    (stand.params as any).hipOff = -stand.legAngles(0).hip; stand.invalidate();
+    return {
+      who, cast: c, head, hue: head.hue, k: c.k * A.scale, behind: false,
+      walk, stand, poser: makePoser(stand.params), view: makeView({ phi: Math.PI / 2, eps: EPS }),
+      PP: { ...stand.params, headTilt: 0 }, Pj: newProjection(), PjP: newProjection(POSE_JOINTS),
+      draws: [], drawIx: new Map(), clip: [], start: 0, ei: 0, satTo: 1, holds: '', flavors: [],
+      sig: '', phi: Math.PI / 2, sp: Math.PI / 2, mirror: false, x: 0, gone: false, waits: [], uid: nextUid++, placed: 0,
+      key: '', f: null, dx: 0, pdx: 0, bx0: 0, by0: 0, bx1: 0, by1: 0, shadow: [0, 0, 0, 0, 0.5],
+    };
+  }
+  const find = (who: string) => actors.find((a) => a.who === who && !a.gone);
+
+  function drawIndex(a: Actor, kind: number, t: number, d: any, phi: number, mirror: boolean, prop: 'R' | 'L' | null) {
+    const k = `${kind}|${kind === WALK ? t : idOf(d)}|${phi.toFixed(3)}|${prop ?? ''}`;
+    let i = a.drawIx.get(k);
+    if (i === undefined) { i = a.draws.length; a.draws.push({ kind, t, d, phi, mirror, prop }); a.drawIx.set(k, i); }
+    return i;
+  }
+
+  /** where the actor's ground point is, on the set, and its floor */
+  const floorOf = (a: Actor) => (a.behind ? (GEOM[set!].keeperFloor ?? GEOM[set!].floor) + (a.cast.sink ?? 0) : GEOM[set!].floor);
+
+  /* clip building: entries hold a drawing until t1 (seconds from the clip's start) */
+  type Seg = { d: any; phi: number; mirror: boolean; expr: number; dur: number; sat?: number; tw?: number; x?: number; walkT?: number };
+  /** prop: the hand a held cone is drawn in (after mirroring), or null */
+  function setClip(a: Actor, segs: Seg[], satTo = 1, prop: 'R' | 'L' | null = null) {
+    let t = 0;
+    if (!a.flavors.length) prop = null;
+    a.clip = segs.map((s) => {
+      t += s.dur;
+      const draw = s.walkT !== undefined ? drawIndex(a, WALK, s.walkT, null, s.phi, false, prop) : drawIndex(a, POSE, 0, s.d, s.phi, s.mirror, prop);
+      return { draw, x: s.x ?? a.x, expr: s.expr, sat: s.sat ?? 0, tw: s.tw ?? 0, t1: t, keys: null };
+    });
+    a.clip[a.clip.length - 1].t1 = Infinity;
+    a.start = wall; a.ei = 0; a.satTo = satTo;
+    if (reduce) a.ei = a.clip.length - 1;
+  }
+  /** resolve when the actor's clip reaches t seconds */
+  const until = (a: Actor, t: number) => new Promise<void>((res) => { if (reduce || !isFinite(t)) return res(); a.waits.push({ t: a.start + t, res }); });
+
+  const tick = () => 1 / fps;
+  const holdSec = (h: number | string) => (typeof h === 'string' ? parseFloat(h) : h / fps);
+
+  /** a pose's play list as segments (breakdowns are in the pose's own drawings) */
+  function poseSegs(a: Actor, pose: string, phi: number, mirror: boolean, nod: number, expr: number, h: { side: 'R' | 'L'; arm: any } | null, variant?: string): Seg[] {
+    const v = variantOf(hasPose(pose) ? pose : 'stand', variant);
+    const play: [number, number | string][] = v.play ?? v.frames.map((_: any, i: number) => [i, 1]);
+    const list = reduce ? play.slice(-1) : play;
+    return list.map(([fi, hd]) => ({ d: derive(v.frames[fi], { mirror, nod, hold: h }), phi, mirror, expr, dur: Math.max(tick(), holdSec(hd)) }));
+  }
+  /** the facing last drawn on screen, which a turn starts from (a clip set this same moment has not been drawn) */
+  const shownPhi = (a: Actor) => a.sp;
+  /** a breakdown drawing when the facing turns a long way */
+  function turnSegs(a: Actor, toPhi: number, d: any, mirror: boolean): Seg[] {
+    const from = shownPhi(a);
+    if (reduce || Math.abs(toPhi - from) < TURN_MIN) return [];
+    return [{ d, phi: (from + toPhi) / 2, mirror, expr: X_NEUTRAL, dur: tick() }];
+  }
+
+  /** what a lesson state looks like as a lab pose */
+  function bodyOf(s: ActorState) {
+    const fromPose = s.pose ? LAB_POSE[s.pose] ?? 'stand' : '';
+    const fromMood = s.mood ? MOOD_POSE[s.mood] : '';
+    // a mood's body wins over a plain stand or a held cone; an explicit gesture wins over the mood
+    if (fromMood && (!fromPose || fromPose === 'stand' || fromPose === HOLD_POSE)) return fromMood;
+    return fromPose || 'stand';
+  }
+
+  /** put an actor into a standing state (a new clip only if the state changed) */
+  function stateTo(a: Actor, s: ActorState) {
+    const body = bodyOf(s);
+    // what the drawing shows, not how the lesson says it (moods without a body don't restart anything)
+    const sig = `${s.at}|${body}|${s.look ?? ''}|${s.holds ?? ''}`;
+    if (sig === a.sig) return;
+    a.sig = sig;
+    a.x = s.at * K;
+    a.holds = s.holds ?? '';
+    a.flavors = a.holds.startsWith('cone:') ? a.holds.slice(5).split('+') : [];
+    const f = facing(s.look, !!a.cast.keeper);
+    const hd = holding(body), held = a.flavors.length > 0;
+    const segs = [
+      ...turnSegs(a, f.phi, derive(standDrawing(), { mirror: f.mirror, hold: held ? hd.hold : null }), f.mirror),
+      ...poseSegs(a, body, f.phi, f.mirror, f.nod, X_NEUTRAL, held ? hd.hold : null, LAB_VARIANT[body]),
+    ];
+    a.phi = f.phi; a.mirror = f.mirror;
+    setClip(a, segs, 1, f.mirror ? other(hd.prop) : hd.prop);
+  }
+
+  /* ---------------------------------------------------- figure drawings */
+
+  let missed = false;
+  function keyFor(a: Actor, e: Entry, boil: number) {
+    if (!e.keys) {
+      // a cached drawing is baked at the actor's place: the key names the instance and its placing
+      const b = `${a.uid}.${a.placed}|${e.draw}|${e.expr}|${e.sat}|${e.tw}|${a.holds}|`;
+      e.keys = [b + 0, b + 1, b + 2];
+    }
+    return e.keys[boil];
+  }
+  function render(a: Actor, e: Entry, key: string) {
+    let f = cache.get(key);
+    if (f) return f;
+    missed = true;
+    const t0 = performance.now();
+    for (const o of actors) if (o !== a && o.f) protect(o);
+    const D = a.draws[e.draw], v = a.view;
+    v.phi = D.phi;
+    let J: any, Pq: any, params: any;
+    if (D.kind === WALK) {
+      J = a.walk.worldPose(D.t, 0);
+      if (a.flavors.length && carry && D.prop) carry(J, a.walk.params, D.prop, HOLD_ARM ?? undefined);
+      v.x = J.pelvis.x;
+      const keys = J.tipR ? POSE_JOINTS : undefined;
+      Pq = keys ? a.PjP : a.Pj;
+      projectPose(J, v, Pq, keys);
+      headTurn(v, J.gc, a.walk.params.look, a.walk.params.headNod, HT);
+      params = a.walk.params; FIG.hands = J.hands ?? null;
+    } else {
+      J = a.poser.pose(D.d);
+      v.x = 0; Pq = a.PjP;
+      projectPose(J, v, Pq, POSE_JOINTS);
+      headTurn(v, J.gc, LOOK_HEAD, J.nod, HT);
+      a.PP.headTilt = screenTilt(J, v.phi);
+      params = a.PP; FIG.hands = J.hands;
+    }
+    rec.reset(dpr);
+    FIG.params = params; FIG.head = a.head; FIG.hue = a.hue;
+    FIG.sat = 1 + (a.satTo - 1) * e.sat / 3;
+    FIG.expression = EXPR[e.expr];
+    FIG.twinkle = e.tw ? twinkleAt((e.tw - 0.5) / fps) : 0;   // the glint flashes once, then is gone
+    FIG.psi = HT.psi; FIG.gaze = HT.gaze; FIG.faceDrop = HT.faceDrop;
+    drawFigure(rec, Pq, v, FIG);
+    if (a.flavors.length && D.prop) {
+      const hnd = Pq['hand' + D.prop];
+      if (hnd) { rec.save(); rec.translate(hnd.x, hnd.y); rec.scale(U * CONE_K, U * CONE_K); drawCone(rec, 0, 0, 1, a.flavors); rec.restore(); }
+    }
+    RO.scale = v.S; RO.boil = e.keys ? e.keys.indexOf(key) : 0; RO.shadow = a.behind ? null : a.shadow;
+    const r = cache.render(key, figPen, rec, RO);
+    budget(performance.now() - t0);
+    return r;
+  }
+  function protect(o: Actor) { const m = cache.map, f = m.get(o.key); if (f) { m.delete(o.key); m.set(o.key, f); } }
+
+  /** where an actor is recorded: its view at its base x (a walk moves the cached drawing with dx) */
+  function placeView(a: Actor) {
+    a.placed++;
+    for (const e of a.clip) e.keys = null;
+    const v = a.view, S = BASE_S * a.k * U;
+    v.S = S; v.cx = a.x * U; v.gy = floorOf(a) * U;
+    const rx = (a.stand.params.girth + a.stand.params.hipW) * S * 0.9 * dpr;
+    a.shadow[0] = v.cx * dpr; a.shadow[1] = v.gy * dpr; a.shadow[2] = rx; a.shadow[3] = Math.max(3, rx * Math.sin(EPS) * 1.1);
+    a.key = ''; a.f = null;
+  }
+
+  /* -------------------------------------------------------------- layout */
+
+  function layout() {
+    const r = host.getBoundingClientRect();
+    if (r.width < 2) return;
+    const nd = Math.min(QUALITY[quality] || 1, devicePixelRatio || 1);
+    const nw = Math.max(1, Math.round(r.width * nd)), nh = Math.max(1, Math.round(r.height * nd));
+    if (nw === cw && nh === chh && nd === dpr) return;
+    Wpx = r.width; dpr = nd; U = Wpx / SET_W; cw = nw; chh = nh;
+    cv.width = cw; cv.height = chh;
+    figPen.setDensity(dpr);
+    cache.clear();
+    painted.length = 0;
+    for (const a of actors) placeView(a);
+    paintSet();
+    full = true;
+  }
+
+  /* --------------------------------------------------------------- paint */
+
+  let dx0 = 0, dy0 = 0, dx1 = 0, dy1 = 0, dirty = false;
+  const grow = (x0: number, y0: number, x1: number, y1: number) => {
+    if (!dirty) { dirty = true; dx0 = x0; dy0 = y0; dx1 = x1; dy1 = y1; return; }
+    if (x0 < dx0) dx0 = x0; if (y0 < dy0) dy0 = y0; if (x1 > dx1) dx1 = x1; if (y1 > dy1) dy1 = y1;
+  };
+  function update(a: Actor, boil: number) {
+    const e = a.clip[a.ei];
+    if (!e) return;
+    const key = keyFor(a, e, a.draws[e.draw].kind === WALK || e.tw ? 0 : boil);
+    a.dx = Math.round((e.x - a.x) * U * dpr);
+    if (key === a.key && a.dx === a.pdx && a.f && !full) return;
+    if (a.f) grow(a.bx0, a.by0, a.bx1, a.by1);
+    a.pdx = a.dx;
+    a.f = render(a, e, key); a.key = key; a.sp = a.draws[e.draw].phi;
+    a.bx0 = a.f.x + a.dx; a.by0 = a.f.y; a.bx1 = a.bx0 + a.f.w; a.by1 = a.by0 + a.f.h;
+    grow(a.bx0, a.by0, a.bx1, a.by1);
+  }
+  function paint(x0: number, y0: number, x1: number, y1: number) {
+    x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(cw, Math.ceil(x1)); y1 = Math.min(chh, Math.ceil(y1));
+    const w = x1 - x0, h = y1 - y0; if (w <= 0 || h <= 0 || !cur) return;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
+    ctx.drawImage(cur.back, x0, y0, w, h, x0, y0, w, h);
+    for (const a of actors) if (a.behind && a.f && !a.gone) drawFrame(ctx, a.f, a.dx, 0);
+    if (cur.front) drawFrame(ctx, cur.front, 0, 0);
+    for (const a of actors) if (!a.behind && a.f && !a.gone) drawFrame(ctx, a.f, a.dx, 0);
+    ctx.restore();
+  }
+
+  /* --------------------------------------------- the loop and the meter */
+
+  let raf = 0, last = 0, wall = 0, next = 0;
+  const M = { seen: 0, times: [] as number[], stepped: false };
+  let stepDown = false;
+  function frame(now: number) {
+    raf = requestAnimationFrame(frame);
+    let dt = now - last; last = now;
+    if (dt > 100) dt = 100; else if (dt < 0) dt = 0;
+    wall += dt / 1000;
+    if (wall < next) return;
+    next += 1 / fps; if (next < wall) next = wall + 1 / fps;
+    step();
+  }
+  function step() {
+    if (!cur || !cw) return;
+    const boil = reduce ? 0 : boilState(wall, fps / 2, 3);
+    missed = false; dirty = false;
+    for (const a of actors) {
+      if (a.gone) continue;
+      const tc = wall - a.start;
+      while (a.ei < a.clip.length - 1 && tc >= a.clip[a.ei].t1) a.ei++;
+      if (a.waits.length) for (let i = a.waits.length - 1; i >= 0; i--) if (wall >= a.waits[i].t) { a.waits[i].res(); a.waits.splice(i, 1); }
+      update(a, boil);
+    }
+    if (full) { full = false; paint(0, 0, cw, chh); }
+    else if (dirty) paint(dx0, dy0, dx1, dy1);
+    if (stepDown) { stepDown = false; layout(); }   // after the tick: layout() clears the cache the tick drew from
+  }
+  /** the first figure drawings (cache misses) decide whether this device keeps its quality */
+  // the median of 8 drawings, skipping the first 2 at each quality (they pay one-time costs:
+  // the paper is baked and the wash's shaders compile)
+  function budget(ms: number) {
+    if (pinned || M.stepped) return;
+    if (++M.seen <= 2) return;
+    M.times.push(ms);
+    if (M.times.length < 8) return;
+    const med = M.times.sort((a, b) => a - b)[4];
+    if (log) console.log(`[stage] ${quality}: figure drawings, median ${med.toFixed(1)} ms`);
+    M.times.length = 0; M.seen = 0;
+    if (med > BUDGET_MS) {
+      const i = LEVELS.indexOf(quality);
+      if (i < LEVELS.length - 1) {
+        quality = LEVELS[i + 1];
+        try { localStorage.setItem('pl-stage-q', quality); } catch {}
+        if (log) console.log(`[stage] stepping down to ${quality}`);
+        stepDown = true;
+        return;
+      }
+    }
+    M.stepped = true;
+  }
+  function start() { if (raf) return; last = performance.now(); raf = requestAnimationFrame(frame); }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+  let rt = 0, lastResize = -1e9;
+  new ResizeObserver(() => {
+    clearTimeout(rt);
+    if (performance.now() - lastResize > 250) { lastResize = performance.now(); layout(); }
+    else rt = window.setTimeout(() => { lastResize = performance.now(); layout(); }, 150);
+  }).observe(host);
+
+  /* ------------------------------------------------------------- the API */
+
+  function setScene(s: SetName, fl: string, pick: boolean, title: string) {
+    if (title) cv.setAttribute('aria-label', title);
+    const changed = s !== set || fl !== flavor;
+    const pickChanged = pick !== pickable;
+    set = s; flavor = fl; pickable = pick;
+    if (changed) {
+      layout(); paintSet(); full = true;
+      for (const a of actors) { a.behind = !!a.cast.keeper && set === 'counter'; placeView(a); }
+    }
+    if (changed || pickChanged) letter();
+  }
+
+  /** bring the cast in line with a list of states: new actors appear, missing ones leave (`keep`: walkers about to move) */
+  function cast(list: ActorState[], keep: string[] = []) {
+    for (const a of actors) if (!list.some((s) => s.who === a.who) && !keep.includes(a.who)) a.gone = true;
+    for (let i = actors.length - 1; i >= 0; i--) if (actors[i].gone) { actors.splice(i, 1); full = true; }
+    for (const s of list) {
+      let a = find(s.who);
+      const fresh = !a;
+      if (!a) { a = makeActor(s.who); actors.push(a); a.phi = facing(s.look, !!a.cast.keeper).phi; a.mirror = facing(s.look, !!a.cast.keeper).mirror; a.sp = a.phi; }
+      const behind = !!a.cast.keeper && set === 'counter';
+      if (fresh || behind !== a.behind || a.x !== s.at * K) { a.behind = behind; a.x = s.at * K; placeView(a); }
+      stateTo(a, s);
+    }
+    if (!cw) layout();
+  }
+
+  /** a speech bubble's tail point: above the standing head, in scene units */
+  function anchorOf(a: Actor) {
+    const v = makeView({ phi: a.phi, eps: EPS, S: BASE_S * a.k, cx: a.x, gy: floorOf(a) });
+    const J = a.poser.pose(standDrawing()), P: any = newProjection(POSE_JOINTS);
+    projectPose(J, v, P, POSE_JOINTS);
+    const r = a.stand.params.headR * v.S;
+    return { x: N(P.head.x), y: N(P.head.y - r * a.cast.lift), headHalf: N(r) };
+  }
+  function anchors(): Anchors {
+    const out: Anchors = { anchors: {} };
+    for (const a of actors) out.anchors[a.who] = anchorOf(a);
+    const t = set ? GEOM[set].tag : undefined;
+    if (t) out.tag = { x: N(t.x), y: N(t.y) };
+    return out;
+  }
+
+  const api: Stage = {
+    show(spec, title = '') {
+      setScene(spec.set, spec.flavor ?? '', !!spec.pickable, title);
+      cast(spec.actors ?? []);
+      start();
+      return anchors();
+    },
+
+    async walk(s, others, movers, title = '') {
+      setScene(s, '', false, title);
+      cast(others, movers.map((m) => m.actor.who));
+      start();
+      if (reduce || !movers.length) return;
+      const done: Promise<void>[] = [];
+      for (const m of movers) {
+        let a = find(m.actor.who);
+        if (!a) { a = makeActor(m.actor.who); actors.push(a); }
+        a.behind = false;
+        a.holds = m.actor.holds ?? '';
+        a.flavors = a.holds.startsWith('cone:') ? a.holds.slice(5).split('+') : [];
+        const from = m.from * K, to = m.to * K, dir = Math.sign(to - from) || 1;
+        const phi = dir > 0 ? PHI_WALK : Math.PI - PHI_WALK, cosP = Math.cos(phi);
+        const S = BASE_S * a.k, g = a.walk, cps = g.cyclesPerSecond();
+        const cycles = Math.max(1, Math.ceil(Math.abs(to - from) / Math.abs(g.stride * cosP * S)));
+        const entering = Math.abs(m.from - W / 2) > Math.abs(m.to - W / 2);
+        // enter: whole cycles ending exactly on the spot; exit: whole cycles from the spot, ending past the edge
+        const x0 = entering ? to - cycles * g.stride * cosP * S : from;
+        a.x = entering ? to : from; a.phi = phi; a.sp = phi; a.mirror = false;
+        placeView(a);
+        const n = Math.max(4, Math.round(fps / cps)), segs: Seg[] = [];
+        for (let qn = 0; qn <= cycles * n; qn++) segs.push({ d: null, walkT: (qn % n) / n, phi, mirror: false, expr: X_NEUTRAL, dur: 1 / (cps * n), x: x0 + g.travel(qn / n) * cosP * S });
+        // stop: stand still, still facing the way they walked
+        const ps: 'R' | 'L' = dir > 0 ? 'R' : 'L';   // a cone goes in the hand nearest the camera
+        const stop = a.flavors.length && HOLD_ARM ? derive(standDrawing(), { hold: { side: ps, arm: HOLD_ARM } }) : standDrawing();
+        segs.push({ d: stop, phi, mirror: false, expr: X_NEUTRAL, dur: 1e9, x: entering ? to : x0 + g.travel(cycles) * cosP * S });
+        setClip(a, segs, 1, ps);
+        a.sig = '';
+        done.push(until(a, segs.slice(0, -1).reduce((t, x) => t + x.dur, 0)).then(() => {
+          if (!entering && a) { a.gone = true; full = true; }
+        }));
+      }
+      await Promise.all(done);
+    },
+
+    ponder(who) {
+      const a = find(who);
+      if (!a) return;
+      if (!hasPose('arms-crossed')) return;
+      // still side-on to the ice creams, as they walked in (the arms-crossed variant that reads from the side)
+      const right = shownPhi(a) <= Math.PI / 2 + 1e-6;
+      const phi = right ? PHI_WALK : Math.PI - PHI_WALK;
+      a.phi = phi; a.mirror = !right;
+      const segs = poseSegs(a, 'arms-crossed', phi, !right, 0, X_PONDERING, null, 'elbows-in');
+      a.sig = '';
+      setClip(a, segs);
+    },
+
+    async act(who, fr) {
+      const a = find(who);
+      if (!a) return;
+      const face = FRAME_FACES[fr], body = FRAME_BODY[fr];
+      const ex = exprIndex(face.face);
+      // turn to the three-quarter view, toward where they were facing
+      const was = shownPhi(a), right = was <= Math.PI / 2 + 1e-6;
+      const phi = right ? PHI_3Q : Math.PI - PHI_3Q, mirror = !right;
+      const segs: Seg[] = [];
+      const v = variantOf(body.pose);
+      const play: [number, number | string][] = reduce ? v.play.slice(-1) : v.play;
+      let used = 0;
+      for (let i = 0; i < play.length - 1; i++) used += Math.max(tick(), holdSec(play[i][1]));
+      const twN = (EXPRESSIONS as any)[face.face]?.twinkle && !reduce ? Math.max(1, Math.round(TWINKLE_SECONDS * fps)) : 0;
+      let t = 0, k = 0;
+      play.forEach(([fi, h], i) => {
+        const d = derive(v.frames[fi], { mirror });
+        const dur = i === play.length - 1 ? Math.max(holdSec(h), SAY - used) : Math.max(tick(), holdSec(h));
+        const phiI = i === 0 && !reduce && Math.abs(was - phi) > TURN_MIN ? (was + phi) / 2 : phi;
+        // split each drawing into ticks while the colour eases up and the glint flashes
+        let left = dur;
+        while (left > 1e-6) {
+          const sat = reduce ? 3 : Math.min(3, Math.floor((t / EASE) * 3) + 1);
+          const tw = k < twN ? k + 1 : 0;
+          const easing = sat < 3 || tw > 0;
+          const d1 = easing ? Math.min(left, tick()) : left;
+          segs.push({ d, phi: phiI, mirror, expr: ex, dur: d1, sat, tw });
+          left -= d1; t += d1; k++;
+        }
+      });
+      const sayEnd = t;
+      // ease back: the colour steps down, then a breakdown toward standing, then stand
+      const lastD = derive(v.frames[play[play.length - 1][0]], { mirror });
+      const stand = derive(standDrawing(), { mirror });
+      if (!reduce) {
+        segs.push({ d: lastD, phi, mirror, expr: ex, dur: EASE / 3, sat: 2 });
+        segs.push({ d: between(lastD, stand, 0.5), phi, mirror, expr: X_NEUTRAL, dur: EASE / 3, sat: 1 });
+      }
+      segs.push({ d: stand, phi, mirror, expr: X_NEUTRAL, dur: 1e9, sat: 0 });
+      a.phi = phi; a.mirror = mirror;
+      // the state it ends in, so a following show() of the same standing state doesn't restart it
+      a.sig = `${a.x / K}|stand|${right ? 'right' : 'left'}|${a.holds}`;
+      setClip(a, segs, face.saturation);
+      await until(a, sayEnd);
+    },
+
+    tubs: () => [...hits.querySelectorAll<HTMLElement>('.ry-tub')],
+
+    settle() {
+      for (const a of actors) { a.ei = a.clip.length - 1; for (const w of a.waits) w.res(); a.waits.length = 0; }
+      full = true; step();
+    },
+
+    snapshot() {
+      step();
+      const c = document.createElement('canvas'); c.width = cw; c.height = chh;
+      const g = c.getContext('2d')!;
+      g.drawImage(cv, 0, 0);
+      const hr = host.getBoundingClientRect(), sx = cw / hr.width;
+      for (const el of text.querySelectorAll<HTMLElement>('span')) {
+        const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+        g.font = `${cs.fontWeight} ${parseFloat(cs.fontSize) * sx}px ${cs.fontFamily}`;
+        g.fillStyle = cs.color; g.textBaseline = 'middle';
+        g.textAlign = cs.textAlign === 'center' ? 'center' : 'left';
+        const x = (cs.textAlign === 'center' ? r.left + r.width / 2 : r.left) - hr.left;
+        g.fillText(el.textContent ?? '', x * sx, (r.top + r.height / 2 - hr.top) * sx);
+      }
+      return c;
+    },
+  };
+  return api;
+}

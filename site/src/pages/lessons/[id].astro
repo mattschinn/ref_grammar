@@ -3,37 +3,50 @@
 // the `lessons` content collection; all sentence content is resolved at build
 // time from the corpus (src/lib/lessons.ts). The interactive stepper below is
 // a single vanilla-JS island — no framework beyond what Starlight carries.
+//
+// Stale references (a respelt vocab headword, a renumbered example) drop only
+// their own item, reported in the build log (resolveLesson, src/lib/lessons.ts);
+// a step with nothing left in it is left out of the stepper, and a lesson with
+// no resolvable dialogue gets no page.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
-import { resolveExample, resolveVocab } from '../../lib/lessons';
+import { resolveLesson } from '../../lib/lessons';
 
 export async function getStaticPaths() {
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   const lessons = await getCollection('lessons');
-  return lessons.map((l) => ({ params: { id: l.id }, props: { entry: l } }));
+  return lessons.flatMap((l) => {
+    const resolved = resolveLesson(l.id, l.data, base);
+    return resolved ? [{ params: { id: l.id }, props: { entry: l, resolved } }] : [];
+  });
 }
 
-const { entry } = Astro.props;
+const { entry, resolved } = Astro.props;
 const d = entry.data;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const img = (id: string) => `${base}img/lessons/${id}.svg`;
 
-const lines = d.dialogue.map((ln) => ({
-  ...resolveExample(ln.ex, base),
-  speaker: ln.speaker,
-  speakerName: d.speakers[ln.speaker]?.name ?? ln.speaker,
-  hue: d.speakers[ln.speaker]?.hue ?? 'a',
-  image: ln.image,
-}));
-const byEid = Object.fromEntries(lines.map((l) => [l.eid, l]));
-const vocab = d.vocab.map((v) => ({ ...v, ...resolveVocab(v.word, base) }));
-const speakLines = d.speak.map((eid) => byEid[eid]);
+const { lines, activities, speakLines, vocab } = resolved;
+const slides = lines.filter((l) => l.image);
 const anyAudio = lines.some((l) => l.audioExists);
 const title = `Unit ${d.unit} · Lesson ${d.lesson} — ${d.title}`;
 
 // What the finish step feeds the review deck (plan §9: sentences are the item).
 const deckItems = lines.map((l) => l.eid);
+const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+const formulas = `${COUNT[lines.length] ?? lines.length} ${lines.length === 1 ? 'formula' : 'formulas'}`;
 
-const STEPS = ['Scene', 'Watch', 'Lines', 'Check', 'Say it', 'Roots', 'Done'];
+// Steps with nothing left in them (every item dropped) leave the stepper.
+const has = { watch: slides.length > 0, check: activities.length > 0, say: speakLines.length > 0 };
+const STEPS = [
+  'Scene',
+  ...(has.watch ? ['Watch'] : []),
+  'Lines',
+  ...(has.check ? ['Check'] : []),
+  ...(has.say ? ['Say it'] : []),
+  'Roots',
+  'Done',
+];
 ---
 
 <StarlightPage frontmatter={{ title, tableOfContents: false, pagefind: false }}>
@@ -45,9 +58,10 @@ const STEPS = ['Scene', 'Watch', 'Lines', 'Check', 'Say it', 'Roots', 'Done'];
     </nav>
 
     <!-- Step 0 — scenario frame -->
-    <section class="ry-step" data-step="0">
+    <section class="ry-step" data-step={STEPS.indexOf('Scene')}>
       <img class="ry-cover" src={img(d.cover)} alt={`Cover illustration: ${d.title}`} />
       <p class="ry-scenario">{d.scenario}</p>
+      {vocab.length > 0 && (
       <div class="ry-vocab-strip">
         <h3>Words you'll meet</h3>
         <div class="ry-vocab-grid">
@@ -65,10 +79,12 @@ const STEPS = ['Scene', 'Watch', 'Lines', 'Check', 'Say it', 'Roots', 'Done'];
         </div>
         <p class="ry-hint">Hover or tap a word for its dictionary card — click through for the full entry.</p>
       </div>
+      )}
     </section>
 
-    <!-- Step 1 — watch first (audio-first when recordings exist; plan §6.3) -->
-    <section class="ry-step" data-step="1" hidden>
+    <!-- Watch first (audio-first when recordings exist; plan §6.3) -->
+    {has.watch && (
+    <section class="ry-step" data-step={STEPS.indexOf('Watch')} hidden>
       {!anyAudio && (
         <p class="ry-notice">🎙 Author recordings are pending — follow the pictures for now, sound joins later.</p>
       )}
@@ -76,25 +92,26 @@ const STEPS = ['Scene', 'Watch', 'Lines', 'Check', 'Say it', 'Roots', 'Done'];
       <div class="ry-slideshow">
         <button class="ry-slide-nav" data-slide="-1" aria-label="Previous scene">‹</button>
         <div class="ry-slides">
-          {lines.map((l, i) => (
+          {slides.map((l, i) => (
             <figure class="ry-slide" data-slide-i={i} hidden={i !== 0}>
-              <img src={img(l.image)} alt={`Scene ${i + 1} of ${lines.length}`} />
+              <img src={img(l.image!)} alt={`Scene ${i + 1} of ${slides.length}`} />
               {l.audioExists && <audio preload="none" src={l.audioUrl}></audio>}
             </figure>
           ))}
         </div>
         <button class="ry-slide-nav" data-slide="1" aria-label="Next scene">›</button>
       </div>
-      <p class="ry-slide-count"><span class="ry-slide-now">1</span> / {lines.length}</p>
+      <p class="ry-slide-count"><span class="ry-slide-now">1</span> / {slides.length}</p>
     </section>
+    )}
 
-    <!-- Step 2 — the dialogue, line by line -->
-    <section class="ry-step" data-step="2" hidden>
+    <!-- The dialogue, line by line -->
+    <section class="ry-step" data-step={STEPS.indexOf('Lines')} hidden>
       <p class="ry-stagedir">Now with the words. Tap a line to check what it means.</p>
       <div class="ry-dialogue">
         {lines.map((l, i) => (
           <div class={`ry-line ry-hue-${l.hue}`} data-eid={l.eid}>
-            <img class="ry-line-img" src={img(l.image)} alt={`Scene ${i + 1}`} />
+            {l.image && <img class="ry-line-img" src={img(l.image)} alt={`Scene ${i + 1}`} />}
             <div class="ry-line-body">
               <span class="ry-speaker">{l.speakerName}</span>
               <span class="ry-cl">{l.conlang}</span>
@@ -112,19 +129,20 @@ const STEPS = ['Scene', 'Watch', 'Lines', 'Check', 'Say it', 'Roots', 'Done'];
       </div>
     </section>
 
-    <!-- Step 3 — comprehension taps (picture-choice, reply-match) -->
-    <section class="ry-step" data-step="3" hidden>
+    <!-- Comprehension taps (picture-choice, reply-match) -->
+    {has.check && (
+    <section class="ry-step" data-step={STEPS.indexOf('Check')} hidden>
       <p class="ry-stagedir">Quick check — stay inside the visit.</p>
       <div class="ry-quiz">
-        {d.activities.map((a, qi) => (
+        {activities.map((a, qi) => (
           <div class="ry-q" data-q={qi} hidden={qi !== 0}>
             {a.type === 'picture-choice' ? (
               <>
                 <p class="ry-q-prompt">
-                  Which moment is this? <span class="ry-cl ry-q-cl">{byEid[a.prompt].conlang}</span>
+                  Which moment is this? <span class="ry-cl ry-q-cl">{a.prompt.conlang}</span>
                 </p>
                 <div class="ry-choices ry-choices-img">
-                  {a.choices.map((c, ci) => (
+                  {(a.choices as string[]).map((c, ci) => (
                     <button class="ry-choice" data-correct={ci === 0 ? '1' : undefined}>
                       <img src={img(c)} alt="" />
                     </button>
@@ -134,12 +152,12 @@ const STEPS = ['Scene', 'Watch', 'Lines', 'Check', 'Say it', 'Roots', 'Done'];
             ) : (
               <>
                 <p class="ry-q-prompt">
-                  Someone says <span class="ry-cl ry-q-cl">{byEid[a.prompt].conlang}</span> — what do you say back?
+                  Someone says <span class="ry-cl ry-q-cl">{a.prompt.conlang}</span> — what do you say back?
                 </p>
                 <div class="ry-choices ry-choices-txt">
-                  {a.choices.map((c, ci) => (
+                  {(a.choices as { conlang: string }[]).map((c, ci) => (
                     <button class="ry-choice" data-correct={ci === 0 ? '1' : undefined}>
-                      <span class="ry-cl">{byEid[c].conlang}</span>
+                      <span class="ry-cl">{c.conlang}</span>
                     </button>
                   ))}
                 </div>
@@ -151,9 +169,11 @@ const STEPS = ['Scene', 'Watch', 'Lines', 'Check', 'Say it', 'Roots', 'Done'];
         <p class="ry-quiz-done" hidden>✓ All checked — nicely done.</p>
       </div>
     </section>
+    )}
 
-    <!-- Step 4 — speak (shadow the author audio; honest self-check, plan §6.6) -->
-    <section class="ry-step" data-step="4" hidden>
+    <!-- Speak (shadow the author audio; honest self-check, plan §6.6) -->
+    {has.say && (
+    <section class="ry-step" data-step={STEPS.indexOf('Say it')} hidden>
       <p class="ry-stagedir">Your turn. Say each line out loud — big, like you mean it.</p>
       <div class="ry-speak-list">
         {speakLines.map((l) => (
@@ -174,9 +194,10 @@ const STEPS = ['Scene', 'Watch', 'Lines', 'Check', 'Say it', 'Roots', 'Done'];
         ))}
       </div>
     </section>
+    )}
 
-    <!-- Step 5 — lineage reveal (unlocked post-comprehension; plan §4) + whisper -->
-    <section class="ry-step" data-step="5" hidden>
+    <!-- Lineage reveal (unlocked post-comprehension; plan §4) + whisper -->
+    <section class="ry-step" data-step={STEPS.indexOf('Roots')} hidden>
       <p class="ry-stagedir">
         Here's the secret: you already knew these words. Flip each line to see where it comes from.
       </p>
@@ -198,14 +219,14 @@ const STEPS = ['Scene', 'Watch', 'Lines', 'Check', 'Say it', 'Roots', 'Done'];
       </details>
     </section>
 
-    <!-- Step 6 — queue to the review deck (plan §6.9) -->
-    <section class="ry-step" data-step="6" hidden>
+    <!-- Queue to the review deck (plan §6.9) -->
+    <section class="ry-step" data-step={STEPS.indexOf('Done')} hidden>
       <h3 class="ry-done-h">That's the visit.</h3>
       <p>
-        Six formulas, all of them whole sayable things. They'll come back for review
+        {formulas}, all of them whole sayable things. They'll come back for review
         tomorrow — that's how they stick.
       </p>
-      <button class="ry-queue">Add {deckItems.length} lines to my review deck</button>
+      <button class="ry-queue">Add {deckItems.length} {deckItems.length === 1 ? 'line' : 'lines'} to my review deck</button>
       <p class="ry-queue-done" hidden>✓ In the deck — see <a href={base + 'lessons/'}>the lessons page</a> tomorrow.</p>
       <div class="ry-onward">
         <a href={base + 'lessons/'}>← All lessons</a>

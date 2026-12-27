@@ -1,6 +1,6 @@
 # Chapter 1 · Lesson 1: hellos and thank-yous at the ice cream shop.
 # A picture lesson (Rosetta-style): scenes + speech bubbles, drag first, then the letter board.
-# Author's sketch: drafts/chapter-1-ice-cream-sketch.md. Art: src/lib/scene-art.ts.
+# Author's sketch: drafts/chapter-1-ice-cream-sketch.md. Art: the canvas stage, src/lib/stage/ (cast in stage/cast.ts).
 #
 # CANON STATUS: these forms come from the author's lesson sketch and are not yet
 # dictionary/corpus entries. Several differ from the current dictionary (e.g. the
@@ -11,13 +11,14 @@ lesson: 1
 chapterTitle: "At the ice cream shop"
 title: "Hello, thank you, bye"
 blurb: "Hellos, thank-yous and see-you-laters on a summer afternoon."
-cover: { set: street, actors: [ { who: girl, at: 270, pose: wave, look: right }, { who: boy, at: 530, pose: wave, look: left, mood: joy } ] }
+cover: { set: street, actors: [ { who: fox, at: 245, pose: wave, look: right }, { who: raccoon, at: 555, pose: wave, look: left, mood: joy } ] }
 
 words:
   - { id: hello,       form: "Ohii!",       gloss: "hello!",                root: "hi!" }
   - { id: thanks,      form: "O!",          gloss: "thanks!",               root: "owe (you)!" }
   - { id: thanks-lots, form: "Ou bello!",   gloss: "thank you very much!",  root: "owe a buttload!" }
   - { id: welcome,     form: "Relkmlkm!",   gloss: "welcome! / you're welcome!", root: "welcome!" }
+  # No frame: on purpose. *Ouhe!* is a fixed courtesy formula, not a use of the go-ahead frame (author, 2026-12-23).
   - { id: go-ahead,    form: "Ouhe!",       gloss: "go ahead! / after you!", root: "go ahead!", note: "Remember this one. It comes back next lesson." }
   - { id: bye,         form: "Hiia Nobex!", gloss: "bye! see you!",         root: "see ya in a bit!" }
 
@@ -25,62 +26,62 @@ words:
 # change its speaker's pose/mood/look/holds, and those changes accumulate.
 # enter/exit (left|right): the first time a moment is shown, that person walks
 # on from that side before the lines, or off to that side after them.
-# Spots: street 270 / 530; counter: keeper 400, customers 82 (left) / 718 (right).
+# Spots: street 245 / 555; counter: keeper 400, customers 82 (left) / 718 (right).
 moments:
   street-hi:
     set: street
     actors:
-      - { who: girl, at: 270, look: right, enter: left }
-      - { who: boy, at: 530, look: left, enter: right }
+      - { who: fox, at: 245, look: right, enter: left }
+      - { who: raccoon, at: 555, look: left, enter: right }
     lines:
-      - { who: girl, say: hello, pose: wave }
-      - { who: boy, say: hello, pose: wave, mood: joy }
+      - { who: fox, say: hello, pose: wave }
+      - { who: raccoon, say: hello, pose: wave, mood: joy }
 
   door-welcome:
     set: counter
     actors:
-      - { who: keeper, at: 400, look: left }
-      - { who: girl, at: 82, look: right, enter: left }
+      - { who: moose, at: 400, look: left }
+      - { who: fox, at: 82, look: right, enter: left }
     lines:
-      - { who: keeper, say: welcome, pose: wave, mood: happy }
-      - { who: girl, say: hello, pose: wave }
+      - { who: moose, say: welcome, pose: wave, mood: happy }
+      - { who: fox, say: hello, pose: wave }
 
   big-thanks:
     set: counter
     actors:
-      - { who: keeper, at: 400, look: left, pose: offer }
-      - { who: girl, at: 82, look: right, pose: hold, holds: "cone:strawberry+mint+mango" }
+      - { who: moose, at: 400, look: left, pose: offer }
+      - { who: fox, at: 82, look: right, pose: hold, holds: "cone:strawberry+mint+mango" }
     lines:
-      - { who: girl, say: thanks-lots, mood: joy }
-      - { who: keeper, say: welcome, pose: rest, mood: happy }
+      - { who: fox, say: thanks-lots, mood: joy }
+      - { who: moose, say: welcome, pose: rest, mood: happy }
 
   go-ahead:
     set: counter
     actors:
-      - { who: keeper, at: 400, look: center }
-      - { who: boy, at: 82, look: up-right, mood: think, enter: left }
-      - { who: lady, at: 718, look: up-left, mood: think, enter: right }
+      - { who: moose, at: 400, look: center }
+      - { who: raccoon, at: 82, look: up-right, mood: think, enter: left }
+      - { who: coon-cat, at: 718, look: up-left, mood: think, enter: right }
     lines:
-      - { who: boy, say: go-ahead, pose: after-you, look: right, mood: happy }
-      - { who: lady, say: thanks, look: left, mood: happy }
+      - { who: raccoon, say: go-ahead, pose: after-you, look: right, mood: happy }
+      - { who: coon-cat, say: thanks, look: left, mood: happy }
 
   keeper-bye:
     set: counter
     actors:
-      - { who: keeper, at: 400, look: left }
-      - { who: girl, at: 82, look: right, holds: "cone:strawberry+mint+mango", exit: left }
+      - { who: moose, at: 400, look: left }
+      - { who: fox, at: 82, look: right, holds: "cone:strawberry+mint+mango", exit: left }
     lines:
-      - { who: girl, say: bye, pose: wave }
-      - { who: keeper, say: bye, pose: wave, mood: happy }
+      - { who: fox, say: bye, pose: wave }
+      - { who: moose, say: bye, pose: wave, mood: happy }
 
   street-bye:
     set: street
     actors:
-      - { who: girl, at: 270, look: right, holds: "cone:strawberry+mint+mango", exit: left }
-      - { who: boy, at: 530, look: left, holds: "cone:mint", exit: right }
+      - { who: fox, at: 245, look: right, holds: "cone:strawberry+mint+mango", exit: left }
+      - { who: raccoon, at: 555, look: left, holds: "cone:mint", exit: right }
     lines:
-      - { who: boy, say: bye, pose: wave }
-      - { who: girl, say: bye, pose: wave, mood: joy }
+      - { who: raccoon, say: bye, pose: wave }
+      - { who: fox, say: bye, pose: wave, mood: joy }
 
 steps:
   - { type: phase, icon: "👀", label: "Look and listen" }

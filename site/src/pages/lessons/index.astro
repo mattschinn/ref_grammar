@@ -4,19 +4,21 @@
 // no backend, JSON export as insurance (planning/lessons-plan.md §9).
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
-import { lessonExamplePool } from '../../lib/lessons';
-import { renderScene } from '../../lib/scene-art';
+import { lessonExamplePool, resolveLesson } from '../../lib/lessons';
+import { preparePictureLesson, coverURL } from '../../lib/picture-lessons';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const lessons = (await getCollection('lessons')).sort(
-  (a, b) => a.data.unit - b.data.unit || a.data.lesson - b.data.lesson
-);
+// Only lessons that got a page are listed (a lesson whose references no longer
+// resolve is left out of the build and reported; see src/lib/content-issues.mjs).
+const lessons = (await getCollection('lessons'))
+  .filter((l) => resolveLesson(l.id, l.data, base))
+  .sort((a, b) => a.data.unit - b.data.unit || a.data.lesson - b.data.lesson);
 const pool = lessonExamplePool(base);
 
 // Picture lessons (Chapter 1+): Rosetta-style scenes, src/content/picture-lessons/.
-const pictureLessons = (await getCollection('pictureLessons')).sort(
-  (a, b) => a.data.chapter - b.data.chapter || a.data.lesson - b.data.lesson
-);
+const pictureLessons = (await getCollection('pictureLessons'))
+  .filter((l) => preparePictureLesson(l.id, l.data, base))
+  .sort((a, b) => a.data.chapter - b.data.chapter || a.data.lesson - b.data.lesson);
 const chapters = [...new Set(pictureLessons.map((l) => l.data.chapter))].map((n) => ({
   n,
   title: pictureLessons.find((l) => l.data.chapter === n)!.data.chapterTitle,
@@ -47,7 +49,7 @@ const UNITS = [
       <div class="pl-cards">
         {c.lessons.map((l) => (
           <a class="pl-card" href={`${base}lessons/chapter/${l.id}/`} data-lesson-id={l.id}>
-            <Fragment set:html={renderScene(l.data.cover, { animate: false }).svg} />
+            {coverURL(l.id, base) ? <img class="pl-card-cover" src={coverURL(l.id, base)} alt="" loading="lazy" width="800" height="450" /> : <span class="pl-card-cover is-missing" aria-hidden="true" />}
             <span class="pl-card-body">
               <span class="pl-card-kicker">Lesson {l.data.lesson}</span>
               <span class="pl-card-title">{l.data.title}</span>

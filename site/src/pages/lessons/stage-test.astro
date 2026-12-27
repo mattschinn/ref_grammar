@@ -1,0 +1,68 @@
+---
+// Stage test (planning/lessons-plan.md §15): a one-scene prototype of the
+// low-frame-rate canvas stage in pencil outline + watercolour fill, for timing
+// on phones. Not in the sidebar or the lesson index.
+// Runtime: src/lib/stage-test.ts. Art: src/vendor/characters/ (synced from the lab).
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage frontmatter={{ title: 'Stage test: pencil and watercolour', tableOfContents: false, pagefind: false, prev: false, next: false }}>
+  <div class="pl-lesson st-page">
+    <div class="st-stage">
+      <canvas class="st-canvas" aria-label="The Tenpenny Creamery counter: a rabbit walks in and orders mint from the dog behind the counter."></canvas>
+      <div class="st-overlay" aria-live="polite"></div>
+    </div>
+    <div class="st-controls">
+      <button type="button" class="st-replay">Replay</button>
+      <label>Frame rate
+        <select class="st-fps"><option value="6">6 fps</option><option value="8" selected>8 fps</option><option value="12">12 fps</option></select>
+      </label>
+      <label>Quality
+        <select class="st-quality"><option value="sharp">Sharp 1.5</option><option value="normal" selected>Normal 1</option><option value="fast">Fast 0.7</option></select>
+      </label>
+    </div>
+    <dl class="st-meter">
+      <div><dt>Paint per drawn frame (0.5 s avg)</dt><dd data-m="paint">–</dd></div>
+      <div><dt>…with a cache miss</dt><dd data-m="miss">–</dd></div>
+      <div><dt>…all cached</dt><dd data-m="hit">–</dd></div>
+      <div><dt>Frame cache</dt><dd data-m="cache">–</dd></div>
+      <div><dt>Pixel density in use</dt><dd data-m="dpr">–</dd></div>
+      <div><dt>Canvas</dt><dd data-m="size">–</dd></div>
+      <div><dt>Set paint (once per size)</dt><dd data-m="set">–</dd></div>
+    </dl>
+    <noscript>This test needs JavaScript.</noscript>
+  </div>
+</StarlightPage>
+
+<script>
+  import { mountStageTest } from '../../lib/stage-test';
+  const root = document.querySelector<HTMLElement>('.st-page');
+  if (root) mountStageTest(root);
+</script>
+
+<style is:global>
+  .st-stage {
+    position: relative;
+    width: var(--pl-w);
+    margin-inline: auto;
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    border-radius: 0.35rem;
+    border: 0.4rem solid #F6EEDC;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 18px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    background: #F7F3EA;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .st-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .st-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+  .st-bubble[hidden] { display: none; }
+  .st-controls { width: var(--pl-w); margin: 0.75rem auto 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; }
+  .st-controls label { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; color: var(--cl-ui-muted); }
+  .st-controls button, .st-controls select { font: inherit; font-size: 0.95rem; padding: 0.3rem 0.7rem; border-radius: 0.4rem; border: 1px solid var(--cl-card-border); background: var(--cl-card-bg); color: inherit; cursor: pointer; }
+  .st-meter { width: var(--pl-w); margin: 0.6rem auto 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.2rem 1.2rem; font-size: 0.85rem; }
+  .st-meter div { display: flex; justify-content: space-between; gap: 0.6rem; margin: 0; }
+  .st-meter dt { color: var(--cl-ui-muted); font-weight: normal; margin: 0; }
+  .st-meter dd { margin: 0; font-variant-numeric: tabular-nums; }
+</style>

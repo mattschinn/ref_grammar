@@ -152,14 +152,31 @@ export function syncBody(body, host, examples) {
 // Collapse `token + preview` to just the rendered content (the preview body). This
 // is what a build emits: the on-disk preview IS the render, so the build needs no
 // renderer — only this strip. Code fences/spans are skipped.
-export function stripExamples(body) {
+//
+// onMissing(eid, why): optional. When given (the site build passes one), an
+// example that can't be shown (its preview is the `[missing example]` marker
+// because the id isn't in examples.md, or a bare token was never synced) renders
+// as NOTHING and onMissing is told; without it, the visible markers stay (the
+// in-doc preview and the PDF keep showing the author what's wrong).
+const MISSING_PREVIEW_RE = /^\s*\*\*\[missing example (E\d{3})\]\*\*\s*$/;
+export function stripExamples(body, onMissing) {
   return outsideCode(body, (segment) =>
     segment.replace(
       // Keep the first preview's body; drop any stale previews stacked after it.
       /<!--\s*example:\s*(E\d{3})[^>]*-->[ \t]*\r?\n?<!--\s*preview\s+\1\b[^>]*-->([\s\S]*?)<!--\s*\/preview\s*-->(?:[ \t]*\r?\n?<!--\s*preview\s+\1\b[^>]*-->[\s\S]*?<!--\s*\/preview\s*-->)*/g,
-      '$2'
+      (_m, eid, rendered) => {
+        if (onMissing && MISSING_PREVIEW_RE.test(rendered)) {
+          onMissing(eid, 'is not in examples.md');
+          return '';
+        }
+        return rendered;
+      }
     )
     // A bare token with no preview yet (e.g. just authored, pre-sync): leave a marker.
-    .replace(EXAMPLE_TOKEN_RE, (_m, eid) => `**[example ${eid} — run preview sync]**`)
+    .replace(EXAMPLE_TOKEN_RE, (_m, eid) => {
+      if (!onMissing) return `**[example ${eid} — run preview sync]**`;
+      onMissing(eid, 'has no preview yet (run preview sync)');
+      return '';
+    })
   );
 }

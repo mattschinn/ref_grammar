@@ -4,7 +4,7 @@
 2026-08-17 slate/word correction; one surviving acoustic result; publication branch built
 through polish (25/25 verified clean, ready to encode)
 **Opened:** 2026-08-11
-**Last updated:** 2026-08-17
+**Last updated:** 2026-12-24
 
 ### Change log
 
@@ -14,6 +14,7 @@ through polish (25/25 verified clean, ready to encode)
 | 2026-08-12 | Stages 1–3 built (M2, M3, M5, M6). Silence-based segmentation falsified (§3); identity/boundary split adopted (§4). First analysis published (M7). Canon changes propagated: `dictionary.md` *noê* merger, `orthography.md` v3.11, `phonology.md` v4.9. **All of this analysis was later found void — see 2026-08-17.** |
 | 2026-08-16 | ffmpeg 9.0 installed via winget. Stage 4 take selection (`audio-select.py`, M9a) and stage 5 polish (`audio-polish.py`, M9b) built; loudness target calibrated to −24 LUFS. Delivery format revised Opus → MP3 (§6). A/B listening page (`audio-compare.py`). |
 | 2026-08-17 | **Slate/word one-position shift found and fixed.** All 120 prior tokens were measured on spoken English digits. `audio-split.py` corrected; content gate added (`audio-verify.py`, §6a). Stages 2–5 re-run on verified-clean segments; analysis redone (§7). Canon reconciled: `dictionary.md` changelog 2026-08-17, `orthography.md` v3.12, `phonology.md` v4.10. |
+| 2026-12-24 | Stage 5b added: character voices for the picture lessons (`audio-voice.py`, §6b). The site plays a character's own file when it exists. No lesson recordings exist yet. The converter (OpenVoice V2) and a library of voices live in the scratch lab. |
 
 > **Reading this cold?** Jump to §2 (Current state) and §8 (Milestones). §1 and §3 are
 > the original design reasoning, retained because parts of it were tested and one
@@ -95,6 +96,7 @@ the more cautious line the plan carried through the pilot, and it is the author'
 | `tools/audio-readout.py` | Builds `contours.html` from `contours.json`; the published readout's source |
 | `tools/audio-select.py` | Stage 4: one publishable take per item — technical gate, then medoid |
 | `tools/audio-polish.py` | Stage 5: publication conditioning (HPF → trim → loudness). **Never measure its output** |
+| `tools/audio-voice.py` | Stage 5b: lesson recordings → plain and character-voiced MP3s (§6b). **Never measure its output** |
 | `audio/work/session-01-picks.csv` | Stage-4 output: the chosen take per headword, 25/25 |
 | `audio/work/session-01-polish.csv` | Stage-5 per-file report (gain applied, method, ceiling hits) |
 | `audio/work/polished/` | 25 polished WAVs, publication branch only |
@@ -296,6 +298,41 @@ Post-fix on pilot 01: **103 ok (85.1%), 11 slate-leak (9.1%), 7 digit-present (5
 The residue is per-row, not systematic. Only *rhiitsô* drops below 3 clean tokens.
 Analysis runs on `session-01-segments-verified.csv`; all 25 publication picks are
 verified clean.
+
+### §6b — Stage 5b: convert, after polish (`tools/audio-voice.py`)
+
+Picture-lesson lines are spoken by characters. The author records each line once; a small
+neural voice converter in the scratch lab (`<lab>/voice-conversion`) re-voices it for every
+character who says it. **Converted audio is never analysed**, not even informally: pitch and
+formants are moved on purpose and the rest is the model's rendering (see the fork, below).
+
+- **Recordings go in** `audio/lessons/<lesson-id>/<key>.wav` (gitignored; keep a backup).
+  `<key>` is a word id, or `pattern-<flavor-id>` for an order sentence. An optional
+  `<key>.<castId>.wav` is a take performed for that character and wins over the plain one.
+- **Casting** is `audio/lessons/casting.json` (**tracked**): `{"<castId>": "<voice id>"}`. The
+  lab holds a library of voices that belong to no character; this file is the only link
+  between the two. A character not listed uses the plain recording. Voices are adult only
+  (author ruling 2026-12-24: adult-to-child conversion sounded squeaky and uncanny).
+- **Published to** `site/public/audio/lessons/<lesson-id>/`: `<key>.mp3` (polished, the
+  author's voice) and `<key>.<castId>.mp3` (polished, then converted), 128 kbps mono.
+- **Order: polish → convert → gain only.** One lip-sync cue file, timed on the polished
+  take, has to fit every voice, so nothing may trim, pad or filter after conversion. The
+  tool refuses a converted line whose length differs from its polished take. A take
+  performed for a character has its own timing: the plain take's cues don't fit it.
+- **Creaky takes crackle.** Vocal fry in a recording becomes a robotic buzz in every voice
+  (22 pilot words, rank correlation about 0.8). The converter names takes that are likely to;
+  re-record those. In pilot 01, block 1 had the cleanest take for 11 of 25 words, so keep
+  sessions short. Take selection (stage 4) does not score creak yet.
+- `audio/lessons/voice-manifest.json` (**tracked**) records the take behind each output and
+  the sha256 of take, voice recipe and output. A changed recording or recipe re-renders on
+  the next run; after changing the converter or the polish settings, use `--force`.
+
+```
+python tools/audio-voice.py --dry-run            # recorded / missing / to do, per line
+python tools/audio-voice.py --lesson c1-l1       # default: every lesson
+```
+
+The lab is `../scratch-explore-characters`; `CHARACTERS_DIR` or `--lab` overrides it.
 
 ### The corpus forks at stage 5
 

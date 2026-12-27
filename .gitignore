@@ -25,6 +25,8 @@ data/writing-style-references/
 audio/masters/*.wav
 audio/work/items/
 audio/work/polished/
+# Raw lesson recordings: input to tools/audio-voice.py. Its manifest next to them IS tracked.
+audio/lessons/**/*.wav
 
 # Python scratch
 __pycache__/

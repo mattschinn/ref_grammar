@@ -1,0 +1,54 @@
+---
+// Draws one picture lesson's cover on the canvas stage, for scripts/stage-covers.mjs
+// (planning/lessons-plan.md §15: covers are pre-rendered). Not a lesson, not in the
+// sidebar or the lesson index: /lessons/stage-cover/?id=c1-l1
+// To check any still scene by eye, add &scene=<JSON> (the same shape as a lesson's cover:).
+import { getCollection } from 'astro:content';
+import '../../styles/picture-lessons.css';
+
+const covers = Object.fromEntries(
+  (await getCollection('pictureLessons')).map((l) => [
+    l.id,
+    { cover: l.data.cover, blurb: l.data.blurb, menu: l.data.words.filter((w) => w.kind === 'flavor').map((w) => w.form) },
+  ]),
+);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stage cover</title>
+    <style is:global>
+      body { margin: 0; background: #fff; }
+      .pl-stage { width: 1200px; border: 0; border-radius: 0; box-shadow: none; }
+    </style>
+  </head>
+  <body>
+    <div class="pl-lesson">
+      <div class="pl-stage is-canvas"><div class="pl-svg"></div></div>
+    </div>
+    <pre id="out"></pre>
+    <script class="cv-data" type="application/json" set:html={JSON.stringify(covers).replace(/</g, '\\u003c')} />
+    <script>
+      import { createStage } from '../../lib/stage/stage';
+      const covers = JSON.parse(document.querySelector('.cv-data')!.textContent!);
+      const id = new URLSearchParams(location.search).get('id')!;
+      const out = document.getElementById('out')!;
+      (async () => {
+        try {
+          const c = covers[id];
+          if (!c) throw new Error(`no lesson "${id}"`);
+          const stage = createStage(document.querySelector<HTMLElement>('.pl-svg')!, { menu: c.menu });
+          const scene = new URLSearchParams(location.search).get('scene');
+          stage.show(scene ? JSON.parse(scene) : c.cover, c.blurb);
+          await document.fonts.ready;
+          await new Promise((r) => setTimeout(r, 300));
+          stage.settle();
+          out.textContent = 'PNG:' + stage.snapshot().toDataURL('image/png');
+        } catch (e) {
+          out.textContent = 'ERROR:' + ((e as Error).stack || e);
+        }
+      })();
+    </script>
+  </body>
+</html>

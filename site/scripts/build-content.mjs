@@ -16,6 +16,7 @@ import {
 } from './parse.mjs';
 import { stripExamples } from './examples-render.mjs';
 import { syncPreviews } from './sync-previews.mjs';
+import { contentIssue } from '../src/lib/content-issues.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const siteRoot = path.resolve(__dirname, '..');
@@ -231,7 +232,11 @@ async function run() {
 
     // Previews were rendered into the docs by syncPreviews(); collapse each
     // token+preview pair to just the rendered content for the page.
-    body = stripExamples(body);
+    // An example that can't be shown is dropped from the page and reported
+    // (fatal under STRICT_CONTENT=1), rather than printing a marker to readers.
+    body = stripExamples(body, (eid, why) =>
+      contentIssue(`docs/${base}`, `transcluded example ${eid} ${why} — left out of the page`)
+    );
 
     const out = buildFrontmatter(rel, title) + body;
     const destAbs = path.join(outRoot, rel);

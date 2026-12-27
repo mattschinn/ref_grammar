@@ -49,7 +49,7 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
   -webkit-user-select: none;
 }
 .pl-stage[hidden] { display: none; }
-.pl-svg, .pl-svg svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pl-svg, .pl-svg svg, .pl-cover { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .pl-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 
 /* Faded Kodachrome: the art keeps clean colours; the finish is applied here
@@ -125,6 +125,12 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 .pl-said { display: inline-flex; gap: 0.3em; }
 
 .pl-say { background: none; border: none; padding: 0; font-size: 0.7em; line-height: 1; }
+
+/* a framed line's face icon (planning/lessons-plan.md §15): at the bubble's leading edge,
+   vertically centred. Negative block margins keep the bubble's height, so collisions and
+   the board below don't move; it never shrinks, so the words keep their room. */
+.pl-frame { flex: none; display: block; width: 1.65em; height: 1.65em; margin: -0.22em 0 -0.22em -0.4em; }
+.pl-frame svg { display: block; width: 100%; height: 100%; }
 
 /* the empty slot a tile drops into */
 .pl-drop {
@@ -459,7 +465,8 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 .pl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
 .pl-card { display: block; border-radius: 1rem; overflow: hidden; border: 1px solid var(--cl-card-border); background: var(--cl-card-bg); text-decoration: none; color: var(--cl-ui-text); }
 .pl-card:hover { border-color: var(--cl-accent); }
-.pl-card svg { display: block; width: 100%; height: auto; }
+.pl-card svg, .pl-card-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.pl-card-cover.is-missing { background: #F7F3EA; }
 .pl-card-body { padding: 0.6rem 0.9rem 0.8rem; display: flex; flex-direction: column; gap: 0.15rem; }
 .pl-card-kicker { font-size: 0.8rem; color: var(--cl-ui-muted); }
 .pl-card-title { font-weight: 600; }
@@ -469,3 +476,24 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 @media (prefers-reduced-motion: reduce) {
   .ry-ch, .ry-blink, .ry-fan, .pl-drop, .pl-wait, .is-picking .ry-tub-hit, .is-pop, .is-shake, .pl-reel-item { animation: none !important; }
 }
+
+/* — the canvas stage (src/lib/stage/stage.ts; planning/lessons-plan.md §15) —
+   Pencil and watercolour on paper: the paper and the wash replace the faded-
+   Kodachrome finish, so the grain-and-vignette overlay is off. The set's
+   lettering (menu rows, the sign) is HTML over the canvas, and so are the tubs'
+   hit regions when it's the shopkeeper's turn. */
+.pl-stage.is-canvas { background: #F7F3EA; }
+.pl-stage.is-canvas::after { content: none; }
+.stg-canvas, .stg-text, .stg-hits { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stg-text { pointer-events: none; z-index: 1; }
+.stg-hits { z-index: 1; pointer-events: none; }
+/* Starlight gives neighbouring elements a top margin, which slid the lettering and the tub buttons down */
+.pl-lesson .stg-text, .pl-lesson .stg-hits { margin: 0 !important; }
+.stg-menu-row, .stg-label { position: absolute; display: flex; align-items: center; white-space: nowrap; overflow: hidden; line-height: 1; }
+.stg-menu-row { font-family: 'PL Board', sans-serif; font-weight: 600; font-stretch: 88%; color: #F1ECE2; font-size: 1.55cqw; letter-spacing: 0.04em; }
+.stg-label.is-sign { justify-content: center; overflow: visible; font-family: 'PL Sign', serif; font-weight: 800; color: #F6EEDC; font-size: 2.05cqw; }
+.stg-hits .ry-tub { position: absolute; pointer-events: none; background: transparent; border: 0; padding: 0; margin: 0; border-radius: 0.6cqw; }
+.is-picking .stg-hits .ry-tub { pointer-events: auto; cursor: pointer; animation: stg-glow 1.6s ease-in-out infinite; }
+.is-picking .stg-hits .ry-tub:hover, .is-picking .stg-hits .ry-tub:focus-visible { background: rgba(246, 196, 83, 0.45); outline: none; }
+@keyframes stg-glow { 50% { background: rgba(246, 196, 83, 0.2); } }
+@media (prefers-reduced-motion: reduce) { .is-picking .stg-hits .ry-tub { animation: none; } }

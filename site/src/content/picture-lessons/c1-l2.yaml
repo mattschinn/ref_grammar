@@ -1,7 +1,7 @@
 # Chapter 1 · Lesson 2: choosing a flavor ("going ahead with…").
 # Flavor names first (drag, then the letter board); then the first sentence pattern,
 # met as the shopkeeper (listen, then scoop) and used as the customer (say it).
-# Author's sketch: drafts/chapter-1-ice-cream-sketch.md. Art: src/lib/scene-art.ts.
+# Author's sketch: drafts/chapter-1-ice-cream-sketch.md. Art: the canvas stage, src/lib/stage/ (cast in stage/cast.ts).
 #
 # CANON STATUS: as in c1-l1. Flavor forms are from the author's sketch, respelt
 # into Dimples on 2026-11-22: the author's own forms for coconut, hazelnut and
@@ -13,7 +13,7 @@ lesson: 2
 chapterTitle: "At the ice cream shop"
 title: "Choosing a flavor"
 blurb: "Nine flavors, one big decision, and your first sentence."
-cover: { set: counter, actors: [ { who: keeper, at: 400, look: left }, { who: lady, at: 82, look: up-right, mood: think } ] }
+cover: { set: counter, actors: [ { who: moose, at: 400, look: left }, { who: coon-cat, at: 82, look: up-right, mood: think } ] }
 
 words:
   - { id: vanilla,    kind: flavor, form: "bąuiiä",     gloss: "vanilla",    root: "vanilla" }
@@ -28,9 +28,12 @@ words:
   - { id: go-ahead,   form: "Ouhe!",  gloss: "go ahead!", root: "go ahead!" }
   - { id: thanks,     form: "O!",     gloss: "thanks!",   root: "owe (you)!" }
 
-# The sentence pattern: frame + flavor. On the letter board, learners spell the whole thing.
+# The sentence pattern: form + flavor. On the letter board, learners spell the whole thing.
+# frame: the verb frame (planning/lessons-plan.md §15). Every order sentence shows its
+# bubble icon; a line in a moment can override a word's frame with frame: (or none).
 pattern:
-  frame: "Ounahe eth"
+  form: "Ounahe eth"
+  frame: go-ahead
   gloss: "(I'm) going ahead with …"
   root: "going ahead with …"
   note: "Ouhe means \"go ahead\". Ounahe is the same word, now saying what you're going ahead with."
@@ -66,17 +69,17 @@ steps:
   - { type: flavor-name, flavor: strawberry, mode: type }
 
   - { type: phase, icon: "🧑‍🍳", label: "You're the shopkeeper. Listen, then scoop." }
-  - { type: order-listen, customer: lady, flavor: pistachio, ponder: [mint, chocolate, mango] }
-  - { type: order-listen, customer: boy, flavor: mango,     ponder: [strawberry, vanilla, oreo] }
-  - { type: order-listen, customer: girl, flavor: hazelnut,  ponder: [coconut, chocolate, pistachio] }
-  - { type: order-listen, customer: lady, flavor: oreo,      ponder: [vanilla, mint, hazelnut] }
+  - { type: order-listen, customer: coon-cat, flavor: pistachio, ponder: [mint, chocolate, mango] }
+  - { type: order-listen, customer: puffin, flavor: mango,     ponder: [strawberry, vanilla, oreo] }
+  - { type: order-listen, customer: fox, flavor: hazelnut,  ponder: [coconut, chocolate, pistachio] }
+  - { type: order-listen, customer: blue-jay, flavor: oreo,      ponder: [vanilla, mint, hazelnut] }
 
   - { type: phase, icon: "🙋", label: "Now you're the customer. Say what you want." }
-  - { type: order-say, customer: boy, flavor: strawberry, ponder: [mango, mint],          mode: drag, distractors: [go-ahead, vanilla, mango] }
-  - { type: order-say, customer: boy, flavor: coconut,    ponder: [vanilla, hazelnut],    mode: drag, distractors: [thanks, oreo, chocolate] }
-  - { type: order-say, customer: girl, flavor: mint,       ponder: [pistachio, chocolate], mode: type }
-  - { type: order-say, customer: lady, flavor: chocolate,  ponder: [hazelnut, oreo],       mode: type }
-  - { type: order-say, customer: boy, flavor: vanilla,    ponder: [mango, coconut, oreo], mode: type }
+  - { type: order-say, customer: raccoon, flavor: strawberry, ponder: [mango, mint],          mode: drag, distractors: [go-ahead, vanilla, mango] }
+  - { type: order-say, customer: puffin, flavor: coconut,    ponder: [vanilla, hazelnut],    mode: drag, distractors: [thanks, oreo, chocolate] }
+  - { type: order-say, customer: fox, flavor: mint,       ponder: [pistachio, chocolate], mode: type }
+  - { type: order-say, customer: blue-jay, flavor: chocolate,  ponder: [hazelnut, oreo],       mode: type }
+  - { type: order-say, customer: raccoon, flavor: vanilla,    ponder: [mango, coconut, oreo], mode: type }
 
   - { type: phase, icon: "🌱", label: "Where the words come from" }
   - { type: roots, words: [vanilla, chocolate, coconut, mint, strawberry, pistachio, oreo, mango, hazelnut], pattern: true }

@@ -71,6 +71,9 @@ const actor = z.object({
 });
 // drag: word tiles into the bubble; type: spell it on the felt letter board
 const mode = z.enum(['drag', 'type']);
+// a verb frame: its bubble icon and (when the speaker is its subject) the speaker's face.
+// The frame → face mapping is src/lib/frame-faces.ts (planning/lessons-plan.md §15).
+const frame = z.enum(['go-ahead', 'get-oneself', 'end-up']);
 const pictureLessons = defineCollection({
 	loader: glob({ pattern: '**/*.yaml', base: './src/content/picture-lessons' }),
 	schema: z.object({
@@ -88,10 +91,17 @@ const pictureLessons = defineCollection({
 				gloss: z.string(),
 				root: z.string().optional(),
 				note: z.string().optional(),
+				frame: frame.optional(), // every line that says this word uses the frame
 			})
 		),
 		pattern: z
-			.object({ frame: z.string(), gloss: z.string(), root: z.string(), note: z.string().optional() })
+			.object({
+				form: z.string(), // the fixed words before the flavour, e.g. "Ounahe eth"
+				gloss: z.string(),
+				root: z.string(),
+				note: z.string().optional(),
+				frame: frame.optional(), // every sentence built on the pattern uses the frame
+			})
 			.optional(),
 		moments: z
 			.record(
@@ -107,6 +117,10 @@ const pictureLessons = defineCollection({
 							mood: mood.optional(),
 							look: look.optional(),
 							holds: z.string().optional(),
+							// overrides the frame of the word said; 'none' drops it
+							frame: z.union([frame, z.literal('none')]).optional(),
+							// who the frame's subject is; only a speaker who is the subject changes face
+							subject: z.enum(['speaker', 'other']).default('speaker'),
 						})
 					),
 				})

@@ -11,13 +11,20 @@
 //   - VOL, LVC.VOL.HAB     registered gloss tags (composites split on `.`)
 //                          -> glossary + hover-card
 //
-// Unresolved §/example references are reported to stderr (the link-check pass).
+// Nothing here ever fails the build on its own: an unresolved reference is left
+// as the plain text the author wrote. An italic form that isn't a headword stays
+// plain italics (no hover-card), silently, since most italics are English. An
+// unresolved `§E001` example ref is a content issue (src/lib/content-issues.mjs:
+// reported once, fatal under STRICT_CONTENT=1). Unresolved §section refs are
+// only summarised per doc: many are expected mid-assembly-refactor, so they're
+// left to `node scripts/link-check.mjs [--strict]`.
 
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findAndReplace } from 'mdast-util-find-and-replace';
 import { visit } from 'unist-util-visit';
+import { contentIssue } from '../lib/content-issues.mjs';
 
 const genDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'generated');
 const load = (name) => {
@@ -170,7 +177,7 @@ export default function remarkConlang() {
           (whole, eid) => {
             const ex = EXAMPLES[eid];
             if (!ex) {
-              dangling.push(`§${eid}`);
+              contentIssue(`docs/${docFile}`, `§${eid} is not in examples.md — left as plain text, no hover-card`);
               return false;
             }
             const card = {

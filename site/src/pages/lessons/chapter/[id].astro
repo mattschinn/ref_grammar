@@ -1,16 +1,18 @@
 ---
 // Picture-lesson player (Chapter 1+): Rosetta-style scenes with speech
-// bubbles. Content: src/content/picture-lessons/*.yaml. Art: src/lib/scene-art.ts.
+// bubbles. Content: src/content/picture-lessons/*.yaml. Art: the canvas stage, src/lib/stage/.
 // Runtime: src/lib/picture-engine.ts (one vanilla-TS island).
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
-import { preparePictureLesson } from '../../../lib/picture-lessons';
-import { renderScene } from '../../../lib/scene-art';
+import { preparePictureLesson, coverURL } from '../../../lib/picture-lessons';
 
 export async function getStaticPaths() {
-  const all = (await getCollection('pictureLessons')).sort(
-    (a, b) => a.data.chapter - b.data.chapter || a.data.lesson - b.data.lesson
-  );
+  // A lesson whose ids don't resolve gets no page (reported by preparePictureLesson);
+  // "next" links skip over it.
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  const all = (await getCollection('pictureLessons'))
+    .filter((l) => preparePictureLesson(l.id, l.data, base))
+    .sort((a, b) => a.data.chapter - b.data.chapter || a.data.lesson - b.data.lesson);
   return all.map((l, i) => ({ params: { id: l.id }, props: { entry: l, nextEntry: all[i + 1] ?? null } }));
 }
 
@@ -20,11 +22,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const next = nextEntry
   ? { href: `${base}lessons/chapter/${nextEntry.id}/`, title: `Lesson ${nextEntry.data.lesson}: ${nextEntry.data.title}` }
   : undefined;
-const data = preparePictureLesson(entry.id, d, base, next);
+const data = preparePictureLesson(entry.id, d, base, next)!; // non-null: getStaticPaths kept only lessons that prepare
 const title = `Chapter ${d.chapter} · Lesson ${d.lesson}: ${d.title}`;
-// static first frame, shown until the script takes over (and if it never does)
-const menu = d.words.filter((w) => w.kind === 'flavor').map((w) => w.form);
-const cover = renderScene(d.cover, { title: d.blurb, animate: false, menu }).svg;
+// static first frame (the pre-rendered cover), shown until the canvas stage takes over
+const cover = coverURL(entry.id, base);
 ---
 
 <StarlightPage frontmatter={{ title, tableOfContents: false, pagefind: false, prev: false, next: false }}>
@@ -34,7 +35,7 @@ const cover = renderScene(d.cover, { title: d.blurb, animate: false, menu }).svg
       <button class="pl-mute" aria-label="Sound on">🔊</button>
     </div>
     <div class="pl-stage">
-      <div class="pl-svg" set:html={cover} />
+      <div class="pl-svg">{cover && <img class="pl-cover" src={cover} alt={d.blurb} width="800" height="450" />}</div>
       <div class="pl-overlay" aria-live="polite"></div>
     </div>
     <div class="pl-roots" hidden></div>

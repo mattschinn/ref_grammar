@@ -43,7 +43,7 @@ speak: [E057, E059, E060]
 
 whisper:
   text: >-
-    Two of these words look like twins: óhò "hey!" and ohô "ahh, I see!".
+    Two of these words look like twins: óhó "hey!" and oho "ahh, I see!".
     The little marks aren't decoration — they tell you which syllable
     carries the melody, and that's the whole difference between hailing
     someone and getting it. Rickety Yak writes its music down.
@@ -51,9 +51,9 @@ whisper:
   refPath: "reference/language_reference/"
 
 vocab:
-  - { word: "óhò", gloss: "hey! / hi!" }
-  - { word: "baurzıĩ", gloss: "come on in!" }
-  - { word: "pauyiiś", gloss: "my apologies!" }
-  - { word: "nóè", gloss: "no way! / don't be silly!" }
+  - { word: "óhó", gloss: "hey! / hi!" }
+  - { word: "baurziį", gloss: "come on in!" }
+  - { word: "pauyiis", gloss: "my apologies!" }
+  - { word: "noé", gloss: "no way! / don't be silly!" }
   - { word: "meirei", gloss: "come here!" }
-  - { word: "ohô", gloss: "ahh, I see!" }
+  - { word: "oho", gloss: "ahh, I see!" }
