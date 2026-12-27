@@ -6,16 +6,22 @@
 // - Word tiles (drag mode): drag a tile into the empty bubble, or tap it.
 // - The spelling board (type mode): letter tiles on a wooden rack, spelled
 //   out on a game-board strip (BOARD_LOOK 'tiles'; the round-2 felt letter
-//   board is kept as 'felt'). The rack holds the letters the answer needs "and
-//   then some" (the bare letter beside each accented one, and a few strays).
-//   Drag or tap them into the board's squares; a physical keyboard works too.
-//   Wrong letters pop back out; right ones stay put, a little off-kilter.
+//   board is kept as 'felt'). The rack holds the letters the answer needs and
+//   a few strays. Drag or tap them into the board's squares; a physical
+//   keyboard works too. Wrong letters pop back out; right ones stay put, a
+//   little off-kilter. Spelling ignores accent marks: tiles are bare letters,
+//   and answers are compared bare. When the word is right, its tiles turn into
+//   the proper spelling, marks and all.
 //
 // Drops are forgiving: a word tile counts as dropped if it lands anywhere on
 // the picture, and a letter tile goes to the nearest square within reach.
 //
 // People walk on and off with the lab's procedural walk (via the stage).
-// Deciding customers think in a slot-machine thought bubble.
+//
+// Orders: a customer making up their mind shows three pulsing dots, then a "!".
+// What they decided is shown only when the learner is that customer (order-say).
+// When the learner keeps the shop (order-listen) the order is said, its flavour
+// goes blank, and they pick the flavour's name. "See it again" replays either.
 //
 // A speech bubble whose line uses a verb frame (a word's or the pattern's
 // `frame:`, or a line's override) shows that frame's face icon at its leading
@@ -23,8 +29,15 @@
 // When the speaker is the frame's subject, the stage also acts it: the frame's
 // face, colour and body language (planning/lessons-plan.md §15). The go-ahead
 // order sentence is pondered first (arms crossed) while the customer decides.
+//
+// Every step can be left at any moment (Skip, Back, the section list). A step
+// runs inside a Run: its waits, timers, listeners and cleanups all belong to
+// it. Leaving a step stops its Run, so whatever it was awaiting rejects with
+// Skipped and nothing of it carries on into the next one. In a step, never
+// await or listen except through the Run.
 
 import { coneIcon } from './scene-art';
+import { iconHTML, type IconName } from './lesson-icons';
 import { createStage, W, H, type ActorState, type SceneSpec } from './stage/stage';
 import { GEOM, SET_W } from './stage/sets';
 import { CAST_IDS, KEEPER_ID } from './stage/cast';
@@ -60,12 +73,64 @@ const KEEPER: ActorState = { who: KEEPER_ID, at: SPOTS.counter.keeper, look: 'le
 const CUSTOMER_AT = SPOTS.counter.left;
 const OFF = { left: -120, right: W + 120 }; // far enough that a walker of the canvas cast is fully off
 
+/* ------------------------------------------------------------- runs */
+
+/** What a step's awaits reject with when the learner leaves the step. */
+class Skipped extends Error {}
+
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** One step's life, or a part of it (a parent's stop stops its parts). Everything started through it ends with it. */
+class Run {
+  ctl = new AbortController();
+  constructor(parent?: Run) {
+    if (parent?.signal.aborted) this.stop();
+    else parent?.end(() => this.stop(), this.signal);
+  }
+  get signal() { return this.ctl.signal; }
+  stop() { if (!this.signal.aborted) this.ctl.abort(new Skipped()); }
+  /** Call fn when the run ends, however it ends (`unless` forgets it first). */
+  end(fn: () => void, unless?: AbortSignal) { this.signal.addEventListener('abort', fn, { once: true, signal: unless }); }
+  promise<T>(start: (res: (v: T) => void, rej: (e: unknown) => void) => void) {
+    return new Promise<T>((res, rej) => {
+      if (this.signal.aborted) return rej(this.signal.reason);
+      const over = new AbortController();
+      this.end(() => rej(this.signal.reason), over.signal);
+      start((v) => { over.abort(); res(v); }, (e) => { over.abort(); rej(e); });
+    });
+  }
+  until<T>(p: Promise<T>) { return this.promise<T>((res, rej) => p.then(res, rej)); }
+  later(fn: () => void, ms: number) {
+    const over = new AbortController();
+    const t = setTimeout(() => { over.abort(); fn(); }, ms);
+    this.end(() => clearTimeout(t), over.signal);
+  }
+  /** Time to read something: never shortened. */
+  read(ms: number) { return this.promise<void>((res) => this.later(() => res(), ms)); }
+  /** A pause for a movement to play out: short when motion is reduced. */
+  wait(ms: number) { return this.read(REDUCE ? Math.min(ms, 350) : ms); }
+  on(el: EventTarget, type: string, fn: (e: any) => void) { el.addEventListener(type, fn, { signal: this.signal }); }
+  /** A part of this run, with cleanups of its own: they happen when fn is done, or stop() is called. */
+  part(fn: (r: Run) => Promise<void>) {
+    const r = new Run(this);
+    return { stop: () => r.stop(), done: fn(r).finally(() => r.stop()) };
+  }
+}
+/** For work nobody awaits: being skipped is not an error. */
+const quiet = (p: Promise<unknown>) => { p.catch((e) => { if (!(e instanceof Skipped)) console.error(e); }); };
+
 /* ---------------------------------------------------------- letters */
 
 const PUNCT = /[!?.,;:"“”‘’'¡¿…·\-]/;
-/** The board's letters are capitals; compare by NFC capital. */
+/** The board's letters are capitals. */
 const cap = (s: string) => s.normalize('NFC').toUpperCase();
-const baseOf = (c: string) => c.normalize('NFD')[0];
+/** Whole letters: a mark without a precomposed form stays with its letter. */
+const split = (s: string) => s.normalize('NFC').match(/\P{M}\p{M}*/gu) ?? [];
+/** Letters whose stroke or shape isn't a combining mark, so NFD leaves them alone. */
+const STROKED: Record<string, string> = { Đ: 'D', Ð: 'D', Ø: 'O', Ł: 'L', Ħ: 'H', Ŧ: 'T', Ɨ: 'I', Ʉ: 'U', Ƀ: 'B', Ǥ: 'G' };
+/** Capitals without their marks: what tiles show and answers are compared by. */
+const bare = (s: string) => [...s.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()].map((c) => STROKED[c] ?? c).join('');
+const bareLetters = (s: string) => [...bare(s)].filter((c) => /\p{L}/u.test(c));
 
 /** The spelling board's look: 'tiles' (letter tiles, round 3) or 'felt' (the felt letter board, round 2). */
 const BOARD_LOOK: 'tiles' | 'felt' = 'tiles';
@@ -84,23 +149,24 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 export function mount(root: HTMLElement) {
   const data: Data = JSON.parse(root.querySelector<HTMLScriptElement>('script.pl-data')!.textContent!);
-  const stage = root.querySelector<HTMLElement>('.pl-stage')!;
-  const host = stage.querySelector<HTMLElement>('.pl-svg')!;
-  const overlay = stage.querySelector<HTMLElement>('.pl-overlay')!;
-  const below = root.querySelector<HTMLElement>('.pl-below')!;
-  const barFill = root.querySelector<HTMLElement>('.pl-bar-fill')!;
-  const rootsHost = root.querySelector<HTMLElement>('.pl-roots')!;
-  const muteBtn = root.querySelector<HTMLButtonElement>('.pl-mute')!;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const stage = $('.pl-stage');
+  const host = $('.pl-svg');
+  const overlay = $('.pl-overlay');
+  const below = $('.pl-below');
+  const rootsHost = $('.pl-roots');
+  const muteBtn = $('.pl-mute');
+  /** The step being played (replaced for each step, by the loop at the end of mount). */
+  let run = new Run();
 
   const W_ = (id: string) => data.words[id];
   const flavorWords = Object.values(data.words).filter((w) => w.kind === 'flavor');
   const art = createStage(host, { menu: flavorWords.map((w) => w.form) });
   stage.classList.add('is-canvas');
   if (new URLSearchParams(location.search).get('log') === '1') (window as any).plStage = art; // for poking at the stage from the console
-  const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, reduce ? Math.min(ms, 350) : ms));
-  /** Every capital letter the lesson's words use: the pool for stray letters in the tray. */
-  const LESSON_TEXT = [...cap(Object.values(data.words).map((w) => w.form).join('') + (data.pattern?.form ?? ''))].filter((c) => /\p{L}/u.test(c));
+  const icon = (name: IconName) => iconHTML(name, data.base);
+  /** Every bare letter the lesson's words use: the pool for stray letters in the tray. */
+  const LESSON_TEXT = bareLetters(Object.values(data.words).map((w) => w.form).join('') + (data.pattern?.form ?? ''));
   const ALPHABET = [...new Set(LESSON_TEXT)];
   /** A tile's point value: the rarer the letter in this lesson's words, the more it's worth (1–5). */
   const LETTER_COUNT = LESSON_TEXT.reduce((m, c) => m.set(c, (m.get(c) ?? 0) + 1), new Map<string, number>());
@@ -109,13 +175,14 @@ export function mount(root: HTMLElement) {
   /* ----------------------------------------------------------- sound */
   let muted = localStorage.getItem('pl-mute') === '1';
   const syncMute = () => {
-    muteBtn.textContent = muted ? '🔇' : '🔊';
+    muteBtn.innerHTML = icon(muted ? 'sound-off' : 'sound-on');
     muteBtn.setAttribute('aria-label', muted ? 'Sound off' : 'Sound on');
   };
   syncMute();
   muteBtn.addEventListener('click', () => {
     muted = !muted;
     localStorage.setItem('pl-mute', muted ? '1' : '0');
+    if (muted) voice?.pause();
     syncMute();
   });
   let actx: AudioContext | null = null;
@@ -138,22 +205,28 @@ export function mount(root: HTMLElement) {
   }
   const ding = () => tone([660, 990]);
   const bonk = () => tone([196, 165], 0.13, 'triangle', 0.08);
-  const click = () => tone([1800], 0.018, 'square', 0.025); // a letter pressed into felt; a reel ticking past
+  const click = () => tone([1800], 0.018, 'square', 0.025); // a letter set down
   /** A character's line: their own voice, else the plain recording. No speaker: the plain one, else any character's. */
   const audioFor = (key: string, who?: string): string | undefined =>
     who
       ? data.audio[`${key}.${who}`] ?? data.audio[key]
       : data.audio[key] ?? CAST_IDS.map((c) => data.audio[`${key}.${c}`]).find(Boolean);
+  /** The recording playing now (leaving a step stops it). */
+  let voice: HTMLAudioElement | null = null;
   function play(key: string, who?: string) {
     const url = audioFor(key, who);
-    if (url && !muted) new Audio(url).play().catch(() => {});
+    if (!url || muted) return;
+    voice?.pause();
+    voice = new Audio(url);
+    voice.play().catch(() => {});
   }
   const speakerBtn = (key: string, who?: string) =>
-    audioFor(key, who) ? `<button class="pl-say" data-audio="${esc(key)}"${who ? ` data-who="${esc(who)}"` : ''} aria-label="Play">🔊</button>` : '';
+    audioFor(key, who) ? `<button class="pl-say" data-audio="${esc(key)}"${who ? ` data-who="${esc(who)}"` : ''} aria-label="Play">${icon('sound-on')}</button>` : '';
   root.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('.pl-say');
     if (b) play(b.dataset.audio!, b.dataset.who);
   });
+
 
   /* ----------------------------------------------------------- stage */
   let anchors: Record<string, { x: number; y: number; headHalf: number }> = {};
@@ -183,7 +256,7 @@ export function mount(root: HTMLElement) {
   }
   /** Re-place everything, then lift earlier bubbles that collide with later ones. */
   function layout() {
-    const bs = [...overlay.querySelectorAll<HTMLElement>('[data-ax]')];
+    const bs = [...overlay.querySelectorAll<HTMLElement>('[data-ax]:not(.is-away)')];
     bs.forEach((b) => { b.style.marginBottom = ''; place(b); });
     for (let i = bs.length - 1; i > 0; i--) {
       const later = bs[i].getBoundingClientRect();
@@ -238,25 +311,57 @@ export function mount(root: HTMLElement) {
    * standing front view. `others` stay put while the movers walk.
    */
   async function walk(set: 'street' | 'counter', others: ActorState[], movers: Mover[], title = '') {
-    if (reduce || !movers.length) { paint({ set, actors: others }, title); return; }
-    await art.walk(set, others, movers, title);
-    await wait(120);
+    if (REDUCE || !movers.length) { paint({ set, actors: others }, title); return; }
+    await run.until(art.walk(set, others, movers, title));
+    await run.wait(120);
   }
   /** a framed line, spoken: the speaker acts it when they are its subject (§15) */
   const acts = (l: { who: string; frame: Frame | null | undefined; subject?: Subject }) =>
     l.frame && (l.subject ?? 'speaker') === 'speaker' ? art.act(l.who, l.frame) : Promise.resolve();
 
   /* ------------------------------------------------------- controls */
-  function nextButton(label = '→'): Promise<void> {
-    return new Promise((res) => {
+  /** Move the keyboard to a step's own control, unless it is on the top bar (skipping along). */
+  const grabFocus = (el: HTMLElement | null) => { if (!document.activeElement?.closest('.pl-top')) el?.focus({ preventScroll: true }); };
+  /** After a mouse click a button lets go of the keyboard, so Enter means the step's own button again. */
+  const letGo = (e: MouseEvent) => { if (e.detail > 0) (e.currentTarget as HTMLElement).blur(); };
+
+  function nextButton(label = '→') {
+    return run.promise<void>((res) => {
       const b = document.createElement('button');
       b.className = 'pl-next';
       b.textContent = label;
       b.setAttribute('aria-label', 'Continue');
       b.addEventListener('click', () => { b.remove(); res(); }, { once: true });
       below.append(b);
-      b.focus({ preventScroll: true });
+      grabFocus(b);
     });
+  }
+
+  /** A button that shows something once more, as often as asked. A new showing, or stop(), ends the one before. */
+  function againButton(label: string, show: (r: Run) => Promise<void>) {
+    const row = document.createElement('div');
+    row.className = 'pl-see-row';
+    const b = document.createElement('button');
+    b.className = 'pl-see';
+    b.innerHTML = `${icon('replay')}<span>${esc(label)}</span>`;
+    row.append(b);
+    let now: { stop: () => void } | null = null;
+    const stop = () => { now?.stop(); now = null; };
+    b.addEventListener('click', (e) => {
+      letGo(e);
+      stop();
+      b.classList.remove('is-hint');
+      stage.scrollIntoView({ block: 'nearest', behavior: REDUCE ? 'auto' : 'smooth' });
+      const p = run.part(show);
+      now = p;
+      quiet(p.done);
+    });
+    below.append(row);
+    return {
+      stop,
+      /** Off while the keeper serves (the stage is busy). Coming back after a miss, it draws the eye. */
+      lock(on: boolean, hint = false) { stop(); b.disabled = on; b.classList.toggle('is-hint', hint); },
+    };
   }
 
   type DropZone = {
@@ -297,6 +402,7 @@ export function mount(root: HTMLElement) {
       const start = { x: e.clientX, y: e.clientY };
       let ghost: HTMLElement | null = null;
       let over: Element | null = null;
+      const held = new Run(run); // the listeners of this one press
       const move = (ev: PointerEvent) => {
         if (!ghost && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 6) {
           ghost = src.cloneNode(true) as HTMLElement;
@@ -306,6 +412,8 @@ export function mount(root: HTMLElement) {
           ghost.style.height = `${r.height}px`;
           ghost.style.font = getComputedStyle(src).font; // the ghost lives outside the lesson's styles
           document.body.append(ghost);
+          const g = ghost;
+          run.end(() => g.remove()); // the step can end mid-drag, or while it flies back
           src.classList.add('is-lifted');
         }
         if (!ghost) return;
@@ -316,51 +424,49 @@ export function mount(root: HTMLElement) {
         if (under !== over) { over?.classList.remove('is-over'); under?.classList.add('is-over'); over = under; }
       };
       const up = (ev: PointerEvent) => {
-        window.removeEventListener('pointermove', move);
-        window.removeEventListener('pointerup', up);
-        window.removeEventListener('pointercancel', up);
+        held.stop();
         over?.classList.remove('is-over');
         if (!ghost) { if (ev.type === 'pointerup') onTap(); return; }
         src.classList.remove('is-lifted');
         if (over) onDrop(over, ghost);
         else if (dz.onMiss) dz.onMiss(ghost);
-        else flyBack(ghost, src);
+        else quiet(flyBack(ghost, src));
       };
-      window.addEventListener('pointermove', move);
-      window.addEventListener('pointerup', up);
-      window.addEventListener('pointercancel', up);
+      held.on(window, 'pointermove', move);
+      held.on(window, 'pointerup', up);
+      held.on(window, 'pointercancel', up);
     });
   }
-  async function flyBack(ghost: HTMLElement, to: HTMLElement) {
+  /** Send a dragged tile's ghost home; resolves when it's there. */
+  function flyBack(ghost: HTMLElement, to: HTMLElement) {
     const r = to.getBoundingClientRect();
     ghost.style.transition = 'left .22s ease, top .22s ease';
     ghost.style.left = `${r.left}px`;
     ghost.style.top = `${r.top}px`;
-    await wait(230);
-    ghost.remove();
+    return run.wait(230).then(() => ghost.remove());
   }
 
-  type DropResult = 'ok' | 'no' | 'keep';
   /**
    * Word tiles. Drag one onto the active `.pl-drop`, or tap it / press Enter.
-   * onPick decides: 'ok' (tile is used up), 'no' (bounce back), 'keep' (accepted, stays available).
+   * onPick decides: true (the tile is used up) or false (it bounces back).
    */
-  function tileBank(items: { key: string; label: string }[], onPick: (key: string) => Promise<DropResult> | DropResult) {
+  function tileBank(items: { key: string; label: string }[], onPick: (key: string) => boolean) {
     const bank = document.createElement('div');
     bank.className = 'pl-bank';
     let busy = false;
     const handle = async (tile: HTMLButtonElement, ghost: HTMLElement | null) => {
-      if (busy) return;
-      busy = true;
-      const res = await onPick(tile.dataset.key!);
-      if (res === 'ok') {
+      if (busy) return ghost?.remove();
+      if (onPick(tile.dataset.key!)) {
         tile.classList.add('is-used');
         tile.disabled = true;
         ghost?.remove();
-      } else {
-        if (res === 'no') { shake(tile); bonk(); }
-        if (ghost) await flyBack(ghost, tile);
+        return;
       }
+      shake(tile);
+      bonk();
+      if (!ghost) return;
+      busy = true;
+      await flyBack(ghost, tile);
       busy = false;
     };
     for (const it of items) {
@@ -369,44 +475,54 @@ export function mount(root: HTMLElement) {
       t.dataset.key = it.key;
       t.innerHTML = `<span class="pl-cl">${esc(it.label)}</span>`;
       // there is one blank at a time, so the whole picture is the drop zone
-      draggable(t, '.pl-drop.is-active', () => !t.disabled && !busy, () => handle(t, null), (_o, ghost) => handle(t, ghost), { zone: (el) => el.closest('.pl-stage'), reach: 0 });
+      draggable(t, '.pl-drop.is-active', () => !t.disabled && !busy && !bank.inert, () => quiet(handle(t, null)), (_o, ghost) => quiet(handle(t, ghost)), { zone: (el) => el.closest('.pl-stage'), reach: 0 });
       bank.append(t);
     }
     below.append(bank);
-    return bank;
+    return {
+      el: bank,
+      /** No picking for now (`hide`: out of sight too, its room kept). */
+      lock(on: boolean, hide = false) { bank.inert = on; bank.classList.toggle('is-hidden', on && hide); },
+      /** Put used tiles back. */
+      restore() { bank.querySelectorAll<HTMLButtonElement>('.is-used').forEach((t) => { t.classList.remove('is-used'); t.disabled = false; }); },
+    };
   }
 
   /* ---------------------------------------------------- letter board */
 
   /**
-   * The tray's letters, sorted like a letter box: enough to spell `base` plus
-   * `need`, or `base` plus any of the `alts` (so a wrong order can really be
-   * spelled); the bare letter beside each accented one; and a few strays.
+   * The tray's letters, bare and sorted like a letter box: enough to spell `base`
+   * plus any one of `words` (so a wrong order can really be spelled), and a few strays.
    */
-  function supplyFor(need: string, alts: string[] = [], base = '') {
-    const letters = (s: string) => [...cap(s)].filter((c) => /\p{L}/u.test(c));
-    const count = (cs: string[]) => cs.reduce((m, c) => m.set(c, (m.get(c) ?? 0) + 1), new Map<string, number>());
+  function supplyFor(words: string[], base = '') {
     const most = new Map<string, number>();
-    for (const w of [need, ...alts]) for (const [c, k] of count(letters(w))) most.set(c, Math.max(most.get(c) ?? 0, k));
-    const bag = letters(base);
+    for (const w of words) {
+      const n = new Map<string, number>();
+      for (const c of bareLetters(w)) n.set(c, (n.get(c) ?? 0) + 1);
+      for (const [c, k] of n) most.set(c, Math.max(most.get(c) ?? 0, k));
+    }
+    const bag = bareLetters(base);
     for (const [c, k] of most) for (let i = 0; i < k; i++) bag.push(c);
-    for (const c of new Set(bag)) { const b = baseOf(c); if (b !== c && !bag.includes(b)) bag.push(b); }
     const strays = shuffle(ALPHABET.filter((c) => !bag.includes(c)));
-    bag.push(...strays.slice(0, Math.max(3, Math.round(letters(base + need).length * 0.3))));
-    return bag.sort((a, b) => baseOf(a).localeCompare(baseOf(b)) || a.localeCompare(b));
+    bag.push(...strays.slice(0, Math.max(3, Math.round(bag.length * 0.3))));
+    return bag.sort((a, b) => a.localeCompare(b));
   }
 
-  type Slot = { el: HTMLElement; want: string | null; tile: HTMLButtonElement | null; locked: boolean; free: boolean };
+  /** want: the bare letter a square takes; proper: the same letter in the word's own spelling */
+  type Slot = { el: HTMLElement; want: string | null; proper: string; tile: HTMLButtonElement | null; locked: boolean; free: boolean };
   interface BoardSpec {
     /** Fixed rows spell a known answer (one slot per letter). A free row takes up to `free` letters, any word. */
     rows: ({ text: string } | { free: number })[];
     supply: string[];
-    /** Free boards are submitted with the bell. Return true when the board is done. */
-    onSubmit?: (freeText: string) => Promise<boolean> | boolean;
+    /**
+     * Free boards are submitted with the bell, as bare letters. Return the word's proper spelling
+     * when the board is done, or null to leave it up; hint() ghosts a word into the free row.
+     */
+    onSubmit?: (freeText: string, hint: (word: string) => void) => Promise<string | null>;
   }
-  /** A felt letter board and its tray of letters. Resolves when the answer is up. */
+  /** The spelling board and its tray of letters. Resolves when the answer is up. */
   function letterBoard(spec: BoardSpec) {
-    return new Promise<void>((resolve) => {
+    return run.promise<void>((resolve) => {
       const wrap = document.createElement('div');
       wrap.className = `pl-boardwrap ${BOARD_LOOK === 'tiles' ? 'is-tiles' : 'is-felt'}`;
       const board = document.createElement('div');
@@ -427,20 +543,20 @@ export function mount(root: HTMLElement) {
             const s = document.createElement('span');
             s.className = 'pl-slot';
             r.append(s);
-            slots.push({ el: s, want: null, tile: null, locked: false, free: true });
+            slots.push({ el: s, want: null, proper: '', tile: null, locked: false, free: true });
           }
         } else {
           for (const word of row.text.split(/\s+/)) {
             const wd = document.createElement('span');
             wd.className = 'pl-word';
-            for (const ch of word.normalize('NFC')) {
+            for (const ch of split(word)) {
               const s = document.createElement('span');
               if (PUNCT.test(ch)) {
                 s.className = 'pl-slot is-fixed';
                 s.innerHTML = `<span class="pl-lt ${BOARD_LOOK === 'tiles' ? 'is-punct' : LT_CLASS} is-placed is-locked">${esc(ch)}</span>`;
               } else {
                 s.className = 'pl-slot';
-                slots.push({ el: s, want: cap(ch), tile: null, locked: false, free: false });
+                slots.push({ el: s, want: bare(ch), proper: cap(ch), tile: null, locked: false, free: false });
               }
               wd.append(s);
             }
@@ -457,7 +573,7 @@ export function mount(root: HTMLElement) {
       if (hasFree) {
         bell = document.createElement('button');
         bell.className = 'pl-bell';
-        bell.textContent = '🛎️';
+        bell.innerHTML = icon('bell');
         bell.setAttribute('aria-label', 'Order');
         wrap.append(bell);
       }
@@ -498,7 +614,7 @@ export function mount(root: HTMLElement) {
       function changed() {
         if (!hasFree && fixed.every((s) => s.tile)) {
           busy = true;
-          setTimeout(check, 320);
+          run.later(() => quiet(check()), 320);
         }
       }
       function ghosts(all: boolean) {
@@ -508,6 +624,16 @@ export function mount(root: HTMLElement) {
           if (!all) break;
         }
       }
+      /** The finished word's tile, in its proper spelling. */
+      function settle(s: Slot) {
+        const t = s.tile!;
+        if (s.proper !== t.dataset.ch) {
+          t.firstChild!.textContent = s.proper;
+          t.classList.add('is-marked');
+        }
+        pop(t);
+      }
+      const hint = (word: string) => split(bare(word)).forEach((c, i) => { if (free[i]) free[i].el.dataset.ghost = c; });
       async function check() {
         let wrong = 0;
         for (const s of fixed) {
@@ -526,7 +652,7 @@ export function mount(root: HTMLElement) {
           bonk();
           shake(board);
           misses++;
-          await wait(450);
+          await run.wait(450);
           for (const s of fixed) if (s.tile && !s.locked) toTray(s.tile);
           if (misses >= 2) ghosts(misses >= 3);
           busy = false;
@@ -535,13 +661,15 @@ export function mount(root: HTMLElement) {
         if (hasFree) {
           const text = free.map((s) => s.tile?.dataset.ch ?? '').join('');
           if (!text) { shake(board); busy = false; return; }
-          const ok = await spec.onSubmit!(text);
-          if (!ok) { busy = false; return; }
+          const word = await spec.onSubmit!(text, hint);
+          if (word === null) { busy = false; return; }
+          split(cap(word)).forEach((c, i) => (free[i].proper = c));
         }
-        // done: every letter gives a little press, in reading order
-        slots.forEach((s, i) => s.tile && setTimeout(() => pop(s.tile!), i * 40));
-        document.removeEventListener('keydown', onKey);
-        await wait(500 + slots.length * 40);
+        // done: in reading order, every letter gives a little press and takes on the marks of the proper spelling
+        keys.stop();
+        const marked = slots.some((s) => s.tile && s.proper !== s.tile.dataset.ch);
+        slots.forEach((s, i) => s.tile && run.later(() => settle(s), i * 60));
+        await run.read(slots.length * 60 + (marked ? 1300 : 500));
         wrap.remove();
         resolve();
       }
@@ -571,7 +699,7 @@ export function mount(root: HTMLElement) {
           const e = nextEmpty();
           if (e) toSlot(t, e);
         };
-        draggable(t, '.pl-slot:not(.is-fixed):not(.is-locked)', () => !busy && !slots.find((x) => x.tile === t)?.locked, tap, async (target, ghost) => {
+        draggable(t, '.pl-slot:not(.is-fixed):not(.is-locked)', () => !busy && !slots.find((x) => x.tile === t)?.locked, tap, (target, ghost) => {
           ghost.remove();
           const s = slotOf(target);
           if (!s || s.locked) return;
@@ -582,12 +710,13 @@ export function mount(root: HTMLElement) {
           // a placed tile dragged off the board goes back to the rack
           onMiss: (ghost) => {
             if (slots.some((x) => x.tile === t)) { ghost.remove(); toTray(t); click(); }
-            else flyBack(ghost, t);
+            else quiet(flyBack(ghost, t));
           },
         });
       }
 
-      // a physical keyboard types too: a key picks its letter from the tray (the bare one first)
+      // a physical keyboard types too: a key, accented or not, picks its bare letter from the tray
+      const keys = new Run(run);
       const onKey = (e: KeyboardEvent) => {
         if (busy || e.ctrlKey || e.metaKey || e.altKey) return;
         if ((e.target as HTMLElement)?.closest?.('input, textarea')) return;
@@ -596,32 +725,28 @@ export function mount(root: HTMLElement) {
           if (last) { e.preventDefault(); toTray(last.tile!); click(); }
           return;
         }
+        // on one of the lesson's other buttons, Enter presses that button
+        if (e.key === 'Enter' && (e.target as HTMLElement)?.closest?.('.pl-top, .pl-see, .pl-say')) return;
         if (e.key === 'Enter' && bell) { e.preventDefault(); bell.click(); return; }
         if (e.key.length !== 1 || !/\p{L}/u.test(e.key)) return;
-        const k = cap(e.key);
-        const inTray = [...tray.querySelectorAll<HTMLButtonElement>('.pl-lt')];
-        const t = inTray.find((x) => x.dataset.ch === k) ?? inTray.find((x) => baseOf(x.dataset.ch!) === baseOf(k));
+        const k = bare(e.key);
+        const t = [...tray.querySelectorAll<HTMLButtonElement>('.pl-lt')].find((x) => x.dataset.ch === k);
         const s = nextEmpty();
         if (t && s) { e.preventDefault(); toSlot(t, s); }
       };
-      document.addEventListener('keydown', onKey);
+      keys.on(document, 'keydown', onKey);
       bell?.addEventListener('click', () => {
         if (busy) return;
         busy = true;
         tone([1320, 1980], 0.09, 'sine', 0.05);
-        check();
+        quiet(check());
       });
 
       // the bubble above stays blank while the board is up
       layout();
-      (tray.querySelector('.pl-lt') as HTMLElement | null)?.focus({ preventScroll: true });
-      // expose hinting for free rows (used by orders)
-      (wrap as any).hintFree = (text: string) => {
-        [...cap(text)].forEach((c, i) => { if (free[i]) free[i].el.dataset.ghost = c; });
-      };
+      grabFocus(tray.querySelector<HTMLElement>('.pl-lt'));
     });
   }
-  const currentBoard = () => below.querySelector<HTMLElement>('.pl-boardwrap') as any;
 
   /* ------------------------------------------------------------ steps */
 
@@ -656,11 +781,11 @@ export function mount(root: HTMLElement) {
       pop(b);
       play(m.lines[i].say, m.lines[i].who);
       void acts(m.lines[i]);
-      if (i < m.lines.length - 1) await wait(1900);
+      if (i < m.lines.length - 1) await run.wait(1900);
     }
     const exit = m.actors.filter((a) => a.exit);
     if (exit.length) {
-      await wait(1500);
+      await run.wait(1500);
       clearOverlay();
       const end = actorsAt(m, m.lines.length - 1);
       const still = end.filter((a) => !exit.some((e) => e.who === a.who));
@@ -668,6 +793,29 @@ export function mount(root: HTMLElement) {
       paint({ set: m.set, actors: still }, altFor(m));
     }
     await nextButton();
+  }
+
+  /** Have the learner fill a blank bubble or tag (`el`) with a word: by tile, or spelled on the board. */
+  async function ask(el: HTMLElement, w: Word, mode: 'drag' | 'type', opts: string[], what: string, fill: () => void) {
+    if (mode === 'type') {
+      el.innerHTML = '<span class="pl-wait" aria-hidden="true">…</span>';
+      layout();
+      await letterBoard({ rows: [{ text: w.form }], supply: supplyFor([w.form]) });
+      fill();
+    } else {
+      el.innerHTML = `<span class="pl-drop is-active" aria-label="${what}"></span>`;
+      layout();
+      await run.promise<void>((res) => {
+        const bank = tileBank(shuffle(opts).map((k) => ({ key: k, label: W_(k).form })), (k) => {
+          if (k !== w.id) { shake(el); return false; }
+          bank.lock(true);
+          fill();
+          res();
+          return true;
+        });
+      });
+    }
+    await run.read(1300);
   }
 
   async function bubbleDrill(s: any) {
@@ -678,8 +826,9 @@ export function mount(root: HTMLElement) {
     clearOverlay();
     if (s.blank > 0) speech(m.lines[s.blank - 1].who, lineText(m.lines[s.blank - 1]), 'is-dim');
     const b = speech(line.who, '', 'is-blank');
+    const opts: string[] = s.options ?? [answer.id, ...shuffle(Object.keys(data.words).filter((k) => k !== answer.id && W_(k).kind === answer.kind)).slice(0, 2)];
     // the icon comes with the words: a blank bubble doesn't give the frame away
-    const fill = () => {
+    await ask(b, answer, s.mode, opts, 'Empty speech bubble', () => {
       b.classList.remove('is-blank');
       b.innerHTML = lineText(line);
       layout();
@@ -687,26 +836,7 @@ export function mount(root: HTMLElement) {
       ding();
       play(answer.id, line.who);
       void acts(line);
-    };
-    if (s.mode === 'drag') {
-      b.innerHTML = '<span class="pl-drop is-active" aria-label="Empty speech bubble"></span>';
-      layout();
-      const opts: string[] = s.options ?? [answer.id, ...shuffle(Object.keys(data.words).filter((k) => k !== answer.id && W_(k).kind === answer.kind)).slice(0, 2)];
-      await new Promise<void>((res) => {
-        tileBank(shuffle(opts).map((k) => ({ key: k, label: W_(k).form })), (k) => {
-          if (k !== answer.id) { shake(b); return 'no'; }
-          fill();
-          res();
-          return 'ok';
-        });
-      });
-    } else {
-      b.innerHTML = '<span class="pl-wait" aria-hidden="true">…</span>';
-      layout();
-      await letterBoard({ rows: [{ text: answer.form }], supply: supplyFor(answer.form) });
-      fill();
-    }
-    await wait(1300);
+    });
   }
 
   function nameTag(html: string, cls = '') {
@@ -730,7 +860,7 @@ export function mount(root: HTMLElement) {
     if (w.note) {
       const n = document.createElement('p');
       n.className = 'pl-note';
-      n.textContent = `👂 ${w.note}`;
+      n.innerHTML = `${icon('ear')} ${esc(w.note)}`;
       below.append(n);
     }
     await nextButton();
@@ -741,104 +871,64 @@ export function mount(root: HTMLElement) {
     paint({ set: 'card', flavor: s.flavor }, 'An ice cream cone. Which flavor?');
     clearOverlay();
     const t = nameTag('', 'is-blank');
-    const fill = () => {
+    const opts: string[] = s.options ?? [w.id, ...shuffle(flavorWords.filter((f) => f.id !== w.id)).slice(0, 2).map((f) => f.id)];
+    await ask(t, w, s.mode, opts, 'Empty name tag', () => {
       t.classList.remove('is-blank');
       t.innerHTML = bubbleText(w);
       layout();
       pop(t);
       ding();
       play(w.id);
-    };
-    if (s.mode === 'drag') {
-      t.innerHTML = '<span class="pl-drop is-active" aria-label="Empty name tag"></span>';
-      layout();
-      const opts: string[] = s.options ?? [w.id, ...shuffle(flavorWords.filter((f) => f.id !== w.id)).slice(0, 2).map((f) => f.id)];
-      await new Promise<void>((res) => {
-        tileBank(shuffle(opts).map((k) => ({ key: k, label: W_(k).form })), (k) => {
-          if (k !== w.id) { shake(t); return 'no'; }
-          fill();
-          res();
-          return 'ok';
-        });
-      });
-    } else {
-      t.innerHTML = '<span class="pl-wait" aria-hidden="true">…</span>';
-      layout();
-      await letterBoard({ rows: [{ text: w.form }], supply: supplyFor(w.form) });
-      fill();
-    }
-    await wait(1300);
+    });
   }
 
-  /**
-   * The customer makes up their mind: flavours scroll through the thought
-   * bubble like a slot machine, slow down, and stop. The one in the middle is
-   * the decision. `ponder` are the near misses, shown just before it lands.
-   */
-  async function deliberate(customer: string, ponder: string[], target: string) {
-    const th = thought(customer);
-    const inner = th.querySelector<HTMLElement>('.pl-thought-in')!;
-    const pool = shuffle(flavorWords.map((w) => w.id).filter((f) => f !== target && !ponder.includes(f)));
-    const fill = Array.from({ length: 7 }, (_, i) => pool[i % Math.max(1, pool.length)] ?? ponder[i % ponder.length]);
-    const seq = [...fill, ...ponder, target, pool[0] ?? ponder[0]];
-    const ti = seq.length - 2;
-    inner.innerHTML = `<span class="pl-reel"><span class="pl-reel-strip">${seq.map((f, i) => `<span class="pl-reel-item" data-i="${i}">${coneIcon([f], 44)}</span>`).join('')}</span></span>`;
-    layout();
-    const strip = inner.querySelector<HTMLElement>('.pl-reel-strip')!;
-    const win = inner.querySelector<HTMLElement>('.pl-reel')!;
-    const items = [...strip.children] as HTMLElement[];
-    const ih = items[0].offsetHeight || 50;
-    const centre = (win.clientHeight - ih) / 2;
-    const yFor = (i: number) => centre - i * ih;
-    if (reduce) {
-      strip.style.transform = `translateY(${yFor(ti)}px)`;
-    } else {
-      const anim = strip.animate([{ transform: `translateY(${yFor(0)}px)` }, { transform: `translateY(${yFor(ti)}px)` }], {
-        duration: 2900, easing: 'cubic-bezier(.12,.62,.2,1)', fill: 'forwards',
-      });
-      // tick as each cone passes the middle
-      let last = 0;
-      const tick = () => {
-        const m = new DOMMatrixReadOnly(getComputedStyle(strip).transform);
-        const i = Math.round((centre - m.m42) / ih);
-        if (i !== last) { last = i; click(); }
-        if (anim.playState === 'running') requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      await anim.finished;
-      strip.style.transform = `translateY(${yFor(ti)}px)`;
-      anim.cancel();
-    }
-    items[ti].classList.add('is-chosen');
-    th.classList.add('is-locked');
-    tone([523, 659, 784], 0.08);
-    await wait(1200);
-    th.classList.add('is-gone');
-    await wait(reduce ? 0 : 320);
-    th.remove();
-  }
-  /** The decided thought, held still (the 💭 peek). */
-  function decidedThought(customer: string, flavor: string) {
-    const th = thought(customer);
-    th.querySelector('.pl-thought-in')!.innerHTML = `<span class="pl-reel"><span class="pl-reel-strip"><span class="pl-reel-item is-chosen">${coneIcon([flavor], 44)}</span></span></span>`;
-    th.classList.add('is-locked', 'is-still');
-    layout();
-    return th;
-  }
+  /* ----------------------------------------------------------- orders */
+
+  /** A customer at the cabinet: making up their mind, and with it made up. */
+  const thinking = (who: string): ActorState => ({ who, at: CUSTOMER_AT, look: 'up-right', mood: 'think' });
+  const decided = (who: string): ActorState => ({ who, at: CUSTOMER_AT, look: 'right', mood: 'happy' });
   const sentence = (flavorId: string) => `${data.pattern!.form} ${W_(flavorId).form}`;
+
+  /**
+   * The customer makes up their mind: three dots swell in turn, then a "!".
+   * `reveal` then shows the cone they settled on: only for the learner's own order,
+   * since on anyone else's it would answer the question.
+   */
+  async function decide(r: Run, who: string, reveal?: string) {
+    paint({ set: 'counter', actors: [KEEPER, thinking(who)] }, reveal ? 'You are the customer, deciding' : 'A customer at the cabinet, thinking');
+    // the go-ahead line is pondered before it's said: arms crossed while the dots go by
+    if (data.pattern?.frame === 'go-ahead') art.ponder(who);
+    const th = thought(who);
+    r.end(() => { th.remove(); paint({ set: 'counter', actors: [KEEPER, decided(who)] }); layout(); });
+    const inner = th.querySelector<HTMLElement>('.pl-thought-in')!;
+    inner.innerHTML = '<span class="pl-dots"><i></i><i></i><i></i></span>';
+    await r.read(2400);
+    inner.innerHTML = '<span class="pl-bang">!</span>';
+    th.classList.add('is-decided');
+    tone([523, 659, 784], 0.08);
+    await r.read(1200);
+    if (reveal) {
+      inner.innerHTML = `<span class="pl-chosen">${coneIcon([reveal], 44)}</span>`;
+      await r.read(1900);
+    }
+    th.classList.add('is-gone');
+    await r.wait(REDUCE ? 0 : 320);
+  }
 
   /** The shopkeeper hands over a cone; the customer reacts. */
   async function serve(customer: ActorState, flavor: string, happy: boolean) {
     paint({ set: 'counter', actors: [{ ...KEEPER, pose: 'offer', holds: `cone:${flavor}` }, { ...customer, mood: 'happy' }] });
-    await wait(800);
+    await run.wait(800);
     paint({
       set: 'counter',
       actors: [{ ...KEEPER, mood: happy ? 'happy' : 'puzzled' }, { ...customer, pose: 'hold', holds: `cone:${flavor}`, mood: happy ? 'joy' : 'sad', look: happy ? 'right' : 'down' }],
     });
     happy ? ding() : bonk();
+    await run.read(happy ? 1300 : 1700);
   }
   /** A served customer walks off with their cone. */
   async function leave(customer: ActorState, flavor: string) {
+    clearOverlay();
     await walk('counter', [KEEPER], [{ actor: { who: customer.who, at: customer.at, holds: `cone:${flavor}`, mood: 'joy' }, from: customer.at, to: OFF.left }]);
     paint({ set: 'counter', actors: [KEEPER] }, 'The shopkeeper, waiting for the next customer');
   }
@@ -848,187 +938,154 @@ export function mount(root: HTMLElement) {
     await walk('counter', [KEEPER], [{ actor: { who: customer, at: CUSTOMER_AT }, from: OFF.left, to: CUSTOMER_AT }], 'A customer comes in');
   }
 
+  /**
+   * The learner keeps the shop: a customer orders, and the learner picks the
+   * flavour they asked for by name. The written order would give the name away, so
+   * its flavour goes blank: at once when there's a recording to listen to, else
+   * after a moment to read it.
+   */
   async function orderListen(s: any) {
-    const cust: ActorState = { who: s.customer, at: CUSTOMER_AT, look: 'up-right', mood: 'think' };
+    const calm = decided(s.customer), key = 'pattern-' + s.flavor;
     await arrive(s.customer);
-    paint({ set: 'counter', actors: [KEEPER, cust] }, 'A customer at the cabinet, thinking');
-    clearOverlay();
-    // the go-ahead line is pondered before it's said: arms crossed while the reel spins
-    if (data.pattern?.frame === 'go-ahead') art.ponder(s.customer);
-    await deliberate(s.customer, s.ponder, s.flavor);
-    const calm: ActorState = { ...cust, look: 'right', mood: 'happy' };
-    const draw = (pickable: boolean) => {
-      paint({ set: 'counter', actors: [KEEPER, calm], pickable }, 'A customer orders. Pick their tub.');
+    await run.part((r) => decide(r, s.customer)).done;
+    const b = speech(s.customer, '');
+    const put = (flavor: string | null) => {
+      b.innerHTML = `${patternIcon()}<span class="pl-cl">${esc(data.pattern!.form)}</span>${flavor ? `<span class="pl-cl">${esc(W_(flavor).form)}</span>` : '<span class="pl-drop is-active" aria-label="The flavor they asked for"></span>'}${speakerBtn(key, s.customer)}`;
+      layout();
     };
-    draw(true);
-    const b = speech(s.customer, `${patternIcon()}<span class="pl-cl">${esc(sentence(s.flavor))}</span>${speakerBtn('pattern-' + s.flavor, s.customer)}`);
-    pop(b);
-    play('pattern-' + s.flavor, s.customer);
-    void acts({ who: s.customer, frame: data.pattern?.frame });
-    stage.classList.add('is-picking');
-    const cue = document.createElement('p');
-    cue.className = 'pl-note';
-    cue.textContent = '👆 🍨';
-    cue.setAttribute('aria-label', 'Tap the tub they asked for');
-    below.append(cue);
-    await new Promise<void>((res) => {
-      let busy = false;
-      const pick = async (f: string) => {
-        if (busy) return;
-        busy = true;
-        stage.classList.remove('is-picking');
-        const right = f === s.flavor;
-        await serve(calm, f, right);
-        if (right) {
-          stage.removeEventListener('click', onClick);
-          stage.removeEventListener('keydown', onKey);
-          res();
-          return;
-        }
-        await wait(1500);
-        draw(true);
-        stage.classList.add('is-picking');
-        busy = false;
-      };
-      const onClick = (e: Event) => {
-        const t = (e.target as Element).closest<SVGGElement>('.ry-tub');
-        if (t) pick(t.dataset.flavor!);
-      };
-      const onKey = (e: KeyboardEvent) => {
-        const t = (e.target as Element).closest<SVGGElement>('.ry-tub');
-        if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(t.dataset.flavor!); }
-      };
-      stage.addEventListener('click', onClick);
-      stage.addEventListener('keydown', onKey);
-    });
-    await wait(1300);
-    cue.remove();
+    let bank: ReturnType<typeof tileBank> | null = null;
+    const say = async (r: Run) => {
+      const heard = !muted && !!audioFor(key, s.customer);
+      put(heard ? null : s.flavor);
+      pop(b);
+      play(key, s.customer);
+      void acts({ who: s.customer, frame: data.pattern?.frame });
+      if (heard) return;
+      // the name tiles stay out of sight meanwhile: matching two written words isn't the exercise
+      bank?.lock(true, true);
+      r.end(() => { put(null); bank?.lock(false); });
+      await r.read(2800);
+    };
+    await run.part(say).done;
+    const again = againButton(audioFor(key, s.customer) ? 'Hear it again' : 'See it again', say);
+    let picked: (f: string) => void = () => {};
+    const opts: string[] = s.options ?? flavorWords.map((w) => w.id);
+    bank = tileBank(shuffle(opts).map((k) => ({ key: k, label: W_(k).form })), (k) => { picked(k); return true; });
+    for (;;) {
+      const f = await run.promise<string>((res) => (picked = res));
+      const right = f === s.flavor;
+      again.lock(true);
+      bank.lock(true);
+      put(f);
+      pop(b);
+      await serve(calm, f, right);
+      if (right) break;
+      paint({ set: 'counter', actors: [KEEPER, calm] }, 'A customer waiting for the flavor they asked for');
+      put(null);
+      bank.restore();
+      bank.lock(false);
+      again.lock(false, true);
+    }
+    below.innerHTML = '';
     await leave(calm, s.flavor);
   }
 
+  /** The learner is the customer: they see what they decided on, then ask for it. */
   async function orderSay(s: any) {
-    const cust: ActorState = { who: s.customer, at: CUSTOMER_AT, look: 'up-right', mood: 'think', you: true };
-    const calm: ActorState = { ...cust, look: 'right', mood: 'happy' };
+    const calm = decided(s.customer);
     await arrive(s.customer);
-    paint({ set: 'counter', actors: [KEEPER, cust] }, 'You are the customer, deciding');
-    clearOverlay();
-    if (data.pattern?.frame === 'go-ahead') art.ponder(s.customer);
-    await deliberate(s.customer, s.ponder, s.flavor);
-    /** the order, said (whichever flavour it names): the customer acts its frame, and the keeper serves once the beat is over */
-    const sayIt = (flavor: string) => {
-      play('pattern-' + flavor, s.customer);
-      return Promise.all([acts({ who: s.customer, frame: data.pattern?.frame }), wait(700)]);
-    };
-    const frameTokens = data.pattern!.form.split(/\s+/);
+    await run.part((r) => decide(r, s.customer, s.flavor)).done;
 
-    const peekBtn = () => {
-      const peek = document.createElement('button');
-      peek.className = 'pl-peek';
-      peek.textContent = '💭';
-      peek.setAttribute('aria-label', 'What did I decide?');
-      peek.addEventListener('click', async () => {
-        const th = decidedThought(s.customer, s.flavor);
-        await wait(1400);
-        th.remove();
-        layout();
-      });
-      below.append(peek);
-      return peek;
+    let b!: HTMLElement;
+    const bubble = (html: string, cls = '') => { clearOverlay(); b = speech(s.customer, html, `is-you ${cls}`); };
+    const again = againButton('See it again', async (r) => {
+      // the bubble steps aside for the thought (they'd sit on top of each other)
+      const mine = b;
+      mine.classList.add('is-away');
+      r.end(() => { mine.classList.remove('is-away'); layout(); });
+      await r.part((p) => decide(p, s.customer, s.flavor)).done;
+    });
+    /** The order, said (whichever flavour it names) and served. Is it the one they wanted? */
+    const place = async (flavor: string) => {
+      pop(b);
+      play('pattern-' + flavor, s.customer);
+      // the customer acts the line's frame, and the keeper serves once the beat is over
+      await run.until(Promise.all([acts({ who: s.customer, frame: data.pattern?.frame }), run.wait(700)]));
+      const right = flavor === s.flavor;
+      await serve(calm, flavor, right);
+      if (!right) paint({ set: 'counter', actors: [KEEPER, calm] }, 'Your turn to order');
+      return right;
     };
 
     if (s.mode === 'drag') {
+      const frameTokens = data.pattern!.form.split(/\s+/);
+      const items = [
+        ...frameTokens.map((t, i) => ({ key: `frame:${i}`, label: t })),
+        { key: s.flavor, label: W_(s.flavor).form },
+        ...(s.distractors ?? []).map((k: string) => ({ key: k, label: W_(k).form })),
+      ];
       for (;;) {
-        paint({ set: 'counter', actors: [KEEPER, calm] }, 'Your turn to order');
-        clearOverlay();
-        const b = speech(s.customer, '', 'is-blank is-you');
-        const peek = peekBtn();
-        b.innerHTML = '<span class="pl-said"></span><span class="pl-drop is-active" aria-label="Next word"></span>';
-        layout();
+        bubble('<span class="pl-said"></span><span class="pl-drop is-active" aria-label="Next word"></span>', 'is-blank');
         const saidEl = b.querySelector<HTMLElement>('.pl-said')!;
-        const items = [
-          ...frameTokens.map((t, i) => ({ key: `frame:${i}`, label: t })),
-          { key: s.flavor, label: W_(s.flavor).form },
-          ...(s.distractors ?? []).map((k: string) => ({ key: k, label: W_(k).form })),
-        ];
-        const said = await new Promise<string>((res) => {
+        let bank!: ReturnType<typeof tileBank>;
+        const said = await run.promise<string>((res) => {
           let idx = 0;
-          tileBank(shuffle(items), (k) => {
+          bank = tileBank(shuffle(items), (k) => {
+            again.stop();
             if (idx < frameTokens.length) {
-              if (k !== `frame:${idx}`) { shake(b); return 'no'; }
+              if (k !== `frame:${idx}`) { shake(b); return false; }
               if (idx === 0) b.insertAdjacentHTML('afterbegin', patternIcon()); // the line now uses the frame
               saidEl.innerHTML += `<span class="pl-cl">${esc(frameTokens[idx])}</span> `;
               idx++;
               layout();
-              return 'ok';
+              return true;
             }
-            if (W_(k)?.kind !== 'flavor') { shake(b); return 'no'; }
+            if (W_(k)?.kind !== 'flavor') { shake(b); return false; }
             saidEl.innerHTML += `<span class="pl-cl">${esc(W_(k).form)}</span>`;
             b.querySelector('.pl-drop')?.remove();
             layout();
             res(k);
-            return 'ok';
+            return true;
           });
         });
         b.classList.remove('is-blank');
-        layout();
-        pop(b);
-        peek.remove();
-        below.querySelector('.pl-bank')?.remove();
-        await sayIt(said);
-        const right = said === s.flavor;
-        await serve(calm, said, right);
-        if (right) break;
-        await wait(1200);
-        await nextButton('↻');
+        again.lock(true);
+        bank.el.remove();
+        if (await place(said)) break;
+        again.lock(false, true);
       }
     } else {
       // the letter board: the frame on the top row, the flavour in a free row below, then ring the bell
-      paint({ set: 'counter', actors: [KEEPER, calm] }, 'Your turn to order');
-      clearOverlay();
-      let b = speech(s.customer, '<span class="pl-wait" aria-hidden="true">…</span>', 'is-blank is-you');
-      const peek = peekBtn();
-      const decoy = s.ponder[s.ponder.length - 1];
-      const maxLen = Math.max(...flavorWords.map((w) => [...w.form].length)) + 2;
-      let tries = 0;
-      let said = '';
+      const blank = () => bubble('<span class="pl-wait" aria-hidden="true">…</span>', 'is-blank');
+      blank();
+      const forms = flavorWords.map((w) => w.form);
+      let misses = 0;
       await letterBoard({
-        rows: [{ text: data.pattern!.form }, { free: maxLen }],
-        supply: supplyFor(W_(s.flavor).form, [W_(decoy).form], data.pattern!.form),
-        onSubmit: async (text) => {
-          const f = flavorWords.find((w) => cap(w.form) === text);
-          clearOverlay();
-          if (!f) {
+        rows: [{ text: data.pattern!.form }, { free: Math.max(...forms.map((f) => bareLetters(f).length)) }],
+        supply: supplyFor(forms, data.pattern!.form),
+        onSubmit: async (text, hint) => {
+          const f = flavorWords.find((w) => bare(w.form) === text);
+          again.lock(true);
+          if (f) {
+            bubble(`${patternIcon()}<span class="pl-cl">${esc(sentence(f.id))}</span>`);
+            if (await place(f.id)) return f.form;
+          } else {
             // the shopkeeper didn't catch that
             paint({ set: 'counter', actors: [{ ...KEEPER, mood: 'puzzled' }, calm] });
-            b = speech(s.customer, `${patternIcon()}<span class="pl-cl">${esc(data.pattern!.form)} ${esc(text.toLowerCase())}?</span>`, 'is-you is-dim');
+            bubble(`${patternIcon()}<span class="pl-cl">${esc(data.pattern!.form)} ${esc(text.toLowerCase())}?</span>`, 'is-dim');
             bonk();
-            if (++tries >= 2) currentBoard()?.hintFree(W_(s.flavor).form);
-            await wait(1300);
-            paint({ set: 'counter', actors: [KEEPER, calm] });
-            clearOverlay();
-            b = speech(s.customer, '<span class="pl-wait" aria-hidden="true">…</span>', 'is-blank is-you');
-            return false;
+            await run.read(1500);
+            paint({ set: 'counter', actors: [KEEPER, calm] }, 'Your turn to order');
           }
-          said = f.id;
-          b = speech(s.customer, `${patternIcon()}<span class="pl-cl">${esc(sentence(f.id))}</span>`, 'is-you');
-          pop(b);
-          await sayIt(f.id);
-          const right = f.id === s.flavor;
-          await serve(calm, f.id, right);
-          if (right) return true;
-          // the wrong cone: sad, but the board is still up: fix the flavour and ring again
-          if (++tries >= 2) currentBoard()?.hintFree(W_(s.flavor).form);
-          await wait(1600);
-          paint({ set: 'counter', actors: [KEEPER, calm] });
-          clearOverlay();
-          b = speech(s.customer, '<span class="pl-wait" aria-hidden="true">…</span>', 'is-blank is-you');
-          return false;
+          // the board is still up: fix the flavour and ring again
+          if (++misses >= 2) hint(W_(s.flavor).form);
+          blank();
+          again.lock(false, true);
+          return null;
         },
       });
-      peek.remove();
-      void said;
     }
-    await wait(1300);
+    below.innerHTML = '';
     await leave(calm, s.flavor);
   }
 
@@ -1068,8 +1125,6 @@ export function mount(root: HTMLElement) {
       })
     );
     await nextButton();
-    rootsHost.hidden = true;
-    stage.hidden = false;
   }
 
   async function phase(s: any) {
@@ -1077,7 +1132,7 @@ export function mount(root: HTMLElement) {
     clearOverlay();
     const p = document.createElement('div');
     p.className = 'pl-phase';
-    p.innerHTML = `<span class="pl-phase-icon" aria-hidden="true">${s.icon}</span><span class="pl-phase-label">${esc(s.label)}</span>`;
+    p.innerHTML = `<span class="pl-phase-icon" aria-hidden="true">${icon(s.icon)}</span><span class="pl-phase-label">${esc(s.label)}</span>`;
     overlay.append(p);
     pop(p);
     await nextButton();
@@ -1085,34 +1140,46 @@ export function mount(root: HTMLElement) {
 
   async function finish() {
     const S = SPOTS.street;
-    clearOverlay();
-    const pair: ActorState[] = [
-      { who: 'fox', at: S.left, pose: 'up', mood: 'joy', look: 'right', holds: 'cone:strawberry+mint+mango' },
-      { who: 'raccoon', at: S.right, pose: 'wave', mood: 'joy', look: 'left' },
-    ];
-    await walk('street', [], [
-      { actor: { who: 'fox', at: S.left, holds: 'cone:strawberry+mint+mango', mood: 'joy' }, from: OFF.left, to: S.left },
-      { actor: { who: 'raccoon', at: S.right, mood: 'joy' }, from: OFF.right, to: S.right },
-    ]);
-    paint({ set: 'street', actors: pair }, 'Lesson complete');
-    const p = document.createElement('div');
-    p.className = 'pl-phase is-done';
-    p.innerHTML = `<span class="pl-phase-icon" aria-hidden="true">🎉</span>`;
-    overlay.append(p);
-    pop(p);
-    tone([523, 659, 784, 1046], 0.1);
-    try {
-      const done = new Set(JSON.parse(localStorage.getItem('pl-done') || '[]'));
-      done.add(data.id);
-      localStorage.setItem('pl-done', JSON.stringify([...done]));
-    } catch {}
+    const treat = 'cone:strawberry+mint+vanilla';
+    // ticked off only if they played at least half of it (section cards don't count)
+    const drills = data.steps.filter((s) => s.type !== 'phase').length;
+    const done = played.size * 2 >= drills;
+    if (done) {
+      try {
+        const all = new Set(JSON.parse(localStorage.getItem('pl-done') || '[]'));
+        all.add(data.id);
+        localStorage.setItem('pl-done', JSON.stringify([...all]));
+      } catch {}
+    }
+    // the links come up at once: nobody has to wait for the walk
     const nav = document.createElement('div');
     nav.className = 'pl-finish';
     nav.innerHTML =
+      (done ? '' : '<p class="pl-note">You skipped most of this one, so it isn’t ticked off yet.</p>') +
       (data.next ? `<a class="pl-next-lesson" href="${esc(data.next.href)}">${esc(data.next.title)} →</a>` : '') +
       `<a href="${esc(data.base)}lessons/">All lessons</a><button class="pl-again">↻ Again</button>`;
     below.append(nav);
-    nav.querySelector('.pl-again')!.addEventListener('click', () => location.reload());
+    nav.querySelector('.pl-again')!.addEventListener('click', () => { played.clear(); goTo(0); });
+    await walk('street', [], [
+      { actor: { who: 'bun', at: S.left, holds: treat, mood: 'joy' }, from: OFF.left, to: S.left },
+      { actor: { who: 'dutch', at: S.right, mood: 'joy' }, from: OFF.right, to: S.right },
+    ]);
+    paint({
+      set: 'street',
+      actors: [
+        { who: 'bun', at: S.left, pose: 'up', mood: 'joy', look: 'right', holds: treat },
+        { who: 'dutch', at: S.right, pose: 'wave', mood: 'joy', look: 'left' },
+      ],
+    }, 'The end of the lesson');
+    if (done) {
+      const p = document.createElement('div');
+      p.className = 'pl-phase is-done';
+      p.innerHTML = `<span class="pl-phase-icon" aria-hidden="true">${icon('party')}</span>`;
+      overlay.append(p);
+      pop(p);
+      tone([523, 659, 784, 1046], 0.1);
+    }
+    await run.promise(() => {}); // until they go back in
   }
 
   const RUN: Record<string, (s: any) => Promise<void>> = {
@@ -1120,19 +1187,80 @@ export function mount(root: HTMLElement) {
     'order-listen': orderListen, 'order-say': orderSay, roots,
   };
 
-  (async () => {
-    const total = data.steps.length;
-    // ?step=N starts at step N (0-based): for checking a step without playing up to it
-    const from = Math.min(total - 1, Math.max(0, Number(new URLSearchParams(location.search).get("step")) || 0));
-    for (let i = from; i < total; i++) {
-      below.innerHTML = '';
-      barFill.style.width = `${(i / total) * 100}%`;
-      root.dataset.step = String(i);
-      await RUN[data.steps[i].type](data.steps[i]);
-    }
+  /* -------------------------------------------- playing and skipping */
+
+  const total = data.steps.length;
+  // ?step=N starts at step N (0-based): for checking a step without playing up to it
+  let at = Math.min(total - 1, Math.max(0, Number(new URLSearchParams(location.search).get('step')) || 0));
+  let next = at + 1;
+  /** Steps (section cards aside) played to their end. */
+  const played = new Set<number>();
+
+  /** Leave the step that's running, whatever it's in the middle of, for step `to` (`total`: the end). */
+  function goTo(to: number) {
+    next = Math.max(0, Math.min(total, to));
+    run.stop();
+    art.settle(); // a walk left unfinished would otherwise take its walker off in the next step
+    voice?.pause();
+  }
+
+  // the top bar: back, skip, and the list of sections (each phase card starts one)
+  const backBtn = $<HTMLButtonElement>('.pl-back'), skipBtn = $<HTMLButtonElement>('.pl-skip');
+  const menuBtn = $<HTMLButtonElement>('.pl-menu-btn'), menu = $('.pl-menu');
+  const starts = data.steps.flatMap((s, i) => (s.type === 'phase' ? [i] : []));
+  const nextSection = () => starts.find((i) => i > at) ?? total;
+  const openMenu = (on: boolean) => { menu.hidden = !on; menuBtn.setAttribute('aria-expanded', String(on)); };
+  menu.innerHTML =
+    `<button data-to="next">${icon('skip')}<span>Skip this section</span></button><hr>` +
+    starts.map((i) => `<button data-to="${i}">${icon(data.steps[i].icon)}<span>${esc(data.steps[i].label)}</span></button>`).join('') +
+    `<button data-to="${total}">${icon('party')}<span>The end</span></button>` +
+    (data.next ? `<hr><a href="${esc(data.next.href)}">${esc(data.next.title)} →</a>` : '');
+  backBtn.addEventListener('click', (e) => { letGo(e); goTo(at - 1); });
+  skipBtn.addEventListener('click', (e) => { letGo(e); goTo(at + 1); });
+  menuBtn.addEventListener('click', () => openMenu(menu.hidden));
+  menu.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-to]');
+    if (!b) return;
+    openMenu(false);
+    goTo(b.dataset.to === 'next' ? nextSection() : Number(b.dataset.to));
+  });
+  document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !(e.target as HTMLElement).closest('.pl-menu, .pl-menu-btn')) openMenu(false); });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { openMenu(false); menuBtn.focus(); } });
+
+  /** A clean page for the next step, whatever state the last one was left in. */
+  function reset() {
     below.innerHTML = '';
-    barFill.style.width = '100%';
-    root.dataset.step = 'finish';
-    await finish();
+    clearOverlay();
+    stage.hidden = false;
+    rootsHost.hidden = true;
+    rootsHost.innerHTML = '';
+    root.dataset.step = at < total ? String(at) : 'finish';
+    const pc = Math.round((at / total) * 100);
+    $('.pl-bar-fill').style.width = `${pc}%`;
+    $('.pl-bar').setAttribute('aria-valuenow', String(pc));
+    backBtn.disabled = at === 0;
+    skipBtn.disabled = at === total;
+    menu.querySelector<HTMLButtonElement>('[data-to="next"]')!.disabled = at === total;
+    const here = String(at === total ? total : starts.filter((i) => i <= at).pop());
+    menu.querySelectorAll<HTMLElement>('[data-to]').forEach((b) => (b.dataset.to === here ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+  }
+
+  (async () => {
+    for (;;) {
+      run = new Run();
+      next = at + 1;
+      reset();
+      try {
+        const s = data.steps[at];
+        await (s ? RUN[s.type](s) : finish());
+        if (s.type !== 'phase') played.add(at);
+      } catch (e) {
+        // a step that breaks is reported and passed over; the end has nowhere to pass to
+        if (!(e instanceof Skipped)) { console.error(e); if (at === total) return; }
+        await new Promise((r) => setTimeout(r)); // let what was cancelled finish unwinding
+      }
+      run.stop();
+      at = next;
+    }
   })();
 }

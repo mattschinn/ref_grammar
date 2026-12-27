@@ -24,18 +24,58 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
   --pl-paper: #FBF7EE;
   --pl-w: min(100%, max(34rem, calc((100dvh - var(--sl-nav-height, 4rem) - 12rem) * 16 / 9)));
 }
+/* with the letter board up, the picture gives way so both fit in the window */
+.pl-lesson:has(.pl-boardwrap) { --pl-w: min(100%, max(26rem, calc((100dvh - var(--sl-nav-height, 4rem) - 27rem) * 16 / 9))); }
 .pl-cl { font-family: var(--cl-font-conlang); font-style: normal; }
 
 /* — top bar — */
-.pl-top { display: flex; align-items: center; gap: 0.75rem; margin: 0 auto 0.5rem; width: var(--pl-w); }
+.pl-top { position: relative; display: flex; align-items: center; gap: 0.6rem; margin: 0 auto 0.5rem; width: var(--pl-w); }
 .pl-bar { flex: 1; height: 0.55rem; border-radius: 99px; background: var(--cl-card-bg); border: 1px solid var(--cl-card-border); overflow: hidden; }
 .pl-bar-fill { display: block; height: 100%; width: 0; background: var(--cl-accent); transition: width 0.4s ease; }
 .pl-lesson button { font: inherit; cursor: pointer; }
-.pl-mute { background: none; border: none; font-size: 1.2rem; padding: 0.1rem 0.3rem; }
+.pl-mute { background: none; border: none; font-size: 1.2rem; padding: 0.1rem 0.2rem; line-height: 1; }
+.pl-back, .pl-skip, .pl-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 2rem;
+  padding: 0.1rem 0.7rem;
+  border: 1px solid var(--cl-card-border);
+  border-radius: 99px;
+  background: var(--cl-card-bg);
+  color: var(--cl-ui-text);
+  white-space: nowrap;
+}
+.pl-lesson :is(.pl-back, .pl-skip, .pl-menu-btn) { font-size: 0.9rem; }
+.pl-top button:hover:not(:disabled) { border-color: var(--cl-accent); }
+.pl-top button:disabled { opacity: 0.4; cursor: default; }
+/* the sections of the lesson, to jump between (Starlight spaces neighbours out: not here) */
+.pl-lesson .pl-top > *, .pl-lesson .pl-menu > * { margin-top: 0; }
+.pl-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 20;
+  width: max-content;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem;
+  border: 1px solid var(--cl-card-border);
+  border-radius: 0.8rem;
+  background: var(--cl-card-bg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+.pl-menu[hidden] { display: none; }
+.pl-menu button, .pl-menu a { display: flex; align-items: center; gap: 0.6em; padding: 0.4rem 0.7rem; border: none; border-radius: 0.5rem; background: none; color: var(--cl-ui-text); text-align: start; text-decoration: none; }
+.pl-menu :is(button, a):hover { background: var(--cl-highlight-bg); }
+.pl-menu [aria-current] { font-weight: 700; }
+.pl-menu hr { width: 100%; margin: 0.3rem 0; border: none; border-top: 1px solid var(--cl-card-border); }
 
 /* — stage — */
 .pl-stage {
   position: relative;
+  scroll-margin-top: calc(var(--sl-nav-height, 4rem) + 0.5rem);
   width: var(--pl-w);
   margin-inline: auto;
   aspect-ratio: 16 / 9;
@@ -79,14 +119,6 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 .ry-fan-b { animation-delay: -0.8s; }
 @keyframes pl-fan { 0%, 100% { transform: scaleX(1); } 25% { transform: scaleX(0.02); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(-0.02); } }
 
-/* tubs become buttons when it's the shopkeeper's turn */
-.ry-tub { outline: none; }
-.is-picking .ry-tub { cursor: pointer; }
-.is-picking .ry-tub-hit { fill: rgba(246, 196, 83, 0.0); transition: fill 0.15s; }
-.is-picking .ry-tub:hover .ry-tub-hit, .is-picking .ry-tub:focus-visible .ry-tub-hit { fill: rgba(246, 196, 83, 0.55); }
-.is-picking .ry-tub-hit { animation: pl-glow 1.6s ease-in-out infinite; }
-@keyframes pl-glow { 50% { fill: rgba(246, 196, 83, 0.25); } }
-
 /* — speech bubble — */
 .pl-bubble, .pl-tag {
   position: absolute;
@@ -116,6 +148,7 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
   border-bottom: inherit;
   transform: rotate(45deg) skew(8deg, 8deg);
 }
+.pl-bubble.is-away { display: none; } /* stepped aside for a thought */
 .pl-bubble.is-dim { opacity: 0.55; }
 .pl-bubble.is-you { border-color: #C9962C; box-shadow: 0 0 0 0.25em rgba(241, 216, 134, 0.5); }
 .pl-wait { color: #9A9387; letter-spacing: 0.1em; animation: pl-breathe-text 1.6s ease-in-out infinite; }
@@ -124,7 +157,7 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 .pl-said:empty { display: none; }
 .pl-said { display: inline-flex; gap: 0.3em; }
 
-.pl-say { background: none; border: none; padding: 0; font-size: 0.7em; line-height: 1; }
+.pl-lesson .pl-say { background: none; border: none; padding: 0; font-size: 0.7em; line-height: 1; }
 
 /* a framed line's face icon (planning/lessons-plan.md §15): at the bubble's leading edge,
    vertically centred. Negative block margins keep the bubble's height, so collisions and
@@ -165,24 +198,19 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 }
 .pl-thought::before { width: 0.65em; height: 0.65em; left: calc(var(--tail, 50%) + 0.2em); bottom: -0.95em; }
 .pl-thought::after { width: 0.38em; height: 0.38em; left: calc(var(--tail, 50%) + 0.75em); bottom: -1.6em; }
-.pl-thought-in { display: block; }
-/* the slot-machine reel: a column of cones behind a window that fades at top and bottom */
-.pl-reel {
-  display: block;
-  position: relative;
-  width: 2.6em;
-  height: 4.6em;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent);
-  mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent);
-}
-.pl-reel-strip { display: flex; flex-direction: column; align-items: center; will-change: transform; }
-.pl-reel-item { display: block; width: 2.6em; height: 2.3em; flex: none; }
-.pl-reel-item svg { display: block; width: 100%; height: 100%; }
-.pl-reel-item.is-chosen { animation: pl-chosen 0.5s cubic-bezier(.3, 1.6, .6, 1); }
-@keyframes pl-chosen { 40% { transform: scale(1.25); } }
-.pl-thought.is-still .pl-reel-strip { transform: translateY(1.15em); }
-.pl-thought.is-locked { border-color: #C9962C; transform: scale(1.08); box-shadow: 0 0 0 0.3em rgba(241, 216, 134, 0.55); }
+/* making up one's mind: three dots swell in turn, then "!", then (the learner's own order) the cone */
+.pl-thought-in { display: flex; align-items: center; justify-content: center; width: 3.2em; height: 3em; }
+.pl-dots { display: flex; gap: 0.38em; }
+.pl-dots i { width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--pl-ink); animation: pl-dot 1.2s ease-in-out infinite; }
+.pl-dots i:nth-child(2) { animation-delay: 0.2s; }
+.pl-dots i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes pl-dot { 0%, 60%, 100% { transform: scale(0.72); } 30% { transform: scale(1.2); } }
+.pl-lesson .pl-dots i { margin: 0; }
+.pl-bang { font: 800 2.3em / 1 'PL Sign', Georgia, serif; color: #C2542F; animation: pl-chosen 0.45s cubic-bezier(.3, 1.6, .6, 1); }
+.pl-chosen { display: block; width: 2.4em; height: 3em; animation: pl-chosen 0.45s cubic-bezier(.3, 1.6, .6, 1); }
+.pl-chosen svg { display: block; width: 100%; height: 100%; overflow: visible; transform: scale(1.55); transform-origin: 50% 56%; } /* the drawing has wide margins */
+@keyframes pl-chosen { 0% { transform: scale(0.4); } 50% { transform: scale(1.25); } }
+.pl-thought.is-decided { border-color: #C9962C; box-shadow: 0 0 0 0.3em rgba(241, 216, 134, 0.55); }
 .pl-thought.is-gone { opacity: 0; transform: scale(0.6); }
 
 /* — phase card — */
@@ -201,8 +229,8 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
   font-size: clamp(16px, 3.4cqw, 30px);
   color: var(--pl-ink);
 }
-.pl-phase-icon { font-size: 2.6em; line-height: 1; }
-.pl-phase-label { font-family: 'PL Sign', Georgia, serif; font-weight: 800; color: #F6EEDC; letter-spacing: 0.01em; text-wrap: balance; }
+.pl-phase-icon { --ry-icon: 3.6em; line-height: 1; }
+.pl-phase-label { font-family: 'PL Sign', Georgia, serif; font-weight: 800; color: var(--pl-ink); letter-spacing: 0.01em; text-wrap: balance; }
 .pl-phase.is-done { inset: auto auto auto 4%; top: 4%; margin: 0; }
 
 /* — below the stage: tiles, keys, buttons, notes — */
@@ -233,11 +261,14 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 .pl-tile:focus-visible { outline: 3px solid var(--cl-accent); outline-offset: 2px; }
 .pl-tile.is-lifted { opacity: 0.3; }
 .pl-tile.is-used { visibility: hidden; }
+/* Starlight spaces neighbours out with a top margin: not in these rows */
+.pl-lesson :is(.pl-below, .pl-flips, .pl-bank, .pl-boardwrap, .pl-tray, .pl-cell, .pl-see, .pl-finish) > * { margin-top: 0; }
+.pl-bank.is-hidden { visibility: hidden; }
 .pl-ghost { position: fixed; z-index: 1000; pointer-events: none; transform: rotate(-3deg) scale(1.06); margin: 0; }
 .pl-ghost.pl-tile { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18); }
 
 /* — the spelling board. Two looks share one DOM (picture-engine.ts, BOARD_LOOK):
-     .is-tiles  letter tiles (the current look, round 3): ivory tiles with a
+     .is-tiles  letter tiles (the current look, round 3): ivory tiles, bare letters with a
                 point value, spelled out on a game-board strip, picked from a
                 wooden rack. Placed tiles sit a little off-kilter, as in a real game.
      .is-felt   the changeable felt letter board of round 2, tucked away: kept
@@ -258,7 +289,7 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 .pl-lt { touch-action: none; padding: 0; display: inline-flex; justify-content: center; }
 .pl-lesson .pl-lt.is-locked { cursor: default; }
 .pl-tray { width: min(100%, 44rem); }
-.pl-bell { font-size: 2.1rem; background: none; border: none; padding: 0; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2)); }
+.pl-bell { --ry-icon: 3.4rem; line-height: 1; background: none; border: none; padding: 0; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2)); }
 .pl-bell:active { transform: translateY(2px); }
 
 /* ---- letter tiles ---- */
@@ -320,6 +351,8 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 .pl-lt.is-tile:focus-visible { outline: 3px solid #C9962C; outline-offset: 1px; }
 .pl-lt.is-tile.is-wrong { color: #B8402E; background: linear-gradient(155deg, #FBE3D6, #EFC4AE); }
 .pl-lt.is-tile.is-lifted { opacity: 0.25; }
+/* a finished word's tile takes on the marks of the proper spelling */
+.pl-lt.is-tile.is-marked { background: linear-gradient(155deg, #FFF3C4 0%, #F8DC8C 55%, #EDC25E 100%); transform: none; }
 .pl-lt.is-tile.is-placed { box-shadow: 0 1px 0 #C4A46B, 0 2px 3px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
 .pl-ghost.pl-lt.is-tile { --slot: clamp(2.2rem, 8.5vw, 3.1rem); position: fixed; transform: rotate(-4deg) scale(1.1); transition: none; box-shadow: 0 10px 18px rgba(0, 0, 0, 0.3); }
 /* punctuation comes pre-printed on the board, not as a tile */
@@ -421,7 +454,22 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
   color: var(--sl-color-black, #fff);
 }
 .pl-next:focus-visible { outline: 3px solid var(--cl-accent-high); outline-offset: 3px; }
-.pl-peek { font-size: 1.4rem; background: none; border: 1px dashed var(--cl-card-border); border-radius: 99px; padding: 0.1em 0.5em; }
+/* "See it again": replays the customer's thought, or their order */
+.pl-see-row { width: 100%; display: flex; justify-content: center; }
+.pl-see {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.3em 1em;
+  border: 2px solid var(--cl-card-border);
+  border-radius: 99px;
+  background: var(--cl-card-bg);
+  color: var(--cl-ui-text);
+}
+.pl-see:hover:not(:disabled) { border-color: var(--cl-accent); }
+.pl-see:disabled { opacity: 0.4; cursor: default; }
+.pl-see.is-hint { border-color: var(--cl-accent); animation: pl-nudge 1.4s ease-in-out 3; }
+@keyframes pl-nudge { 50% { box-shadow: 0 0 0 0.35em var(--cl-highlight-bg); } }
 .pl-note, .pl-hint { width: 100%; text-align: center; margin: 0; color: var(--cl-ui-muted); font-size: 1rem; }
 .pl-note .pl-cl, .pl-hint .pl-cl { color: var(--cl-ui-text); font-size: 1.2em; }
 
@@ -474,14 +522,13 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 .pl-card.is-done .pl-card-kicker::after { content: ' ✓'; color: var(--cl-accent); }
 
 @media (prefers-reduced-motion: reduce) {
-  .ry-ch, .ry-blink, .ry-fan, .pl-drop, .pl-wait, .is-picking .ry-tub-hit, .is-pop, .is-shake, .pl-reel-item { animation: none !important; }
+  .ry-ch, .ry-blink, .ry-fan, .pl-drop, .pl-wait, .is-pop, .is-shake, .pl-dots i, .pl-bang, .pl-chosen, .pl-see { animation: none !important; }
 }
 
 /* — the canvas stage (src/lib/stage/stage.ts; planning/lessons-plan.md §15) —
    Pencil and watercolour on paper: the paper and the wash replace the faded-
    Kodachrome finish, so the grain-and-vignette overlay is off. The set's
-   lettering (menu rows, the sign) is HTML over the canvas, and so are the tubs'
-   hit regions when it's the shopkeeper's turn. */
+   lettering (menu rows, the sign) is HTML over the canvas. */
 .pl-stage.is-canvas { background: #F7F3EA; }
 .pl-stage.is-canvas::after { content: none; }
 .stg-canvas, .stg-text, .stg-hits { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -492,8 +539,3 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 .stg-menu-row, .stg-label { position: absolute; display: flex; align-items: center; white-space: nowrap; overflow: hidden; line-height: 1; }
 .stg-menu-row { font-family: 'PL Board', sans-serif; font-weight: 600; font-stretch: 88%; color: #F1ECE2; font-size: 1.55cqw; letter-spacing: 0.04em; }
 .stg-label.is-sign { justify-content: center; overflow: visible; font-family: 'PL Sign', serif; font-weight: 800; color: #F6EEDC; font-size: 2.05cqw; }
-.stg-hits .ry-tub { position: absolute; pointer-events: none; background: transparent; border: 0; padding: 0; margin: 0; border-radius: 0.6cqw; }
-.is-picking .stg-hits .ry-tub { pointer-events: auto; cursor: pointer; animation: stg-glow 1.6s ease-in-out infinite; }
-.is-picking .stg-hits .ry-tub:hover, .is-picking .stg-hits .ry-tub:focus-visible { background: rgba(246, 196, 83, 0.45); outline: none; }
-@keyframes stg-glow { 50% { background: rgba(246, 196, 83, 0.2); } }
-@media (prefers-reduced-motion: reduce) { .is-picking .stg-hits .ry-tub { animation: none; } }

@@ -253,7 +253,8 @@ The author's sketch (`drafts/chapter-1-ice-cream-sketch.md`) sets a new course o
 | go ahead! | *Ouhe!* | corpus has frame form *ouhen* (E012) |
 | (I'm) going ahead with | *Ounahe eth* | corpus has *ounahen* (E006, spelling "pending the §2.4 paradigm question"); *eth* "with" has no entry |
 | hello, thanks, thanks a lot, bye | *Ohii!*, *O!*, *Ou bello!*, *Hiia Nobex!* | no entries (cf. §13.4) |
-| chocolate, strawberry, pistachio, Oreo, mango, hazelnut | *etyauklt*, *thráweii*, *bessássyi*, *óriio*, *béįyo*, *rhéizńt* | no entries |
+| chocolate | *hoho* (from *cacao*; replaces *etyauklt*, 2026-12-26) | dictionary *hoho (n.)*, tentative |
+| strawberry | *thráweii* | no entry |
 
 Some of these differences may be intended. Others may be revisions. Settle them through `dictionary-updater` before recording audio. (Dictionary forms in this table are the Dimples respellings of 2026-11-21.)
 
@@ -290,6 +291,20 @@ Source: the author's notes in a Claude Code session, 2026-11-22.
 - **Forgiving drops.** A word tile counts as dropped if its centre (or the pointer) ends anywhere on the picture, because there is only ever one blank. A letter tile goes to the nearest open square within about ¾ of a square's width.
 - **Layout.** The lesson page drops Starlight's 45rem reading column. The picture is sized to the window (16:9; it leaves about 12rem for the title, the progress bar and the first row of tiles) instead of being capped at 60rem. The page title is set small (1.05rem, muted).
 - **Sidebar font.** The left sidebar (the site's table of contents) now uses DM Sans, the heading face. This is done in the design system: `ui` font role in `site/design/presets/neutral-260716.json`, regenerated with `apply-design.mjs`, and applied to `nav.sidebar` in `site-theme.css`. It applies site-wide.
+
+### 14.3 Round 4 (2026-12-26): five flavors, plain tiles, skipping, drawn icons
+
+Source: the author's notes in a Claude Code session, 2026-12-26. Where this section disagrees with §14, §14.1 or §14.2, this one holds.
+
+- **Five flavors:** vanilla, chocolate, strawberry, mint, coconut. The cabinet has five big tubs, deliberately not in the menu board's order. Lesson 2 went from 43 steps to 27.
+- **Chocolate is *hoho*** /hoˈho/, from *cacao*, against *hóho* /ˈhoho/ "cocoa", the drink. Both are tentative dictionary entries. Open there: *hoho* is also "why; how so", and the initial stress of *hóho* against `orthography.md` §3.7.
+- **Spelling ignores accent marks.** The tiles are bare letters and answers are compared without marks. A finished word then turns into its accented spelling, so learners still see it.
+- **Deciding** is three pulsing dots, then "!". The cone reel is gone, because it gave the answer away. The decided cone shows only when the learner is the customer.
+- **Shopkeeper rounds** are answered with flavor name tiles, not by tapping a tub. The written order shows for a moment, then its flavor goes blank. Once a recording exists, the flavor is blank from the start.
+- **"See it again"** replays the decision (or the order) at any time, including after a miss and with the letter board up.
+- **Skipping:** the top bar has back, Skip, and a Sections menu. A lesson is ticked off only if at least half its steps were played.
+- **Icons** are graphite-and-watercolour drawings, not emoji: `iconHTML()` in `site/src/lib/lesson-icons.ts`, drawn in `site/src/lib/icon-art/`, rendered by `node scripts/lesson-icons.mjs`. A phase's `icon:` is one of their names.
+- **Cast:** the customers are kids now: four rabbits (pink, Dutch, lop-eared, woolly) and the puffin. The moose keeps the shop. Animals are imported and customised in layers (lab character, then shared presets, then tweaks); see `site/src/lib/stage/README.md`.
 
 ## 15. Characters from the scratch lab: the link, the style, the frame faces (decided 2026-12-23)
 
@@ -370,6 +385,7 @@ The character art is moving to the author's procedural character lab, `C:\Users\
 ---
 
 *Changelog:*
+- *2026-12-26 — §14.3 added: five flavors, *hoho* for chocolate, plain letter tiles, the dots-and-"!" thought bubble, name tiles for the shopkeeper rounds, "See it again", skipping, drawn icons, and rabbit kids (plus the puffin) as customers. The Maine customers of §15 lasted a day; the moose stays.*
 - *2026-12-26 — §15: the Chapter 1 cast is now animals found in Maine, with a moose as the shopkeeper; menu board, clock and street spots moved to fit; menu lettering and tub buttons no longer sit 16 px low; covers re-rendered.*
 - *2026-12-24 — §15: the canvas stage built and both Chapter 1 lessons moved onto it: the lab animals (Biscuit, Bun, Pip, Mabel) replace the human cast; street, counter and card redrawn in pencil + watercolour; lesson poses from new lab poses (lab `318a8c9`); the go-ahead order acted in two beats in both order drills; neutral faces, with sad/puzzled moved to the body (interim); quality fallback; pre-rendered covers. Mood interim recorded.*
 - *2026-12-24 — §15: first phone test of the stage prototype: it feels good; at density 0.7 the pencil texture read coarse, so phones now default to Sharp (1.5), desktop stays Normal. The jostle pick (tiny-once) recorded; the stale note on Biscuit's beaming face corrected.*

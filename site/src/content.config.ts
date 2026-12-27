@@ -2,6 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
+import { ICON_NAMES, type IconName } from './lib/lesson-icons';
 
 // Lessons hold NO sentence content — dialogue lines and activity prompts are
 // EXXX references resolved at build time against src/generated/examples.json
@@ -69,8 +70,9 @@ const actor = z.object({
 	enter: z.enum(['left', 'right']).optional(),
 	exit: z.enum(['left', 'right']).optional(),
 });
-// drag: word tiles into the bubble; type: spell it on the felt letter board
+// drag: word tiles into the bubble; type: spell it with letter tiles (accent marks don't count)
 const mode = z.enum(['drag', 'type']);
+const icon = z.enum(ICON_NAMES as [IconName, ...IconName[]]); // the section card's picture: src/lib/lesson-icons.ts
 // a verb frame: its bubble icon and (when the speaker is its subject) the speaker's face.
 // The frame → face mapping is src/lib/frame-faces.ts (planning/lessons-plan.md §15).
 const frame = z.enum(['go-ahead', 'get-oneself', 'end-up']);
@@ -128,7 +130,7 @@ const pictureLessons = defineCollection({
 			.default({}),
 		steps: z.array(
 			z.discriminatedUnion('type', [
-				z.object({ type: z.literal('phase'), icon: z.string(), label: z.string() }),
+				z.object({ type: z.literal('phase'), icon, label: z.string() }),
 				z.object({ type: z.literal('present'), moment: z.string() }),
 				z.object({
 					type: z.literal('bubble'),
@@ -148,13 +150,12 @@ const pictureLessons = defineCollection({
 					type: z.literal('order-listen'),
 					customer: z.string(),
 					flavor: z.string(),
-					ponder: z.array(z.string()),
+					options: z.array(z.string()).optional(), // flavour name tiles; first = correct (shuffled in play); default: all
 				}),
 				z.object({
 					type: z.literal('order-say'),
 					customer: z.string(),
 					flavor: z.string(),
-					ponder: z.array(z.string()),
 					mode,
 					distractors: z.array(z.string()).optional(), // extra word ids for drag tiles
 				}),

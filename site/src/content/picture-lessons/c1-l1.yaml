@@ -1,5 +1,6 @@
 # Chapter 1 · Lesson 1: hellos and thank-yous at the ice cream shop.
-# A picture lesson (Rosetta-style): scenes + speech bubbles, drag first, then the letter board.
+# A picture lesson (Rosetta-style): scenes + speech bubbles, drag first, then spelled with letter tiles
+# (accent marks don't count there; the finished word shows them).
 # Author's sketch: drafts/chapter-1-ice-cream-sketch.md. Art: the canvas stage, src/lib/stage/ (cast in stage/cast.ts).
 #
 # CANON STATUS: these forms come from the author's lesson sketch and are not yet
@@ -11,7 +12,7 @@ lesson: 1
 chapterTitle: "At the ice cream shop"
 title: "Hello, thank you, bye"
 blurb: "Hellos, thank-yous and see-you-laters on a summer afternoon."
-cover: { set: street, actors: [ { who: fox, at: 245, pose: wave, look: right }, { who: raccoon, at: 555, pose: wave, look: left, mood: joy } ] }
+cover: { set: street, actors: [ { who: bun, at: 245, pose: wave, look: right }, { who: dutch, at: 555, pose: wave, look: left, mood: joy } ] }
 
 words:
   - { id: hello,       form: "Ohii!",       gloss: "hello!",                root: "hi!" }
@@ -31,60 +32,60 @@ moments:
   street-hi:
     set: street
     actors:
-      - { who: fox, at: 245, look: right, enter: left }
-      - { who: raccoon, at: 555, look: left, enter: right }
+      - { who: bun, at: 245, look: right, enter: left }
+      - { who: dutch, at: 555, look: left, enter: right }
     lines:
-      - { who: fox, say: hello, pose: wave }
-      - { who: raccoon, say: hello, pose: wave, mood: joy }
+      - { who: bun, say: hello, pose: wave }
+      - { who: dutch, say: hello, pose: wave, mood: joy }
 
   door-welcome:
     set: counter
     actors:
       - { who: moose, at: 400, look: left }
-      - { who: fox, at: 82, look: right, enter: left }
+      - { who: bun, at: 82, look: right, enter: left }
     lines:
       - { who: moose, say: welcome, pose: wave, mood: happy }
-      - { who: fox, say: hello, pose: wave }
+      - { who: bun, say: hello, pose: wave }
 
   big-thanks:
     set: counter
     actors:
       - { who: moose, at: 400, look: left, pose: offer }
-      - { who: fox, at: 82, look: right, pose: hold, holds: "cone:strawberry+mint+mango" }
+      - { who: bun, at: 82, look: right, pose: hold, holds: "cone:strawberry+mint+vanilla" }
     lines:
-      - { who: fox, say: thanks-lots, mood: joy }
+      - { who: bun, say: thanks-lots, mood: joy }
       - { who: moose, say: welcome, pose: rest, mood: happy }
 
   go-ahead:
     set: counter
     actors:
       - { who: moose, at: 400, look: center }
-      - { who: raccoon, at: 82, look: up-right, mood: think, enter: left }
-      - { who: coon-cat, at: 718, look: up-left, mood: think, enter: right }
+      - { who: dutch, at: 82, look: up-right, mood: think, enter: left }
+      - { who: lop, at: 718, look: up-left, mood: think, enter: right }
     lines:
-      - { who: raccoon, say: go-ahead, pose: after-you, look: right, mood: happy }
-      - { who: coon-cat, say: thanks, look: left, mood: happy }
+      - { who: dutch, say: go-ahead, pose: after-you, look: right, mood: happy }
+      - { who: lop, say: thanks, look: left, mood: happy }
 
   keeper-bye:
     set: counter
     actors:
       - { who: moose, at: 400, look: left }
-      - { who: fox, at: 82, look: right, holds: "cone:strawberry+mint+mango", exit: left }
+      - { who: bun, at: 82, look: right, holds: "cone:strawberry+mint+vanilla", exit: left }
     lines:
-      - { who: fox, say: bye, pose: wave }
+      - { who: bun, say: bye, pose: wave }
       - { who: moose, say: bye, pose: wave, mood: happy }
 
   street-bye:
     set: street
     actors:
-      - { who: fox, at: 245, look: right, holds: "cone:strawberry+mint+mango", exit: left }
-      - { who: raccoon, at: 555, look: left, holds: "cone:mint", exit: right }
+      - { who: bun, at: 245, look: right, holds: "cone:strawberry+mint+vanilla", exit: left }
+      - { who: dutch, at: 555, look: left, holds: "cone:mint", exit: right }
     lines:
-      - { who: raccoon, say: bye, pose: wave }
-      - { who: fox, say: bye, pose: wave, mood: joy }
+      - { who: dutch, say: bye, pose: wave }
+      - { who: bun, say: bye, pose: wave, mood: joy }
 
 steps:
-  - { type: phase, icon: "👀", label: "Look and listen" }
+  - { type: phase, icon: look, label: "Look and listen" }
   - { type: present, moment: street-hi }
   - { type: present, moment: door-welcome }
   - { type: present, moment: big-thanks }
@@ -92,7 +93,7 @@ steps:
   - { type: present, moment: keeper-bye }
   - { type: present, moment: street-bye }
 
-  - { type: phase, icon: "✋", label: "Drag the words into the bubbles" }
+  - { type: phase, icon: drag, label: "Drag the words into the bubbles" }
   - { type: bubble, moment: street-hi,    blank: 0, mode: drag, options: [hello, bye, welcome] }
   - { type: bubble, moment: door-welcome, blank: 0, mode: drag, options: [welcome, hello, go-ahead] }
   - { type: bubble, moment: door-welcome, blank: 1, mode: drag, options: [hello, thanks, bye] }
@@ -102,7 +103,7 @@ steps:
   - { type: bubble, moment: go-ahead,     blank: 1, mode: drag, options: [thanks, welcome, hello] }
   - { type: bubble, moment: street-bye,   blank: 0, mode: drag, options: [bye, hello, go-ahead] }
 
-  - { type: phase, icon: "🔤", label: "Now spell them on the board" }
+  - { type: phase, icon: letters, label: "Now spell them on the board" }
   - { type: bubble, moment: street-hi,    blank: 1, mode: type }
   - { type: bubble, moment: door-welcome, blank: 0, mode: type }
   - { type: bubble, moment: go-ahead,     blank: 0, mode: type }
@@ -110,5 +111,5 @@ steps:
   - { type: bubble, moment: go-ahead,     blank: 1, mode: type }
   - { type: bubble, moment: keeper-bye,   blank: 1, mode: type }
 
-  - { type: phase, icon: "🌱", label: "Where the words come from" }
+  - { type: phase, icon: roots, label: "Where the words come from" }
   - { type: roots, words: [hello, thanks, thanks-lots, welcome, go-ahead, bye], spotlight: go-ahead }

@@ -11,6 +11,8 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
 import { resolveLesson } from '../../lib/lessons';
+import { iconHTML } from '../../lib/lesson-icons';
+import '../../styles/lesson-icons.css';
 
 export async function getStaticPaths() {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -86,7 +88,7 @@ const STEPS = [
     {has.watch && (
     <section class="ry-step" data-step={STEPS.indexOf('Watch')} hidden>
       {!anyAudio && (
-        <p class="ry-notice">🎙 Author recordings are pending — follow the pictures for now, sound joins later.</p>
+        <p class="ry-notice"><Fragment set:html={iconHTML('mic', base)} /> Author recordings are pending — follow the pictures for now, sound joins later.</p>
       )}
       <p class="ry-stagedir">Watch the visit unfold once, before any words. What's happening?</p>
       <div class="ry-slideshow">
@@ -117,9 +119,9 @@ const STEPS = [
               <span class="ry-cl">{l.conlang}</span>
               {l.ipa && <span class="ry-ipa">{l.ipa}</span>}
               {l.audioExists ? (
-                <button class="ry-play" data-audio={l.audioUrl} aria-label="Play line">▶</button>
+                <button class="ry-play" data-audio={l.audioUrl} aria-label="Play line"><Fragment set:html={iconHTML('sound-on', base)} /></button>
               ) : (
-                <span class="ry-audio-pending" title="Author recording pending">🎙 soon</span>
+                <span class="ry-audio-pending" title="Author recording pending"><Fragment set:html={iconHTML('mic', base)} /> soon</span>
               )}
               <button class="ry-reveal" aria-expanded="false">meaning?</button>
               <span class="ry-tr" hidden>“{l.translation}”</span>
@@ -181,9 +183,9 @@ const STEPS = [
             <span class="ry-cl">{l.conlang}</span>
             {l.ipa && <span class="ry-ipa">{l.ipa}</span>}
             {l.audioExists ? (
-              <button class="ry-play" data-audio={l.audioUrl} aria-label="Play line">▶</button>
+              <button class="ry-play" data-audio={l.audioUrl} aria-label="Play line"><Fragment set:html={iconHTML('sound-on', base)} /></button>
             ) : (
-              <span class="ry-audio-pending" title="Author recording pending">🎙 soon</span>
+              <span class="ry-audio-pending" title="Author recording pending"><Fragment set:html={iconHTML('mic', base)} /> soon</span>
             )}
             <span class="ry-speak-check">
               said it?

@@ -25,7 +25,7 @@ const QUALITY: Record<string, number> = { sharp: 1.5, normal: 1, fast: 0.7 };
 const BASE_S = 3.1;            // set units per world unit for a figure at customer scale (as stage-test.ts)
 const EPS = 0.18;
 const LESSON_FLAVORS = ['vanilla', 'chocolate', 'coconut', 'mint', 'strawberry', 'pistachio', 'oreo', 'mango', 'hazelnut'];
-const SAMPLE_MENU = ['BĄUIIÄ', 'ETYAUKLT', 'HÓHOŃT', 'BENH', 'THRÁWEII', 'BESSÁSSYI', 'ÓRIIO', 'BÉĮYO', 'RHÉIZŃT'];
+const SAMPLE_MENU = ['BĄUIIÄ', 'HOHO', 'THRÁWEII', 'BENH', 'HÓHOŃT'];
 const STAND_GAIT = { hipAmp: 0, kneeAmp: 0, ankleAmp: 0, armSwing: 0, elbowSw: 0, pelvRot: 0, list: 0, sway: 0, bounce: 0, lean: 0, stepW: 3, armOut: 9, elbow: 14 };
 
 export function mountSetsBench(root: HTMLElement) {
@@ -138,7 +138,7 @@ export function mountSetsBench(root: HTMLElement) {
     if (q.get('text') !== '0' && !grid) {
       const G = GEOM[set];
       for (const l of G.labels ?? []) { const e = document.createElement('div'); e.className = 'sb-sign'; e.textContent = l.text; place(e, l.rect.x, l.rect.y, l.rect.w, l.rect.h, 0.44); }
-      G.menu?.rows.forEach((rw, i) => { const e = document.createElement('div'); e.className = 'sb-row'; e.textContent = SAMPLE_MENU[i] ?? ''; place(e, rw.x, rw.y, rw.w, rw.h, 0.55); });
+      G.menu?.rows.forEach((rw, i) => { const e = document.createElement('div'); e.className = 'sb-row'; e.textContent = SAMPLE_MENU[i] ?? ''; place(e, rw.x, rw.y, rw.w, rw.h, G.menu!.font / rw.h); });
     }
 
     /* GEOM outline overlay */
@@ -161,7 +161,7 @@ export function mountSetsBench(root: HTMLElement) {
       for (let y = 0; y <= SET_H; y += 100) { g.beginPath(); g.moveTo(0, y * k); g.lineTo((y % 500 ? 8 : 18) * dpr, y * k); g.stroke(); }
       if (G.tubs) {
         const t = G.tubs[0].rect;
-        ms.push(`tub hit ≈ ${(t.w * U).toFixed(0)}×${(t.h * U).toFixed(0)} / ${(t.w * U).toFixed(0)}×${(G.tubs[6].rect.h * U).toFixed(0)} CSS px here; at a 380 px stage ${(t.w * 380 / SET_W).toFixed(0)}×${(t.h * 380 / SET_W).toFixed(0)} / ×${(G.tubs[6].rect.h * 380 / SET_W).toFixed(0)}`);
+        ms.push(`tub hit ≈ ${(t.w * U).toFixed(0)}×${(t.h * U).toFixed(0)} CSS px here; at a 380 px stage ${(t.w * 380 / SET_W).toFixed(0)}×${(t.h * 380 / SET_W).toFixed(0)}`);
       }
     }
 

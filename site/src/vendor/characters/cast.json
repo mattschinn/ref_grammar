@@ -73,258 +73,283 @@
    }
   }
  },
- "foxes-red-fox": {
-  "id": "foxes-red-fox",
-  "kind": "foxes",
-  "name": "Red fox",
+ "rabbits-bun": {
+  "id": "rabbits-bun",
+  "kind": "rabbits",
+  "name": "Bun",
   "type": "biped",
-  "note": "Rust coat, black stockings, white tail tip",
+  "note": "The original pink one",
   "head": {
-   "eyeSpace": 0.54,
+   "eyeSpace": 0.52,
+   "eyeScale": 1.2,
+   "pupil": 0.13,
+   "noseShape": 0,
+   "noseSize": 0.9,
+   "mouthDrop": 0.4,
+   "mouthW": 0.42,
+   "blush": 0.11,
+   "aspect": 1.1,
+   "ears": "bunny",
+   "blushC": "hsl(165 58% 78%)",
+   "nose": "#55504B",
+   "tail": {
+    "len": 5,
+    "w": 12,
+    "up": 0.6
+   },
+   "hue": 345,
+   "sat": 58,
+   "light": 78,
+   "shirt": "hsl(218 70% 64%)"
+  },
+  "params": {},
+  "ranges": {}
+ },
+ "rabbits-dutch": {
+  "id": "rabbits-dutch",
+  "kind": "rabbits",
+  "name": "Dutch",
+  "type": "biped",
+  "note": "White blaze and saddle, black breeches",
+  "head": {
+   "eyeSpace": 0.52,
    "eyeScale": 1.2,
    "pupil": 0.14,
    "noseShape": 0,
-   "noseSize": 1.05,
-   "mouthDrop": 0.48,
+   "noseSize": 0.85,
+   "mouthDrop": 0.42,
    "mouthW": 0.42,
-   "blush": 0.07,
-   "aspect": 1.2,
-   "ears": "point",
-   "noseY": 0.12,
+   "blush": 0.1,
+   "aspect": 1.1,
+   "ears": "tall",
    "blushC": "#EDB0A6",
-   "earInner": "#F8EBD4",
+   "nose": "#E08E8A",
    "tail": {
-    "len": 27,
-    "w": 16,
-    "up": 0.85,
-    "back": 0.8,
-    "taper": 1,
-    "bend": 30,
-    "tip": "#FBF6EA"
+    "len": 5,
+    "w": 12,
+    "up": 0.6,
+    "colour": "#FBF6EA"
    },
-   "hue": 24,
-   "sat": 72,
-   "light": 59,
-   "shirt": "hsl(192 46% 50%)",
-   "earTip": "#6A5A5E",
+   "hue": 268,
+   "sat": 8,
+   "light": 39,
+   "shirt": "hsl(4 62% 66%)",
+   "earInner": "#B9989E",
    "parts": [
     {
      "kind": "mShape",
-     "both": true,
      "colour": "#FBF6EA",
      "points": [
       [
+       -0.075,
+       -1
+      ],
+      [
+       0.075,
+       -1
+      ],
+      [
+       0.15,
+       -0.4
+      ],
+      [
+       0.21,
+       -0.05
+      ],
+      [
+       0.42,
+       0.25
+      ],
+      [
+       0.4,
+       0.8
+      ],
+      [
        0,
-       0.02
-      ],
-      [
-       0.3,
-       0.12
-      ],
-      [
-       0.62,
-       0.02
-      ],
-      [
-       1.15,
-       -0.06
-      ],
-      [
-       1.15,
-       0.7
-      ],
-      [
-       0.5,
        1
       ],
       [
-       0,
-       1
+       -0.4,
+       0.8
+      ],
+      [
+       -0.42,
+       0.25
+      ],
+      [
+       -0.21,
+       -0.05
+      ],
+      [
+       -0.15,
+       -0.4
       ]
      ]
     }
    ],
    "build": {
-    "leg": "#6A5A5E",
-    "foot": "#5F5054",
-    "arm": "#E2884A",
-    "hand": "#6A5A5E"
+    "foot": "#FBF6EA",
+    "arm": "#FBF6EA",
+    "hand": "#FBF6EA"
    }
   },
   "params": {},
   "ranges": {}
  },
- "raccoons-northern-raccoon": {
-  "id": "raccoons-northern-raccoon",
-  "kind": "raccoons",
-  "name": "Northern raccoon",
+ "rabbits-english-lop": {
+  "id": "rabbits-english-lop",
+  "kind": "rabbits",
+  "name": "English Lop",
   "type": "biped",
-  "note": "Black mask on white, five dark tail rings",
+  "note": "Ears so long they reach the floor",
   "head": {
-   "eyeSpace": 0.54,
+   "eyeSpace": 0.52,
    "eyeScale": 1.2,
    "pupil": 0.14,
    "noseShape": 0,
-   "noseSize": 1.15,
-   "mouthDrop": 0.5,
+   "noseSize": 0.85,
+   "mouthDrop": 0.42,
    "mouthW": 0.42,
-   "blush": 0,
-   "aspect": 1.2,
-   "ears": "disc",
-   "earLen": 0.32,
-   "earInner": "#E0D6CC",
-   "noseY": 0.14,
+   "blush": 0.1,
+   "aspect": 1.1,
+   "ears": "lop",
+   "blushC": "#EDB0A6",
+   "nose": "#E08E8A",
    "tail": {
-    "len": 30,
-    "w": 15,
-    "up": 0.85,
-    "back": 0.8,
-    "taper": 1,
-    "bend": 30,
-    "colour": "#B4ACA8",
-    "rings": "#5F5862"
+    "len": 5,
+    "w": 12,
+    "up": 0.6,
+    "colour": "#FBF6EA"
    },
-   "hue": 20,
-   "sat": 7,
-   "light": 64,
-   "shirt": "hsl(352 52% 66%)",
+   "hue": 29,
+   "sat": 38,
+   "light": 53,
+   "shirt": "hsl(46 72% 66%)",
+   "earLen": 1.45,
+   "earW": 1.2,
+   "earC": "#99694A",
    "parts": [
     {
-     "kind": "mFur",
-     "colour": "#A9A19D",
-     "amp": 0.12,
-     "n": 26
-    },
-    {
-     "kind": "mOval",
-     "both": true,
-     "colour": "#FBF6EA",
-     "x": 0.52,
-     "y": -0.1,
-     "rx": 0.56,
-     "ry": 0.42,
-     "rot": 10
-    },
-    {
-     "kind": "mOval",
-     "colour": "#FBF6EA",
-     "x": 0,
-     "y": 0.36,
-     "rx": 0.44,
-     "ry": 0.42
-    },
-    {
-     "kind": "mOval",
-     "both": true,
-     "colour": "#5F5862",
-     "x": 0.54,
-     "y": -0.12,
-     "rx": 0.42,
-     "ry": 0.22,
-     "rot": 18
-    },
-    {
      "kind": "mShape",
-     "colour": "#6E666E",
+     "colour": "#FBF6EA",
      "points": [
       [
-       -0.08,
-       -1
-      ],
-      [
-       0.08,
+       -0.06,
        -1
       ],
       [
        0.06,
-       -0.1
+       -1
       ],
       [
-       -0.06,
-       -0.1
+       0.12,
+       -0.4
+      ],
+      [
+       0.16799999999999998,
+       -0.05
+      ],
+      [
+       0.42,
+       0.25
+      ],
+      [
+       0.4,
+       0.8
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       -0.4,
+       0.8
+      ],
+      [
+       -0.42,
+       0.25
+      ],
+      [
+       -0.16799999999999998,
+       -0.05
+      ],
+      [
+       -0.12,
+       -0.4
       ]
      ]
     }
-   ],
-   "build": {
-    "foot": "#625B66",
-    "hand": "#625B66"
-   }
+   ]
   },
   "params": {},
   "ranges": {}
  },
- "cats-maine-coon": {
-  "id": "cats-maine-coon",
-  "kind": "cats",
-  "name": "Maine Coon",
+ "rabbits-english-angora": {
+  "id": "rabbits-english-angora",
+  "kind": "rabbits",
+  "name": "English Angora",
   "type": "biped",
-  "note": "Tufted lynx ears, ruff and a plume of a tail",
+  "note": "Nearly all wool; the rabbit is in there",
   "ranges": {
-   "height": [
-    1.02,
-    1.15
-   ],
    "girth": [
-    1.02,
-    1.15
+    1.2,
+    1.32
    ]
   },
   "head": {
-   "eyeSpace": 0.54,
+   "eyeSpace": 0.52,
    "eyeScale": 1.2,
    "pupil": 0.14,
-   "noseShape": 0.2,
-   "noseSize": 1,
-   "mouthDrop": 0.45,
-   "mouthW": 0.5,
-   "blush": 0.09,
-   "aspect": 1.18,
-   "ears": "point",
-   "whiskers": true,
-   "nose": "#E08E8A",
+   "noseShape": 0,
+   "noseSize": 0.85,
+   "mouthDrop": 0.42,
+   "mouthW": 0.42,
+   "blush": 0.1,
+   "aspect": 1.1,
+   "ears": "tall",
    "blushC": "#EDB0A6",
+   "nose": "#E08E8A",
    "tail": {
-    "len": 31,
-    "w": 18,
-    "up": 0.85,
-    "back": 0.8,
-    "taper": 1,
-    "bend": 30,
-    "colour": "#A88260",
-    "rings": "#6F5344"
+    "len": 5,
+    "w": 17,
+    "up": 0.6,
+    "colour": "#FBF6EA"
    },
-   "hue": 29,
-   "sat": 32,
-   "light": 55,
-   "shirt": "hsl(150 32% 50%)",
-   "earLen": 1.1,
-   "earTuft": "#6A5650",
-   "muzzle": "#F8EBD4",
+   "hue": 32,
+   "sat": 30,
+   "light": 90,
+   "shirt": "hsl(284 34% 68%)",
+   "earLen": 0.8,
+   "earTip": "#E2D5CB",
    "parts": [
     {
      "kind": "mFur",
-     "colour": "#B08A66",
-     "amp": 0.16,
-     "n": 22,
-     "arc": 180
-    },
-    {
-     "kind": "texture",
+     "colour": "#EBE1D6",
+     "r": 1.02,
+     "amp": 0.27,
+     "n": 20,
      "tex": [
       "streak",
       0.12,
       0.35,
-      "#80604A",
-      0.25
+      "#D3C5BC",
+      0.35
      ]
     },
     {
-     "kind": "mBars",
-     "colour": "#6F5344",
-     "cheeks": true
+     "kind": "mTuft",
+     "colour": "#F4EDE4",
+     "y": -0.86,
+     "n": 5,
+     "len": 0.42,
+     "spread": 75,
+     "w": 0.24
     }
-   ]
+   ],
+   "build": {
+    "foot": "#E6D8C8",
+    "hand": "#E6D8C8"
+   }
   },
   "params": {}
  },
@@ -407,116 +432,5 @@
     "colour": "#5B5866"
    }
   }
- },
- "songbirds-blue-jay": {
-  "id": "songbirds-blue-jay",
-  "kind": "songbirds",
-  "name": "Blue jay",
-  "type": "bird",
-  "note": "Crested, barred, a black necklace",
-  "ranges": {
-   "height": [
-    0.84,
-    0.98
-   ]
-  },
-  "head": {
-   "eyeSpace": 0.52,
-   "eyeScale": 1.2,
-   "pupil": 0.14,
-   "noseShape": 0,
-   "noseSize": 0,
-   "mouthDrop": 0.66,
-   "mouthW": 0.38,
-   "blush": 0.09,
-   "aspect": 1.08,
-   "eyeY": -0.2,
-   "blushC": "#F2A7A0",
-   "ears": "none",
-   "hue": 213,
-   "sat": 56,
-   "light": 64,
-   "shirt": "#EDEBE8",
-   "parts": [
-    {
-     "kind": "crest",
-     "feathers": [
-      [
-       28,
-       0.95,
-       0.95,
-       0
-      ]
-     ],
-     "colour": "#6E9CD6",
-     "tip": 1
-    },
-    {
-     "kind": "patch",
-     "lon": 0,
-     "y": 0.28,
-     "w": 0.78,
-     "h": 0.68,
-     "colour": "#5A5463"
-    },
-    {
-     "kind": "patch",
-     "lon": 0,
-     "y": 0.2,
-     "w": 0.7,
-     "h": 0.62,
-     "colour": "#F8F3E8"
-    },
-    {
-     "kind": "bill",
-     "shape": "dagger",
-     "colour": "#5A5463",
-     "size": 0.8
-    }
-   ],
-   "build": {
-    "legW": 0.42,
-    "leg": "#A08070",
-    "foot": "#A08070",
-    "footW": 0.62,
-    "armW": 1.15,
-    "wing": "#5587CB",
-    "hand": "#5587CB"
-   },
-   "tail": {
-    "len": 26,
-    "w": 10,
-    "up": -0.15,
-    "taper": 1.05,
-    "colour": "#5587CB"
-   },
-   "patterns": {
-    "wing": [
-     "stripes",
-     5,
-     0.34,
-     "#5A5463",
-     0.12,
-     0
-    ],
-    "arm": [
-     "stripes",
-     6,
-     0.3,
-     "#5A5463",
-     0.12,
-     0
-    ],
-    "tail": [
-     "stripes",
-     6,
-     0.3,
-     "#5A5463",
-     0.12,
-     0
-    ]
-   }
-  },
-  "params": {}
  }
 }

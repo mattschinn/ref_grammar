@@ -12,6 +12,7 @@
 //   node scripts/sync-characters.mjs                    # lab at ../scratch-explore-characters
 //   node scripts/sync-characters.mjs <labDir>           # relative to the current directory
 //   CHARACTERS_DIR=<labDir> node scripts/sync-characters.mjs   # relative to the rickety-yack root
+//   node scripts/sync-characters.mjs --cast-only        # only rewrite cast.json, from the copy already here (after naming another animal in cast.ts)
 //   node scripts/sync-characters.mjs --allow-dirty      # copy even if lib/ or icons/ have uncommitted changes
 //
 // No dependencies beyond Node and git.
@@ -30,7 +31,8 @@ const posix = (p) => p.split(path.sep).join('/');
 const args = process.argv.slice(2);
 const allowDirty = args.includes('--allow-dirty');
 const positional = args.filter((a) => !a.startsWith('--'));
-const unknown = args.filter((a) => a.startsWith('--') && a !== '--allow-dirty');
+const castOnly = args.includes('--cast-only');
+const unknown = args.filter((a) => a.startsWith('--') && a !== '--allow-dirty' && a !== '--cast-only');
 if (unknown.length) {
   console.error(`[sync-characters] unknown option ${unknown.join(' ')}`);
   process.exit(2);
@@ -43,6 +45,21 @@ const fail = (m) => {
   console.error(`[sync-characters] ${m}`);
   process.exit(1);
 };
+// the lesson cast's characters, picked out of the vendored roster (only animals switched on in the lab)
+async function writeCast() {
+  const { CHARACTERS } = await import(pathToFileURL(path.join(vendor, 'lib', 'roster.js')).href);
+  const castTs = readFileSync(path.resolve(__dirname, '..', 'src', 'lib', 'stage', 'cast.ts'), 'utf8');
+  const castIds = [...new Set([...castTs.matchAll(/character: '([a-z0-9-]+)'/g)].map((m) => m[1]))];
+  const absent = castIds.filter((id) => !CHARACTERS[id]);
+  if (absent.length) fail(`not switched on in the lab's roster (cast.html)${castOnly ? ', or switched on since the last full sync' : ''}: ${absent.join(', ')}`);
+  writeFileSync(path.join(vendor, 'cast.json'), JSON.stringify(Object.fromEntries(castIds.map((id) => [id, CHARACTERS[id]])), null, 1) + '\n');
+  return castIds.length;
+}
+if (castOnly) {
+  console.log(`[sync-characters] cast.json: ${await writeCast()} characters, from the copy already in vendor/characters`);
+  process.exit(0);
+}
+
 if (!existsSync(path.join(labDir, 'lib'))) fail(`no lib/ folder in ${labDir}`);
 
 const git = (...a) => execFileSync('git', ['-C', labDir, ...a], { encoding: 'utf8' }).trim();
@@ -84,13 +101,7 @@ for (const [dir, ext] of SETS) {
   }
 }
 
-// the lesson cast's characters, picked out of the lab's roster (only animals switched on there)
-const { CHARACTERS } = await import(pathToFileURL(path.join(vendor, 'lib', 'roster.js')).href);
-const castTs = readFileSync(path.resolve(__dirname, '..', 'src', 'lib', 'stage', 'cast.ts'), 'utf8');
-const castIds = [...new Set([...castTs.matchAll(/character: '([a-z0-9-]+)'/g)].map((m) => m[1]))];
-const absent = castIds.filter((id) => !CHARACTERS[id]);
-if (absent.length) fail(`not switched on in the lab's roster (cast.html): ${absent.join(', ')}`);
-writeFileSync(path.join(vendor, 'cast.json'), JSON.stringify(Object.fromEntries(castIds.map((id) => [id, CHARACTERS[id]])), null, 1) + '\n');
+await writeCast();
 
 // the copy date, in local time
 const d = new Date();
@@ -126,7 +137,7 @@ fingerprint (\`site/src/lib/picture-lessons.ts\`).
 \`../scratch-explore-characters\` from the rickety-yack root; \`CHARACTERS_DIR\` (relative
 to that root) or a path argument (relative to the current directory) overrides it. The
 script refuses to copy while the lab's \`lib/\` or \`icons/\` have uncommitted changes,
-unless \`--allow-dirty\` is given. Files that no longer exist upstream are removed.
+unless \`--allow-dirty\` is given. \`--cast-only\` rewrites just \`cast.json\` from this copy. Files that no longer exist upstream are removed.
 
 **Need a change?** Write a request in the lab; don't patch the copy here. The lab knows
 nothing about grammar: the frame → face mapping lives in \`site/src/lib/frame-faces.ts\`.

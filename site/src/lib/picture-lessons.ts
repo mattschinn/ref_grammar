@@ -114,7 +114,7 @@ function prepare(id: string, d: any, base: string, next?: { href: string; title:
   const cast = (who: string, where: string) => (CAST as Record<string, unknown>)[who] ?? fail(`${where}: unknown cast member "${who}" (stage/cast.ts)`);
   const cone = (holds: string | undefined, where: string) => {
     if (!holds) return;
-    if (!holds.startsWith('cone:')) fail(`${where}: holds must look like "cone:mint+mango"`);
+    if (!holds.startsWith('cone:')) fail(`${where}: holds must look like "cone:mint+vanilla"`);
     for (const f of holds.slice(5).split('+')) if (!FLAVORS[f]) fail(`${where}: unknown cone flavour "${f}"`);
   };
 
@@ -148,7 +148,7 @@ function prepare(id: string, d: any, base: string, next?: { href: string; title:
       }
     }
     if (s.type === 'flavor-meet' || s.type === 'flavor-name') flavor(s.flavor, where);
-    if (s.type === 'flavor-name' && s.options) {
+    if ((s.type === 'flavor-name' || s.type === 'order-listen') && s.options) {
       s.options.forEach((o: string) => flavor(o, where));
       if (s.options[0] !== s.flavor) fail(`${where}: first option must be the answer "${s.flavor}"`);
     }
@@ -156,7 +156,6 @@ function prepare(id: string, d: any, base: string, next?: { href: string; title:
       if (!d.pattern) fail(`${where}: needs a pattern block`);
       cast(s.customer, where);
       flavor(s.flavor, where);
-      s.ponder.forEach((f: string) => flavor(f, where));
       (s.distractors ?? []).forEach((w: string) => word(w, where));
     }
     if (s.type === 'roots') s.words.forEach((w: string) => word(w, where));

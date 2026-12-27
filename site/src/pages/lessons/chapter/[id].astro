@@ -5,6 +5,8 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
 import { preparePictureLesson, coverURL } from '../../../lib/picture-lessons';
+import { iconHTML } from '../../../lib/lesson-icons';
+import '../../../styles/lesson-icons.css';
 
 export async function getStaticPaths() {
   // A lesson whose ids don't resolve gets no page (reported by preparePictureLesson);
@@ -31,8 +33,12 @@ const cover = coverURL(entry.id, base);
 <StarlightPage frontmatter={{ title, tableOfContents: false, pagefind: false, prev: false, next: false }}>
   <div class="pl-lesson">
     <div class="pl-top">
-      <div class="pl-bar" role="progressbar" aria-label="Lesson progress"><span class="pl-bar-fill"></span></div>
-      <button class="pl-mute" aria-label="Sound on">🔊</button>
+      <button class="pl-back" aria-label="Back a step" title="Back a step">←</button>
+      <div class="pl-bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pl-bar-fill"></span></div>
+      <button class="pl-skip" title="Skip this step"><span>Skip</span><Fragment set:html={iconHTML('skip', base)} /></button>
+      <button class="pl-menu-btn" aria-expanded="false">Sections ▾</button>
+      <button class="pl-mute" aria-label="Sound on"><Fragment set:html={iconHTML('sound-on', base)} /></button>
+      <div class="pl-menu" hidden></div>
     </div>
     <div class="pl-stage">
       <div class="pl-svg">{cover && <img class="pl-cover" src={cover} alt={d.blurb} width="800" height="450" />}</div>

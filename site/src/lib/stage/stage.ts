@@ -37,7 +37,8 @@ import { Recorder, Pencil, PENCIL_DEFAULTS, FrameCache, drawFrame, boilState } f
 import * as PoseLib from '../../vendor/characters/lib/pose.js';
 import { FRAME_FACES, LESSON_LOOK, type Frame } from '../frame-faces';
 import { SET_W, SET_H, GEOM, drawBack, drawFront, drawCone, type SetName } from './sets';
-import { CAST, LAB_POSE, LAB_VARIANT, MOOD_POSE, POSE_ARM, labCharacter, type CastId, type CastMember } from './cast';
+import { CAST, LAB_POSE, LAB_VARIANT, MOOD_POSE, POSE_ARM, type CastId, type CastMember } from './cast';
+import { labCharacter } from './customise';
 
 const { makePoser, POSES, DEFAULT_VARIANTS, POSE_JOINTS, between, screenTilt, drawing: fullDrawing } = PoseLib as any;
 /** lab helper for walking with one arm held (lib/pose.js `carry`), when the vendored copy has it */
@@ -75,6 +76,7 @@ const EPS = 0.18;              // camera elevation, rad
 const PHI_WALK = 0.5;          // a walk is seen nearly side-on…
 const PHI_TURN = 0.8;          // …a turn passes through here…
 const PHI_3Q = 64 * Math.PI / 180;   // …to the three-quarter view (the right arm nearest)
+const PHI_SWEEP = 0.6;         // "after you" is seen more from the side: the arm swept forward foreshortens to nothing at three-quarter view
 const TURN_MIN = 0.3;          // a facing change bigger than this gets a breakdown drawing
 const LOOK_HEAD = 0.6;         // how far a standing head turns toward the viewer (0…1)
 const SAY = 2.6, EASE = 0.375; // a framed line's acted beat, and its colour easing
@@ -266,7 +268,8 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
     if (g.menu && opts.menu) {
       g.menu.rows.forEach((r, i) => {
         if (!opts.menu![i]) return;
-        const s = document.createElement('span'); s.className = 'stg-menu-row'; s.style.cssText = pct(r); s.textContent = opts.menu![i].toUpperCase();
+        const s = document.createElement('span'); s.className = 'stg-menu-row';
+        s.style.cssText = `${pct(r)};justify-content:center;text-align:center;font-size:${((g.menu!.font / SET_W) * 100).toFixed(2)}cqw`; s.textContent = opts.menu![i].toUpperCase();
         text.append(s);
       });
     }
@@ -294,9 +297,11 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
     const walk = makeGait({ ...A.params, look: 0.5 });
     const stand = makeGait({ ...A.params, ...STAND_GAIT, look: LOOK_HEAD });
     (stand.params as any).hipOff = -stand.legAngles(0).hip; stand.invalidate();
+    // sized to the height the cast asks for, floor to crown, whatever the animal's proportions
+    const poser = makePoser(stand.params), crown = poser.pose(standDrawing()).head.y + stand.params.headR;
     return {
-      who, cast: c, head, hue: head.hue, k: c.k * A.scale, behind: false,
-      walk, stand, poser: makePoser(stand.params), view: makeView({ phi: Math.PI / 2, eps: EPS }),
+      who, cast: c, head, hue: head.hue, k: c.tall / (crown * BASE_S), behind: false,
+      walk, stand, poser, view: makeView({ phi: Math.PI / 2, eps: EPS }),
       PP: { ...stand.params, headTilt: 0 }, Pj: newProjection(), PjP: newProjection(POSE_JOINTS),
       draws: [], drawIx: new Map(), clip: [], start: 0, ei: 0, satTo: 1, holds: '', flavors: [],
       sig: '', phi: Math.PI / 2, sp: Math.PI / 2, mirror: false, x: 0, gone: false, waits: [], uid: nextUid++, placed: 0,
@@ -372,6 +377,7 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
     a.holds = s.holds ?? '';
     a.flavors = a.holds.startsWith('cone:') ? a.holds.slice(5).split('+') : [];
     const f = facing(s.look, !!a.cast.keeper);
+    if (body === 'sweep-aside' && f.phi !== Math.PI / 2) f.phi = f.mirror ? Math.PI - PHI_SWEEP : PHI_SWEEP;
     const hd = holding(body), held = a.flavors.length > 0;
     const segs = [
       ...turnSegs(a, f.phi, derive(standDrawing(), { mirror: f.mirror, hold: held ? hd.hold : null }), f.mirror),
@@ -725,7 +731,7 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
         g.fillStyle = cs.color; g.textBaseline = 'middle';
         g.textAlign = cs.textAlign === 'center' ? 'center' : 'left';
         const x = (cs.textAlign === 'center' ? r.left + r.width / 2 : r.left) - hr.left;
-        g.fillText(el.textContent ?? '', x * sx, (r.top + r.height / 2 - hr.top) * sx);
+        g.fillText(el.textContent ?? '', x * sx, (r.top + r.height / 2 - hr.top) * sx, r.width * sx);
       }
       return c;
     },

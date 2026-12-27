@@ -34,8 +34,8 @@ export interface SetGeom {
   floor: number;                       // ground line (y) where customers / street people stand
   spots: Record<string, number>;       // named x positions: street {left, right}; counter {keeper, left, right}
   keeperFloor?: number;                // counter: the keeper's ground line, behind the cabinet
-  tubs?: { flavor: string; rect: Rect }[];   // counter: hit regions for the 12 tubs (TUB_ORDER), in set units
-  menu?: { board: Rect; rows: Rect[] };      // counter: the felt menu board; HTML text goes in the rows (up to 9)
+  tubs?: { flavor: string; rect: Rect }[];   // counter: one region per tub (TUB_ORDER), in set units
+  menu?: { board: Rect; rows: Rect[]; font: number };   // counter: the felt menu board; HTML text goes in the rows (up to 5), centred, `font` set units tall
   labels?: { rect: Rect; text: string; role: 'sign' }[]; // painted lettering done as HTML over the canvas
   tag?: { x: number; y: number };      // card: where an HTML name tag's tail points (below the cone)
 }
@@ -271,24 +271,19 @@ const SIGN: Rect = { x: 596, y: 428, w: 408, h: 92 };
 
 // counter: the dipping cabinet (front layer) and the felt menu board (back)
 const CAB = { x0: 300, x1: 1300, top: 548 };
-const COLS = 6;
-const COLW = (CAB.x1 - CAB.x0) / COLS;           // 166.7 units: ~40 CSS px on a 380 px phone stage
-const ROW_Y = [618, 724];                        // heap centres: back tier, front tier
-const HIT_Y = [540, 676, 858];                   // hit rows: back 540–676, front 676–858
-const BOARD: Rect = { x: 420, y: 26, w: 760, h: 170 };   // hung high: its frame ends at y 212, above the moose's antlers (the lettering is HTML, drawn over the canvas)
+const COLW = (CAB.x1 - CAB.x0) / TUB_ORDER.length;   // 200 units: ~48 CSS px on a 380 px phone stage
+const TUB = { w: 172, y: 664, h: 136 };              // one row of big tubs, heaped well up behind the glass
+const BOARD: Rect = { x: 400, y: 26, w: 800, h: 170 };   // hung high: its frame ends at y 212, above the moose's antlers (the lettering is HTML, drawn over the canvas)
+const MENU_FONT = 50;                                // as large as the longest name (thráweii) allows in a third of the board
 const CLOCK = { x: 1290, y: 110, r: 46 };
 
 // card: the specimen plate
 const CARD_CONE = { x: 800, y: 470, s: 3.6 };
 
 function menuRows(): Rect[] {
-  // three columns of three, read down each column: rows as tall as the board allows, for a phone
-  const pad = 18, gap = 24, colW = (BOARD.w - 2 * pad - 2 * gap) / 3, rh = (BOARD.h - 2 * pad) / 3, rows: Rect[] = [];
-  for (let i = 0; i < 9; i++) {
-    const col = Math.floor(i / 3), row = i % 3;
-    rows.push({ x: Math.round(BOARD.x + pad + col * (colW + gap)), y: Math.round(BOARD.y + pad + row * rh), w: Math.round(colW), h: Math.round(rh) });
-  }
-  return rows;
+  // three names over two, centred, so the lettering can be big enough for a phone
+  const pad = 12, colW = (BOARD.w - 2 * pad) / 3, rh = (BOARD.h - 2 * pad) / 2;
+  return [0, 1, 2, 0.5, 1.5].map((col, i) => ({ x: Math.round(BOARD.x + pad + col * colW), y: Math.round(BOARD.y + pad + (i < 3 ? 0 : rh)), w: Math.round(colW), h: Math.round(rh) }));
 }
 
 export const GEOM: Record<SetName, SetGeom> = {
@@ -301,11 +296,8 @@ export const GEOM: Record<SetName, SetGeom> = {
     floor: 862,
     spots: { keeper: 800, left: 164, right: 1436 },
     keeperFloor: 700,   // his chest clears the cabinet top (548), so a cone he hands over shows; his head stays under the menu board (the moose stands lower still: CAST sink)
-    tubs: TUB_ORDER.map((flavor, i) => {
-      const row = i < COLS ? 0 : 1, col = i % COLS;
-      return { flavor, rect: { x: Math.round(CAB.x0 + col * COLW), y: HIT_Y[row], w: Math.round(COLW), h: HIT_Y[row + 1] - HIT_Y[row] } };
-    }),
-    menu: { board: { ...BOARD }, rows: menuRows() },
+    tubs: TUB_ORDER.map((flavor, i) => ({ flavor, rect: { x: Math.round(CAB.x0 + i * COLW), y: CAB.top, w: Math.round(COLW), h: 310 } })),
+    menu: { board: { ...BOARD }, rows: menuRows(), font: MENU_FONT },
   },
   card: {
     floor: 860,
@@ -494,18 +486,14 @@ function tubAt(c: Ctx, cx: number, y: number, w: number, h: number, flavor: stri
 
 function counterFront(c: Ctx) {
   const { x0, x1, top } = CAB, w = x1 - x0;
-  // the long glass dipping cabinet: two tiers of six tubs behind the glass
+  // the long glass dipping cabinet: one row of big tubs behind the glass
   box(c, 'glass', x0, top + 14, w, 254, '#DCE8E6');
-  box(c, 'step', x0, 668, w, 18, '#C9DBD8');
-  TUB_ORDER.forEach((f, i) => {
-    const row = i < COLS ? 0 : 1, col = i % COLS, cx = x0 + (col + 0.5) * COLW;
-    tubAt(c, cx, ROW_Y[row], row ? 118 : 108, row ? 90 : 56, f, i);
-  });
+  TUB_ORDER.forEach((f, i) => tubAt(c, x0 + (i + 0.5) * COLW, TUB.y, TUB.w, TUB.h, f, i));
   box(c, 'rim', x0 - 10, top, w + 20, 18, PAL.silver, 4);
   box(c, 'rail', x0, 800, w, 14, PAL.silver);
   // salmon base with an inset panel under each column
   box(c, 'base', x0, 814, w, 44, PAL.salmon);
-  for (let i = 0; i < COLS; i++) box(c, 'inset', x0 + (i + 0.5) * COLW - 62, 822, 124, 28, PAL.salmonLt, 4);
+  for (let i = 0; i < TUB_ORDER.length; i++) box(c, 'inset', x0 + (i + 0.5) * COLW - 76, 822, 152, 28, PAL.salmonLt, 4);
   // pistachio corner posts
   box(c, 'post', x0 - 22, top - 6, 28, 868 - top, PAL.pistachio, 4);
   box(c, 'post', x1 - 6, top - 6, 28, 868 - top, PAL.pistachio, 4);

@@ -1,0 +1,18 @@
+/* The lesson icons (lib/lesson-icons.ts iconHTML): graphite-and-watercolour
+   stickers that sit in a line of text or a button like an emoji did. Set
+   --ry-icon on the icon or anything around it to resize. */
+img.ry-icon {
+  display: inline-block;
+  width: var(--ry-icon, 1.5em);
+  height: var(--ry-icon, 1.5em);
+  max-width: none;
+  margin: 0;
+  border: 0;
+  object-fit: contain;
+  vertical-align: middle;
+  pointer-events: none;
+  user-select: none;
+}
+.ry-notice img.ry-icon { --ry-icon: 1.75em; margin-inline-end: 0.35em; }
+.ry-audio-pending img.ry-icon { --ry-icon: 1.6em; }
+.ry-play img.ry-icon { --ry-icon: 1.75em; }

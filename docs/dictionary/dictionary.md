@@ -985,6 +985,44 @@ Phonological development: *how* /haʊ/: onset /h/→/h/; /aʊ/→/o/ (§4.4.2); 
 
 ---
 
+### hoho (n.)
+
+#### Etymology
+*cacao* — the bean, widened to chocolate as a food and a flavor. Tentative [Provisional — author, 2026-12-26]; chosen over a reflex of *chocolate* (*etyauklt*), which is awkward to say.
+
+**Part of speech:** n.  **IPA:** /hoˈho/  **Foot:** (L)(ˈL).
+
+**Domains:** food, kitchen.
+
+Phonological development: /k/→/h/ twice (§4.4.1); /aʊ/→/o/ (§4.4.2), as in *how* → *ho*; unstressed /ə/→/o/ [Open: the same unexplained rounding as in *hóhoníx*]; stress stayed on the final `o`, so no tune mark is written.
+
+Cross-refs: *hóho* "cocoa", its stress pair. Homophonous with *hoho* "why; how so" [Open: whether the clash is tolerable; a noun and a question word rarely compete for one slot].
+
+#### Definition
+
+1. chocolate; cacao.
+
+---
+
+### hóho
+
+#### Etymology
+*cocoa* — narrowed to the drink. Tentative [Provisional — author, 2026-12-26].
+
+**Part of speech:** n.  **IPA:** /ˈhoho/  **Foot:** (ˈL)(L) [Open].
+
+**Domains:** drink, kitchen.
+
+Phonological development: /k/→/h/ twice (§4.4.1); /oʊ/→/o/ (§4.4.2) twice. [Open: the author gives stress on the first syllable, matching *cocoa*. `orthography.md` §3.7 puts stress in the final vowel run and reads this acute as a pitch accent only, /hóˈho/. Either the word is an exception or the IPA records the pitch accent.]
+
+Cross-refs: *hoho (n.)* "chocolate; cacao", its stress pair; *hóhoníx* "coconut".
+
+#### Definition
+
+1. cocoa; hot chocolate (the drink).
+
+---
+
 ### hóhoníx
 
 #### Etymology
@@ -2882,6 +2920,11 @@ Phonological development: *-wise* /waɪz/ → /-wiz/ (/aɪ/→/i/ `ii`; final /z
 ---
 
 ## 5. Changelog
+
+### 2026-12-26
+
+- Added *hoho (n.)* ("chocolate; cacao") and *hóho* ("cocoa; hot chocolate"), a stress pair, both tentative (author). The Chapter 1 lessons now use *hoho* for the chocolate flavor in place of the sketch form *etyauklt*.
+- Open: *hoho (n.)* is homophonous with the existing *hoho* "why; how so". Open: /ˈhoho/ has initial stress, which `orthography.md` §3.7 does not allow for; its rule predicts /hóˈho/.
 
 ### 2026-11-21
 

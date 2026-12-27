@@ -104,7 +104,7 @@ export const PAL = {
 type Specks = 'beans' | 'none' | 'flakes' | 'chips' | 'seeds' | 'bits' | 'crumbs' | 'swirl';
 interface Flavor { base: string; dark: string; speck: string; specks: Specks; label: string }
 
-/** Keyed by the flavour ids lesson files use (`kind: flavor` words). The last three are Maine house flavours that only sit in the cabinet. */
+/** Keyed by the flavour ids lesson files use (`kind: flavor` words). The shop sells the ones in TUB_ORDER. */
 export const FLAVORS: Record<string, Flavor> = {
   vanilla:    { base: '#F6EBC8', dark: '#E6D6A6', speck: '#5A4636', specks: 'beans',  label: 'vanilla' },
   chocolate:  { base: '#8A5A40', dark: '#6F4631', speck: '#5C3622', specks: 'none',   label: 'chocolate' },
@@ -668,9 +668,9 @@ export function makeWalker(who: string, size: number, opts: { holds?: string; mo
 export type SetName = 'street' | 'counter' | 'card';
 export const SETS: SetName[] = ['street', 'counter', 'card'];
 
-/** The twelve tubs in the dipping cabinet, left to right (also the clickable picker in L2). */
-export const TUB_ORDER = ['vanilla', 'blueberry', 'chocolate', 'mint', 'strawberry', 'maple', 'pistachio', 'oreo', 'mango', 'moxie', 'coconut', 'hazelnut'];
-const TUB_X0 = 169, TUB_DX = 42, TUB_Y = 336;
+/** The tubs in the dipping cabinet, left to right: the five flavours the shop sells (FLAVORS keeps the art of others). */
+export const TUB_ORDER = ['mint', 'vanilla', 'strawberry', 'coconut', 'chocolate'];
+const TUB_X0 = 200, TUB_DX = 100, TUB_Y = 336;
 
 /** Where people stand in each set. */
 export const SPOTS = { street: { left: 270, right: 530 }, counter: { keeper: 400, left: 82, right: 718 } };
@@ -862,7 +862,7 @@ function menuBoard(names: string[]) {
     const ry = y + 12 + i * rh;
     if (names.length) {
       if (names[i]) s += el('text', { x: x + 14, y: ry + rh / 2 + 1.5, 'font-size': 8, 'letter-spacing': 0.5, ...font }, esc(names[i].toUpperCase()));
-    } else s += circle(x + 14, ry + rh / 2 - 1.5, 3.2, FLAVORS[TUB_ORDER[i]].base) + rect(x + 22, ry + rh / 2 - 2.5, 30 + ((i * 37) % 40), 2.2, 1.1, '#F2EEE6', { opacity: 0.85 });
+    } else s += circle(x + 14, ry + rh / 2 - 1.5, 3.2, FLAVORS[TUB_ORDER[i % TUB_ORDER.length]].base) + rect(x + 22, ry + rh / 2 - 2.5, 30 + ((i * 37) % 40), 2.2, 1.1, '#F2EEE6', { opacity: 0.85 });
   }
   // right column: prices, pictured (cones 15¢, double 25¢, frappes 30¢)
   const px = x + 150;
