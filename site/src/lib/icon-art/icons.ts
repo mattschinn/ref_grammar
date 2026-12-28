@@ -28,10 +28,16 @@ function head(c: Ctx, hd: object, x: number, y: number, o: object) {
 
 const outline = (c: Ctx, x: number, y: number, rx: number, ry: number) => ink(c, 11, arc(x, y, rx - 4, 0, 360, 32, ry - 4));
 
+/** a loudspeaker, loosely: thin washes, a firm pencil line gone over by hand, hatching for shade */
 function speaker(c: Ctx, body: string, bell: string) {
-  rrect(c, 'box', body, 34, 142, 92, 116, 20);
-  poly(c, 'bell', bell, [[112, 140], [206, 62], [222, 70], [222, 330], [206, 338], [112, 260]]);
+  const box: Pt[] = [[40, 154], [82, 144], [124, 148], [128, 200], [124, 256], [82, 262], [38, 254], [34, 202]];
+  const horn: Pt[] = [[122, 148], [170, 104], [216, 54], [228, 126], [231, 206], [227, 282], [214, 350], [168, 300], [122, 256]];
+  blob(c, 'box', body, box);
+  poly(c, 'bell', bell, horn);
+  ink(c, 9, [...box, box[0]], [[120, 150], [168, 106], [219, 52]], [[218, 56], [230, 130], [232, 206], [226, 284], [213, 352]], [[216, 348], [166, 298], [120, 254]]);
+  ink(c, 7, [[142, 246], [168, 214]], [[158, 268], [198, 216]], [[178, 290], [216, 240]], [[198, 312], [219, 282]]);
 }
+const waves = (c: Ctx) => ink(c, 17, arc(224, 200, 54, -42, 44), arc(220, 202, 102, -46, 43), arc(224, 198, 150, -43, 46));
 
 /** a wooden letter tile, its letter in colour; size is the side */
 function tile(c: Ctx, part: string, x: number, y: number, size: number, deg: number, colour: string, letter: Pt[][]) {
@@ -47,6 +53,10 @@ const LETTER = {
   b: [arc(0.03, 0.09, 0.17, 0, 360), [[-0.16, -0.3], [-0.16, 0.26]]] as Pt[][],
   o: [arc(0, 0.02, 0.21, 0, 360)] as Pt[][],
 };
+
+/** a fat drawn arrow; dir 1 points right */
+const arrow = (c: Ctx, dir: 1 | -1) => at(c, 200, 200, 0, () =>
+  poly(c, 'arrow', C.yolk, ([[-164, -46], [8, -54], [2, -142], [168, 0], [6, 146], [10, 54], [-162, 50]] as Pt[]).map(([x, y]) => [x * dir, y] as Pt)));
 
 export const ICON_ART: Record<IconName, (c: Ctx) => void> = {
   look(c) {
@@ -125,15 +135,14 @@ export const ICON_ART: Record<IconName, (c: Ctx) => void> = {
   },
 
   'sound-on'(c) {
-    speaker(c, C.orange, C.yolk);
-    tube(c, 'wave1', C.blue, 32, arc(214, 200, 66, -48, 48));
-    tube(c, 'wave2', C.blue, 32, arc(214, 200, 134, -50, 50));
+    speaker(c, '#E8B27A', '#F3D592');
+    waves(c);
   },
 
   'sound-off'(c) {
     speaker(c, C.stone, C.grey);
-    tube(c, 'x1', C.red, 38, [[262, 146], [358, 254]], false);
-    tube(c, 'x2', C.red, 38, [[358, 146], [262, 254]], false);
+    tube(c, 'x1', C.red, 26, [[266, 148], [312, 196], [356, 254]]);
+    tube(c, 'x2', C.red, 26, [[354, 146], [306, 202], [264, 252]]);
   },
 
   ear(c) {
@@ -159,9 +168,9 @@ export const ICON_ART: Record<IconName, (c: Ctx) => void> = {
     dot(c, 116, 158, 22); dot(c, 196, 158, 22); dot(c, 276, 158, 22);
   },
 
-  replay(c) {
-    tube(c, 'ring', C.blue, 48, arc(200, 218, 120, -20, 268, 24));
-    poly(c, 'tip', C.blue, [[188, 26], [188, 170], [288, 98]]);
+  replay(c) { // a plain curved arrow, round and back to where it started
+    tube(c, 'ring', C.blue, 40, arc(206, 214, 128, -38, 232, 26));
+    poly(c, 'tip', C.blue, [[24, 172], [174, 158], [92, 42]]);
   },
 
   skip(c) {
@@ -175,5 +184,53 @@ export const ICON_ART: Record<IconName, (c: Ctx) => void> = {
     tube(c, 'foot', C.slate, 28, [[136, 356], [264, 356]]);
     rrect(c, 'capsule', C.red, 132, 30, 136, 218, 68);
     ink(c, 8, [[150, 104], [250, 104]], [[136, 140], [264, 140]], [[136, 176], [264, 176]]);
+  },
+
+  /* the lessons' round 6: a right answer, moving on, and the ways in from the front page */
+  'thumbs-up'(c) {
+    rrect(c, 'cuff', C.leaf, 34, 196, 84, 168, 22);
+    blob(c, 'hand', C.skin, [[118, 214], [168, 178], [196, 112], [204, 46], [240, 28], [274, 56], [276, 106], [258, 160], [330, 162], [364, 190], [352, 224], [362, 254], [340, 286], [342, 316], [314, 340], [250, 356], [170, 350], [118, 340]]);
+    ink(c, 10, [[262, 222], [306, 226], [350, 224]], [[258, 280], [300, 288], [338, 286]]);
+    ink(c, 9, [[118, 214], [116, 278], [118, 340]]);
+  },
+
+  next(c) { arrow(c, 1); },
+  back(c) { arrow(c, -1); },
+
+  sections(c) { // three stops on the way through, one ticked per colour
+    [[88, C.red], [200, C.yolk], [312, C.teal]].forEach(([y, col], i) => {
+      ellipse(c, 'dot' + i, col as string, 84, y as number, 40, 40);
+      tube(c, 'line' + i, C.grey, 36, [[178, y as number], [348 - (i === 1 ? 44 : 0), y as number]], false);
+    });
+  },
+
+  words(c) { // a word card with a picture on it, another behind
+    at(c, 228, 186, 10, () => rrect(c, 'under', C.sky, -128, -118, 256, 236, 22));
+    at(c, 180, 216, -5, () => {
+      rrect(c, 'card', WHITE, -136, -126, 272, 252, 22);
+      ellipse(c, 'fruit', C.red, 0, -20, 58, 54);
+      blob(c, 'leaf', C.leaf, [[2, -70], [30, -104], [66, -104], [44, -72]]);
+      ink(c, 11, [[-78, 74], [-20, 68], [24, 76], [78, 70]]);
+    });
+  },
+
+  notepad(c) {
+    at(c, 176, 212, -6, () => {
+      rrect(c, 'pad', WHITE, -122, -148, 244, 304, 16);
+      rrect(c, 'binding', C.red, -122, -152, 244, 58, 14);
+      ink(c, 9, [[-84, -40], [84, -42]], [[-84, 16], [84, 14]], [[-84, 72], [20, 70]]);
+      ink(c, 12, ...[-72, -24, 24, 72].map((x) => [[x, -168], [x, -132]] as Pt[]));
+    });
+    tube(c, 'pencil', C.yolk, 42, [[352, 150], [262, 290]], false);
+    poly(c, 'point', C.waffle, [[244, 278], [280, 302], [234, 340]]);
+    dot(c, 240, 328, 9, 11);
+  },
+
+  book(c) {
+    poly(c, 'coverL', C.denim, [[24, 88], [200, 104], [200, 350], [24, 326]]);
+    poly(c, 'coverR', C.denim, [[200, 104], [376, 88], [376, 326], [200, 350]]);
+    blob(c, 'pageL', WHITE, [[46, 72], [120, 58], [198, 92], [198, 200], [198, 324], [120, 296], [46, 304], [44, 190]]);
+    blob(c, 'pageR', WHITE, [[202, 92], [280, 58], [354, 72], [356, 190], [354, 304], [280, 296], [202, 324], [202, 200]]);
+    ink(c, 8, [[78, 122], [124, 118], [166, 136]], [[78, 170], [124, 166], [166, 184]], [[78, 218], [124, 214], [166, 232]], [[234, 136], [276, 118], [322, 122]], [[234, 184], [276, 166], [322, 170]], [[234, 232], [276, 214], [322, 218]]);
   },
 };

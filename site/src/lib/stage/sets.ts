@@ -25,17 +25,27 @@
 // Keep TypeScript syntax erasable (no enums/namespaces), like scene-art.ts.
 
 import { FLAVORS, TUB_ORDER, PAL } from '../scene-art';
+import { parseTreat, SPRINKLES, SPRINKLE_COLOURS, type Treat } from './treat';
 
 export const SET_W = 1600, SET_H = 900;
-export type SetName = 'street' | 'counter' | 'card';
+/**
+ * counter: the shop, cabinet on the right, customers queueing from the left.
+ * aisle: the same room a few steps on, past the cabinet's right-hand end (WORLD: one
+ * painting serves both, and the stage slides it to follow someone across).
+ * card: a specimen plate for one treat. plain: bare paper and a soft wash, for people
+ * with nothing round them. boardwalk: outdoors by the sea, very quiet.
+ */
+export type SetName = 'street' | 'counter' | 'aisle' | 'card' | 'plain' | 'boardwalk';
 export type Ctx = any; // a Canvas-2D-like context (pencil Recorder)
 export interface Rect { x: number; y: number; w: number; h: number }
 export interface SetGeom {
   floor: number;                       // ground line (y) where customers / street people stand
-  spots: Record<string, number>;       // named x positions: street {left, right}; counter {keeper, left, right}
+  spots: Record<string, number>;       // named x positions: street {left, right}; counter and aisle {keeper, front, gap: how far apart people queue behind the front one}
   keeperFloor?: number;                // counter: the keeper's ground line, behind the cabinet
   tubs?: { flavor: string; rect: Rect }[];   // counter: one region per tub (TUB_ORDER), in set units
-  menu?: { board: Rect; rows: Rect[]; font: number };   // counter: the felt menu board; HTML text goes in the rows (up to 5), centred, `font` set units tall
+  gapFor?: (n: number) => number;      // counter: how far apart n people queue, so they fit (from 5 on the last may trail off the left edge), in set units
+  spotsFor?: (n: number) => number[];  // aisle: standing places (x, set units) for n people, all at once; [0] is the head of the line, farthest right
+  menu?: { board: Rect; rows: Rect[]; font: number };   // counter, aisle: the felt menu board (aisle: mostly off the left edge); HTML text goes in the rows (up to 5), centred, `font` set units tall
   labels?: { rect: Rect; text: string; role: 'sign' }[]; // painted lettering done as HTML over the canvas
   tag?: { x: number; y: number };      // card: where an HTML name tag's tail points (below the cone)
 }
@@ -139,7 +149,12 @@ function specks(c: Ctx, flavor: string, cx: number, cy: number, rx: number, ry: 
   const spot = () => { const [u, v] = SPOTS[k++ % SPOTS.length]; return [cx + (u + (R() - 0.5) * 0.1) * rx, cy + (v + (R() - 0.5) * 0.1) * ry]; };
   const r = Math.min(rx, ry * 1.6);
   switch (f.specks) {
-    case 'beans': for (let i = 0; i < 6; i++) { const [x, y] = spot(); mark(c, x, y, r * 0.035, r * 0.035, 0.75); } break;
+    // vanilla seeds: tiny black dots, colour only (a tone), since a pencil outline would make them heavy at this size
+    case 'beans':
+      c.part = 'bean'; c.tag = 'tone'; c.fillStyle = f.speck; c.globalAlpha = 1;
+      for (let i = 0; i < 9; i++) { const [x, y] = spot(), q = r * (0.03 + 0.025 * R()); c.beginPath(); c.ellipse(x, y, q, q, 0, 0, TAU); c.fill(); }
+      c.tag = null;
+      break;
     case 'chips': for (let i = 0; i < 5; i++) { const [x, y] = spot(); mark(c, x, y, r * 0.09, r * 0.06, 0.85, R() * 3); } break;
     case 'crumbs': for (let i = 0; i < 7; i++) { const [x, y] = spot(); mark(c, x, y, r * (0.04 + 0.05 * R()), r * 0.045, 0.9, R() * 3); } break;
     case 'seeds': for (let i = 0; i < 6; i++) { const [x, y] = spot(); oval(c, 'seed', x, y, r * 0.05, r * 0.08, f.speck); } break;
@@ -155,10 +170,18 @@ function specks(c: Ctx, flavor: string, cx: number, cy: number, rx: number, ry: 
   }
 }
 
-/** one scoop: a scalloped skirt, the ball, a few specks */
-function scoop(c: Ctx, cx: number, cy: number, r: number, flavor: string, seed: string) {
+/** one scoop: a scalloped skirt, the ball, a few specks. sq: squashed (> 0) or stretched (< 0), from its underside */
+export function scoop(c: Ctx, cx: number, cy: number, r: number, flavor: string, seed: string, sq = 0) {
   const f = FLAVORS[flavor] ?? FLAVORS.vanilla;
+  if (sq) { c.save(); c.translate(cx, cy + r * 0.8); c.scale(1 + sq * 0.8, 1 - sq); c.translate(-cx, -cy - r * 0.8); scoop(c, cx, cy, r, flavor, seed); c.restore(); return; }
   for (let i = 0; i < 4; i++) oval(c, 'skirt', cx - r * 0.6 + i * r * 0.4, cy + r * 0.68, r * 0.28, r * 0.28, f.dark);
+  if (flavor === 'coconut') {
+    // white has to stay white: the wash tints a white shape's shadows cream or violet unless the shape's first
+    // piece is tiny (it takes it for an eye), so a speck goes first.
+    c.part = 'scoop'; c.fillStyle = f.base; c.beginPath(); c.ellipse(cx, cy, r * 0.03, r * 0.03, 0, 0, TAU); c.fill();
+    oval(c, 'scoop', cx, cy, r, r, f.base);
+    return;
+  }
   oval(c, 'scoop', cx, cy, r, r, f.base);
   specks(c, flavor, cx, cy, r, r, seed);
 }
@@ -168,7 +191,7 @@ function scoop(c: Ctx, cx: number, cy: number, r: number, flavor: string, seed: 
  * cone. At s = 1 the scoop radius is 30 set units and the waffle cone is 52 long
  * and 44 wide at the top; flavours stack bottom-up, 1–3 scoops (FLAVORS ids).
  */
-export function drawCone(c: Ctx, x: number, y: number, s: number, flavors: string[]) {
+export function drawCone(c: Ctx, x: number, y: number, s: number, flavors: string[], mayBeEmpty = false, sq = 0) {
   const r = 30 * s, top = y - 0.875 * r, tip = y + 0.875 * r, half = 0.74 * r;
   poly(c, 'cone', [x - half, top, x + half, top, x, tip], '#E3AF72');
   // the waffle: lines parallel to each side, kept inside the triangle
@@ -178,8 +201,36 @@ export function drawCone(c: Ctx, x: number, y: number, s: number, flavors: strin
     pline(c, ax + t * (bx - ax), top, t * bx + (1 - t) * x, t * top + (1 - t) * tip, 0.42, 0.05 * r);
     pline(c, bx + t * (ax - bx), top, t * ax + (1 - t) * x, t * top + (1 - t) * tip, 0.42, 0.05 * r);
   }
-  const fl = flavors.length ? flavors.slice(0, 3) : ['vanilla'];
-  fl.forEach((f, i) => scoop(c, x, top - r * 0.6 - i * r * 1.12, r, f, f + i));
+  const fl = flavors.length || mayBeEmpty ? flavors.slice(0, 3) : ['vanilla'];
+  if (!fl.length) { // an empty cone shows the inside of its rim, so it doesn't read as a carrot
+    oval(c, 'coneRim', x, top, half, half * 0.26, '#E3AF72'); oval(c, 'coneIn', x, top, half * 0.8, half * 0.17, '#B98450');
+  }
+  fl.forEach((f, i) => scoop(c, x, top - r * 0.6 - i * r * 1.12, r, f, f + i, i === fl.length - 1 ? sq : 0));
+}
+/** the middle of the i-th scoop of a held treat, below (+) or above (-) the grip, at s = 1 */
+export const scoopAt = (t: Treat, i: number) => 30 * ((t.vessel === 'cup' ? -1.04 : -1.475) - i * 1.12);
+
+/** a paper cup of ice cream, gripped at the cup's middle; the same scoop size as drawCone */
+function drawCup(c: Ctx, x: number, y: number, s: number, flavors: string[], sq = 0) {
+  const r = 30 * s, top = y - 0.62 * r, bot = y + 0.72 * r;
+  flavors.slice(0, 3).forEach((f, i, fl) => scoop(c, x, top - r * 0.42 - i * r * 1.12, r, f, f + i, i === fl.length - 1 ? sq : 0));
+  poly(c, 'cup', [x - 1.08 * r, top, x + 1.08 * r, top, x + 0.74 * r, bot, x - 0.74 * r, bot], PAL.paper);
+  poly(c, 'cupBand', [x - 0.99 * r, y - 0.26 * r, x + 0.99 * r, y - 0.26 * r, x + 0.86 * r, y + 0.26 * r, x - 0.86 * r, y + 0.26 * r], PAL.salmon);
+  box(c, 'cupRim', x - 1.14 * r, top - 0.1 * r, 2.28 * r, 0.2 * r, PAL.paper, 0.1 * r);
+}
+/** sprinkles over one scoop at (cx, cy) */
+function sprinkle(c: Ctx, cx: number, cy: number, r: number) {
+  SPRINKLES.forEach(([u, v, deg, k], i) => {
+    c.save(); c.translate(cx + u * r, cy + v * r); c.rotate(deg * DEG);
+    box(c, 'sprinkle' + i, -0.17 * r, -0.07 * r, 0.34 * r, 0.14 * r, SPRINKLE_COLOURS[k], 0.07 * r);
+    c.restore();
+  });
+}
+/** Any treat (treat.ts), gripped at (x, y). An empty vessel is drawn empty. sq: the top scoop squashed as it lands. */
+export function drawTreat(c: Ctx, x: number, y: number, s: number, t: Treat, sq = 0) {
+  const r = 30 * s, cup = t.vessel === 'cup', n = Math.min(3, t.flavors.length);
+  if (cup) drawCup(c, x, y, s, t.flavors, sq); else drawCone(c, x, y, s, t.flavors, true, sq);
+  if (t.sprinkles && n) sprinkle(c, x, y + scoopAt(t, n - 1) * s, r);   // on the top one only
 }
 
 /** extents of drawCone at (x, y, s) with n scoops: for placing things around it */
@@ -269,21 +320,39 @@ export function drawIngredient(c: Ctx, flavor: string, x: number, y: number, k =
 const SH = { L: 496, R: 1104, top: 400, floor: 796, apex: 196 };
 const SIGN: Rect = { x: 596, y: 428, w: 408, h: 92 };
 
-// counter: the dipping cabinet (front layer) and the felt menu board (back)
-const CAB = { x0: 300, x1: 1300, top: 548 };
-const COLW = (CAB.x1 - CAB.x0) / TUB_ORDER.length;   // 200 units: ~48 CSS px on a 380 px phone stage
-const TUB = { w: 172, y: 664, h: 136 };              // one row of big tubs, heaped well up behind the glass
-const BOARD: Rect = { x: 400, y: 26, w: 800, h: 170 };   // hung high: its frame ends at y 212, above the moose's antlers (the lettering is HTML, drawn over the canvas)
+// the shop: the dipping cabinet (front layer) and the felt menu board (back). Customers come in from the
+// left, are served at the cabinet's left end, and leave past it to the right, where the aisle set picks them up.
+// All of it is one room, ROOM_W wide, painted in one piece: counter shows its left end and aisle the part
+// that starts PAN further right, so walls, floor, board and cabinet are the same ones in both.
+const CAB = { x: 760, w: 800, top: 548 };
+/** how far right of counter's view aisle's is: the cabinet's end, the edge of the menu board and one side of the keeper are left in the picture */
+export const PAN = 1240;
+const ROOM_W = SET_W + PAN;
+const COLW = CAB.w / TUB_ORDER.length;               // 160 units: ~38 CSS px on a 380 px phone stage
+const TUB = { w: 140, y: 664, h: 136 };              // one row of big tubs, heaped well up behind the glass
+const BOARD: Rect = { x: 740, y: 26, w: 800, h: 170 };   // hung high: its frame ends at y 212, above the moose's antlers (the lettering is HTML, drawn over the canvas)
 const MENU_FONT = 50;                                // as large as the longest name (thráweii) allows in a third of the board
-const CLOCK = { x: 1290, y: 110, r: 46 };
+const CLOCK = { x: 616, y: 112, r: 46 };
+// two windows with different views: pines and a low sun over the cove by the queue, the open harbour by the way out
+const WINDOWS: { view: 'pines' | 'harbour'; r: Rect }[] = [
+  { view: 'pines', r: { x: 110, y: 70, w: 380, h: 270 } },
+  { view: 'harbour', r: { x: PAN + 860, y: 70, w: 460, h: 270 } },
+];
+
+/** which painting a set is a view of, how far right the view starts, and how wide the painting is (set units) */
+export const WORLD: Record<SetName, { paint: Exclude<SetName, 'aisle'>; x: number; w: number }> = {
+  street: { paint: 'street', x: 0, w: SET_W }, card: { paint: 'card', x: 0, w: SET_W },
+  plain: { paint: 'plain', x: 0, w: SET_W }, boardwalk: { paint: 'boardwalk', x: 0, w: SET_W },
+  counter: { paint: 'counter', x: 0, w: ROOM_W }, aisle: { paint: 'counter', x: PAN, w: ROOM_W },
+};
 
 // card: the specimen plate
 const CARD_CONE = { x: 800, y: 470, s: 3.6 };
 
-function menuRows(): Rect[] {
+function menuRows(dx = 0): Rect[] {
   // three names over two, centred, so the lettering can be big enough for a phone
   const pad = 12, colW = (BOARD.w - 2 * pad) / 3, rh = (BOARD.h - 2 * pad) / 2;
-  return [0, 1, 2, 0.5, 1.5].map((col, i) => ({ x: Math.round(BOARD.x + pad + col * colW), y: Math.round(BOARD.y + pad + (i < 3 ? 0 : rh)), w: Math.round(colW), h: Math.round(rh) }));
+  return [0, 1, 2, 0.5, 1.5].map((col, i) => ({ x: Math.round(BOARD.x - dx + pad + col * colW), y: Math.round(BOARD.y + pad + (i < 3 ? 0 : rh)), w: Math.round(colW), h: Math.round(rh) }));
 }
 
 export const GEOM: Record<SetName, SetGeom> = {
@@ -294,11 +363,24 @@ export const GEOM: Record<SetName, SetGeom> = {
   },
   counter: {
     floor: 862,
-    spots: { keeper: 800, left: 164, right: 1436 },
+    spots: { keeper: 1110, front: 610, gap: 196 },
+    gapFor: (n) => (n <= 3 ? 196 : n === 4 ? 178 : 160),
     keeperFloor: 700,   // his chest clears the cabinet top (548), so a cone he hands over shows; his head stays under the menu board (the moose stands lower still: CAST sink)
-    tubs: TUB_ORDER.map((flavor, i) => ({ flavor, rect: { x: Math.round(CAB.x0 + i * COLW), y: CAB.top, w: Math.round(COLW), h: 310 } })),
+    tubs: TUB_ORDER.map((flavor, i) => ({ flavor, rect: { x: Math.round(CAB.x + i * COLW), y: CAB.top, w: Math.round(COLW), h: 310 } })),
     menu: { board: { ...BOARD }, rows: menuRows(), font: MENU_FONT },
   },
+  aisle: {
+    floor: 862,
+    spots: { keeper: 24, front: 1000, gap: 250 },   // the keeper is cut off by the left edge, on purpose: he belongs there but isn't what to look at
+    spotsFor: (n) => {
+      const gap = n <= 2 ? 330 : n === 3 ? 320 : n === 4 ? 262 : Math.min(226, 960 / (n - 1)), last = n === 1 ? 960 : Math.min(1480, 960 + (gap * (n - 1)) / 2);
+      return Array.from({ length: n }, (_, i) => Math.round(last - i * gap));
+    },
+    keeperFloor: 700,
+    menu: { board: { ...BOARD, x: BOARD.x - PAN }, rows: menuRows(PAN), font: MENU_FONT },
+  },
+  plain: { floor: 838, spots: { center: 800, left: 520, right: 1080 } },
+  boardwalk: { floor: 846, spots: { center: 800, left: 520, right: 1080 } },
   card: {
     floor: 860,
     spots: { center: 800 },
@@ -441,21 +523,62 @@ function streetBack(c: Ctx) {
 
 /* ------------------------------------------------------------- counter */
 
-function counterBack(c: Ctx) {
-  const W = SET_W;
+/** colour with no pencil line round it (light, haze) */
+function glow(c: Ctx, part: string, col: string, a: number, path: () => void) {
+  c.part = part; c.tag = 'tone'; c.fillStyle = col; c.globalAlpha = a; c.beginPath(); path(); c.fill(); c.globalAlpha = 1; c.tag = null;
+}
+/** a pine: three skirts, narrowing */
+function pine(c: Ctx, x: number, base: number, h: number, col: string, part: string) {
+  const w = h * 0.3;
+  box(c, part + 'trunk', x - h * 0.03, base - h * 0.14, h * 0.06, h * 0.14, PAL.cedar);
+  for (const [y, k, t] of [[0.1, 1, 0.5], [0.34, 0.78, 0.74], [0.58, 0.54, 1]]) poly(c, part, [x - w * k, base - h * y, x + w * k, base - h * y, x, base - h * t], col);
+}
+/** a window: pines and a low sun over the cove, or the open harbour */
+function shopWindow(c: Ctx, { view, r }: (typeof WINDOWS)[number], i: number) {
+  const id = 'win' + i, X = (u: number) => r.x + r.w * u, Y = (v: number) => r.y + r.h * v;
+  box(c, id + 'Frame', r.x - 16, r.y - 16, r.w + 32, r.h + 32, PAL.paper, 6);
+  if (view === 'pines') {
+    box(c, id + 'Sky', r.x, r.y, r.w, r.h * 0.66, '#F6E7C4');
+    oval(c, id + 'Sun', X(0.3), Y(0.3), r.h * 0.13, r.h * 0.13, '#F6C65B');
+    box(c, id + 'Sea', r.x, Y(0.62), r.w, r.h * 0.38, '#A9C3C6');
+    glow(c, id + 'Path', '#F7D98C', 0.8, () => c.ellipse(X(0.3), Y(0.78), r.w * 0.07, r.h * 0.11, 0, 0, TAU));
+    // the near bank, rising to the right, with its pines
+    c.beginPath(); c.moveTo(X(0.46), Y(1)); c.quadraticCurveTo(X(0.66), Y(0.78), X(1), Y(0.74)); c.lineTo(X(1), Y(1)); c.closePath(); paint(c, id + 'Bank', '#9DB37E');
+    pine(c, X(0.66), Y(0.9), r.h * 0.5, '#7FA083', id + 'PineA'); pine(c, X(0.88), Y(0.88), r.h * 0.74, '#668B72', id + 'PineB');
+  } else {
+    box(c, id + 'Sky', r.x, r.y, r.w, r.h * 0.62, PAL.sky);
+    oval(c, id + 'Cloud', X(0.3), Y(0.24), r.w * 0.13, r.h * 0.07, '#F7F4EC');
+    // an islet with two small pines on the horizon
+    pine(c, X(0.2), Y(0.6), r.h * 0.26, '#7FA083', id + 'PineA'); pine(c, X(0.27), Y(0.6), r.h * 0.2, '#8CAA8B', id + 'PineB');
+    box(c, id + 'Sea', r.x, Y(0.6), r.w, r.h * 0.4, PAL.water);
+    oval(c, id + 'Isle', X(0.23), Y(0.605), r.w * 0.13, r.h * 0.035, '#A49E94');
+    const bx = X(0.7), by = Y(0.72);
+    poly(c, id + 'Sail', [bx, by - 8, bx, by - 84, bx + 46, by - 8], PAL.paper);
+    poly(c, id + 'Boat', [bx - 34, by, bx + 54, by, bx + 38, by + 20, bx - 20, by + 20], PAL.lobster);
+  }
+  box(c, id + 'Bar', r.x + r.w / 2 - 6, r.y - 2, 12, r.h + 4, PAL.paper);
+  box(c, id + 'Sill', r.x - 30, r.y + r.h + 14, r.w + 60, 16, PAL.paper, 4);
+}
+
+/** the whole room (ROOM_W wide) */
+function shopBack(c: Ctx) {
+  const W = ROOM_W, cx0 = CAB.x, cx1 = cx0 + CAB.w;
   // plain mint wall above, beadboard wainscot below a chair rail, crown and baseboard
   box(c, 'wall', -60, -60, W + 120, 760, PAL.mint);
   box(c, 'wainscot', -60, 438, W + 120, 240, PAL.mintDk);
   // (behind the cabinet the lines stop at its top: the front layer hides the rest)
-  for (let x = 16; x < W; x += 34) pline(c, x, 446, x, x > CAB.x0 - 24 && x < CAB.x1 + 24 ? CAB.top + 8 : 672, 0.3, 1.6);
+  for (let x = 16; x < W; x += 34) pline(c, x, 446, x, x > cx0 - 24 && x < cx1 + 24 ? CAB.top + 8 : 672, 0.3, 1.6);
   box(c, 'trim', -60, -60, W + 120, 82, '#A9CCB5');
   box(c, 'trim', -60, 426, W + 120, 16, '#A9CCB5');
   box(c, 'trim', -60, 674, W + 120, 26, '#A9CCB5');
   // honey pine floor
   box(c, 'floor', -60, 700, W + 120, 260, PAL.honey);
   for (const y of [728, 766, 816, 876]) pline(c, -10, y, W + 10, y, 0.32, 1.8);
-  for (const [x, y0, y1] of [[120, 700, 728], [560, 728, 766], [1420, 700, 728], [300, 766, 816], [1240, 766, 816], [60, 816, 876], [980, 816, 876], [1520, 816, 876]]) pline(c, x, y0 + 2, x, y1 - 2, 0.3, 1.6);
-  // the school clock, beside the menu
+  for (const [x, y0, y1] of [[120, 700, 728], [560, 728, 766], [1420, 700, 728], [300, 766, 816], [1240, 766, 816], [60, 816, 876], [980, 816, 876], [1520, 816, 876], [1790, 766, 816], [2010, 700, 728], [2230, 816, 876], [2380, 728, 766], [2660, 766, 816]]) pline(c, x, y0 + 2, x, y1 - 2, 0.3, 1.6);
+  // the low sun comes in and lies on the floor
+  glow(c, 'sunFloor', '#F9E2A0', 0.55, () => { c.moveTo(250, 716); c.lineTo(560, 716); c.lineTo(720, 850); c.lineTo(360, 850); c.closePath(); });
+  WINDOWS.forEach((w, i) => shopWindow(c, w, i));
+  // the school clock
   const { x: cx, y: cy, r } = CLOCK;
   oval(c, 'clockRim', cx, cy, r, r, PAL.navy);
   oval(c, 'clockFace', cx, cy, r - 7, r - 7, '#FBF8F0');
@@ -480,12 +603,13 @@ function tubAt(c: Ctx, cx: number, y: number, w: number, h: number, flavor: stri
   box(c, 'tub' + i, cx - w / 2, y, w, h, '#EFE5D1', 6);
   box(c, 'tubBand' + i, cx - w / 2, y + h * 0.28, w, h * 0.2, PAL.salmon);
   for (let k = 0; k < 4; k++) oval(c, 'heapSkirt' + i, cx - w * 0.33 + k * w * 0.22, y + 3, w * 0.13, w * 0.11, f.dark);
+  if (flavor === 'coconut') oval(c, 'heap' + i, cx, y - w * 0.07, 2, 2, f.base);   // (a speck first keeps it white: see scoop)
   oval(c, 'heap' + i, cx, y - w * 0.07, w * 0.43, w * 0.19, f.base);
   specks(c, flavor, cx, y - w * 0.07, w * 0.43, w * 0.19, 'tub' + flavor);
 }
 
-function counterFront(c: Ctx) {
-  const { x0, x1, top } = CAB, w = x1 - x0;
+function shopFront(c: Ctx) {
+  const { x: x0, w, top } = CAB, x1 = x0 + w;
   // the long glass dipping cabinet: one row of big tubs behind the glass
   box(c, 'glass', x0, top + 14, w, 254, '#DCE8E6');
   TUB_ORDER.forEach((f, i) => tubAt(c, x0 + (i + 0.5) * COLW, TUB.y, TUB.w, TUB.h, f, i));
@@ -493,7 +617,7 @@ function counterFront(c: Ctx) {
   box(c, 'rail', x0, 800, w, 14, PAL.silver);
   // salmon base with an inset panel under each column
   box(c, 'base', x0, 814, w, 44, PAL.salmon);
-  for (let i = 0; i < TUB_ORDER.length; i++) box(c, 'inset', x0 + (i + 0.5) * COLW - 76, 822, 152, 28, PAL.salmonLt, 4);
+  for (let i = 0; i < TUB_ORDER.length; i++) box(c, 'inset', x0 + (i + 0.5) * COLW - 62, 822, 124, 28, PAL.salmonLt, 4);
   // pistachio corner posts
   box(c, 'post', x0 - 22, top - 6, 28, 868 - top, PAL.pistachio, 4);
   box(c, 'post', x1 - 6, top - 6, 28, 868 - top, PAL.pistachio, 4);
@@ -501,9 +625,23 @@ function counterFront(c: Ctx) {
 
 /* ------------------------------------------------------------- card */
 
+/** a glass jar full of sprinkles, a few spilt beside it */
+function sprinkleJar(c: Ctx, x: number, y: number) {
+  box(c, 'jar', x - 104, y - 120, 208, 290, '#E3EEEC', 34);
+  box(c, 'jarLid', x - 112, y - 156, 224, 48, PAL.salmon, 12);
+  const R = rng('jar'), bit = (i: number, bx: number, by: number) => {
+    c.save(); c.translate(bx, by); c.rotate(R() * Math.PI);
+    box(c, 'bit' + (i % 4), -21, -8, 42, 16, SPRINKLE_COLOURS[i % 4], 8); c.restore();
+  };
+  let i = 0;
+  for (let row = 0; row < 6; row++) for (let q = 0; q < 4; q++) bit(i++ + row, x - 72 + q * 48 + (R() - 0.5) * 14, y + 142 - row * 38 + (R() - 0.5) * 12);
+  for (const [dx, dy] of [[-150, 176], [138, 180], [166, 150]]) bit(i++, x + dx, y + dy);
+}
+
 function cardBack(c: Ctx, flavor?: string) {
   const W = SET_W, H = SET_H;
-  if (!flavor || !FLAVORS[flavor]) {
+  const treat = parseTreat(flavor), thing = !!treat || flavor === 'sprinkles';
+  if (!thing && (!flavor || !FLAVORS[flavor])) {
     // a title card: paper inside a soft salmon frame, a pencil rule inside it
     const t = 64;
     box(c, 'frame', -60, -60, W + 120, 60 + t, PAL.salmon);
@@ -513,32 +651,64 @@ function cardBack(c: Ctx, flavor?: string) {
     plines(c, [t + 22, t + 22, W - t - 22, t + 22, W - t - 22, H - t - 22, t + 22, H - t - 22, t + 22, t + 22], 0.4, 1.8);
     return;
   }
-  // a specimen plate: the flavour centred under a pistachio arch, its ingredient on each side
-  box(c, 'plate', -60, -60, W + 120, H + 120, PAL.cream);
-  // the arch in short, well-overlapping pieces of one colour and part (one outline): the wash's
-  // soft fringe grows with a shape's height, and pieces that only touch show a pale seam
-  c.beginPath(); c.moveTo(600, 360); c.lineTo(600, 300); c.arc(800, 300, 200, Math.PI, 0); c.lineTo(1000, 360); c.closePath(); paint(c, 'arch', PAL.pistachio);
-  for (let y = 300; y < 800; y += 125) box(c, 'arch', 600, y, 400, Math.min(800 - y, 185), PAL.pistachio);
-  plines(c, (() => { const p = [624, 800, 624, 300]; for (let i = 1; i <= 24; i++) { const a = Math.PI + (i / 24) * Math.PI; p.push(800 + Math.cos(a) * 176, 300 + Math.sin(a) * 176); } p.push(976, 800); return p; })(), 0.35, 1.8);
-  for (const x of [336, 1264]) { oval(c, 'dish', x, 580, 150, 24, PAL.butterDk); oval(c, 'sun', x, 432, 156, 156, '#F5E3A6'); }
-  box(c, 'floorBand', -60, 800, W + 120, 160, PAL.navy);
-  drawIngredient(c, flavor, 336, 428, 2.5);
-  drawIngredient(c, flavor, 1264, 428, 2.5, true);
-  drawCone(c, CARD_CONE.x, CARD_CONE.y, CARD_CONE.s, [flavor]);
+  // a specimen on the plain paper the bunnies stand on: nothing beside it to look at
+  plainBack(c);
+  if (treat) {
+    const n = treat.flavors.length, s = n > 2 ? 2.75 : n > 1 ? 3.2 : 3.6;
+    drawTreat(c, CARD_CONE.x, CARD_CONE.y + (n > 2 ? 36 : n > 1 ? 16 : n ? 0 : -40), s, treat);
+    return;
+  }
+  if (thing) { sprinkleJar(c, 800, 380); return; }
+  drawIngredient(c, flavor!, 336, 428, 2.5);
+  drawIngredient(c, flavor!, 1264, 428, 2.5, true);
+  drawCone(c, CARD_CONE.x, CARD_CONE.y, CARD_CONE.s, [flavor!]);
+}
+
+/* -------------------------------------------------- plain and boardwalk */
+
+/** paper with a soft cool wash behind whoever stands there: no line anywhere, cool so that white and yellow ice cream both show */
+function plainBack(c: Ctx) {
+  const W = SET_W, H = SET_H;
+  glow(c, 'wash', '#D5E4EA', 0.62, () => {
+    c.moveTo(120, 470); c.bezierCurveTo(90, 190, 420, 70, 800, 84); c.bezierCurveTo(1230, 66, 1520, 210, 1490, 480);
+    c.bezierCurveTo(1500, 700, 1300, 800, 800, 806); c.bezierCurveTo(330, 806, 110, 720, 120, 470); c.closePath();
+  });
+  glow(c, 'ground', '#E9D9B8', 0.6, () => c.ellipse(W / 2, H - 52, 700, 74, 0, 0, TAU));
+}
+
+/** planks, sea, far pines, sky: pale, and nothing nearer than the horizon to look at */
+function boardwalkBack(c: Ctx) {
+  const W = SET_W, hz = 430;
+  glow(c, 'sky', '#CFE3EA', 0.7, () => c.rect(-60, -60, W + 120, hz + 80));
+  glow(c, 'haze', '#F6DDC4', 0.5, () => c.ellipse(1180, 330, 420, 110, 0, 0, TAU));
+  oval(c, 'sun', 1300, 150, 48, 48, '#F9E09A');
+  // the far shore: one soft row of pines at each side, lower toward the middle, no outlines
+  // (their feet overlap, on a bank, so they are one mass; each is its own shape, or the wash blurs the lot)
+  const far: [number, number][] = [[10, 120], [66, 158], [128, 128], [190, 168], [250, 124], [306, 100], [356, 76], [1240, 74], [1292, 100], [1346, 136], [1404, 112], [1462, 156], [1522, 126], [1584, 166]];
+  far.forEach(([x, h], i) => glow(c, 'farPine' + i, i % 2 ? '#8FB3A1' : '#A3C2B1', 0.8, () => { c.moveTo(x - h * 0.34, hz + 4); c.lineTo(x, hz - h); c.lineTo(x + h * 0.34, hz + 4); c.closePath(); }));
+  glow(c, 'bankL', '#9DBCAA', 0.8, () => c.ellipse(150, hz, 330, 20, 0, 0, TAU)); glow(c, 'bankR', '#9DBCAA', 0.8, () => c.ellipse(1450, hz, 320, 20, 0, 0, TAU));
+  box(c, 'sea', -60, hz, W + 120, 250, '#BCD0D4');
+  for (const [x, y, w] of [[150, 478, 150], [1160, 494, 190], [420, 540, 110], [1330, 580, 90], [60, 600, 90]]) pline(c, x, y, x + w, y, 0.3, 1.4);
+  // the planks run away from us
+  box(c, 'planks', -60, 660, W + 120, 300, '#DCC8A6');
+  for (let i = -9; i <= 9; i++) pline(c, 800 + i * 104 + 52, 668, 800 + i * 150 + 75, 900, 0.3, 1.5);
+  box(c, 'edge', -60, 648, W + 120, 18, '#CDB68F');
 }
 
 /* ------------------------------------------------------------- API */
 
-/** the layer behind everyone */
+/** the layer behind everyone: the whole painting of a set (WORLD.w wide; aisle is a view of counter's, from WORLD.aisle.x) */
 export function drawBack(c: Ctx, set: SetName, o: { flavor?: string } = {}): void {
   if (set === 'street') streetBack(c);
-  else if (set === 'counter') counterBack(c);
+  else if (WORLD[set].paint === 'counter') shopBack(c);
+  else if (set === 'plain') plainBack(c);
+  else if (set === 'boardwalk') boardwalkBack(c);
   else cardBack(c, o.flavor);
   c.part = 'body'; c.globalAlpha = 1; c.tag = null;
 }
 
 /** a layer drawn over the keeper but under the customers (counter: the dipping cabinet front, hiding the keeper's legs); a no-op where there is none */
 export function drawFront(c: Ctx, set: SetName, _o: {} = {}): void {
-  if (set === 'counter') counterFront(c);
+  if (WORLD[set].paint === 'counter') shopFront(c);
   c.part = 'body'; c.globalAlpha = 1; c.tag = null;
 }

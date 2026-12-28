@@ -150,7 +150,8 @@ def polish(path, args, room=None):
     t0, t1 = refine_bounds(x, sr, 0.0, len(x) / sr)
     a = max(0, int((t0 - args.pad) * sr))
     b = min(len(x), int((t1 + args.pad) * sr))
-    if b - a > int(0.05 * sr):
+    # (a tune has pauses, and refine_bounds would keep only its loudest phrase: --no-trim)
+    if b - a > int(0.05 * sr) and not getattr(args, "no_trim", False):
         x = x[a:b]
     rep["out_dur"] = len(x) / sr
 
@@ -196,6 +197,8 @@ def main():
     ap.add_argument("--target-lufs", type=float, default=TARGET_LUFS)
     ap.add_argument("--peak-ceiling", type=float, default=PEAK_CEILING_DBFS)
     ap.add_argument("--pad", type=float, default=PAD_S)
+    ap.add_argument("--no-trim", action="store_true",
+                    help="keep each file whole: for noises with pauses in them")
     ap.add_argument("--gate-min-blocks", type=int, default=GATE_MIN_BLOCKS)
     ap.add_argument("--denoise", action="store_true",
                     help="enable spectral subtraction (off by default; see docstring)")

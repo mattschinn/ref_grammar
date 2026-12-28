@@ -8,5 +8,6 @@
  "puffin": "own:own:low",
  "giant": "own:acorn:low",
  "lop": "own:own:high",
- "dutch": "own:plum:high"
+ "dutch": "own:plum:high",
+ "moose": "own:slow-2:deep"
 }

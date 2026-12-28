@@ -18,7 +18,8 @@
 //   (the first few cache-miss drawings are timed against a budget) and
 //   remembers it.
 //
-// Faces are neutral. A framed line spoken by its subject is ACTED (§15): the
+// Everybody smiles gently at rest, and a state can ask for another face (lab-extras.ts).
+// A framed line spoken by its subject is ACTED (§15): the
 // frame's face, its saturation eased in and out on the speaker only, and its body
 // language (go-ahead: ponder with arms crossed, then resolve with the hand on the
 // hip and the fist pumping; end-up: a shrug; get-oneself: a small jostle). The
@@ -29,16 +30,20 @@
 //
 // Debug URL params: ?q=sharp|normal|fast, ?fps=6|8|12, ?log=1 (paint times).
 
-import { makeGait, GAITS } from '../../vendor/characters/lib/gait.js';
+import { makeGait } from '../../vendor/characters/lib/gait.js';
 import { makeView, projectPose, newProjection, headTurn, drawFigure } from '../../vendor/characters/lib/figure.js';
 import { makeIndividual, LOOKS } from '../../vendor/characters/lib/species.js';
 import { twinkleAt, TWINKLE_SECONDS, EXPRESSIONS } from '../../vendor/characters/lib/face.js';
 import { Recorder, Pencil, PENCIL_DEFAULTS, FrameCache, drawFrame, boilState } from '../../vendor/characters/lib/pencil.js';
 import { getWash } from '../../vendor/characters/lib/wash.js';
 import * as PoseLib from '../../vendor/characters/lib/pose.js';
+import { raise, turnBy } from '../../vendor/characters/lib/reactions.js'; // also adds its poses and faces to the lab's tables
 import { FRAME_FACES, LESSON_LOOK, type Frame } from '../frame-faces';
-import { SET_W, SET_H, GEOM, drawBack, drawFront, drawCone, type SetName } from './sets';
-import { CAST, LAB_POSE, LAB_VARIANT, MOOD_POSE, POSE_ARM, type CastId, type CastMember } from './cast';
+import { SET_W, SET_H, GEOM, WORLD, PAN, drawBack, drawFront, drawTreat, scoop, scoopAt, type SetName } from './sets';
+import { parseTreat, type Treat } from './treat';
+import { treatDensity } from './treat-art'; // also turns scene-art.ts's treat icons into pencil and watercolour
+import { FACES, LIVE, dressed, type Face, type FaceLook } from './lab-extras'; // also adds our faces and walks to the lab's tables
+import { CAST, LAB_POSE, LAB_VARIANT, LOOPING, MOOD_FACE, MOOD_POSE, POSE_ARM, type CastId, type CastMember } from './cast';
 import { labCharacter } from './customise';
 
 getWash(); // start compiling the watercolour shaders at once, so the first scene waits less
@@ -60,12 +65,19 @@ export interface ActorState {
   pose?: string;          // a lesson pose (cast.ts LAB_POSE)
   mood?: string;          // cast.ts MOOD_POSE; other moods stand plainly
   look?: Look;
-  holds?: string;         // 'cone:mint+mango'
+  holds?: string;         // a treat: 'cone:mint+mango' (treat.ts)
   you?: boolean;          // the learner plays this one (no effect on the drawing)
+  size?: number;          // times the usual height (a big bunny holding a flavour), default 1
+  smear?: string;         // a flavour id: ice cream round the mouth and on the cheeks
+  centre?: 'cone';        // `at` is where the held cone goes, not the body
+  face?: Face;            // else the mood's (cast.ts MOOD_FACE), else 'smile'
 }
+export type { Face };
 export interface SceneSpec { set: SetName; actors?: ActorState[]; flavor?: string; pickable?: boolean }
-export interface Anchors { anchors: Record<string, { x: number; y: number; headHalf: number }>; tag?: { x: number; y: number } }
-export type Mover = { actor: ActorState; from: number; to: number };
+/** x, y: where a speech bubble's tail points, above the head; head: the middle of the head, where thought puffs start */
+export interface Anchors { anchors: Record<string, { x: number; y: number; headHalf: number; head: { x: number; y: number } }>; tag?: { x: number; y: number } }
+/** rate: times the usual walking speed */
+export type Mover = { actor: ActorState; from: number; to: number; rate?: number };
 
 /* -------------------------------------------------------------- constants */
 
@@ -74,7 +86,10 @@ const LEVELS = ['sharp', 'normal', 'fast'];
 const BUDGET_MS = 24;          // a figure drawing (a cache miss) slower than this (median) means step down:
                                // a scene change can draw three at once, inside one 125 ms tick at 8 fps
 const BASE_S = 3.1;            // set units per world unit (lib/gait.js units) for a figure at k = 1
-const CONE_K = 0.78;           // held cones are one size, whoever holds them
+const CONE_K = 0.78;           // held cones are one size, whoever holds them…
+const coneScale = (a: { size: number; last: ActorState | null }) => CONE_K * a.size * (a.last?.centre ? 1.7 : 1 + 0.35 * Math.min(1, Math.max(0, a.size - 1)));   // …except in a big picture, where the cone is the point
+const FIGURE_PX = 26e6;        // pixels of figure drawings kept (about 100 MB): big bunnies are big bitmaps
+const GAP = 200;               // set units kept between people walking in a line
 const EPS = 0.18;              // camera elevation, rad
 const PHI_WALK = 0.5;          // a walk is seen nearly side-on…
 const PHI_TURN = 0.8;          // …a turn passes through here…
@@ -84,9 +99,17 @@ const TURN_MIN = 0.3;          // a facing change bigger than this gets a breakd
 const LOOK_HEAD = 0.6;         // how far a standing head turns toward the viewer (0…1)
 const SAY = 2.6, EASE = 0.375; // a framed line's acted beat, and its colour easing
 
-const EXPR = ['neutral', 'resolute', 'pondering', 'content', 'resigned'];
-const X_NEUTRAL = 0, X_PONDERING = 2;
-const exprIndex = (name: string) => Math.max(0, EXPR.indexOf(name));
+/** every face an actor can wear: the lesson's own (FACES), then the frames' (frame-faces.ts), which are the lab's by name */
+const EXPR: FaceLook[] = [...Object.values(FACES), { expr: 'resolute' }, { expr: 'content' }, { expr: 'resigned' }];
+/** a face that blinks as it appears, with its eyes shut: face index → index of its shut-eyed twin */
+const SHUT = new Map<number, number>();
+EXPR.slice().forEach((e, i) => { if (e.blink) SHUT.set(i, EXPR.push({ ...e, lids: -1 }) - 1); });
+const BLINK = 0.3;             // how long a blink stays shut, seconds
+const FACE_IX = Object.fromEntries(Object.keys(FACES).map((f, i) => [f, i])) as Record<Face, number>;
+const X_SMILE = FACE_IX.smile, X_BIG = FACE_IX['big-smile'];
+const exprIndex = (labFace: string) => Math.max(0, EXPR.findIndex((e) => e.expr === labFace));
+/** the face a state asks for */
+const faceOf = (s: { face?: Face; mood?: string }) => FACE_IX[s.face ?? MOOD_FACE[s.mood ?? ''] ?? 'smile'] ?? X_SMILE;
 
 /** frame → the body that acts it (the face and saturation come from frame-faces.ts) */
 const FRAME_BODY: Record<Frame, { pose: string }> = {
@@ -94,6 +117,9 @@ const FRAME_BODY: Record<Frame, { pose: string }> = {
   'end-up': { pose: 'shrug' },
   'get-oneself': { pose: 'jostle' },
 };
+
+/** the sets with a shop counter, which the keeper stands behind */
+const SHOP = (s: SetName | null) => s === 'counter' || s === 'aisle';
 
 const STAND_GAIT = { hipAmp: 0, kneeAmp: 0, ankleAmp: 0, armSwing: 0, elbowSw: 0, pelvRot: 0, list: 0, sway: 0, bounce: 0, lean: 0, stepW: 3, armOut: 9, elbow: 14 };
 
@@ -120,7 +146,7 @@ function derive(d: any, o: { mirror?: boolean; nod?: number; hold?: { side: 'R' 
   if (r) return r;
   r = { ...d, R: d.R, L: d.L };
   if (o.hold) r[o.hold.side] = o.hold.arm;
-  if (o.mirror) { const R = r.R; r.R = r.L; r.L = R; r.tilt = -r.tilt; r.side = -r.side; r.twist = -r.twist; }
+  if (o.mirror) { const R = r.R; r.R = r.L; r.L = R; r.tilt = -r.tilt; r.side = -r.side; r.twist = -r.twist; if (r.turn) r.turn = -r.turn; }
   if (o.nod) r.nod = (r.nod ?? 0) + o.nod;
   DERIVED.set(key, r);
   return r;
@@ -144,12 +170,15 @@ function facing(look: Look | undefined, keeper: boolean) {
 const HOLD_POSE = 'hold-close';
 // the lab exports it as a partial arm; fill in the rest of an arm's fields the way drawing() does
 const HOLD_ARM = (PoseLib as any).HOLD_ARM ? fullDrawing({ R: (PoseLib as any).HOLD_ARM }).R : null;
+/** the same arm held well out to the side, for a cone that is the middle of the picture (centre: 'cone'): three scoops stand clear of the face */
+const SHOW_ARM = fullDrawing({ R: { up: [14, 52], fore: [84, 74], reach: 1.35, hand: 'fist' } }).R;
 const other = (s: 'R' | 'L'): 'R' | 'L' => (s === 'R' ? 'L' : 'R');
 /**
  * Where a held cone goes in a pose (before mirroring): a gripping hand holds it as
  * posed; otherwise the arm the pose doesn't act with takes the held arm.
  */
-function holding(pose: string): { prop: 'R' | 'L'; hold: { side: 'R' | 'L'; arm: any } | null } {
+function holding(pose: string, centre?: string): { prop: 'R' | 'L'; hold: { side: 'R' | 'L'; arm: any } | null } {
+  if (centre && !(POSE_ARM[pose] && !POSE_ARM[pose].grips)) return { prop: 'R', hold: { side: 'R', arm: SHOW_ARM } };
   const pa = POSE_ARM[pose];
   if (pa?.grips) return { prop: pa.arm, hold: null };
   const side = pa ? other(pa.arm) : 'R';
@@ -160,12 +189,16 @@ function holding(pose: string): { prop: 'R' | 'L'; hold: { side: 'R' | 'L'; arm:
 
 const WALK = 0, POSE = 1;
 type Draw = { kind: number; t: number; d: any; phi: number; mirror: boolean; prop: 'R' | 'L' | null };
-type Entry = { draw: number; x: number; expr: number; sat: number; tw: number; t1: number; keys: string[] | null };
+type Entry = { draw: number; x: number; expr: number; sat: number; tw: number; t1: number; keys: string[] | null; sq: number };   // sq: how squashed the top scoop is
 type Actor = {
-  who: string; cast: CastMember; head: any; hue: number; k: number; behind: boolean;
+  who: string; cast: CastMember; head: any; hue: number; k: number; size: number; smear: string; behind: boolean;
+  org: number;                       // where in the room (WORLD) their x is counted from: a set's own left edge
+  last: ActorState | null;           // the state last asked for
   walk: any; stand: any; poser: any; view: any; PP: any; Pj: any; PjP: any;
   draws: Draw[]; drawIx: Map<string, number>;
-  clip: Entry[]; start: number; ei: number; satTo: number; holds: string; flavors: string[];
+  clip: Entry[]; start: number; ei: number; satTo: number; holds: string; treat: Treat | null;
+  loopAt: number; loopEnd: number;   // a looping clip goes from loopEnd (seconds) back to entry loopAt; 0 = plays once
+  leaving: boolean;                  // walking off on their own: scenes shown meanwhile leave them be
   sig: string; phi: number; sp: number; mirror: boolean; x: number; gone: boolean; uid: number; placed: number;
   waits: { t: number; res: () => void }[];
   // tick state
@@ -175,16 +208,30 @@ type Actor = {
 export interface Stage {
   /** show a scene: the set, and everyone in it in their (new) state; returns where bubbles point */
   show(spec: SceneSpec, title?: string): Anchors;
-  /** walk people on or off; `others` stand still. Resolves when everyone has arrived. */
+  /** walk people on, off or along; `others` stand still. Resolves when everyone has arrived; nobody waits for those walking off, unless they are the only ones. */
   walk(set: SetName, others: ActorState[], movers: Mover[], title?: string): Promise<void>;
+  /**
+   * From the counter past its right-hand end, in one shot: the picture moves along with
+   * the walker (set units `to` are the aisle's) and ends on the set 'aisle'. `others` are
+   * the aisle's other actors; whoever else was at the counter is left behind.
+   */
+  follow(who: string, others: ActorState[], to: number): Promise<Anchors>;
+  /** a big smile, and with 'hop' (the default) two hops; resolves when they have landed (the smile stays until their next state). The keeper only ever smiles. */
+  cheer(who: string, how?: 'hop' | 'smile'): Promise<void>;
+  /** everyone hops, slightly out of step */
+  cheerAll(whos: string[]): Promise<void>;
+  /** a scoop falls onto the treat they hold, which becomes `treat` (its last flavour is the one that falls) */
+  plop(who: string, treat: string): Promise<void>;
   /** the first beat of the go-ahead frame, before the line: arms crossed, the pondering face, still facing as before */
   ponder(who: string): void;
-  /** act a framed line by its subject; resolves when the line's beat is over (the body then eases back) */
+  /** act a framed line by its subject; resolves when the line's beat is over (the body then eases back). The keeper only smiles. */
   act(who: string, frame: Frame): Promise<void>;
   /** the tub buttons (counter, when pickable) */
   tubs(): HTMLElement[];
   /** jump every clip to its end (covers, reduced motion) */
   settle(): void;
+  /** resolves when the set's lettering has its fonts: wait for it before snapshot() */
+  ready(): Promise<void>;
   /** the current picture as a canvas, with the set's HTML lettering drawn in (cover export) */
   snapshot(): HTMLCanvasElement;
 }
@@ -208,6 +255,9 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
   cv.className = 'stg-canvas';
   cv.setAttribute('role', 'img');
   const text = document.createElement('div'); text.className = 'stg-text'; text.setAttribute('aria-hidden', 'true');
+  // the lettering slides with the picture inside a layer that stays put and cuts it off at the edges
+  text.style.overflow = 'hidden';
+  const slide = document.createElement('div'); slide.style.cssText = 'position:absolute;inset:0;margin:0'; text.append(slide);
   const hits = document.createElement('div'); hits.className = 'stg-hits';
   host.append(cv, text, hits);
   const ctx = cv.getContext('2d')!;
@@ -216,8 +266,10 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
   /* drawing state */
   let Wpx = 0, U = 1, dpr = 1, cw = 0, chh = 0;
   let set: SetName | null = null, flavor = '', pickable = false;
+  let cam = 0;                   // while the picture moves along: how far it still is from the set's own view (set units, negative = to its left)
+  const org = () => (set ? WORLD[set].x : 0);
   const figPen = new Pencil({ dpr: 1, opts: { ...PENCIL_DEFAULTS, ...LOOKS.watercolour.pencil } }), rec = new Recorder();
-  const cache = new FrameCache(96);
+  const cache = new FrameCache(144);
   const HT = { psi: 0, gaze: 0, faceDrop: 0 };
   const FIG: any = { params: null, head: null, hue: 0, sat: 1, expression: 'neutral', faceLook: LESSON_LOOK, twinkle: 0, blink: 0, psi: 0, gaze: 0, faceDrop: 0, hands: null };
   const RO: any = { scale: 1, boil: 0, flick: 0, shadow: null };
@@ -232,17 +284,18 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
 
   function paintSet() {
     if (!set || !cw) return;
-    const key = `${set}|${flavor}|${cw}x${chh}|${dpr}`;
+    const world = WORLD[set], key = `${world.paint}|${world.paint === 'card' ? flavor : ''}|${cw}x${chh}|${dpr}`;
+    const pw = Math.round(world.w * U * dpr);   // the painting can be wider than the picture (the shop)
     const hit = painted.findIndex((p) => p.key === key);
     if (hit >= 0) { cur = painted[hit]; painted.splice(hit, 1); painted.unshift(cur); return; }
     const t0 = performance.now();
-    const back = document.createElement('canvas'); back.width = cw; back.height = chh;
+    const back = document.createElement('canvas'); back.width = pw; back.height = chh;
     const bctx = back.getContext('2d')!;
     const pen = new Pencil({ dpr });
     const S = BASE_S * U;
     const r = new Recorder();
     r.reset(dpr); r.scale(U, U); drawBack(r, set, { flavor: flavor || undefined });
-    pen.begin(cw, chh); pen.background(bctx);
+    pen.begin(pw, chh); pen.background(bctx);
     pen.replay(r, { scale: S });
     pen.finish(bctx, 0, 0, { grainOver: true });
     r.reset(dpr); r.scale(U, U); drawFront(r, set, {});
@@ -265,7 +318,7 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
   const pct = (r: { x: number; y: number; w: number; h: number }) =>
     `left:${(r.x / SET_W) * 100}%;top:${(r.y / SET_H) * 100}%;width:${(r.w / SET_W) * 100}%;height:${(r.h / SET_H) * 100}%`;
   function letter() {
-    text.innerHTML = ''; hits.innerHTML = '';
+    slide.innerHTML = ''; hits.innerHTML = '';
     if (!set) return;
     const g = GEOM[set];
     if (g.menu && opts.menu) {
@@ -273,12 +326,12 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
         if (!opts.menu![i]) return;
         const s = document.createElement('span'); s.className = 'stg-menu-row';
         s.style.cssText = `${pct(r)};justify-content:center;text-align:center;font-size:${((g.menu!.font / SET_W) * 100).toFixed(2)}cqw`; s.textContent = opts.menu![i].toUpperCase();
-        text.append(s);
+        slide.append(s);
       });
     }
     for (const l of g.labels ?? []) {
       const s = document.createElement('span'); s.className = `stg-label is-${l.role}`; s.style.cssText = pct(l.rect); s.textContent = l.text;
-      text.append(s);
+      slide.append(s);
     }
     if (pickable && g.tubs) {
       g.tubs.forEach((t, i) => {
@@ -303,15 +356,16 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
     // sized to the height the cast asks for, floor to crown, whatever the animal's proportions
     const poser = makePoser(stand.params), crown = poser.pose(standDrawing()).head.y + stand.params.headR;
     return {
-      who, cast: c, head, hue: head.hue, k: c.tall / (crown * BASE_S), behind: false,
+      who, cast: c, head, hue: head.hue, k: c.tall / (crown * BASE_S), size: 1, smear: '', behind: false, org: org(), last: null,
       walk, stand, poser, view: makeView({ phi: Math.PI / 2, eps: EPS }),
       PP: { ...stand.params, headTilt: 0 }, Pj: newProjection(), PjP: newProjection(POSE_JOINTS),
-      draws: [], drawIx: new Map(), clip: [], start: 0, ei: 0, satTo: 1, holds: '', flavors: [],
+      draws: [], drawIx: new Map(), clip: [], start: 0, ei: 0, satTo: 1, holds: '', treat: null, loopAt: 0, loopEnd: 0, leaving: false,
       sig: '', phi: Math.PI / 2, sp: Math.PI / 2, mirror: false, x: 0, gone: false, waits: [], uid: nextUid++, placed: 0,
       key: '', f: null, dx: 0, pdx: 0, bx0: 0, by0: 0, bx1: 0, by1: 0, shadow: [0, 0, 0, 0, 0.5],
     };
   }
-  const find = (who: string) => actors.find((a) => a.who === who && !a.gone);
+  const find = (who: string) => actors.find((a) => a.who === who && !a.gone && !a.leaving);
+  const take = (a: Actor, holds: string | undefined) => { a.holds = holds ?? ''; a.treat = parseTreat(a.holds); };
 
   function drawIndex(a: Actor, kind: number, t: number, d: any, phi: number, mirror: boolean, prop: 'R' | 'L' | null) {
     const k = `${kind}|${kind === WALK ? t : idOf(d)}|${phi.toFixed(3)}|${prop ?? ''}`;
@@ -321,22 +375,28 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
   }
 
   /** where the actor's ground point is, on the set, and its floor */
-  const floorOf = (a: Actor) => (a.behind ? (GEOM[set!].keeperFloor ?? GEOM[set!].floor) + (a.cast.sink ?? 0) : GEOM[set!].floor);
+  function floorOf(a: Actor) {
+    const g = GEOM[set!];
+    if (a.behind) return (g.keeperFloor ?? g.floor) + (a.cast.sink ?? 0);
+    // someone drawn big stands below the picture's edge, so that the ears stay in it
+    return Math.max(g.floor, a.size > 1 ? a.cast.tall * a.size * 1.2 + 24 : 0);
+  }
 
   /* clip building: entries hold a drawing until t1 (seconds from the clip's start) */
-  type Seg = { d: any; phi: number; mirror: boolean; expr: number; dur: number; sat?: number; tw?: number; x?: number; walkT?: number };
+  type Seg = { d: any; phi: number; mirror: boolean; expr: number; dur: number; sat?: number; tw?: number; x?: number; walkT?: number; sq?: number };
   /** prop: the hand a held cone is drawn in (after mirroring), or null */
-  function setClip(a: Actor, segs: Seg[], satTo = 1, prop: 'R' | 'L' | null = null) {
+  function setClip(a: Actor, segs: Seg[], satTo = 1, prop: 'R' | 'L' | null = null, loopAt = -1) {
     let t = 0;
-    if (!a.flavors.length) prop = null;
+    if (!a.treat) prop = null;
     a.clip = segs.map((s) => {
       t += s.dur;
       const draw = s.walkT !== undefined ? drawIndex(a, WALK, s.walkT, null, s.phi, false, prop) : drawIndex(a, POSE, 0, s.d, s.phi, s.mirror, prop);
-      return { draw, x: s.x ?? a.x, expr: s.expr, sat: s.sat ?? 0, tw: s.tw ?? 0, t1: t, keys: null };
+      return { draw, x: s.x ?? a.x, expr: s.expr, sat: s.sat ?? 0, tw: s.tw ?? 0, t1: t, keys: null, sq: s.sq ?? 0 };
     });
+    a.loopAt = Math.max(0, loopAt); a.loopEnd = loopAt >= 0 ? t : 0;
     a.clip[a.clip.length - 1].t1 = Infinity;
     a.start = wall; a.ei = 0; a.satTo = satTo;
-    if (reduce) a.ei = a.clip.length - 1;
+    if (reduce && !a.loopEnd) a.ei = a.clip.length - 1;
   }
   /** resolve when the actor's clip reaches t seconds */
   const until = (a: Actor, t: number) => new Promise<void>((res) => { if (reduce || !isFinite(t)) return res(); a.waits.push({ t: a.start + t, res }); });
@@ -348,7 +408,7 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
   function poseSegs(a: Actor, pose: string, phi: number, mirror: boolean, nod: number, expr: number, h: { side: 'R' | 'L'; arm: any } | null, variant?: string): Seg[] {
     const v = variantOf(hasPose(pose) ? pose : 'stand', variant);
     const play: [number, number | string][] = v.play ?? v.frames.map((_: any, i: number) => [i, 1]);
-    const list = reduce ? play.slice(-1) : play;
+    const list = reduce && !LOOPING.has(pose) ? play.slice(-1) : play;
     return list.map(([fi, hd]) => ({ d: derive(v.frames[fi], { mirror, nod, hold: h }), phi, mirror, expr, dur: Math.max(tick(), holdSec(hd)) }));
   }
   /** the facing last drawn on screen, which a turn starts from (a clip set this same moment has not been drawn) */
@@ -357,7 +417,7 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
   function turnSegs(a: Actor, toPhi: number, d: any, mirror: boolean): Seg[] {
     const from = shownPhi(a);
     if (reduce || Math.abs(toPhi - from) < TURN_MIN) return [];
-    return [{ d, phi: (from + toPhi) / 2, mirror, expr: X_NEUTRAL, dur: tick() }];
+    return [{ d, phi: (from + toPhi) / 2, mirror, expr: X_SMILE, dur: tick() }];
   }
 
   /** what a lesson state looks like as a lab pose */
@@ -373,21 +433,22 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
   function stateTo(a: Actor, s: ActorState) {
     const body = bodyOf(s);
     // what the drawing shows, not how the lesson says it (moods without a body don't restart anything)
-    const sig = `${s.at}|${body}|${s.look ?? ''}|${s.holds ?? ''}`;
+    const expr = faceOf(s);
+    const sig = `${s.at}|${body}|${s.look ?? ''}|${s.holds ?? ''}|${expr}|${s.smear ?? ''}|${s.centre ?? ''}`;
+    a.last = s;
     if (sig === a.sig) return;
     a.sig = sig;
-    a.x = s.at * K;
-    a.holds = s.holds ?? '';
-    a.flavors = a.holds.startsWith('cone:') ? a.holds.slice(5).split('+') : [];
+    a.smear = s.smear ?? '';
+    take(a, s.holds);
     const f = facing(s.look, !!a.cast.keeper);
     if (body === 'sweep-aside' && f.phi !== Math.PI / 2) f.phi = f.mirror ? Math.PI - PHI_SWEEP : PHI_SWEEP;
-    const hd = holding(body), held = a.flavors.length > 0;
-    const segs = [
-      ...turnSegs(a, f.phi, derive(standDrawing(), { mirror: f.mirror, hold: held ? hd.hold : null }), f.mirror),
-      ...poseSegs(a, body, f.phi, f.mirror, f.nod, X_NEUTRAL, held ? hd.hold : null, LAB_VARIANT[body]),
-    ];
+    const hd = holding(body, s.centre), held = !!a.treat;
+    const turn = turnSegs(a, f.phi, derive(standDrawing(), { mirror: f.mirror, hold: held ? hd.hold : null }), f.mirror);
+    const segs = [...turn, ...poseSegs(a, body, f.phi, f.mirror, f.nod, expr, held ? hd.hold : null, LAB_VARIANT[body])];
+    const shut = SHUT.get(expr), end = segs[segs.length - 1];
+    if (shut !== undefined && !reduce && !LOOPING.has(body)) { end.dur = 0.5; segs.push({ ...end, expr: shut, dur: BLINK }, { ...end, dur: 1 }); }   // one blink, then the eyes stay open
     a.phi = f.phi; a.mirror = f.mirror;
-    setClip(a, segs, 1, f.mirror ? other(hd.prop) : hd.prop);
+    setClip(a, segs, 1, f.mirror ? other(hd.prop) : hd.prop, LOOPING.has(body) ? turn.length : -1);
   }
 
   /* ---------------------------------------------------- figure drawings */
@@ -396,7 +457,7 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
   function keyFor(a: Actor, e: Entry, boil: number) {
     if (!e.keys) {
       // a cached drawing is baked at the actor's place: the key names the instance and its placing
-      const b = `${a.uid}.${a.placed}|${e.draw}|${e.expr}|${e.sat}|${e.tw}|${a.holds}|`;
+      const b = `${a.uid}.${a.placed}|${e.draw}|${e.expr}|${e.sat}|${e.tw}|${a.holds}|${a.smear}|${e.sq}|`;
       e.keys = [b + 0, b + 1, b + 2];
     }
     return e.keys[boil];
@@ -412,7 +473,7 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
     let J: any, Pq: any, params: any;
     if (D.kind === WALK) {
       J = a.walk.worldPose(D.t, 0);
-      if (a.flavors.length && carry && D.prop) carry(J, a.walk.params, D.prop, HOLD_ARM ?? undefined);
+      if (a.treat && carry && D.prop) carry(J, a.walk.params, D.prop, HOLD_ARM ?? undefined);
       v.x = J.pelvis.x;
       const keys = J.tipR ? POSE_JOINTS : undefined;
       Pq = keys ? a.PjP : a.Pj;
@@ -420,7 +481,7 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
       headTurn(v, J.gc, a.walk.params.look, a.walk.params.headNod, HT);
       params = a.walk.params; FIG.hands = J.hands ?? null;
     } else {
-      J = a.poser.pose(D.d);
+      J = raise(a.poser.pose(D.d), D.d.hop);
       v.x = 0; Pq = a.PjP;
       projectPose(J, v, Pq, POSE_JOINTS);
       headTurn(v, J.gc, LOOK_HEAD, J.nod, HT);
@@ -428,28 +489,41 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
       params = a.PP; FIG.hands = J.hands;
     }
     rec.reset(dpr);
-    FIG.params = params; FIG.head = a.head; FIG.hue = a.hue;
+    const face = EXPR[e.expr];
+    FIG.params = params; FIG.head = dressed(a.head, face.lids, face.brows, a.smear); FIG.hue = a.hue;
     FIG.sat = 1 + (a.satTo - 1) * e.sat / 3;
-    FIG.expression = EXPR[e.expr];
+    FIG.expression = face.expr; FIG.mouth = face.say; LIVE.faceDrop = HT.faceDrop;
     FIG.twinkle = e.tw ? twinkleAt((e.tw - 0.5) / fps) : 0;   // the glint flashes once, then is gone
-    FIG.psi = HT.psi; FIG.gaze = HT.gaze; FIG.faceDrop = HT.faceDrop;
+    FIG.psi = HT.psi + (D.kind === POSE ? turnBy(D.d) : 0); FIG.gaze = HT.gaze; FIG.faceDrop = HT.faceDrop;
     drawFigure(rec, Pq, v, FIG);
-    if (a.flavors.length && D.prop) {
+    if (a.treat && D.prop) {
       const hnd = Pq['hand' + D.prop];
-      if (hnd) { rec.save(); rec.translate(hnd.x, hnd.y); rec.scale(U * CONE_K, U * CONE_K); drawCone(rec, 0, 0, 1, a.flavors); rec.restore(); }
+      if (hnd) { rec.save(); rec.translate(hnd.x, hnd.y); rec.scale(U * coneScale(a), U * coneScale(a)); drawTreat(rec, 0, 0, 1, a.treat, e.sq); rec.restore(); }
     }
     RO.scale = v.S; RO.boil = e.keys ? e.keys.indexOf(key) : 0; RO.shadow = a.behind ? null : a.shadow;
     const r = cache.render(key, figPen, rec, RO);
-    budget(performance.now() - t0);
+    trim();
+    if (a.size <= 1.2) budget(performance.now() - t0);   // (a big picture is slower and stands still: it says nothing about walking)
     return r;
+  }
+  /** keep the drawings within FIGURE_PX, dropping the longest unused (on-screen ones are the newest) */
+  function trim() {
+    const px = (f: any) => (f.canvas ? f.canvas.width * f.canvas.height : 0), kept = [...cache.map.entries()] as [string, any][];
+    let sum = 0;
+    for (let i = kept.length - 1; i >= 0; i--) {
+      sum += px(kept[i][1]);
+      if (sum > FIGURE_PX && i < kept.length - 8) { const c = kept[i][1].canvas; cache.map.delete(kept[i][0]); if (c) c.width = c.height = 0; }
+    }
+    // spares are reused by whoever comes next, whatever their size: a few are enough
+    while (cache.spare.length > 24) { const f: any = cache.spare.pop(); if (f?.canvas) f.canvas.width = f.canvas.height = 0; }
   }
   function protect(o: Actor) { const m = cache.map, f = m.get(o.key); if (f) { m.delete(o.key); m.set(o.key, f); } }
 
   /** where an actor is recorded: its view at its base x (a walk moves the cached drawing with dx) */
   function placeView(a: Actor) {
-    a.placed++;
+    a.placed++; a.org = org();
     for (const e of a.clip) e.keys = null;
-    const v = a.view, S = BASE_S * a.k * U;
+    const v = a.view, S = BASE_S * a.k * a.size * U;
     v.S = S; v.cx = a.x * U; v.gy = floorOf(a) * U;
     const rx = (a.stand.params.girth + a.stand.params.hipW) * S * 0.9 * dpr;
     a.shadow[0] = v.cx * dpr; a.shadow[1] = v.gy * dpr; a.shadow[2] = rx; a.shadow[3] = Math.max(3, rx * Math.sin(EPS) * 1.1);
@@ -466,7 +540,7 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
     if (nw === cw && nh === chh && nd === dpr) return;
     Wpx = r.width; dpr = nd; U = Wpx / SET_W; cw = nw; chh = nh;
     cv.width = cw; cv.height = chh;
-    figPen.setDensity(dpr);
+    figPen.setDensity(dpr); treatDensity(dpr);
     cache.clear();
     painted.length = 0;
     for (const a of actors) placeView(a);
@@ -485,7 +559,10 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
     const e = a.clip[a.ei];
     if (!e) return;
     const key = keyFor(a, e, a.draws[e.draw].kind === WALK || e.tw ? 0 : boil);
-    a.dx = Math.round((e.x - a.x) * U * dpr);
+    let x = e.x;
+    // while the picture moves (every screen frame), the walker moves with it, not in 8 jumps a second
+    if (cam) { const n = a.clip[a.ei + 1], t0 = a.ei ? a.clip[a.ei - 1].t1 : 0; if (n && isFinite(e.t1)) x += (n.x - e.x) * Math.min(1, Math.max(0, (wall - a.start - t0) / (e.t1 - t0))); }
+    a.dx = Math.round((x - a.x + a.org - org() - cam) * U * dpr);
     if (key === a.key && a.dx === a.pdx && a.f && !full) return;
     if (a.f) grow(a.bx0, a.by0, a.bx1, a.by1);
     a.pdx = a.dx;
@@ -497,16 +574,37 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
     x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(cw, Math.ceil(x1)); y1 = Math.min(chh, Math.ceil(y1));
     const w = x1 - x0, h = y1 - y0; if (w <= 0 || h <= 0 || !cur) return;
     ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
-    ctx.drawImage(cur.back, x0, y0, w, h, x0, y0, w, h);
+    const px = Math.max(0, Math.min(cur.back.width - cw, Math.round((org() + cam) * U * dpr)));
+    ctx.drawImage(cur.back, x0 + px, y0, w, h, x0, y0, w, h);
     for (const a of actors) if (a.behind && a.f && !a.gone) drawFrame(ctx, a.f, a.dx, 0);
-    if (cur.front) drawFrame(ctx, cur.front, 0, 0);
+    if (cur.front) drawFrame(ctx, cur.front, -px, 0);
     for (const a of actors) if (!a.behind && a.f && !a.gone) drawFrame(ctx, a.f, a.dx, 0);
+    if (drop) drawFrame(ctx, drop.f, 0, drop.y);
     ctx.restore();
   }
 
   /* --------------------------------------------- the loop and the meter */
 
   let raf = 0, last = 0, wall = 0, next = 0;
+  /** the picture on the move (follow) and a scoop in the air (plop): these two are drawn every screen frame, not at the drawings' rate */
+  let pan: { t0: number; dur: number; from: number; res: () => void } | null = null;
+  let drop: { f: any; t0: number; dur: number; h: number; y: number; res: () => void } | null = null;
+  function glide() {
+    dirty = false;
+    if (drop) {
+      const u = Math.min(1, (wall - drop.t0) / drop.dur), y = Math.round(-drop.h * (1 - u * u));
+      const f = drop.f; grow(f.x, f.y + Math.min(y, drop.y), f.x + f.w, f.y + f.h + Math.max(y, drop.y));
+      drop.y = y;
+      if (u >= 1) { const r = drop.res; drop = null; r(); }
+    }
+    if (pan) {
+      const u = Math.min(1, (wall - pan.t0) / pan.dur);
+      cam = pan.from * (1 - u * u * (3 - 2 * u));
+      if (u >= 1) { cam = 0; const r = pan.res; pan = null; r(); }
+      slide.style.transform = cam ? `translateX(${(-cam / SET_W) * 100}%)` : '';
+      full = true;
+    }
+  }
   const M = { seen: 0, times: [] as number[], stepped: false };
   let stepDown = false;
   function frame(now: number) {
@@ -514,18 +612,28 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
     let dt = now - last; last = now;
     if (dt > 100) dt = 100; else if (dt < 0) dt = 0;
     wall += dt / 1000;
-    if (wall < next) return;
+    if (wall < next) {
+      if ((!pan && !drop) || !cur || !cw) return;
+      const was = drop;
+      glide();
+      if (full || was !== drop) for (const a of actors) if (!a.gone && a.clip[a.ei]) update(a, lastBoil);   // (a landed scoop is part of its holder's drawing from now on)
+      if (full) { full = false; paint(0, 0, cw, chh); } else if (dirty) paint(dx0, dy0, dx1, dy1);
+      return;
+    }
     next += 1 / fps; if (next < wall) next = wall + 1 / fps;
     step();
   }
+  let lastBoil = 0;
   function step() {
     if (!cur || !cw) return;
-    const boil = reduce ? 0 : boilState(wall, fps / 2, 3);
+    const boil = (lastBoil = reduce ? 0 : boilState(wall, fps / 2, 3));
     missed = false; dirty = false;
+    if (pan || drop) glide();
     for (const a of actors) {
       if (a.gone) continue;
       const tc = wall - a.start;
-      while (a.ei < a.clip.length - 1 && tc >= a.clip[a.ei].t1) a.ei++;
+      if (a.loopEnd && tc >= a.loopEnd) { const t0 = a.loopAt ? a.clip[a.loopAt - 1].t1 : 0; a.start = wall - t0; a.ei = a.loopAt; }
+      else while (a.ei < a.clip.length - 1 && tc >= a.clip[a.ei].t1) a.ei++;
       if (a.waits.length) for (let i = a.waits.length - 1; i >= 0; i--) if (wall >= a.waits[i].t) { a.waits[i].res(); a.waits.splice(i, 1); }
       update(a, boil);
     }
@@ -571,38 +679,49 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
 
   function setScene(s: SetName, fl: string, pick: boolean, title: string) {
     if (title) cv.setAttribute('aria-label', title);
+    if (cam || pan) { cam = 0; slide.style.transform = ''; const r = pan?.res; pan = null; full = true; r?.(); }
+    if (drop) { const r = drop.res; drop = null; full = true; r(); }
     const changed = s !== set || fl !== flavor;
     const pickChanged = pick !== pickable;
     set = s; flavor = fl; pickable = pick;
     if (changed) {
       layout(); paintSet(); full = true;
-      for (const a of actors) { a.behind = !!a.cast.keeper && set === 'counter'; placeView(a); }
+      for (const a of actors) { if (a.leaving) a.gone = true; a.behind = !!a.cast.keeper && SHOP(set); if (a.org !== org()) a.sig = ''; placeView(a); }
     }
     if (changed || pickChanged) letter();
   }
 
   /** bring the cast in line with a list of states: new actors appear, missing ones leave (`keep`: walkers about to move) */
   function cast(list: ActorState[], keep: string[] = []) {
-    for (const a of actors) if (!list.some((s) => s.who === a.who) && !keep.includes(a.who)) a.gone = true;
+    for (const a of actors) if (a.leaving ? list.some((s) => s.who === a.who) || keep.includes(a.who) : !list.some((s) => s.who === a.who) && !keep.includes(a.who)) a.gone = true;
     for (let i = actors.length - 1; i >= 0; i--) if (actors[i].gone) { actors.splice(i, 1); full = true; }
     for (const s of list) {
       let a = find(s.who);
       const fresh = !a;
       if (!a) { a = makeActor(s.who); actors.push(a); a.phi = facing(s.look, !!a.cast.keeper).phi; a.mirror = facing(s.look, !!a.cast.keeper).mirror; a.sp = a.phi; }
-      const behind = !!a.cast.keeper && set === 'counter';
-      if (fresh || behind !== a.behind || a.x !== s.at * K) { a.behind = behind; a.x = s.at * K; placeView(a); }
+      const behind = !!a.cast.keeper && SHOP(set), size = s.size ?? 1, x = placeOf(a, s, size);
+      if (fresh || behind !== a.behind || a.x !== x || a.size !== size || a.org !== org()) { a.behind = behind; a.x = x; a.size = size; a.last = s; a.sig = ''; placeView(a); }
       stateTo(a, s);
     }
     if (!cw) layout();
   }
 
-  /** a speech bubble's tail point: above the standing head, in scene units */
+  /** a drawing's joints in the picture, in set units */
+  function jointsOf(a: Actor, d: any, phi: number, x: number, size = a.size): any {
+    const v = makeView({ phi, eps: EPS, S: BASE_S * a.k * size, cx: x, gy: floorOf(a) }), P: any = newProjection(POSE_JOINTS);
+    return projectPose(a.poser.pose(d), v, P, POSE_JOINTS);
+  }
+  /** where an actor stands (set units): `at`, or with centre: 'cone' wherever puts the held cone there */
+  function placeOf(a: Actor, s: ActorState, size: number) {
+    if (s.centre !== 'cone' || !parseTreat(s.holds)) return s.at * K;
+    const body = bodyOf(s), hd = holding(body, s.centre), f = facing(s.look, !!a.cast.keeper), v = variantOf(hasPose(body) ? body : 'stand', LAB_VARIANT[body]);
+    const P = jointsOf(a, derive(v.frames[v.frames.length - 1], { mirror: f.mirror, hold: hd.hold }), f.phi, 0, size);
+    return s.at * K - P['hand' + (f.mirror ? other(hd.prop) : hd.prop)].x;
+  }
+  /** a speech bubble's tail point (above the standing head) and the head's middle, in scene units */
   function anchorOf(a: Actor) {
-    const v = makeView({ phi: a.phi, eps: EPS, S: BASE_S * a.k, cx: a.x, gy: floorOf(a) });
-    const J = a.poser.pose(standDrawing()), P: any = newProjection(POSE_JOINTS);
-    projectPose(J, v, P, POSE_JOINTS);
-    const r = a.stand.params.headR * v.S;
-    return { x: N(P.head.x), y: N(P.head.y - r * a.cast.lift), headHalf: N(r) };
+    const P = jointsOf(a, standDrawing(), a.phi, a.x + a.org - org()), r = a.stand.params.headR * BASE_S * a.k * a.size;
+    return { x: N(P.head.x), y: N(P.head.y - r * a.cast.lift), headHalf: N(r), head: { x: N(P.head.x), y: N(P.head.y) } };
   }
   function anchors(): Anchors {
     const out: Anchors = { anchors: {} };
@@ -611,6 +730,89 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
     if (t) out.tag = { x: N(t.x), y: N(t.y) };
     return out;
   }
+
+  /* ------------------------------------------------------------- walking */
+
+  type Plan = { a: Actor; actor: ActorState; dir: number; phi: number; from: number; to: number; x0: number; x1: number; span: number; cycles: number; cps: number; delay: number; out: boolean; entering: boolean };
+  /** one walk, worked out but not started: whole cycles of steps from x0 to x1 (set units). exact: start just where they are, even off the picture */
+  function plan(m: Mover, o: { behind?: boolean; exact?: boolean } = {}): Plan {
+    let a = find(m.actor.who);
+    if (!a) { a = makeActor(m.actor.who); actors.push(a); }
+    const size = m.actor.size ?? 1;
+    a.behind = !!o.behind; a.size = size; a.smear = m.actor.smear ?? ''; a.last = m.actor;
+    take(a, m.actor.holds);
+    const from = m.from * K, to = m.to * K, dir = Math.sign(to - from) || 1;
+    const phi = dir > 0 ? PHI_WALK : Math.PI - PHI_WALK, g = a.walk;
+    const step1 = g.stride * Math.abs(Math.cos(phi)) * BASE_S * a.k * size * (a.cast.glide ?? 1);
+    const out = m.to < 0 || m.to > W, along = o.exact || (!out && m.from >= 0 && m.from <= W), far = Math.abs(to - from);
+    const cycles = Math.max(1, along ? Math.round(far / step1) : Math.ceil(far / step1));
+    // moving along between two spots: whole cycles, the steps a touch longer or shorter to fit
+    const span = dir * (along ? far / cycles : step1);
+    // enter: whole cycles ending exactly on the spot; exit: whole cycles from the spot, ending past the edge
+    const x0 = out ? from : to - cycles * span;
+    return { a, actor: m.actor, dir, phi, from, to, x0, x1: x0 + cycles * span, span, cycles, cps: g.cyclesPerSecond() * (m.rate ?? 1), delay: 0, out, entering: !out };
+  }
+  const lasts = (p: Plan) => p.delay + p.cycles / p.cps;
+  const whereAt = (p: Plan, t: number) => p.x0 + (p.x1 - p.x0) * Math.min(1, Math.max(0, (t - p.delay) / (lasts(p) - p.delay)));
+  /**
+   * People walking the same way keep their order: each has a pace of their own, but whoever
+   * would run into the one in front sets off a moment later, or walks a little slower.
+   */
+  function lineUp(plans: Plan[]) {
+    for (const dir of [1, -1]) {
+      const line = plans.filter((p) => p.dir === dir).sort((p, q) => (q.from - p.from) * dir || (q.to - p.to) * dir);
+      line.forEach((p, i) => {
+        if (!i) return;
+        const q = line[i - 1], cps = p.cps;
+        // as far apart as where they stand allows. Going off, where they end is only somewhere past the edge, so it says nothing
+        const near = Math.min(GAP, p.out ? GAP : Math.max(60, (q.x1 - p.x1) * dir), p.x0 > 0 && p.x0 < SET_W ? Math.max(60, (q.x0 - p.x0) * dir) : GAP);
+        const clear = () => {
+          const T = lasts(p), Tq = lasts(q);
+          for (let t = 0; t <= T; t += 0.1) {
+            if (q.out && t >= Tq) return true;
+            const x = whereAt(p, t);
+            if (x > -120 && x < SET_W + 120 && (whereAt(q, t) - x) * dir < near - 1) return false;
+          }
+          return true;
+        };
+        for (p.delay = q.delay; p.delay < q.delay + 4; p.delay += tick()) {
+          for (const r of [1, 0.95, 0.9, 0.85, 0.8]) { p.cps = cps * r; if (clear()) return; }
+        }
+      });
+    }
+  }
+  /** set off; returns how long it takes */
+  function setOff(p: Plan) {
+    const { a, phi, x0, span, cycles, cps } = p, g = a.walk, expr = faceOf(p.actor);
+    a.x = p.entering ? p.to : p.from; a.phi = phi; a.sp = phi; a.mirror = false;
+    placeView(a);
+    const n = Math.max(4, Math.round(fps / cps)), segs: Seg[] = [], ps: 'R' | 'L' = p.dir > 0 ? 'R' : 'L';   // a cone goes in the hand nearest the camera
+    const still = a.treat && HOLD_ARM ? derive(standDrawing(), { hold: { side: ps, arm: HOLD_ARM } }) : standDrawing();
+    if (p.delay) segs.push({ d: still, phi, mirror: false, expr, dur: p.delay, x: x0 });
+    for (let qn = 0; qn <= cycles * n; qn++) segs.push({ d: null, walkT: (qn % n) / n, phi, mirror: false, expr, dur: 1 / (cps * n), x: x0 + (g.travel(qn / n) / g.stride) * span });
+    // stop: stand still, still facing the way they walked
+    segs.push({ d: still, phi, mirror: false, expr, dur: 1e9, x: p.x1 });
+    setClip(a, segs, 1, ps);
+    a.sig = '';
+    a.leaving = p.out;
+    return segs.slice(0, -1).reduce((t, x) => t + x.dur, 0);
+  }
+
+  /** a smile, and nothing else moves */
+  function beam(a: Actor) {
+    for (const e of a.clip) { e.expr = X_BIG; e.keys = null; }
+    a.sig = '';
+  }
+  /** a smile and two hops, from `wait` seconds on */
+  function hop(a: Actor, wait = 0) {
+    const right = shownPhi(a) <= Math.PI / 2 + 1e-6, phi = right ? PHI_3Q : Math.PI - PHI_3Q, mirror = !right;
+    const hd = holding('happy-hop', a.last?.centre), held = !!a.treat, segs = poseSegs(a, 'happy-hop', phi, mirror, 0, X_BIG, held ? hd.hold : null);
+    if (wait) segs.unshift({ d: derive(standDrawing(), { mirror, hold: held ? hd.hold : null }), phi, mirror, expr: X_BIG, dur: wait });
+    a.phi = phi; a.mirror = mirror; a.sig = '';
+    setClip(a, segs, 1, mirror ? other(hd.prop) : hd.prop);
+    return until(a, segs.reduce((t, s) => t + s.dur, 0) - 0.01);
+  }
+  const sleep = (s: number) => new Promise<void>((res) => setTimeout(res, reduce ? 0 : s * 1000));
 
   const api: Stage = {
     show(spec, title = '') {
@@ -625,35 +827,37 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
       cast(others, movers.map((m) => m.actor.who));
       start();
       if (reduce || !movers.length) return;
-      const done: Promise<void>[] = [];
-      for (const m of movers) {
-        let a = find(m.actor.who);
-        if (!a) { a = makeActor(m.actor.who); actors.push(a); }
-        a.behind = false;
-        a.holds = m.actor.holds ?? '';
-        a.flavors = a.holds.startsWith('cone:') ? a.holds.slice(5).split('+') : [];
-        const from = m.from * K, to = m.to * K, dir = Math.sign(to - from) || 1;
-        const phi = dir > 0 ? PHI_WALK : Math.PI - PHI_WALK, cosP = Math.cos(phi);
-        const S = BASE_S * a.k, g = a.walk, cps = g.cyclesPerSecond();
-        const cycles = Math.max(1, Math.ceil(Math.abs(to - from) / Math.abs(g.stride * cosP * S)));
-        const entering = Math.abs(m.from - W / 2) > Math.abs(m.to - W / 2);
-        // enter: whole cycles ending exactly on the spot; exit: whole cycles from the spot, ending past the edge
-        const x0 = entering ? to - cycles * g.stride * cosP * S : from;
-        a.x = entering ? to : from; a.phi = phi; a.sp = phi; a.mirror = false;
-        placeView(a);
-        const n = Math.max(4, Math.round(fps / cps)), segs: Seg[] = [];
-        for (let qn = 0; qn <= cycles * n; qn++) segs.push({ d: null, walkT: (qn % n) / n, phi, mirror: false, expr: X_NEUTRAL, dur: 1 / (cps * n), x: x0 + g.travel(qn / n) * cosP * S });
-        // stop: stand still, still facing the way they walked
-        const ps: 'R' | 'L' = dir > 0 ? 'R' : 'L';   // a cone goes in the hand nearest the camera
-        const stop = a.flavors.length && HOLD_ARM ? derive(standDrawing(), { hold: { side: ps, arm: HOLD_ARM } }) : standDrawing();
-        segs.push({ d: stop, phi, mirror: false, expr: X_NEUTRAL, dur: 1e9, x: entering ? to : x0 + g.travel(cycles) * cosP * S });
-        setClip(a, segs, 1, ps);
-        a.sig = '';
-        done.push(until(a, segs.slice(0, -1).reduce((t, x) => t + x.dur, 0)).then(() => {
-          if (!entering && a) { a.gone = true; full = true; }
-        }));
+      const done: Promise<void>[] = [], off: Promise<void>[] = [], plans = movers.map((m) => plan(m));
+      lineUp(plans);
+      for (const p of plans) {
+        const T = setOff(p), { a, out } = p;
+        (out ? off : done).push(until(a, T).then(() => { if (out) { a.gone = true; full = true; } }));
       }
-      await Promise.all(done);
+      await Promise.all(done.length ? done : off);
+    },
+
+    async follow(who, others, to) {
+      const a = find(who), end: ActorState = { ...(a?.last ?? { who, at: 0 }), at: to, look: 'right', pose: undefined };
+      if (!a || set !== 'counter' || reduce || !cw) return api.show({ set: 'aisle', actors: [...others, end] });
+      // the same painting, seen from further right in a moment: nothing is repainted or redrawn
+      set = 'aisle'; pickable = false; cam = -PAN; full = true;
+      paintSet(); letter();
+      slide.style.transform = `translateX(${(PAN / SET_W) * 100}%)`;
+      const keeper = others.find((o) => CAST[o.who as CastId]?.keeper), k = keeper && find(keeper.who);
+      const inAisle = (x: Actor) => (x.x + x.org - PAN) / K;
+      cast(others.filter((o) => !k || o !== keeper), actors.map((x) => x.who));
+      const p = plan({ actor: end, from: inAisle(a), to }, { exact: true });
+      // brisk: it is a long way, and nobody else has anything to do
+      p.cycles = Math.max(4, Math.round(p.cycles / 1.2)); p.span = (p.x1 - p.x0) / p.cycles; p.cps *= 1.3;
+      const T = setOff(p), waits = [until(a, T), new Promise<void>((res) => { pan = { t0: wall, dur: T, from: -PAN, res }; })];
+      if (k && keeper && Math.abs(inAisle(k) - keeper.at) > 1) {
+        const kp = plan({ actor: keeper, from: inAisle(k), to: keeper.at, rate: 1.3 }, { behind: true, exact: true });
+        kp.delay = Math.max(0, Math.min(0.8, T - lasts(kp)));
+        waits.push(until(k, setOff(kp)));
+      }
+      await Promise.all(waits);
+      for (const x of actors) if (x !== a && !others.some((o) => o.who === x.who)) { x.gone = true; full = true; }
+      return anchors();
     },
 
     ponder(who) {
@@ -664,20 +868,64 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
       const right = shownPhi(a) <= Math.PI / 2 + 1e-6;
       const phi = right ? PHI_WALK : Math.PI - PHI_WALK;
       a.phi = phi; a.mirror = !right;
-      const segs = poseSegs(a, 'arms-crossed', phi, !right, 0, X_PONDERING, null, 'elbows-in');
+      const segs = poseSegs(a, 'arms-crossed', phi, !right, 0, FACE_IX.pondering, null, 'elbows-in');
       a.sig = '';
       setClip(a, segs);
+    },
+
+    async cheer(who, how = 'hop') {
+      const a = find(who);
+      if (!a) return;
+      if (how === 'smile' || a.cast.keeper) { beam(a); return sleep(0.8); }
+      await hop(a);
+    },
+
+    async cheerAll(whos) {
+      const all = whos.map(find).filter((a): a is Actor => !!a);
+      let i = 0;
+      await Promise.all(all.map((a) => (a.cast.keeper ? (beam(a), sleep(0.8)) : hop(a, (i++ % 3) * 1.5 * tick()))));
+    },
+
+    async plop(who, treat) {
+      const a = find(who), t = parseTreat(treat), n = t?.flavors.length ?? 0;
+      if (!a || !t) return;
+      const at = a.clip[a.clip.length - 1], D = a.draws[at.draw], prop = D.prop;
+      const settle_ = () => {
+        // what they hold is now `treat`; the scoop squashes, springs and sits, and the knees give a little under it
+        take(a, treat); a.sig = '';
+        if (a.last) a.last = { ...a.last, holds: treat };
+        const give = (o: any) => ({ ...D.d, ...o }), base = { phi: D.phi, mirror: D.mirror, expr: at.expr, x: at.x };
+        if (D.kind !== POSE) return;
+        setClip(a, reduce ? [{ ...base, d: D.d, dur: 1 }] : [
+          { ...base, d: give({ knees: (D.d.knees ?? 0) + 16, nod: (D.d.nod ?? 0) + 3 }), dur: tick(), sq: 0.3 },
+          { ...base, d: give({ knees: (D.d.knees ?? 0) + 7 }), dur: tick(), sq: -0.12 },
+          { ...base, d: D.d, dur: tick(), sq: 0.07 },
+          { ...base, d: D.d, dur: 1 },
+        ], 1, prop ?? 'R');
+      };
+      if (reduce || !prop || D.kind !== POSE || !n || !cw) { settle_(); full = true; return; }
+      // the scoop alone, drawn where it will land; it falls from above the picture
+      const P = jointsOf(a, D.d, D.phi, a.x + a.org - org()), h = P['hand' + prop], s = coneScale(a), y = h.y + scoopAt(t, n - 1) * s;
+      rec.reset(dpr); rec.scale(U, U); scoop(rec, h.x, y, 30 * s, t.flavors[n - 1], t.flavors[n - 1] + (n - 1));
+      const f = figPen.renderDrawing(rec, { scale: BASE_S * a.k * a.size * U });
+      const c = document.createElement('canvas'); c.width = f.w; c.height = f.h;
+      c.getContext('2d')!.drawImage(f.canvas as unknown as HTMLCanvasElement, 0, 0, f.w, f.h, 0, 0, f.w, f.h);
+      if (drop) { const r = drop.res; drop = null; r(); }
+      const fall = f.y + f.h;
+      await new Promise<void>((res) => { drop = { f: { canvas: c, x: f.x, y: f.y, w: f.w, h: f.h }, t0: wall, dur: 0.44, h: fall, y: -fall, res: () => { settle_(); res(); } }; });
+      await until(a, 4 * tick());
     },
 
     async act(who, fr) {
       const a = find(who);
       if (!a) return;
+      if (a.cast.keeper) { beam(a); return sleep(SAY); }
       const face = FRAME_FACES[fr], body = FRAME_BODY[fr];
       const ex = exprIndex(face.face);
       // turn to the three-quarter view, toward where they were facing
       const was = shownPhi(a), right = was <= Math.PI / 2 + 1e-6;
       const phi = right ? PHI_3Q : Math.PI - PHI_3Q, mirror = !right;
-      const segs: Seg[] = [];
+      const segs: Seg[] = [], hd = holding(body.pose), hold = a.treat ? hd.hold : null;   // what they carry stays in hand
       const v = variantOf(body.pose);
       const play: [number, number | string][] = reduce ? v.play.slice(-1) : v.play;
       let used = 0;
@@ -685,7 +933,7 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
       const twN = (EXPRESSIONS as any)[face.face]?.twinkle && !reduce ? Math.max(1, Math.round(TWINKLE_SECONDS * fps)) : 0;
       let t = 0, k = 0;
       play.forEach(([fi, h], i) => {
-        const d = derive(v.frames[fi], { mirror });
+        const d = derive(v.frames[fi], { mirror, hold });
         const dur = i === play.length - 1 ? Math.max(holdSec(h), SAY - used) : Math.max(tick(), holdSec(h));
         const phiI = i === 0 && !reduce && Math.abs(was - phi) > TURN_MIN ? (was + phi) / 2 : phi;
         // split each drawing into ticks while the colour eases up and the glint flashes
@@ -701,24 +949,32 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
       });
       const sayEnd = t;
       // ease back: the colour steps down, then a breakdown toward standing, then stand
-      const lastD = derive(v.frames[play[play.length - 1][0]], { mirror });
-      const stand = derive(standDrawing(), { mirror });
+      const lastD = derive(v.frames[play[play.length - 1][0]], { mirror, hold });
+      const stand = derive(standDrawing(), { mirror, hold });
       if (!reduce) {
         segs.push({ d: lastD, phi, mirror, expr: ex, dur: EASE / 3, sat: 2 });
-        segs.push({ d: between(lastD, stand, 0.5), phi, mirror, expr: X_NEUTRAL, dur: EASE / 3, sat: 1 });
+        segs.push({ d: between(lastD, stand, 0.5), phi, mirror, expr: X_SMILE, dur: EASE / 3, sat: 1 });
       }
-      segs.push({ d: stand, phi, mirror, expr: X_NEUTRAL, dur: 1e9, sat: 0 });
+      segs.push({ d: stand, phi, mirror, expr: X_SMILE, dur: 1e9, sat: 0 });
       a.phi = phi; a.mirror = mirror;
       // the state it ends in, so a following show() of the same standing state doesn't restart it
-      a.sig = `${a.x / K}|stand|${right ? 'right' : 'left'}|${a.holds}`;
-      setClip(a, segs, face.saturation);
+      a.sig = `${a.x / K}|stand|${right ? 'right' : 'left'}|${a.holds}|${X_SMILE}|${a.smear}|`;
+      setClip(a, segs, face.saturation, mirror ? other(hd.prop) : hd.prop);
       await until(a, sayEnd);
     },
 
     tubs: () => [...hits.querySelectorAll<HTMLElement>('.ry-tub')],
 
+    async ready() {
+      const all = [...slide.querySelectorAll<HTMLElement>('span')];
+      await Promise.all(all.map((el) => document.fonts.load(getComputedStyle(el).font, el.textContent ?? '').catch(() => [])));
+      await document.fonts.ready;
+    },
+
     settle() {
-      for (const a of actors) { a.ei = a.clip.length - 1; for (const w of a.waits) w.res(); a.waits.length = 0; }
+      if (pan) { const r = pan.res; pan = null; cam = 0; slide.style.transform = ''; r(); }
+      if (drop) { const r = drop.res; drop = null; r(); }
+      for (const a of actors) { a.ei = a.clip.length - 1; if (a.leaving) a.gone = true; for (const w of a.waits) w.res(); a.waits.length = 0; }
       full = true; step();
     },
 
@@ -728,10 +984,11 @@ export function createStage(host: HTMLElement, opts: { menu?: string[] } = {}): 
       const g = c.getContext('2d')!;
       g.drawImage(cv, 0, 0);
       const hr = host.getBoundingClientRect(), sx = cw / hr.width;
-      for (const el of text.querySelectorAll<HTMLElement>('span')) {
+      for (const el of slide.querySelectorAll<HTMLElement>('span')) {
         const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
         g.font = `${cs.fontWeight} ${parseFloat(cs.fontSize) * sx}px ${cs.fontFamily}`;
-        g.fillStyle = cs.color; g.textBaseline = 'middle';
+        if ('letterSpacing' in g) (g as any).letterSpacing = cs.letterSpacing === 'normal' ? '0px' : `${parseFloat(cs.letterSpacing) * sx}px`;
+        g.fillStyle = cs.color; g.globalAlpha = Number(cs.opacity) || 1; g.textBaseline = 'middle';
         g.textAlign = cs.textAlign === 'center' ? 'center' : 'left';
         const x = (cs.textAlign === 'center' ? r.left + r.width / 2 : r.left) - hr.left;
         g.fillText(el.textContent ?? '', x * sx, (r.top + r.height / 2 - hr.top) * sx, r.width * sx);

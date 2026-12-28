@@ -29,7 +29,9 @@ lab's library ({"bun": "wren"}); a character not listed there gets no file of th
 and the site plays the plain recording. The voice "own" ({"bun": "own"}) is for a character
 played by a real voice actor: only takes performed for them (<key>.<castId>.wav) are used,
 polished and not converted. "own:plum:high" also re-voices them with one of the childlike
-voices (audio-voice-kid.py) and a pitch: low, mid or high. A take is kept once, in the first lesson that speaks it; the
+voices (audio-voice-kid.py) and a pitch: low, mid or high; "own:slow-2:deep" makes them deeper
+(audio-voice-deep.py). audio/lessons/keeper/<kind>-<n>.wav are the shopkeeper's noises and
+asides, for any lesson, in the moose's voice. A take is kept once, in the first lesson that speaks it; the
 site finds it from the chapter's other lessons.
 
 Design notes
@@ -95,6 +97,8 @@ SPEAKER = "author"
 # in casting.json: this character has a voice actor, so only takes performed for them are used
 OWN = "own"
 # the child's timbre profile and the voices made from it (git-ignored)
+KEEPER, KEEPER_DIR = "moose", "keeper"    # the shopkeeper's noises: a folder of their own
+WHOLE = ("hum-1", "laugh-3")              # of those, the ones with pauses in them: never trimmed
 KID_VOICES = Path("audio") / "lessons" / "takes-icecream-kids" / "voices"
 
 
@@ -142,7 +146,9 @@ def spoken_pairs(d):
                 blank = int(s["blank"])
                 lines = lines[max(0, blank - 1):blank + 1]
             for l in lines:
-                out[l.get("clip", l["say"]), l["who"]] = True
+                out[l["say"], l["who"]] = True
+                if "clip" in l:     # a recording made for this line
+                    out[l["clip"], l["who"]] = True
         elif t in ("flavor-meet", "flavor-name"):   # of the children on the slide, the middle one says it
             out[s["flavor"], s["cast"][len(s["cast"]) // 2]] = True
         elif t in ("word-meet", "word-name"):
@@ -182,6 +188,7 @@ class Job:
     def __init__(self, root, lab, lesson, key, who, voice=None):
         own_voice = bool(voice) and voice.split(":")[0] == OWN
         self.kid = voice.split(":")[1:] if own_voice and ":" in voice else None  # [voice, pitch]
+        self.deep = bool(self.kid) and self.kid[-1] == "deep"
         self.who, self.voice = who, None if own_voice and not self.kid else voice
         self.name = key + ("." + who if who else "")
         self.id = "%s/%s" % (lesson, self.name)
@@ -189,7 +196,8 @@ class Job:
         own = rec / (self.name + ".wav")
         self.src = own if own_voice or own.exists() else rec / (key + ".wav")
         self.recorded = self.src.exists()
-        self.recipe = root / KID_VOICES / "kid-voices.json" if self.kid else \
+        self.recipe = TOOLS / "audio-voice-deep.py" if self.deep else \
+            root / KID_VOICES / "kid-voices.json" if self.kid else \
             lab / "voice-conversion" / "voices" / (voice + ".json") if self.voice else None
         self.out = root / "site" / "public" / "audio" / "lessons" / lesson / (self.name + ".mp3")
 
@@ -243,7 +251,7 @@ def convert(jobs, polished, lab, tmp):
     vc = lab / "voice-conversion"
     py = vc / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     script, models = vc / "scripts" / "convert.py", vc / "models"
-    kids = [k for k, j in enumerate(jobs) if j.kid]
+    kids = [k for k, j in enumerate(jobs) if j.kid and not j.deep]
     if not vc.is_dir():
         raise RuntimeError("no voice-conversion/ in %s (set --lab or CHARACTERS_DIR)" % lab)
     if not py.exists():
@@ -259,6 +267,13 @@ def convert(jobs, polished, lab, tmp):
         ins[src] = tmp / ("in-%03d.wav" % len(ins))
         wavfile.write(str(ins[src]), sr, x.astype(np.float32))
     outs = [tmp / ("out-%03d.wav" % i) for i in range(len(jobs))]
+    deep = [k for k, j in enumerate(jobs) if j.deep]
+    if deep:
+        f = tmp / "deep-jobs.json"
+        f.write_text(json.dumps([{"voice": jobs[k].kid[0], "in": str(ins[jobs[k].src]),
+                                  "out": str(outs[k])} for k in deep]), encoding="utf-8")
+        if subprocess.run([str(py), str(TOOLS / "audio-voice-deep.py"), str(f)]).returncode:
+            raise RuntimeError("audio-voice-deep.py failed; its own message is above")
     # a child's lines: three processes, each with its own copy of the model
     parts = [p for p in (kids[k::3] for k in range(3)) if p]
     procs = []
@@ -299,7 +314,9 @@ def render(todo, root, lab, manifest):
         polished = {}               # one polished take per recording, shared by its voices
         for src in dict.fromkeys(j.src for j in todo):
             try:
-                x, sr, rep = audio_polish.polish(str(src), POLISH)
+                whole = src.parent.name == KEEPER_DIR and src.stem in WHOLE
+                x, sr, rep = audio_polish.polish(
+                    str(src), argparse.Namespace(**vars(POLISH), no_trim=whole))
                 if not np.isfinite(rep["lufs_in"]):
                     raise ValueError("the recording is silent")
                 polished[src] = x, sr
@@ -322,7 +339,8 @@ def render(todo, root, lab, manifest):
                     y, sr = load(str(wav))
                     want = len(polished[j.src][0]) / polished[j.src][1]
                     # one sample of rounding each way, for the resampling
-                    if abs(len(y) / sr - want) > 2.0 / CONVERTER_SR:
+                    # (a deepened take may run slower; it has its own timing anyway)
+                    if not j.deep and abs(len(y) / sr - want) > 2.0 / CONVERTER_SR:
                         raise ValueError("converted to %.4f s from %.4f s; lip-sync cues "
                                          "would not fit" % (len(y) / sr, want))
                     publish(j, level(y, sr), sr, stamps[j.id], manifest, tmp)
@@ -410,6 +428,13 @@ def main():
                 and i.rpartition("/")[2] not in names]
         if gone:
             print("  published but no longer used (delete by hand): %s" % ", ".join(gone))
+
+    if not args.lesson and KEEPER in casting:
+        noises = [Job(root, lab, KEEPER_DIR, p.stem, None, casting[KEEPER])
+                  for p in sorted((root / "audio" / "lessons" / KEEPER_DIR).glob("*.wav"))]
+        old = [j for j in noises if j.stale(manifest.get(j.id), args.force)]
+        todo += old
+        print("%s: %d noises and asides, %d to do" % (KEEPER_DIR, len(noises), len(old)))
 
     if args.dry_run:
         print("%d to do; nothing written" % len(todo))

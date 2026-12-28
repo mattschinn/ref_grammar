@@ -1,87 +1,118 @@
 /* Picture lessons (Chapter 1+). Prefix .pl-.
-   Two colour regimes, on purpose:
-   - Inside the stage (scene, bubbles, tags) colours are physical: the art
-     keeps its own palette in light and dark mode, like a picture book.
-   - Outside the stage (tiles, buttons, notes) everything comes from the
-     generated --cl-* tokens, so the chrome re-themes with the site. */
+   Everything in the player is paper, graphite and watercolour, with the same physical
+   colours in light and dark mode, like a picture book. The bubbles, tiles, board, rack
+   and buttons are pictures drawn by the icons' pencil (src/lib/icon-art/frames.ts,
+   rendered by scripts/lesson-icons.mjs --frames) and stretched here with border-image:
+   see "the paper pieces". Only the lesson index takes its colours from the --cl-* tokens. */
 
-/* Letter-board and sign faces (OFL; subset to Latin + accents, see public/fonts/picture-lessons/).
-   PL Board: Archivo, narrowed to 88% width, semibold: the white plastic capitals of a felt letter board.
-   PL Sign: Besley (a Clarendon revival), extra-bold: the shop's painted sign. */
+/* Faces (OFL; subset, see public/fonts/picture-lessons/).
+   PL Sign: Besley (a Clarendon revival), extra-bold: the shop's painted sign.
+   PL Chalk: Caveat Brush: the menu's chalk capitals. It has every accented capital the
+   words need but Ṙ (no flavour has one). size-adjust: its letters are small for their
+   size, and the stage sizes the menu rows for an ordinary face.
+   PL Board: Archivo, semibold: the felt letter board (tucked away). */
 @font-face { font-family: 'PL Board'; src: url('/ref_grammar/fonts/picture-lessons/archivo-board.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'PL Sign'; src: url('/ref_grammar/fonts/picture-lessons/besley-sign.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'PL Chalk'; src: url('/ref_grammar/fonts/picture-lessons/caveatbrush-chalk.woff2') format('woff2'); font-display: swap; size-adjust: 118%; }
 
-/* The lesson page gives the picture the room: no reading-column cap, a small
-   title, and a stage sized to the window (16:9, leaving ~12rem for the title,
-   the progress bar and the first row of tiles below). */
-html:has(.pl-lesson) .sl-container { max-width: none; }
-html:has(.pl-lesson) .content-panel:has(h1#_top) { padding-block: 0.6rem 0.2rem; }
-html:has(.pl-lesson) h1#_top { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.01em; color: var(--cl-ui-muted); }
-html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; border-top: none; }
+/* — the shell: the picture gets the window —
+   A slim site header, the lesson's own controls in it (in a row of their own on a narrow
+   screen), the scene as large as the rest allows, and the tiles or the board docked at
+   the bottom edge, over the foot of the scene when they are tall. The scene keeps one
+   size through the whole lesson, whatever is docked. */
+html:has(.pl-lesson) { --pl-ink: #2E2A28; --pl-paper: #FBF7EE; /* here, for a dragged tile hangs on the body */ --sl-nav-height: 3rem; --sl-nav-pad-y: 0.3rem; scroll-padding-top: 3rem; }
+html:has(.pl-lesson) main { padding: 0; }
+html:has(.pl-lesson) .main-pane { isolation: auto; } /* so the controls can sit in the header */
+html:has(.pl-lesson) .sl-container { max-width: none; margin: 0; }
+html:has(.pl-lesson) .content-panel:has(h1#_top) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } /* the title: for the ear only */
+html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding: 0.4rem 0 0; border: 0; }
+html:has(.pl-lesson) .content-panel footer { display: none; }
+html:has(.pl-lesson) astro-dev-toolbar { display: none; } /* it sits on the tiles while developing */
 
 .pl-lesson {
-  --pl-ink: #26324D;
-  --pl-paper: #FBF7EE;
-  --pl-w: min(100%, max(34rem, calc((100dvh - var(--sl-nav-height, 4rem) - 12rem) * 16 / 9)));
+  --pl-head: 2.9rem; /* the row of controls */
+  --pl-foot: 3.6rem; /* below the scene, for one row of tiles */
+  --pl-avail: calc(100vw - var(--sl-content-inline-start, 0rem));
+  --pl-w: min(var(--pl-avail) - 0.8rem, (100dvh - var(--sl-nav-height, 3rem) - 0.4rem - var(--pl-head) - var(--pl-foot)) * 16 / 9);
+  --pl-gutter: calc((var(--pl-avail) - var(--pl-w)) / 2);
+  position: relative;
+  width: var(--pl-w);
+  margin-inline: auto;
 }
-/* with the letter board up, the picture gives way so both fit in the window */
-.pl-lesson:has(.pl-boardwrap) { --pl-w: min(100%, max(26rem, calc((100dvh - var(--sl-nav-height, 4rem) - 27rem) * 16 / 9))); }
 .pl-cl { font-family: var(--cl-font-conlang); font-style: normal; }
+.pl-lesson button { font: inherit; cursor: pointer; color: inherit; }
 
-/* — top bar — */
-.pl-top { position: relative; display: flex; align-items: center; gap: 0.6rem; margin: 0 auto 0.5rem; width: var(--pl-w); }
-.pl-bar { flex: 1; height: 0.55rem; border-radius: 99px; background: var(--cl-card-bg); border: 1px solid var(--cl-card-border); overflow: hidden; }
-.pl-bar-fill { display: block; height: 100%; width: 0; background: var(--cl-accent); transition: width 0.4s ease; }
-.pl-lesson button { font: inherit; cursor: pointer; }
-.pl-mute { background: none; border: none; font-size: 1.2rem; padding: 0.1rem 0.2rem; line-height: 1; }
-.pl-back, .pl-skip, .pl-menu-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  min-height: 2rem;
-  padding: 0.1rem 0.7rem;
-  border: 1px solid var(--cl-card-border);
-  border-radius: 99px;
-  background: var(--cl-card-bg);
-  color: var(--cl-ui-text);
-  white-space: nowrap;
+/* wide: the scene and the dock share one box, the window's height */
+@media (min-aspect-ratio: 11/10) {
+  .pl-lesson { display: grid; grid-template-columns: 100%; align-content: start; --pl-full: calc(100dvh - var(--sl-nav-height, 3rem) - 0.4rem); /* in a squarish window the dock stays close under the scene */ height: min(var(--pl-full), 56.25vw + 7rem + var(--pl-head)); }
+  .pl-lesson > .pl-top { grid-row: 1; }
+  .pl-lesson > .pl-stage { grid-area: 2 / 1; align-self: start; }
+  .pl-lesson > .pl-below { grid-area: 2 / 1; align-self: end; min-height: 0; height: min(var(--pl-full) - var(--pl-head), 56.25vw + 7rem); align-content: end; }
 }
-.pl-lesson :is(.pl-back, .pl-skip, .pl-menu-btn) { font-size: 0.9rem; }
-.pl-top button:hover:not(:disabled) { border-color: var(--cl-accent); }
-.pl-top button:disabled { opacity: 0.4; cursor: default; }
-/* the sections of the lesson, to jump between (Starlight spaces neighbours out: not here) */
-.pl-lesson .pl-top > *, .pl-lesson .pl-menu > * { margin-top: 0; }
+/* tall (a phone): the scene a little way down, the dock under it */
+@media (max-aspect-ratio: 11/10) {
+  .pl-lesson > .pl-stage { margin-top: max(0rem, (100dvh - 38rem) / 3); }
+  .pl-lesson > .pl-below { padding-top: 1rem; }
+  .pl-finish > :last-child { margin: 0; }
+}
+
+/* — the paper pieces: a drawn frame each, its corners at a fixed size, the rest stretched — */
+.pl-bubble, .pl-tag, .pl-tile, .pl-slots .pl-slot, .pl-board, .pl-tray, .pl-scoop, .pl-score, .pl-menu, .pl-see, .pl-bar {
+  --art: url('/ref_grammar/lessons/icons/frames/button.png');
+  --cut: 40; /* of the picture, which is twice CSS size */
+  --edge: 20px;
+  --out: 3px;
+  border: 1px solid transparent;
+  border-image: var(--art) var(--cut) fill / var(--edge) / var(--out) stretch;
+  background: none;
+}
+
+/* every piece fetched with the page, so none turns up late in the middle of a step */
+.pl-lesson::after { content: url('/ref_grammar/lessons/icons/frames/button.png') url('/ref_grammar/lessons/icons/frames/trough.png') url('/ref_grammar/lessons/icons/frames/paint.png') url('/ref_grammar/lessons/icons/frames/bubble.png') url('/ref_grammar/lessons/icons/frames/tail.png') url('/ref_grammar/lessons/icons/frames/bubble-you.png') url('/ref_grammar/lessons/icons/frames/tail-you.png') url('/ref_grammar/lessons/icons/frames/tag.png') url('/ref_grammar/lessons/icons/frames/line.png') url('/ref_grammar/lessons/icons/frames/drop.png') url('/ref_grammar/lessons/icons/frames/drop-over.png') url('/ref_grammar/lessons/icons/frames/wave.png') url('/ref_grammar/lessons/icons/frames/thought.png') url('/ref_grammar/lessons/icons/frames/puff.png') url('/ref_grammar/lessons/icons/frames/dot.png') url('/ref_grammar/lessons/icons/frames/bang.png') url('/ref_grammar/lessons/icons/frames/tile.png') url('/ref_grammar/lessons/icons/frames/board.png') url('/ref_grammar/lessons/icons/frames/slot.png') url('/ref_grammar/lessons/icons/frames/slot-over.png') url('/ref_grammar/lessons/icons/frames/letter.png') url('/ref_grammar/lessons/icons/frames/letter-wrong.png') url('/ref_grammar/lessons/icons/frames/letter-right.png') url('/ref_grammar/lessons/icons/frames/rack.png') url('/ref_grammar/lessons/icons/frames/button-on.png') url('/ref_grammar/lessons/icons/frames/sprinkles.png'); position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+
+/* — the controls — */
+.pl-top { position: relative; z-index: 20; display: flex; align-items: center; gap: 0.35rem; height: var(--pl-head); padding-inline: 0.2rem; }
+.pl-bar { --art: url('/ref_grammar/lessons/icons/frames/trough.png'); --cut: 24; --edge: 12px; --out: 2px; flex: 1; height: 1.35rem; margin-inline: 0.3rem; display: flex; align-items: center; padding-inline: 5px; }
+.pl-bar-fill { display: block; height: 0.72rem; width: 0; border-radius: 99px; background: url('/ref_grammar/lessons/icons/frames/paint.png') -8px 50% / 520px 26px; transition: width 0.4s ease; }
+.pl-top > button { --ry-icon: 2.1rem; flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 0; border-radius: 0.6rem; background: none; line-height: 1; }
+.pl-top > button:hover:not(:disabled) { background: var(--cl-highlight-bg); }
+.pl-top > button:disabled { opacity: 0.35; cursor: default; }
+.pl-lesson :is(button, a):focus-visible { outline: 2px solid #4E86C4; outline-offset: 1px; border-radius: 0.6rem; }
+@media (min-width: 64rem) and (min-aspect-ratio: 11/10) {
+  .pl-lesson { --pl-head: 0rem; }
+  .pl-top { position: fixed; top: 0; left: 50%; width: min(52rem, 100vw - 46rem); height: var(--sl-nav-height, 3rem); transform: translateX(-50%); }
+  html:has(.pl-lesson) site-search > button { display: none; } /* Ctrl K still opens it */
+}
+/* the sections of the lesson, to jump between: their icons */
 .pl-menu {
+  --ry-icon: 2.6rem;
   position: absolute;
   right: 0;
   top: calc(100% + 0.35rem);
   z-index: 20;
-  width: max-content;
-  max-width: 100%;
   display: flex;
-  flex-direction: column;
-  padding: 0.35rem;
-  border: 1px solid var(--cl-card-border);
-  border-radius: 0.8rem;
-  background: var(--cl-card-bg);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem;
+  max-width: min(31rem, 100%);
+  padding: 0.6rem;
+  color: var(--pl-ink);
 }
 .pl-menu[hidden] { display: none; }
-.pl-menu button, .pl-menu a { display: flex; align-items: center; gap: 0.6em; padding: 0.4rem 0.7rem; border: none; border-radius: 0.5rem; background: none; color: var(--cl-ui-text); text-align: start; text-decoration: none; }
-.pl-menu :is(button, a):hover { background: var(--cl-highlight-bg); }
-.pl-menu [aria-current] { font-weight: 700; }
-.pl-menu hr { width: 100%; margin: 0.3rem 0; border: none; border-top: 1px solid var(--cl-card-border); }
+.pl-menu button, .pl-menu a { display: flex; align-items: center; gap: 0.5em; padding: 0.4rem; border: none; border-radius: 0.7rem; background: none; color: var(--pl-ink); text-decoration: none; }
+.pl-menu :is(button, a):hover { background: rgba(240, 183, 60, 0.28); }
+.pl-menu [aria-current] { background: rgba(240, 183, 60, 0.5); }
+.pl-menu button:disabled { opacity: 0.35; }
+.pl-menu hr { width: 100%; margin: 0; border: none; }
 
 /* — stage — */
 .pl-stage {
   position: relative;
-  scroll-margin-top: calc(var(--sl-nav-height, 4rem) + 0.5rem);
-  width: var(--pl-w);
-  margin-inline: auto;
+  width: 100%;
   aspect-ratio: 16 / 9;
   container-type: inline-size;
   border-radius: 0.35rem;
-  border: 0.4rem solid #F6EEDC; /* a postcard's white border */
+  border: clamp(3px, 0.4vw, 6px) solid #F6EEDC; /* a postcard's white border */
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 6px 18px rgba(0, 0, 0, 0.08);
   overflow: hidden;
   background: #F6EEDC;
@@ -122,42 +153,67 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 /* — speech bubble — */
 .pl-bubble, .pl-tag {
   position: absolute;
-  font-size: clamp(15px, 3.3cqw, 30px);
+  font-size: clamp(16px, 3cqw, 40px);
   line-height: 1.2;
   color: var(--pl-ink);
-  background: var(--pl-paper);
-  border: max(2px, 0.3cqw) solid var(--pl-ink);
-  border-radius: 1.1em;
-  padding: 0.35em 0.75em;
-  margin-bottom: 0.9em;
+  padding: 0.4em 0.85em;
+  margin-bottom: 0.95em;
   white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 0.35em;
   transition: margin-bottom 0.2s ease, opacity 0.2s ease;
 }
-.pl-bubble::after {
+.pl-bubble { --art: url('/ref_grammar/lessons/icons/frames/bubble.png'); --cut: 64; --edge: min(32px, 1.1em); }
+.pl-bubble::after { /* the tail, laid over the bubble's lower line */
   content: '';
   position: absolute;
-  left: calc(var(--tail, 50%) - 0.45em);
-  bottom: -0.55em;
-  width: 0.8em;
-  height: 0.8em;
-  background: var(--pl-paper);
-  border-right: inherit;
-  border-bottom: inherit;
-  transform: rotate(45deg) skew(8deg, 8deg);
+  left: calc(var(--tail, 50%) - 0.55em);
+  bottom: calc(5px - 1em);
+  width: 1.1em;
+  height: 1em;
+  background: url('/ref_grammar/lessons/icons/frames/tail.png') 0 0 / 100% 100%;
 }
 .pl-bubble.is-away { display: none; } /* stepped aside for a thought */
-.pl-bubble.is-dim { opacity: 0.55; }
-.pl-bubble.is-you { border-color: #C9962C; box-shadow: 0 0 0 0.25em rgba(241, 216, 134, 0.5); }
-.pl-wait { color: #9A9387; letter-spacing: 0.1em; animation: pl-breathe-text 1.6s ease-in-out infinite; }
-@keyframes pl-breathe-text { 50% { opacity: 0.35; } }
-.pl-tag { margin-bottom: 0; transform: translateY(50%); border-radius: 0.5em; }
-.pl-said:empty { display: none; }
-.pl-said { display: inline-flex; gap: 0.3em; }
+.pl-bubble.is-dim { opacity: 0.6; }
+/* the learner's own line, and the bubble a tapped tile goes to: yellow paper */
+.pl-bubble:is(.is-you, .is-aim) { --art: url('/ref_grammar/lessons/icons/frames/bubble-you.png'); }
+.pl-bubble:is(.is-you, .is-aim)::after { background-image: url('/ref_grammar/lessons/icons/frames/tail-you.png'); }
+/* a name on a slip of paper, in big letters */
+.pl-tag { --art: url('/ref_grammar/lessons/icons/frames/tag.png'); --cut: 32; --edge: 16px; font-size: clamp(22px, 4.6cqw, 64px); padding: 0.12em 0.7em 0.18em; margin-bottom: 0; transform: translateY(50%); }
 
-.pl-lesson .pl-say { background: none; border: none; padding: 0; font-size: 0.7em; line-height: 1; }
+/* a click says the line again */
+.pl-bubble.is-say { cursor: pointer; }
+.pl-bubble.is-say:hover { filter: brightness(1.03); }
+.pl-bubble.is-say:focus-visible { outline: none; filter: drop-shadow(0 0 0.3rem #F0B73C); }
+/* "again": a bare curved arrow in the bubble */
+.pl-lesson .pl-bubble .pl-see { --ry-icon: 1.35em; border: 0; border-image: none; padding: 0.1em; margin: -0.2em -0.45em -0.2em 0; line-height: 1; }
+.pl-bubble .pl-see:hover:not(:disabled) img { transform: rotate(-25deg); }
+.pl-bubble .pl-see img { transition: transform 0.2s ease; }
+
+/* The blanks of an empty bubble, one per word and as long as the word, so a sentence
+   looks like one: a pencil line each, and the next to fill a dashed yellow box, big
+   enough to hit. */
+.pl-slots { display: inline-flex; align-items: center; gap: 0.35em; min-height: 1.6em; }
+.pl-slots .pl-slot { display: inline-flex; justify-content: center; align-items: center; min-width: max(1.5em, var(--n, 4) * 0.5em); height: 1.5em; background: url('/ref_grammar/lessons/icons/frames/line.png') 50% 88% / 100% 0.28em no-repeat; }
+.pl-slots .pl-slot.is-filled { min-width: 0; background: none; }
+.pl-slots .pl-slot.is-active {
+  --art: url('/ref_grammar/lessons/icons/frames/drop.png');
+  --cut: 36;
+  --edge: 0.55em;
+  --out: 3px;
+  min-width: max(2.4em, var(--n, 4) * 0.56em);
+  background: none;
+  animation: pl-breathe 1.6s ease-in-out infinite;
+}
+/* while a tile is in the air its places stand out; the one under it fills */
+body:has(> .pl-ghost) .pl-slots .pl-slot:not(.is-filled) { animation: none; filter: drop-shadow(0 0 0.2em #F0B73C); }
+.pl-slots .pl-slot.is-over { --art: url('/ref_grammar/lessons/icons/frames/drop-over.png'); --cut: 36; --edge: 0.55em; --out: 3px; animation: none; scale: 1.08; }
+.pl-bubble.is-over { scale: 1.05; }
+@keyframes pl-breathe { 50% { opacity: 0.6; } }
+.pl-slots .pl-slot:not(.is-active, .is-over) { border-image: none; }
+/* a line to listen to, with nothing written (or recorded yet) */
+.pl-blankline { display: inline-block; width: 4.6em; height: 1.25em; background: url('/ref_grammar/lessons/icons/frames/wave.png') 50% / contain no-repeat; opacity: 0.75; }
 
 /* a framed line's face icon (planning/lessons-plan.md §15): at the bubble's leading edge,
    vertically centred. Negative block margins keep the bubble's height, so collisions and
@@ -165,52 +221,31 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 .pl-frame { flex: none; display: block; width: 1.65em; height: 1.65em; margin: -0.22em 0 -0.22em -0.4em; }
 .pl-frame svg { display: block; width: 100%; height: 100%; }
 
-/* the empty slot a tile drops into */
-.pl-drop {
-  display: inline-block;
-  min-width: 4.2em;
-  height: 1.25em;
-  border-radius: 0.5em;
-  border: 0.12em dashed #B8AE9F;
-  background: repeating-linear-gradient(90deg, transparent 0 0.4em, rgba(0, 0, 0, 0.02) 0.4em 0.8em);
-  animation: pl-breathe 1.8s ease-in-out infinite;
-}
-.pl-drop.is-over { border-color: #6FBF73; background: rgba(111, 191, 115, 0.18); animation: none; }
-@keyframes pl-breathe { 50% { border-color: #8A8580; } }
-
-/* — thought bubble: a cloud with two trailing puffs — */
+/* — thought bubble: a cloud, and three puffs to the thinker's head (placed by the engine) — */
 .pl-thought {
   position: absolute;
   margin-bottom: 1.6em;
-  font-size: clamp(14px, 3cqw, 28px);
-  background: var(--pl-paper);
-  border: max(2px, 0.3cqw) solid var(--pl-ink);
-  border-radius: 50%;
-  padding: 0.3em 0.9em;
+  font-size: clamp(14px, 2.7cqw, 36px);
+  color: var(--pl-ink);
+  background: url('/ref_grammar/lessons/icons/frames/thought.png') 0 0 / 100% 100%;
+  padding: 0.75em 1.25em;
   transition: transform 0.25s ease, opacity 0.3s ease;
 }
-.pl-thought::before, .pl-thought::after {
-  content: '';
-  position: absolute;
-  background: var(--pl-paper);
-  border: inherit;
-  border-radius: 50%;
-}
-.pl-thought::before { width: 0.65em; height: 0.65em; left: calc(var(--tail, 50%) + 0.2em); bottom: -0.95em; }
-.pl-thought::after { width: 0.38em; height: 0.38em; left: calc(var(--tail, 50%) + 0.75em); bottom: -1.6em; }
+.pl-puff { position: absolute; width: 0.5em; height: 0.45em; background: url('/ref_grammar/lessons/icons/frames/puff.png') 0 0 / 100% 100%; }
+.pl-puff:nth-of-type(1) { width: 0.95em; height: 0.85em; }
+.pl-puff:nth-of-type(2) { width: 0.7em; height: 0.62em; }
 /* making up one's mind: three dots swell in turn, then "!", then (the learner's own order) the cone */
 .pl-thought-in { display: flex; align-items: center; justify-content: center; width: 3.2em; height: 3em; }
 .pl-dots { display: flex; gap: 0.38em; }
-.pl-dots i { width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--pl-ink); animation: pl-dot 1.2s ease-in-out infinite; }
+.pl-dots i { width: 0.5em; height: 0.5em; background: url('/ref_grammar/lessons/icons/frames/dot.png') 50% / 100% 100% no-repeat; animation: pl-dot 1.2s ease-in-out infinite; }
 .pl-dots i:nth-child(2) { animation-delay: 0.2s; }
 .pl-dots i:nth-child(3) { animation-delay: 0.4s; }
 @keyframes pl-dot { 0%, 60%, 100% { transform: scale(0.72); } 30% { transform: scale(1.2); } }
 .pl-lesson .pl-dots i { margin: 0; }
-.pl-bang { font: 800 2.3em / 1 'PL Sign', Georgia, serif; color: #C2542F; animation: pl-chosen 0.45s cubic-bezier(.3, 1.6, .6, 1); }
+.pl-bang { width: 1.24em; height: 2.3em; background: url('/ref_grammar/lessons/icons/frames/bang.png') 50% / 100% 100% no-repeat; animation: pl-chosen 0.45s cubic-bezier(.3, 1.6, .6, 1); }
 .pl-chosen { display: block; width: 2.4em; height: 3em; animation: pl-chosen 0.45s cubic-bezier(.3, 1.6, .6, 1); }
 .pl-chosen svg { display: block; width: 100%; height: 100%; overflow: visible; transform: scale(1.55); transform-origin: 50% 56%; } /* the drawing has wide margins */
 @keyframes pl-chosen { 0% { transform: scale(0.4); } 50% { transform: scale(1.25); } }
-.pl-thought.is-decided { border-color: #C9962C; box-shadow: 0 0 0 0.3em rgba(241, 216, 134, 0.55); }
 .pl-thought.is-gone { opacity: 0; transform: scale(0.6); }
 
 /* — phase card — */
@@ -230,153 +265,114 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
   color: var(--pl-ink);
 }
 .pl-phase-icon { --ry-icon: 3.6em; line-height: 1; }
-.pl-phase-label { font-family: 'PL Sign', Georgia, serif; font-weight: 800; color: var(--pl-ink); letter-spacing: 0.01em; text-wrap: balance; }
 .pl-phase.is-done { inset: auto auto auto 4%; top: 4%; margin: 0; }
 
-/* — below the stage: tiles, keys, buttons, notes — */
+/* — the dock: tiles, the board, the desk — */
 .pl-below {
+  position: static; /* .pl-next is placed on the whole lesson */
+  z-index: 3;
   min-height: 5.5rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 1rem 0 0.5rem;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  color: var(--pl-ink);
+  pointer-events: none; /* the scene shows, and works, between the pieces */
 }
-.pl-bank { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; width: 100%; }
+.pl-below > *, .pl-boardwrap > *, .pl-desk > * { pointer-events: auto; }
+.pl-below > :is(.pl-bank, .pl-boardwrap, .pl-desk) { pointer-events: none; }
+.pl-below :is(button, a) { pointer-events: auto; }
+.pl-bank { display: flex; flex-wrap: wrap; gap: 0.45rem 0.7rem; justify-content: center; width: 100%; }
+/* a word tile: the letter tiles' big sister */
 .pl-tile, .pl-ghost {
-  font-size: 1.35rem;
-  padding: 0.4em 1em;
-  border-radius: 99px;
-  border: 2px solid var(--cl-card-border);
-  background: var(--cl-card-bg);
-  color: var(--cl-ui-text);
+  --art: url('/ref_grammar/lessons/icons/frames/tile.png');
+  --cut: 36;
+  --edge: 18px;
+  font-size: clamp(1.2rem, 1.7vw, 1.7rem);
+  line-height: 1.2;
+  min-height: 2.9rem;
+  padding: 0.2em 0.85em 0.3em;
+  color: var(--pl-ink);
+  position: relative;
   touch-action: none;
+  cursor: grab;
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  box-shadow: 0 2px 0 var(--cl-card-border);
+  transition: translate 0.12s ease;
 }
-.pl-tile:hover { border-color: var(--cl-accent); }
-.pl-tile:focus-visible { outline: 3px solid var(--cl-accent); outline-offset: 2px; }
+.pl-tile:nth-child(3n + 1) { top: -2px; } .pl-tile:nth-child(3n + 2) { top: 2px; } /* not a turn: a turned border-image shows its seams */
+.pl-tile:hover { translate: 0 -2px; }
 .pl-tile.is-lifted { opacity: 0.3; }
 .pl-tile.is-used { visibility: hidden; }
-/* Starlight spaces neighbours out with a top margin: not in these rows */
-.pl-lesson :is(.pl-below, .pl-flips, .pl-bank, .pl-boardwrap, .pl-tray, .pl-cell, .pl-see, .pl-finish) > * { margin-top: 0; }
-.pl-bank.is-hidden { visibility: hidden; }
-.pl-ghost { position: fixed; z-index: 1000; pointer-events: none; transform: rotate(-3deg) scale(1.06); margin: 0; }
-.pl-ghost.pl-tile { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18); }
+.pl-ghost { position: fixed; will-change: transform; z-index: 1000; pointer-events: none; transform: rotate(-3deg) scale(1.08); margin: 0; filter: drop-shadow(0 8px 6px rgba(40, 30, 20, 0.28)); }
 
 /* — the spelling board. Two looks share one DOM (picture-engine.ts, BOARD_LOOK):
-     .is-tiles  letter tiles (the current look, round 3): ivory tiles, bare letters with a
-                point value, spelled out on a game-board strip, picked from a
-                wooden rack. Placed tiles sit a little off-kilter, as in a real game.
+     .is-tiles  painted letter tiles, set out on a paper board from a wooden rack.
+                Placed tiles sit a little off-kilter, as in a real game.
      .is-felt   the changeable felt letter board of round 2, tucked away: kept
-                whole below, switched off.
-   Physical colours on purpose, in light and dark mode alike. — */
-.pl-boardwrap {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.8rem;
-}
-.pl-board { max-width: 100%; }
+                whole below, switched off. — */
+.pl-boardwrap { display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; align-items: center; gap: 0.3rem 0.7rem; width: 100%; }
+.pl-board, .pl-tray { grid-column: 1; max-width: 100%; }
+.pl-boardwrap > .pl-bell { grid-area: 1 / 2 / span 2; }
 .pl-felt { display: flex; flex-direction: column; }
 .pl-groove { display: flex; flex-wrap: wrap; justify-content: center; }
 .pl-word { display: inline-flex; }
-.pl-slot { position: relative; display: inline-flex; justify-content: center; }
+.pl-board .pl-slot { position: relative; display: inline-flex; justify-content: center; }
 .pl-lt { touch-action: none; padding: 0; display: inline-flex; justify-content: center; }
 .pl-lesson .pl-lt.is-locked { cursor: default; }
-.pl-tray { width: min(100%, 44rem); }
-.pl-bell { --ry-icon: 3.4rem; line-height: 1; background: none; border: none; padding: 0; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2)); }
+.pl-bell { --ry-icon: clamp(3rem, 7dvh, 4.4rem); line-height: 1; background: none; border: none; padding: 0; }
 .pl-bell:active { transform: translateY(2px); }
 
 /* ---- letter tiles ---- */
-.pl-boardwrap.is-tiles { --slot: clamp(2.2rem, 8.5vw, 3.1rem); }
-.is-tiles .pl-board {
-  padding: 0.45rem;
-  border-radius: 0.35rem;
-  background: #2F6B5C; /* the board's green rim */
-  box-shadow: 0 3px 0 #1F4A3F, 0 10px 22px rgba(0, 0, 0, 0.18);
-}
-.is-tiles .pl-felt {
-  gap: 3px;
-  padding: 3px;
-  background: #CFC5A6; /* the grid lines */
-}
-.is-tiles .pl-groove { gap: 3px calc(var(--slot) * 0.42); background: #CFC5A6; }
-.is-tiles .pl-word { gap: 3px; }
-.is-tiles .pl-groove.is-free { gap: 3px; padding-top: 0.35rem; }
-.is-tiles .pl-slot {
-  width: var(--slot);
-  height: var(--slot);
-  align-items: center;
-  background: #EAE2C8; /* a plain square */
-}
-.is-tiles .pl-groove.is-free .pl-slot { background: #E3D9BA; }
-.is-tiles .pl-slot.is-over { background: #F5D98A; box-shadow: inset 0 0 0 2px #C9962C; }
-.is-tiles .pl-slot.is-fixed { background: transparent; }
+.pl-boardwrap.is-tiles, .pl-ghost.pl-lt.is-tile { --slot: clamp(1.9rem, min(8.4vw, 5.4dvh), 2.9rem); }
+/* a whole sentence's letters: smaller, so the rack stays one row */
+.pl-boardwrap.is-tiles:has(.pl-cell:nth-child(19)) { --slot: clamp(1.75rem, min(8.4vw, 4.8dvh), 2.7rem); }
+@media (min-aspect-ratio: 11/10) { .is-tiles .pl-felt:has(.is-free) { flex-flow: row wrap; justify-content: center; column-gap: calc(var(--slot) * 0.4); } }
+.is-tiles .pl-board { --art: url('/ref_grammar/lessons/icons/frames/board.png'); --cut: 40; --edge: 16px; padding: 0.3rem 0.6rem; }
+.is-tiles .pl-felt { gap: 0.15rem; }
+.is-tiles .pl-groove { gap: 0.15rem calc(var(--slot) * 0.4); }
+.is-tiles .pl-word { gap: 1px; }
+.is-tiles .pl-groove.is-free { gap: 1px; }
+.is-tiles .pl-slot { width: var(--slot); height: var(--slot); align-items: center; background: url('/ref_grammar/lessons/icons/frames/slot.png') 0 0 / 100% 100%; }
+.is-tiles .pl-slot.is-over { background-image: url('/ref_grammar/lessons/icons/frames/slot-over.png'); scale: 1.12; z-index: 1; }
+.is-tiles .pl-slot.is-fixed { background: none; width: calc(var(--slot) * 0.5); }
 .is-tiles .pl-slot[data-ghost]:empty::before {
   content: attr(data-ghost);
-  font: 700 calc(var(--slot) * 0.56) / 1 var(--cl-font-heading);
-  color: rgba(60, 50, 35, 0.22);
+  font: 600 calc(var(--slot) * 0.6) / 1 var(--cl-font-conlang);
+  color: rgba(46, 42, 40, 0.35);
 }
 .pl-lt.is-tile {
   --tilt: 0deg;
   --nx: 0px;
   --ny: 0px;
   position: relative;
-  width: calc(var(--slot) * 0.94);
-  height: calc(var(--slot) * 0.94);
+  width: calc(var(--slot) * 0.96);
+  height: calc(var(--slot) * 0.96);
+  min-height: 0;
   align-items: center;
-  border: none;
-  border-radius: 12%;
-  color: #2A221B;
-  background: linear-gradient(155deg, #FBF1D8 0%, #F1E1BA 55%, #E6D09F 100%);
-  box-shadow: 0 2px 0 #C4A46B, 0 3px 4px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  border: 0;
+  border-image: none;
+  color: var(--pl-ink);
+  background: url('/ref_grammar/lessons/icons/frames/letter.png') 0 0 / 100% 100%;
   transform: translate(var(--nx), var(--ny)) rotate(var(--tilt));
-  transition: transform 0.18s ease, color 0.2s;
+  transition: transform 0.18s ease;
 }
-.pl-lesson button.pl-lt.is-tile, .pl-ghost.pl-lt.is-tile { font: 700 calc(var(--slot) * 0.56) / 1 var(--cl-font-heading); cursor: grab; }
+.pl-lesson button.pl-lt.is-tile, .pl-ghost.pl-lt.is-tile { font: 600 calc(var(--slot) * 0.62) / 1 var(--cl-font-conlang); cursor: grab; }
 .pl-lesson button.pl-lt.is-tile.is-locked { cursor: default; }
-.pl-lt.is-tile .pl-pts {
-  position: absolute;
-  right: 9%;
-  bottom: 6%;
-  font-size: 0.36em;
-  font-weight: 700;
-  line-height: 1;
-}
-.pl-lt.is-tile:focus-visible { outline: 3px solid #C9962C; outline-offset: 1px; }
-.pl-lt.is-tile.is-wrong { color: #B8402E; background: linear-gradient(155deg, #FBE3D6, #EFC4AE); }
+.pl-lt.is-tile .pl-pts { position: absolute; right: 12%; bottom: 11%; font-size: 0.4em; line-height: 1; opacity: 0.7; }
+.pl-lt.is-tile.is-wrong { background-image: url('/ref_grammar/lessons/icons/frames/letter-wrong.png'); }
 .pl-lt.is-tile.is-lifted { opacity: 0.25; }
 /* a finished word's tile takes on the marks of the proper spelling */
-.pl-lt.is-tile.is-marked { background: linear-gradient(155deg, #FFF3C4 0%, #F8DC8C 55%, #EDC25E 100%); transform: none; }
-.pl-lt.is-tile.is-placed { box-shadow: 0 1px 0 #C4A46B, 0 2px 3px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
-.pl-ghost.pl-lt.is-tile { --slot: clamp(2.2rem, 8.5vw, 3.1rem); position: fixed; transform: rotate(-4deg) scale(1.1); transition: none; box-shadow: 0 10px 18px rgba(0, 0, 0, 0.3); }
-/* punctuation comes pre-printed on the board, not as a tile */
-.pl-lt.is-punct { width: var(--slot); height: var(--slot); align-items: center; background: none; border: none; color: #2F6B5C; font: 800 calc(var(--slot) * 0.6) / 1 var(--cl-font-heading); }
-/* the rack: a wooden ledge the tiles stand on, with gaps where tiles were taken */
-.is-tiles .pl-tray {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.3rem 0.25rem;
-  padding: 0.5rem 0.7rem 0.75rem;
-  border-radius: 0.4rem 0.4rem 0.6rem 0.6rem;
-  background: linear-gradient(#9A6A3C, #7A4F28 70%, #5E3B1C);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.18), 0 4px 0 #4A2E15, 0 10px 18px rgba(0, 0, 0, 0.18);
-}
-.is-tiles .pl-cell {
-  width: var(--slot);
-  height: var(--slot);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12%;
-  background: rgba(0, 0, 0, 0.12);
-}
+.pl-lt.is-tile.is-marked { background-image: url('/ref_grammar/lessons/icons/frames/letter-right.png'); transform: none; }
+.pl-ghost.pl-lt.is-tile { position: fixed; transform: rotate(-4deg) scale(1.12); transition: none; }
+/* punctuation comes ready on the board, not as a tile */
+.pl-lt.is-punct { height: var(--slot); align-items: center; background: none; border: none; color: var(--pl-ink); font: 600 calc(var(--slot) * 0.7) / 1 var(--cl-font-conlang); }
+/* the rack: a painted ledge the tiles stand on, with gaps where tiles were taken */
+.is-tiles .pl-tray { --art: url('/ref_grammar/lessons/icons/frames/rack.png'); --cut: 32; --edge: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem; padding: 0.25rem 0.6rem 0.35rem; }
+.is-tiles .pl-cell { width: var(--slot); height: var(--slot); display: flex; align-items: center; justify-content: center; border-radius: 14%; background: rgba(60, 35, 15, 0.13); }
 
 /* ---- the felt letter board (round 2; tucked away) ---- */
 .pl-boardwrap.is-felt { --slot: clamp(1.85rem, 7.8vw, 2.45rem); }
@@ -444,61 +440,26 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 }
 .is-felt .pl-cell .pl-lt { align-items: center; }
 
-.pl-next {
-  font-size: 1.6rem;
-  width: 3.2rem;
-  height: 3.2rem;
-  border-radius: 50%;
-  border: none;
-  background: var(--cl-accent);
-  color: var(--sl-color-black, #fff);
-}
-.pl-next:focus-visible { outline: 3px solid var(--cl-accent-high); outline-offset: 3px; }
-/* "See it again": replays the customer's thought, or their order */
-.pl-see-row { width: 100%; display: flex; justify-content: center; }
-.pl-see {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  padding: 0.3em 1em;
-  border: 2px solid var(--cl-card-border);
-  border-radius: 99px;
-  background: var(--cl-card-bg);
-  color: var(--cl-ui-text);
-}
-.pl-see:hover:not(:disabled) { border-color: var(--cl-accent); }
+/* on: beside the scene, or over its right edge where there is no margin */
+.pl-lesson .pl-next { --ry-icon: clamp(3.6rem, 9dvh, 5rem); position: absolute; z-index: 4; top: 50%; right: calc(-1 * min(var(--ry-icon) + 0.7rem, var(--pl-gutter) - 0.3rem)); translate: 0 -50%; padding: 0; border: 0; background: none; font-size: 2.4rem; line-height: 1; animation: pl-beckon 2.4s 1.2s ease-in-out infinite; }
+.pl-lesson .pl-next:focus-visible { outline: none; filter: drop-shadow(0 0 0.4rem #F0B73C); }
+/* the tap that starts a lesson, when the browser holds the sound back until then */
+.pl-lesson .pl-start { --ry-icon: clamp(5rem, 16cqw, 9rem); position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; padding: 0; border: 0; background: none; line-height: 1; animation: pl-beckon 2.4s 1.2s ease-in-out infinite; }
+.pl-lesson .pl-start:focus-visible { outline: none; filter: drop-shadow(0 0 0.4rem #F0B73C); }
+.pl-next:hover, .pl-start:hover { filter: brightness(1.05); }
+@keyframes pl-beckon { 0%, 70%, 100% { transform: none; } 82% { transform: translateX(0.35rem); } }
+@media (max-aspect-ratio: 11/10) { .pl-lesson .pl-next { position: static; translate: none; } }
+/* a plain paper button; in a bubble, "again" is only its arrow (above) */
+.pl-see { display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.8rem; padding: 0.2em 1em; color: var(--pl-ink); text-decoration: none; }
 .pl-see:disabled { opacity: 0.4; cursor: default; }
-.pl-see.is-hint { border-color: var(--cl-accent); animation: pl-nudge 1.4s ease-in-out 3; }
-@keyframes pl-nudge { 50% { box-shadow: 0 0 0 0.35em var(--cl-highlight-bg); } }
-.pl-note, .pl-hint { width: 100%; text-align: center; margin: 0; color: var(--cl-ui-muted); font-size: 1rem; }
-.pl-note .pl-cl, .pl-hint .pl-cl { color: var(--cl-ui-text); font-size: 1.2em; }
+.pl-see.is-hint { animation: pl-nudge 1.4s ease-in-out 3; }
+@keyframes pl-nudge { 50% { scale: 1.25; } }
 
-/* — roots (flip cards) — */
-.pl-roots { padding: 0.5rem 0; width: var(--pl-w); margin-inline: auto; }
-.pl-flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.8rem; }
-.pl-flip {
-  min-height: 7.5rem;
-  border-radius: 1rem;
-  border: 2px solid var(--cl-card-border);
-  background: var(--cl-card-bg);
-  color: var(--cl-ui-text);
-  padding: 0.7rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.pl-flip.is-spot { border-color: var(--cl-accent); box-shadow: 0 0 0 3px var(--cl-highlight-bg); }
-.pl-flip-front, .pl-flip-back { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; text-align: center; }
-.pl-flip-front[hidden], .pl-flip-back[hidden] { display: none; }
-.pl-flip-front .pl-cl { font-size: 1.5rem; }
-.pl-root { font-family: var(--cl-font-etym); font-style: italic; font-size: 1.15rem; }
-.pl-gloss { color: var(--cl-ui-muted); font-size: 0.9rem; }
-.pl-spot-note { font-size: 0.85rem; color: var(--cl-ui-text); }
-
-/* — finish — */
-.pl-finish { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; justify-content: center; }
-.pl-next-lesson { font-size: 1.15rem; font-weight: 600; }
-.pl-again { background: none; border: 1px solid var(--cl-card-border); border-radius: 99px; padding: 0.2em 0.9em; color: var(--cl-ui-text); }
+/* — finish: where to go from here, as pictures — */
+.pl-finish { display: flex; gap: 1.6rem; align-items: center; justify-content: center; --ry-icon: clamp(2.8rem, 6.4dvh, 3.6rem); }
+.pl-lesson .pl-finish > :is(a, button) { display: block; padding: 0; border: 0; background: none; line-height: 1; transition: translate 0.15s ease; }
+.pl-finish > :is(a, button):hover { translate: 0 -3px; }
+.pl-finish > :last-child { --ry-icon: clamp(3.4rem, 8dvh, 4.6rem); margin: -0.6rem 0; }
 
 /* — little motions — */
 .is-pop { animation: pl-pop 0.32s cubic-bezier(.3, 1.6, .6, 1); }
@@ -508,21 +469,39 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 @keyframes pl-pop-tag { from { transform: translateY(50%) scale(0.6); opacity: 0; } }
 @keyframes pl-shake { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
 
-/* — landing page cards — */
-.pl-chapter { margin-block: 1.5rem 2.5rem; }
-.pl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
-.pl-card { display: block; border-radius: 1rem; overflow: hidden; border: 1px solid var(--cl-card-border); background: var(--cl-card-bg); text-decoration: none; color: var(--cl-ui-text); }
-.pl-card:hover { border-color: var(--cl-accent); }
-.pl-card svg, .pl-card-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+/* — the lesson index and a chapter's page: the cards at once, under a small heading — */
+html:has(.pl-index) .sl-container { max-width: none; }
+html:has(.pl-index) .content-panel footer { display: none; }
+html:has(.pl-index) main { padding-bottom: 0; }
+html:has(.pl-index) .content-panel:has(h1#_top) { padding-block: 0.9rem 0; }
+html:has(.pl-index) h1#_top { margin: 0; font-size: 1.5rem; letter-spacing: 0.12em; text-align: center; }
+html:has(.pl-index.is-chapter) h1#_top { letter-spacing: 0.01em; }
+html:has(.pl-index) .content-panel:has(.pl-index) { position: relative; padding-top: 0.8rem; border-top: none; }
+.pl-index { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.pl-card { display: block; border-radius: 1rem; overflow: hidden; border: 1px solid var(--cl-card-border); background: var(--cl-card-bg); text-decoration: none; color: var(--cl-ui-text); transition: translate 0.15s ease; }
+.pl-card:hover { border-color: var(--cl-accent); translate: 0 -3px; }
+.pl-card-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .pl-card-cover.is-missing { background: #F7F3EA; }
 .pl-card-body { padding: 0.6rem 0.9rem 0.8rem; display: flex; flex-direction: column; gap: 0.15rem; }
 .pl-card-kicker { font-size: 0.8rem; color: var(--cl-ui-muted); }
 .pl-card-title { font-weight: 600; }
-.pl-card-blurb { font-size: 0.9rem; color: var(--cl-ui-muted); }
-.pl-card.is-done .pl-card-kicker::after { content: ' ✓'; color: var(--cl-accent); }
+.pl-card-blurb { font-size: 0.9rem; line-height: 1.35; color: var(--cl-ui-muted); }
+.pl-card.is-done .pl-card-kicker::after { content: ' ✓'; color: var(--cl-accent-high); font-weight: 700; }
+/* a chapter: as big as fits the window whole */
+.pl-chapter-card { width: min(100%, max(18rem, (100dvh - 15.5rem) * 16 / 9)); }
+.pl-chapter-card .pl-card-body { padding: 0.8rem 1.3rem 1rem; }
+.pl-chapter-card .pl-card-kicker { font-size: 1rem; }
+.pl-chapter-card .pl-card-title { font-size: 1.6rem; line-height: 1.2; }
+.pl-index ~ .ry-deck { max-width: 46rem; margin: 2rem auto; }
+/* its lessons: two rows of three in one window */
+.pl-cards { --in-row: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem; width: min(100%, max(56rem, (100dvh - 21rem) * 8 / 3)); }
+.pl-up { position: absolute; left: var(--sl-content-pad-x); top: -2.7rem; --ry-icon: 2.4rem; }
+.pl-cards > .pl-card { width: calc((100% - (var(--in-row) - 1) * 1.1rem) / var(--in-row)); }
+@media (min-width: 40rem) { .pl-cards { --in-row: 2; } }
+@media (min-width: 60rem) { .pl-cards { --in-row: 3; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .ry-ch, .ry-blink, .ry-fan, .pl-drop, .pl-wait, .is-pop, .is-shake, .pl-dots i, .pl-bang, .pl-chosen, .pl-see { animation: none !important; }
+  .ry-ch, .ry-blink, .ry-fan, .pl-slot, .pl-next, .pl-start, .is-pop, .is-shake, .pl-dots i, .pl-bang, .pl-chosen, .pl-see { animation: none !important; }
 }
 
 /* — the canvas stage (src/lib/stage/stage.ts; planning/lessons-plan.md §15) —
@@ -537,5 +516,44 @@ html:has(.pl-lesson) .content-panel:has(.pl-lesson) { padding-top: 0.5rem; borde
 /* Starlight gives neighbouring elements a top margin, which slid the lettering and the tub buttons down */
 .pl-lesson .stg-text, .pl-lesson .stg-hits { margin: 0 !important; }
 .stg-menu-row, .stg-label { position: absolute; display: flex; align-items: center; white-space: nowrap; overflow: hidden; line-height: 1; }
-.stg-menu-row { font-family: 'PL Board', sans-serif; font-weight: 600; font-stretch: 88%; color: #F1ECE2; font-size: 1.55cqw; letter-spacing: 0.04em; }
+.stg-menu-row { font-family: 'PL Chalk', 'PL Sign', sans-serif; font-weight: 400; color: #F4F0E6; font-size: 1.55cqw; letter-spacing: 0.03em; }
 .stg-label.is-sign { justify-content: center; overflow: visible; font-family: 'PL Sign', serif; font-weight: 800; color: #F6EEDC; font-size: 2.05cqw; }
+
+/* — a right answer (picture-engine.ts praise()) — a thumbs-up pops onto the corner
+   of the bubble and eight sparks fly out from it. */
+.pl-yay { position: absolute; right: -1.75em; top: -0.35em; width: 2.3em; height: 2.3em; --ry-icon: 2.3em; z-index: 3; pointer-events: none; animation: pl-yay 0.5s cubic-bezier(.3, 1.7, .5, 1); }
+.pl-yay svg { display: block; width: 100%; height: 100%; }
+.pl-yay i { position: absolute; left: 50%; top: 50%; width: 0.34em; height: 0.34em; margin: -0.17em; border-radius: 50%; background: var(--c); opacity: 0; transform: rotate(var(--r)) translateX(0.8em); animation: pl-spark 0.75s 0.12s ease-out; }
+.pl-yay i:nth-of-type(4n + 1) { --c: #F0B73C; } .pl-yay i:nth-of-type(4n + 2) { --c: #D8545A; }
+.pl-yay i:nth-of-type(4n + 3) { --c: #4E86C4; } .pl-yay i:nth-of-type(4n) { --c: #4FA36B; }
+.pl-yay i:nth-of-type(1) { --r: 0deg; } .pl-yay i:nth-of-type(2) { --r: 45deg; } .pl-yay i:nth-of-type(3) { --r: 90deg; } .pl-yay i:nth-of-type(4) { --r: 135deg; }
+.pl-yay i:nth-of-type(5) { --r: 180deg; } .pl-yay i:nth-of-type(6) { --r: 225deg; } .pl-yay i:nth-of-type(7) { --r: 270deg; } .pl-yay i:nth-of-type(8) { --r: 315deg; }
+.pl-lesson .pl-yay > * { margin-top: 0; }
+.pl-lesson .pl-yay i { margin: -0.17em; }
+@keyframes pl-yay { 0% { transform: scale(0) rotate(-40deg); } 60% { transform: scale(1.3); } }
+@keyframes pl-spark { 0% { opacity: 1; transform: rotate(var(--r)) translateX(0.7em) scale(1); } 100% { opacity: 0; transform: rotate(var(--r)) translateX(3em) scale(0.4); } }
+
+/* what they had wanted, beside their head */
+.pl-thought.is-wish { padding: 0.45em 1em; }
+
+/* — the mini-game — */
+.pl-cry { margin-right: 0.35em; }
+.pl-score { position: absolute; left: 1.2cqw; top: 1.2cqw; display: flex; align-items: center; gap: 0.35em; padding: 0.1em 0.7em 0.1em 0.4em; color: var(--pl-ink); font: 800 clamp(16px, 2.6cqw, 34px) / 1.3 'PL Sign', Georgia, serif; }
+.pl-lesson .pl-score > * { margin-top: 0; }
+.pl-score svg { width: 1.2em; height: 1.5em; }
+.pl-streak { color: #C2542F; font-size: 0.8em; }
+.pl-desk { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.3rem 1.2rem; }
+.pl-lesson :is(.pl-desk, .pl-desk-group) > * { margin-top: 0; }
+.pl-desk-group { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(0.2rem, 1vw, 0.5rem); }
+.pl-scoop { width: clamp(3.2rem, min(8.4dvh, 17vw), 4.4rem); height: clamp(3.5rem, min(9dvh, 18.5vw), 4.8rem); display: grid; place-items: center; padding: 0.2rem; }
+.pl-scoop :is(svg, img, canvas) { max-width: 100%; max-height: 100%; }
+.pl-scoop:hover { translate: 0 -2px; }
+.pl-scoop:active { translate: 0 2px; }
+.pl-scoop.is-on { --art: url('/ref_grammar/lessons/icons/frames/button-on.png'); }
+.pl-scoop.is-top::before { content: ''; width: 100%; height: 100%; background: url('/ref_grammar/lessons/icons/frames/sprinkles.png') 50% / contain no-repeat; }
+.pl-sprinkles { display: none; }
+.pl-scoop.is-over { --ry-icon: clamp(2rem, 5dvh, 2.8rem); }
+.pl-scoop:disabled { opacity: 0.45; cursor: default; translate: none; }
+.pl-bell:disabled { filter: grayscale(0.8); opacity: 0.55; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) { .pl-yay, .pl-yay i { animation: none; } }

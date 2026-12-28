@@ -432,5 +432,302 @@
     "colour": "#5B5866"
    }
   }
+ },
+ "rabbits-belgian-hare": {
+  "id": "rabbits-belgian-hare",
+  "kind": "rabbits",
+  "name": "Belgian Hare",
+  "type": "biped",
+  "note": "Fine-boned, racy, deep red with ticked ears",
+  "ranges": {
+   "height": [
+    1,
+    1.12
+   ]
+  },
+  "params": {
+   "legLen": 56,
+   "girth": 17
+  },
+  "head": {
+   "eyeSpace": 0.52,
+   "eyeScale": 1.2,
+   "pupil": 0.14,
+   "noseShape": 0,
+   "noseSize": 0.85,
+   "mouthDrop": 0.42,
+   "mouthW": 0.42,
+   "blush": 0.1,
+   "aspect": 1,
+   "ears": "tall",
+   "blushC": "#EDB0A6",
+   "nose": "#E08E8A",
+   "tail": {
+    "len": 5,
+    "w": 12,
+    "up": 0.6,
+    "colour": "#FBF6EA"
+   },
+   "hue": 23,
+   "sat": 50,
+   "light": 52,
+   "shirt": "hsl(48 62% 70%)",
+   "earLen": 1.2,
+   "earW": 0.8,
+   "earTip": "#5E5058",
+   "muzzle": "#EBCBA6"
+  }
+ },
+ "rabbits-blanc-de-hotot": {
+  "id": "rabbits-blanc-de-hotot",
+  "kind": "rabbits",
+  "name": "Blanc de Hotot",
+  "type": "biped",
+  "note": "Pure white but for a line of black eyeliner",
+  "head": {
+   "eyeSpace": 0.52,
+   "eyeScale": 1.2,
+   "pupil": 0.14,
+   "noseShape": 0,
+   "noseSize": 0.85,
+   "mouthDrop": 0.42,
+   "mouthW": 0.42,
+   "blush": 0.1,
+   "aspect": 1.1,
+   "ears": "tall",
+   "blushC": "#EDB0A6",
+   "nose": "#E08E8A",
+   "tail": {
+    "len": 5,
+    "w": 12,
+    "up": 0.6,
+    "colour": "#FBF6EA"
+   },
+   "hue": 42,
+   "sat": 30,
+   "light": 97,
+   "shirt": "hsl(28 74% 66%)",
+   "earLen": 0.9,
+   "earInner": "#F4CFC8",
+   "parts": [
+    {
+     "kind": "mOval",
+     "both": true,
+     "colour": "#645C6C",
+     "x": 0.48,
+     "y": -0.175,
+     "rx": 0.125,
+     "ry": 0.138
+    },
+    {
+     "kind": "mOval",
+     "both": true,
+     "colour": "#FDFAF3",
+     "x": 0.48,
+     "y": -0.175,
+     "rx": 0.088,
+     "ry": 0.098
+    }
+   ],
+   "build": {
+    "foot": "#E6D8C8",
+    "hand": "#E6D8C8"
+   }
+  },
+  "params": {},
+  "ranges": {}
+ },
+ "rabbits-english-spot": {
+  "id": "rabbits-english-spot",
+  "kind": "rabbits",
+  "name": "English Spot",
+  "type": "biped",
+  "note": "Butterfly nose, eye rings, a chain of spots",
+  "head": {
+   "eyeSpace": 0.52,
+   "eyeScale": 1.2,
+   "pupil": 0.14,
+   "noseShape": 0,
+   "noseSize": 0.85,
+   "mouthDrop": 0.42,
+   "mouthW": 0.42,
+   "blush": 0.1,
+   "aspect": 1.1,
+   "ears": "tall",
+   "blushC": "#EDB0A6",
+   "nose": "#4A4450",
+   "tail": {
+    "len": 5,
+    "w": 12,
+    "up": 0.6,
+    "colour": "#FBF6EA"
+   },
+   "hue": 42,
+   "sat": 30,
+   "light": 96,
+   "shirt": "hsl(338 54% 70%)",
+   "earC": "#645C6C",
+   "earInner": "#A08E98",
+   "parts": [
+    {
+     "kind": "mOval",
+     "both": true,
+     "colour": "#645C6C",
+     "x": 0.48,
+     "y": -0.18,
+     "rx": 0.2,
+     "ry": 0.22
+    },
+    {
+     "kind": "mOval",
+     "both": true,
+     "colour": "#645C6C",
+     "x": 0.16,
+     "y": 0,
+     "rx": 0.2,
+     "ry": 0.12,
+     "rot": 18
+    },
+    {
+     "kind": "mSpots",
+     "colour": "#645C6C",
+     "at": [
+      [
+       0.8,
+       0.22,
+       0.08
+      ],
+      [
+       -0.8,
+       0.22,
+       0.08
+      ],
+      [
+       1.15,
+       0.1,
+       0.1
+      ],
+      [
+       -1.15,
+       0.1,
+       0.1
+      ]
+     ]
+    }
+   ],
+   "build": {
+    "foot": "#E6D8C8",
+    "hand": "#E6D8C8"
+   }
+  },
+  "params": {},
+  "ranges": {}
+ },
+ "rabbits-flemish-giant": {
+  "id": "rabbits-flemish-giant",
+  "kind": "rabbits",
+  "name": "Flemish Giant",
+  "type": "biped",
+  "note": "The biggest breed: heavy, long-eared, sandy",
+  "ranges": {
+   "height": [
+    1.08,
+    1.2
+   ],
+   "girth": [
+    1.08,
+    1.25
+   ]
+  },
+  "head": {
+   "eyeSpace": 0.52,
+   "eyeScale": 1.2,
+   "pupil": 0.14,
+   "noseShape": 0,
+   "noseSize": 0.85,
+   "mouthDrop": 0.42,
+   "mouthW": 0.42,
+   "blush": 0.1,
+   "aspect": 1.14,
+   "ears": "tall",
+   "blushC": "#EDB0A6",
+   "nose": "#E08E8A",
+   "tail": {
+    "len": 5,
+    "w": 12,
+    "up": 0.6,
+    "colour": "#FBF6EA"
+   },
+   "hue": 32,
+   "sat": 34,
+   "light": 66,
+   "shirt": "hsl(206 46% 56%)",
+   "earLen": 1.15,
+   "earTip": "#8D7259",
+   "muzzle": "#E6D6BE",
+   "parts": [
+    {
+     "kind": "texture",
+     "tex": [
+      "bleed",
+      0.12,
+      0.35,
+      "#A68B6E",
+      0.4
+     ]
+    }
+   ]
+  },
+  "params": {}
+ },
+ "rabbits-himalayan": {
+  "id": "rabbits-himalayan",
+  "kind": "rabbits",
+  "name": "Himalayan",
+  "type": "biped",
+  "note": "Snow white, sooty nose, ears and feet, red eyes",
+  "head": {
+   "eyeSpace": 0.52,
+   "eyeScale": 1.2,
+   "pupil": 0.14,
+   "noseShape": 0,
+   "noseSize": 0.85,
+   "mouthDrop": 0.42,
+   "mouthW": 0.42,
+   "blush": 0.1,
+   "aspect": 1.1,
+   "ears": "tall",
+   "blushC": "#EDB0A6",
+   "nose": "#3F3A44",
+   "tail": {
+    "len": 5,
+    "w": 12,
+    "up": 0.6,
+    "colour": "#655D6B"
+   },
+   "hue": 42,
+   "sat": 30,
+   "light": 96,
+   "shirt": "hsl(236 40% 70%)",
+   "earC": "#655D6B",
+   "earInner": "#96858F",
+   "parts": [
+    {
+     "kind": "mOval",
+     "colour": "#756C78",
+     "x": 0,
+     "y": 0.02,
+     "rx": 0.24,
+     "ry": 0.24,
+     "soft": 0.25
+    }
+   ],
+   "build": {
+    "foot": "#655D6B",
+    "hand": "#655D6B"
+   }
+  },
+  "params": {},
+  "ranges": {}
  }
 }

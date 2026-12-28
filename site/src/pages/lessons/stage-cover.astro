@@ -3,6 +3,13 @@
 // (planning/lessons-plan.md §15: covers are pre-rendered). Not a lesson, not in the
 // sidebar or the lesson index: /lessons/stage-cover/?id=c1-l1
 // To check any still scene by eye, add &scene=<JSON> (the same shape as a lesson's cover:).
+// To see things move, add &show= one of the ready-made shows below (the picture stays live):
+//   cast   everybody, five at a time (&n=0|1|2)      faces  one animal's six faces (&who=, &n=0|1)
+//   smear  big bunnies with each flavour on them     plop   one, two, three scoops (&treat=cone:mint)
+//   cheer  a row of hops, and the moose's smile      walk   a line walking in, then off
+//   follow from the counter to the aisle             icons  the thought-bubble ice creams
+// or &do=<JSON>, a list of stage calls run in order: [["cheer","bun"],["plop","bun","cone:mint+mint"]].
+// window.stage is the stage, for the console.
 import { getCollection } from 'astro:content';
 import '../../styles/picture-lessons.css';
 
@@ -20,7 +27,8 @@ const covers = Object.fromEntries(
     <title>Stage cover</title>
     <style is:global>
       body { margin: 0; background: #fff; }
-      .pl-stage { width: 1200px; border: 0; border-radius: 0; box-shadow: none; }
+      .pl-lesson { margin: 0 !important; padding: 0 !important; }
+      .pl-lesson .pl-stage { position: relative; width: 1200px; max-width: none; height: auto; max-height: none; aspect-ratio: 16 / 9; margin: 0 !important; border: 0; border-radius: 0; box-shadow: none; transform: none; }
     </style>
   </head>
   <body>
@@ -31,17 +39,75 @@ const covers = Object.fromEntries(
     <script class="cv-data" type="application/json" set:html={JSON.stringify(covers).replace(/</g, '\\u003c')} />
     <script>
       import { createStage } from '../../lib/stage/stage';
+      import { CAST_IDS } from '../../lib/stage/cast';
+      import { GEOM } from '../../lib/stage/sets';
+      import { treatIcon } from '../../lib/scene-art';
+      import { parseTreat } from '../../lib/stage/treat';
       const covers = JSON.parse(document.querySelector('.cv-data')!.textContent!);
-      const id = new URLSearchParams(location.search).get('id')!;
+      const Q = new URLSearchParams(location.search);
+      const id = Q.get('id') ?? 'c1-l2';
       const out = document.getElementById('out')!;
+      const FLAVOURS = ['vanilla', 'chocolate', 'strawberry', 'mint', 'coconut'];
+      const wait = (s: number) => new Promise((r) => setTimeout(r, s * 1000));
+      /** the ready-made shows (&show=) */
+      const SHOWS: Record<string, (stage: any) => Promise<void>> = {
+        async cast(stage) {
+          const who = CAST_IDS.filter((w) => w !== 'moose').slice(5 * Number(Q.get('n') ?? 0)).slice(0, 5);
+          stage.show({ set: Q.get('set') ?? 'plain', actors: who.map((w, i) => ({ who: w, at: 100 + i * 150, look: i % 2 ? 'left' : 'right' })) });
+        },
+        async faces(stage) {
+          const faces = [['smile', 'big-smile', 'accepting'], ['surprised', 'glum', 'pondering']][Number(Q.get('n') ?? 0)];
+          const who = (Q.get('who') ?? 'bun,hare,puffin').split(',');
+          stage.show({ set: 'plain', actors: faces.map((face, i) => ({ who: who[i % who.length], at: 150 + i * 250, look: 'right', size: 1.5, face })) });
+        },
+        async smear(stage) {
+          const who = (Q.get('who') ?? 'spot,bun,hotot,giant,himalayan').split(','), size = Number(Q.get('size') ?? 1.5), five = (Q.get('flavors') ?? FLAVOURS.join()).split(',');
+          stage.show({ set: 'plain', actors: five.map((f, i) => ({ who: who[i % who.length], at: 800 / five.length * (i + 0.5), size, look: i % 2 ? 'left' : 'right', pose: 'hold', holds: 'cone:' + f, smear: f, face: i % 2 ? 'big-smile' : 'smile' })) });
+        },
+        async plop(stage) {
+          const who = Q.get('who') ?? 'bun', t = Q.get('treat') ?? 'cone:mint', f = t.slice(t.indexOf(':') + 1);
+          stage.show({ set: Q.get('set') ?? 'boardwalk', actors: [{ who, at: 400, centre: 'cone', size: Number(Q.get('size') ?? 2), look: 'right', pose: 'hold', holds: 'cone:' }] });
+          await wait(0.8);
+          for (const n of [1, 2, 3]) { await stage.plop(who, 'cone:' + Array(n).fill(f).join('+')); await wait(0.3); }
+          await stage.cheer(who, 'smile');
+        },
+        async cheer(stage) {
+          const who = ['bun', 'hare', 'puffin'];
+          stage.show({ set: 'counter', actors: [{ who: 'moose', at: 555, look: 'left' }, ...who.map((w, i) => ({ who: w, at: 305 - i * GEOM.counter.gapFor!(3) / 2, look: 'right' }))] });
+          await wait(0.8); await stage.cheerAll(['moose', ...who]);
+        },
+        async walk(stage) {
+          const who = (Q.get('who') ?? 'bun,puffin,hare,dutch').split(','), spots = GEOM.aisle.spotsFor!(who.length), keeper = { who: 'moose', at: GEOM.aisle.spots.keeper / 2, look: 'right' };
+          const at = (i: number) => spots[i] / 2;
+          await stage.walk('aisle', [keeper], who.map((w, i) => ({ actor: { who: w, at: at(i), holds: 'cone:' + FLAVOURS[i % 5] }, from: at(i) - 900, to: at(i) })));
+          await wait(1);
+          await stage.walk('aisle', [keeper], who.map((w, i) => ({ actor: { who: w, at: at(i), holds: 'cone:' + FLAVOURS[i % 5], mood: 'joy' }, from: at(i), to: 900 })));
+        },
+        async follow(stage) {
+          const K = (s: 'counter' | 'aisle', n: string) => GEOM[s].spots[n] / 2;
+          stage.show({ set: 'counter', actors: [{ who: 'moose', at: K('counter', 'keeper'), look: 'left' }, { who: 'bun', at: K('counter', 'front'), look: 'right', pose: 'hold', holds: 'cone:mint' }, { who: 'dutch', at: K('counter', 'front') - K('counter', 'gap'), look: 'right' }] });
+          await wait(0.8);
+          await stage.follow('bun', [{ who: 'moose', at: K('aisle', 'keeper'), look: 'right' }, { who: 'puffin', at: 700, look: 'left' }], K('aisle', 'front'));
+        },
+        async icons() {
+          const all = [...FLAVOURS.map((f) => 'cone:' + f), 'cone:vanilla+coconut', 'cone:mint+chocolate+strawberry', 'cup:coconut', 'cup:vanilla', 'cup:chocolate*', 'cone:strawberry*', 'cone:', 'cup:'];
+          const box = document.createElement('div'); box.style.cssText = 'position:absolute;inset:0;background:#fff;padding:20px;z-index:9';
+          box.innerHTML = [30, 44, 64, 120].map((s) => `<p>${all.map((t) => treatIcon(parseTreat(t)!, s)).join(' ')}</p>`).join('');
+          document.querySelector('.pl-stage')!.append(box);
+        },
+      };
       (async () => {
         try {
-          const c = covers[id];
+          // (a bench picture needs no lesson, just some names for the menu)
+          const c = covers[id] ?? (Q.get('id') ? null : { cover: { set: 'counter' }, menu: ['bąuiiä', 'hoho', 'thráweii', 'benh', 'hóhońt'] });
           if (!c) throw new Error(`no lesson "${id}"`);
           const stage = createStage(document.querySelector<HTMLElement>('.pl-svg')!, { menu: c.menu });
-          const scene = new URLSearchParams(location.search).get('scene');
+          const scene = Q.get('scene'), show = SHOWS[Q.get('show') ?? ''], todo = Q.get('do');
+          (window as any).stage = stage;
+          if (show) { await stage.ready(); await show(stage); document.title = 'DONE'; return; }
           stage.show(scene ? JSON.parse(scene) : c.cover, c.blurb);
-          await document.fonts.ready;
+          await stage.ready();
+          if (todo) { for (const [call, ...args] of JSON.parse(todo)) await (stage as any)[call](...args); document.title = 'DONE'; return; }
           await new Promise((r) => setTimeout(r, 300));
           stage.settle();
           out.textContent = 'PNG:' + stage.snapshot().toDataURL('image/png');

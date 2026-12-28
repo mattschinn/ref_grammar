@@ -307,6 +307,35 @@ Source: the author's notes in a Claude Code session, 2026-12-26. Where this sect
 - **First visit:** the watercolour shader is split into smaller versions (in the lab's `lib/wash.js`, synced here) and starts compiling when the page loads. In a fresh Edge profile on the author's laptop, lesson 1's counter scene is painted about 0.9 s after opening. Phones, Firefox and Safari are untested.
 - **Cast:** the customers are kids now: four rabbits (pink, Dutch, lop-eared, woolly) and the puffin. The moose keeps the shop. Animals are imported and customised in layers (lab character, then shared presets, then tweaks); see `site/src/lib/stage/README.md`.
 
+### 14.4 Round 5 (2026-12-27): the shop turned round, a line of customers, lessons 3 to 5
+
+From the author's Chapter 1 notes of 2026-12-27.
+
+- **The shop.** The counter is on the right. Customers come in from the left, are served at its left end, and leave to the right, past it. The `aisle` set shows the same room past the counter's other end: the shopkeeper on the left, and the people who have their ice cream.
+- **The line.** The people of the coming steps stand in line behind the one being served (up to three at the counter, two in the aisle), so the line's length shows how much of the section is left. The engine works it out from the steps; lesson files don't list it.
+- **Clear praise.** Every right answer gets a green tick, a burst and a chime. Whoever got what they wanted beams and hops.
+- **Lesson 3:** yes and no, one to three scoops, *got myself …* **Lesson 4:** cup, cone, sprinkles, in, with, *Uu!*, *Iip!*, *ended up with …* **Lesson 5:** the scoop shop, a mini-game.
+- **Sentences from parts.** Lessons 3 to 5 have one `patterns:` entry per verb frame. Sentences are put together from a frame, a flavor and the count, vessel and topping words (`src/lib/lesson-sentences.ts`), and so are their recordings.
+- [x] **Draft forms settled** (author, 2026-12-27): *esquups touem* "two scoops", *esquups thriiem* "three scoops" and *Ennirpth* "ended up with" replace the stand-ins. *Eau!* "no", *Rimmase*, *eńhii rhip* and *eńhii hǫ* stand as drafted.
+- [ ] **Record lessons 1 to 5.** *Recorded 2026-12-27 by a child actor, in five voices:* the ten hellos and cries (lines 1–10 of the kids' script), picked by the author and live in the lessons. *Still to record:* the flavors, single words, orders and sentences (lines 11–52), the group shouts (53–57). *The moose, recorded 2026-12-28 by the author:* all twelve (seven lines, five noises), picked and live. His two *Relkmlkm!* are separate recordings: a line in a moment can name its own with `clip:` (`youre-welcome`). His noises and asides are `audio/lessons/keeper/<kind>-<n>.wav`, and play in any lesson at the counter: *Ouhe!* before the learner orders, "mm-hm" after an order, "hm?" when the spelling isn't a flavor, a chuckle at every other right order, *Uu…* at a wrong one; in the scoop shop also *Ohii!* to a new line, a grunt at the first scoop, and at the end a laugh, a hummed tune and *Hiia Nobex!*. Never while someone is speaking. Each voice plays two animals: Zippy = pink bunny, woolly rabbit; Dreamy = red hare, sooty-eared rabbit; Showy = spotted, white; Serious (files named `puffin`) = puffin, big sandy rabbit; Cheeky = lop-eared, Dutch. All takes and picks: `audio/lessons/takes-icecream-kids/takes.csv`. The happy *O!* is used for both thank-yous: the quick one sounded off after *Ouhe!* (author, 2026-12-28). Until the orders are, the game shows each one in writing for a moment, then hides it.
+
+### 14.5 Round 6 (2026-12-27): no English, one room, everyone present
+
+From the author's play-through notes of 2026-12-27.
+
+- **No English on screen.** Section title cards, captions, the "Where the words come from" steps and the closing street scene are gone. Sections survive as icons in the menu. English stays only in labels for screen readers.
+- **Spellings (author):** *Eaa!* "no" (was *Eau!*), *ei esquup* "one scoop" (was *ey esquup*), *eńhiia hǫ* "in a cone" (was *eńhii hǫ*): the added *a* is the article. *Eńhiia rhip* "in a cup" follows by the same reasoning. *Assumed, to confirm:* the cup form, and that *eńhiia* keeps its *ń*.
+- **Smiles by default.** Everyone at rest smiles, the moose included. This replaces the neutral resting face of §15. Hollow eyes belong to the *surprised* face alone. A right answer to an *ended up with* line gets the *accepting* face (one blink, then open eyes and a mild smile under sad brows), never a hop. The moose smiles and never hops.
+- **One room.** Counter and aisle are one wide painting, and the view follows a customer past the counter's right end. Past the counter, the shopkeeper is mostly out of frame.
+- **Quiet backgrounds.** New words, yes and no, and counting are practised on plain paper or on the boardwalk, with no shop behind them.
+- **Everyone is there from the start.** A section with X questions brings X customers in together, in single file. In the aisle each stands in their own place and speaks from it.
+- **Listening is blank from the start.** The order is never written first. Until the recordings exist, the learner finds the answer by trying. Exception: the scoop shop game shows the order as a small picture for a moment, since a blank order there can't be guessed.
+- **Word tiles, then letter tiles.** Both stay. Words and sentences are first built from word tiles, then spelled.
+- **Flavors in one batch:** meet all five, then test all five.
+- **Cast:** nine rabbits and the puffin, in a different mix for each lesson.
+- **The menu lettering** is Caveat Brush (free, self-hosted). It has no *Ṙ*, which no flavor needs.
+- [ ] **Retire or keep the frame-face rule?** §15 lets a frame's face appear only with its frame. A resting smile sits close to get-oneself's *content* face. The author's call.
+
 ## 15. Characters from the scratch lab: the link, the style, the frame faces (decided 2026-12-23)
 
 The character art is moving to the author's procedural character lab, `C:\Users\schin\Documents\scratch-explore-characters` (the "scratch lab"). The site will draw from it heavily, and the lab keeps evolving on its own. This section records the decisions and the plan. Nothing in `site/` has changed yet.
@@ -333,6 +362,7 @@ The character art is moving to the author's procedural character lab, `C:\Users\
   - *get-oneself*: understated, like its face. A small jostle of the arm.
 
   The poses are tested in the lab first (`renderers/pose-lab.html`), named by look (`arms-crossed`, `hip-and-pump`, `shrug`, `jostle`). *Assumed, to confirm:* the "whose face" rule covers the body too, so a character acts a frame only when the speaker is its subject. **Pondering comes before the utterance:** the bubble appears with the resolve beat (author, 2026-12-23).
+- **Two reaction faces** (author, 2026-12-27): *delighted*, a wide smile, for someone who got what they wanted, and *glum*, a frown, for someone who didn't (lab `lib/reactions.js`). They show how something turned out; they are not frame faces. At rest everyone is still neutral, as the next point says.
 - **No separate NPC face, for now** (author, 2026-12-24). An NPC face was tried, the lab's `beaming` (ring eyes, a ∪ smile; lab `72fefb4`, `f1465e1`). It is set aside: every character wears the same neutral face with small dot eyes. The trial taught that small dot eyes look better than the big filled circles ("empty souls"), so all faces now use them (lab `f1465e1`; the big dots return with `DEFAULT_LOOK.eyes = "dot"`). `beaming` stays in the lab, unused.
 
 **Consequence for the current mood system (not yet resolved).** A frame face marks the frame only if it never appears without it. `scene-art.ts` now uses six moods (happy, joy, sad, puzzled, think, calm), including joy on "thank you very much" and a sad customer given the wrong cone. These moods have to give way to poses, or to faces that can't be mistaken for a frame face. The pondering beat sharpens this: the *think* and *puzzled* moods sit close to it. Which moods survive is the author's call, to be made with the Chapter 1 decisions.
@@ -386,6 +416,9 @@ The character art is moving to the author's procedural character lab, `C:\Users\
 ---
 
 *Changelog:*
+- *2026-12-27 — Scoop shop: an order that names no count means one scoop, and one that names no sprinkles means none; an unnamed cup or cone stays free. A wrong order always says what was wrong. Start-over button added; a fourth scoop does nothing. Sprinkles sit on the top scoop only. The* accepting *face blinks once, then has open eyes under sad brows. Vanilla is a pale cream with black seeds, coconut plain white.*
+- *2026-12-27 — §14.5 added: round 6 (no English on screen, smiles by default, one continuous shop, everyone present from the start, blank listening, spelling changes to* Eaa!*,* ei esquup *and* eńhiia*).*
+- *2026-12-27 — §14.4 added: Chapter 1 hardened from the author's notes (shop turned round, a line of customers, clear praise) and lessons 3 to 5 built; §15: two reaction faces.*
 - *2026-12-26 — §14.3 added: five flavors, *hoho* for chocolate, plain letter tiles, the dots-and-"!" thought bubble, name tiles for the shopkeeper rounds, "See it again", skipping, drawn icons, and rabbit kids (plus the puffin) as customers. The Maine customers of §15 lasted a day; the moose stays.*
 - *2026-12-26 — §15: the Chapter 1 cast is now animals found in Maine, with a moose as the shopkeeper; menu board, clock and street spots moved to fit; menu lettering and tub buttons no longer sit 16 px low; covers re-rendered.*
 - *2026-12-24 — §15: the canvas stage built and both Chapter 1 lessons moved onto it: the lab animals (Biscuit, Bun, Pip, Mabel) replace the human cast; street, counter and card redrawn in pencil + watercolour; lesson poses from new lab poses (lab `318a8c9`); the go-ahead order acted in two beats in both order drills; neutral faces, with sad/puzzled moved to the body (interim); quality fallback; pre-rendered covers. Mood interim recorded.*

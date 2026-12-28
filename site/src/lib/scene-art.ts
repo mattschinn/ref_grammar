@@ -19,6 +19,7 @@
 // Keep TypeScript syntax erasable (no enums/namespaces) so
 // `node --experimental-strip-types` can import this file for previews.
 
+import { SPRINKLES, SPRINKLE_COLOURS, type Treat } from './stage/treat';
 import { makeGait, NORMAL, BRISK, STROLL, type GaitStyle, type GaitPose, type Gait } from './gait';
 
 export const W = 800;
@@ -104,11 +105,16 @@ export const PAL = {
 type Specks = 'beans' | 'none' | 'flakes' | 'chips' | 'seeds' | 'bits' | 'crumbs' | 'swirl';
 interface Flavor { base: string; dark: string; speck: string; specks: Specks; label: string }
 
-/** Keyed by the flavour ids lesson files use (`kind: flavor` words). The shop sells the ones in TUB_ORDER. */
+/**
+ * Keyed by the flavour ids lesson files use (`kind: flavor` words). The shop sells the ones in TUB_ORDER.
+ * Vanilla and coconut (author, 2026-12-27): vanilla a pale cream with tiny black seeds, like the
+ * real thing; coconut plain white with nothing on it. The wash lets a colour's neighbours run into it,
+ * and a brighter or redder yellow than this comes out orange in places.
+ */
 export const FLAVORS: Record<string, Flavor> = {
-  vanilla:    { base: '#F6EBC8', dark: '#E6D6A6', speck: '#5A4636', specks: 'beans',  label: 'vanilla' },
+  vanilla:    { base: '#F0EBC2', dark: '#E6DFA8', speck: '#2E2824', specks: 'beans',  label: 'vanilla' },
   chocolate:  { base: '#8A5A40', dark: '#6F4631', speck: '#5C3622', specks: 'none',   label: 'chocolate' },
-  coconut:    { base: '#F7F3EA', dark: '#E3DCCB', speck: '#D2C6AE', specks: 'flakes', label: 'coconut' },
+  coconut:    { base: '#FFFFFF', dark: '#F1F0EE', speck: '#FFFFFF', specks: 'none',   label: 'coconut' },
   mint:       { base: '#B4DDC6', dark: '#96CBB0', speck: '#4A3428', specks: 'chips',  label: 'mint' },
   strawberry: { base: '#F2AFB5', dark: '#E5949E', speck: '#C8473A', specks: 'seeds',  label: 'strawberry' },
   pistachio:  { base: '#C6D59A', dark: '#AABF7C', speck: '#7E9A4A', specks: 'bits',   label: 'pistachio' },
@@ -1005,8 +1011,39 @@ export function renderScene(spec: SceneSpec, opts: { title?: string; animate?: b
   return { svg, anchors, tag };
 }
 
+/**
+ * The stage's treat painter (stage/treat-art.ts): the same pictures in pencil and
+ * watercolour, as an <img>. Set once the stage has loaded, so this file stays free of
+ * the canvas code (it is also read at build time); until then icons are plain SVG.
+ */
+let paintTreat: ((t: Treat, size: number) => string) | null = null;
+export const setTreatPainter = (f: typeof paintTreat) => { paintTreat = f; };
+
 /** A lone cone (for thought bubbles and roots cards). */
 export function coneIcon(flavors: string[], size = 64) {
+  if (paintTreat) return paintTreat({ vessel: 'cone', flavors, sprinkles: false }, size);
   const uid = 'ci' + CLIP++;
   return `<svg viewBox="0 0 64 80" width="${size}" height="${f1(size * 1.25)}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${cone(32, 50, 15, flavors, uid)}</svg>`;
+}
+
+/** Any treat (stage/treat.ts) as a small picture: for thought bubbles and buttons. */
+export function treatIcon(t: Treat, size = 64) {
+  if (paintTreat) return paintTreat(t, size);
+  const n = Math.min(3, t.flavors.length), r = n > 2 ? 10.5 : n > 1 ? 12.5 : 15, x = 32, cup = t.vessel === 'cup';
+  const y = 78 - r * (cup ? 0.95 : 1.3), top = y - r * (cup ? 0.62 : 0.55);
+  let s = '';
+  const at = (i: number) => top - r * (cup ? 0.42 : 0.6) - i * r * 1.12;
+  if (cup) {
+    t.flavors.slice(0, 3).forEach((f, i) => { s += scoop(x, at(i), r, f, f + i); });
+    const w = (k: number) => f1(k * r);
+    s += `<path d="M ${f1(x - 1.1 * r)} ${f1(top)} h ${w(2.2)} l ${w(-0.34)} ${w(1.4)} h ${w(-1.52)} Z" fill="#FBF7EE" stroke="#4A4540" stroke-width="1.4"/>`;
+    s += `<path d="M ${f1(x - 1.0 * r)} ${f1(top + 0.4 * r)} h ${w(2)} l ${w(-0.12)} ${w(0.5)} h ${w(-1.76)} Z" fill="${PAL.salmon}"/>`;
+  } else s += cone(x, y, r, t.flavors);
+  if (t.sprinkles && n) for (const [u, v, deg, k] of SPRINKLES) { // on the top scoop only
+    const px = f1(x + u * r), py = f1(at(n - 1) + v * r);
+    s += `<rect x="${f1(x + (u - 0.17) * r)}" y="${f1(at(n - 1) + (v - 0.07) * r)}" width="${f1(0.34 * r)}" height="${f1(0.15 * r)}" rx="${f1(0.07 * r)}" fill="${SPRINKLE_COLOURS[k]}" transform="rotate(${deg} ${px} ${py})"/>`;
+  }
+  // short ones are cropped to what's there, so they don't sit small at the bottom
+  const y0 = Math.max(0, Math.min(at(n - 1) - r * 1.25, n ? 30 : 36)), side = 80 - y0, x0 = n > 1 ? 0 : 32 - side * 0.4, w = n > 1 ? 64 : side * 0.8;
+  return `<svg viewBox="${f1(x0)} ${f1(y0)} ${f1(w)} ${f1(side)}" width="${size}" height="${f1(size * 1.25)}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;
 }

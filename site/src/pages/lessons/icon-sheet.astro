@@ -2,6 +2,7 @@
 // The lesson icons, drawn live, for scripts/lesson-icons.mjs (which saves them to
 // public/lessons/icons/). Not a lesson, not in the sidebar: /lessons/icon-sheet/
 //   ?name=bell   just one    &png=1   print data URLs (the script)
+//   ?frames=1    the paper pieces (lib/icon-art/frames.ts) instead of the icons
 //   ?saved=1     show the saved PNGs instead, at 24, 28, 32 and 96 px
 ---
 
@@ -16,6 +17,8 @@
       .dark { background: #24242b; color: #ddd; }
       .light { background: #fff; color: #333; }
       #big canvas { width: 200px; height: 200px; }
+      #big.is-frames { background: #cfe3ea; }
+      #big.is-frames canvas { width: auto; height: auto; }
     </style>
   </head>
   <body>
@@ -24,19 +27,22 @@
     <pre id="out" hidden></pre>
     <script>
       import { ICON_NAMES, type IconName } from '../../lib/lesson-icons';
-      import { paintIcon } from '../../lib/icon-art/render';
+      import { paintIcon, paintFrame } from '../../lib/icon-art/render';
+      import { FRAME_ART } from '../../lib/icon-art/frames';
       const q = new URLSearchParams(location.search);
-      const names = q.get('name') ? (q.get('name')!.split(',') as IconName[]) : ICON_NAMES;
+      const frames = q.get('frames');
+      const names = q.get('name') ? (q.get('name')!.split(',') as IconName[]) : frames ? (Object.keys(FRAME_ART) as IconName[]) : ICON_NAMES;
       const out = document.getElementById('out')!, big = document.getElementById('big')!, small = document.getElementById('small')!;
+      if (frames) big.classList.add('is-frames');
       try {
         const src: Record<string, string> = {};
         for (const n of names) {
           if (q.get('saved')) { src[n] = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}lessons/icons/${n}.png`; continue; }
-          const cv = paintIcon(n);
+          const cv = frames ? paintFrame(FRAME_ART[n]) : paintIcon(n);
           src[n] = cv.toDataURL('image/png');
           big.append(cv);
         }
-        for (const tone of ['dark', 'light']) for (const px of [24, 28, 32, 96]) {
+        if (!frames) for (const tone of ['dark', 'light']) for (const px of [24, 28, 32, 96]) {
           const row = document.createElement('div');
           row.className = `row ${tone}`;
           for (const n of names) { const i = new Image(px, px); i.src = src[n]; i.title = n; row.append(i); }

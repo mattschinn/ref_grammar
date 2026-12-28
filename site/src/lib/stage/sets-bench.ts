@@ -4,7 +4,8 @@
 // checked by eye. Not a lesson; not linked from anywhere.
 //
 // URL params:
-//   ?set=street|counter|card   (default counter)
+//   ?set=street|counter|aisle|card|plain|boardwalk   (default counter)
+//   &room=1                    counter, aisle: the whole room at once (the painting the stage slides), both sets' geometry shrunk to fit
 //   &flavor=<FLAVORS id>       card: the flavour plate; flavor=all: the nine lesson flavours in a 3×3 grid
 //   &geom=1                    outline GEOM: floor lines, spots, keeper floor, tub hit rects, menu rows, labels, tag
 //   &cone=1                    a row of drawCone props at s = 1 and 1.5, with 1–3 scoops
@@ -19,7 +20,7 @@ import { makeGait, BODIES } from '../../vendor/characters/lib/gait.js';
 import { makeView, projectPose, newProjection, headTurn, drawFigure } from '../../vendor/characters/lib/figure.js';
 import { HEADS } from '../../vendor/characters/lib/head.js';
 import { LESSON_LOOK } from '../frame-faces';
-import { SET_W, SET_H, GEOM, drawBack, drawFront, drawCone, type SetName } from './sets';
+import { SET_W, SET_H, GEOM, WORLD, drawBack, drawFront, drawCone, type SetName } from './sets';
 
 const QUALITY: Record<string, number> = { sharp: 1.5, normal: 1, fast: 0.7 };
 const BASE_S = 3.1;            // set units per world unit for a figure at customer scale (as stage-test.ts)
@@ -31,7 +32,9 @@ const STAND_GAIT = { hipAmp: 0, kneeAmp: 0, ankleAmp: 0, armSwing: 0, elbowSw: 0
 export function mountSetsBench(root: HTMLElement) {
   document.body.append(root);   // out of Starlight's layout, so the fixed full-window stage covers the site chrome
   const q = new URLSearchParams(location.search);
-  const set =(['street', 'counter', 'card'].includes(q.get('set') || '') ? q.get('set') : 'counter') as SetName;
+  const set =((q.get('set') ?? '') in GEOM ? q.get('set') : 'counter') as SetName;
+  // aisle is a view of counter's painting from further right; room=1 shows all of it
+  const room = q.get('room') === '1' && WORLD[set].w > SET_W, zoom = room ? SET_W / WORLD[set].w : 1, shiftX = room ? 0 : -WORLD[set].x;
   const flavor = q.get('flavor') || undefined;
   const grid = set === 'card' && flavor === 'all';
   const quality = QUALITY[q.get('q') || ''] ? q.get('q')! : 'normal';
@@ -67,10 +70,10 @@ export function mountSetsBench(root: HTMLElement) {
     if (grid) {
       // nine flavour plates at a third of the size
       LESSON_FLAVORS.forEach((f, i) => { rec.save(); rec.translate((i % 3) * SET_W / 3, Math.floor(i / 3) * SET_H / 3); rec.scale(1 / 3, 1 / 3); drawBack(rec, 'card', { flavor: f }); rec.restore(); });
-    } else drawBack(rec, set, { flavor });
+    } else { rec.scale(zoom, zoom); rec.translate(shiftX, 0); drawBack(rec, set, { flavor }); }
     const t1 = performance.now();
     pen.begin(cw, ch); pen.background(ctx);
-    pen.replay(rec, { scale: grid ? S / 3 : S });
+    pen.replay(rec, { scale: grid ? S / 3 : S * zoom });
     const t2 = performance.now();
     pen.finish(ctx, 0, 0, { grainOver: true });
     const t3 = performance.now();
@@ -78,12 +81,12 @@ export function mountSetsBench(root: HTMLElement) {
 
     /* figures (optional): the keeper goes between the layers, everyone else over the front */
     const figs: { head: any; hue: number; x: number; floor: number; k: number; phi: number; keeper: boolean }[] = [];
-    if (q.get('fig') === '1') {
+    if (q.get('fig') === '1' && !room) {
       const G = GEOM[set];
-      if (set === 'counter') {
+      if (set === 'counter' || set === 'aisle') {
         figs.push({ head: HEADS.Biscuit, hue: 36, x: G.spots.keeper, floor: G.keeperFloor!, k: 0.92, phi: Math.PI / 2, keeper: true });
-        figs.push({ head: HEADS.Bun, hue: 345, x: G.spots.left, floor: G.floor, k: 1, phi: 64 * Math.PI / 180, keeper: false });
-        figs.push({ head: HEADS.Pip ?? HEADS.Bun, hue: 200, x: G.spots.right, floor: G.floor, k: 1, phi: Math.PI - 64 * Math.PI / 180, keeper: false });
+        figs.push({ head: HEADS.Bun, hue: 345, x: G.spots.front, floor: G.floor, k: 1, phi: 64 * Math.PI / 180, keeper: false });
+        figs.push({ head: HEADS.Pip ?? HEADS.Bun, hue: 200, x: G.spots.front - G.spots.gap, floor: G.floor, k: 1, phi: 64 * Math.PI / 180, keeper: false });
       } else if (set === 'street') {
         figs.push({ head: HEADS.Bun, hue: 345, x: G.spots.left, floor: G.floor, k: 1, phi: 64 * Math.PI / 180, keeper: false });
         figs.push({ head: HEADS.Biscuit, hue: 36, x: G.spots.right, floor: G.floor, k: 1, phi: Math.PI - 64 * Math.PI / 180, keeper: false });
@@ -106,7 +109,7 @@ export function mountSetsBench(root: HTMLElement) {
 
     /* the front layer: its own bitmap (as the stage caches it), composited over */
     const t4 = performance.now();
-    rec.reset(dpr); rec.scale(U, U); drawFront(rec, set);
+    rec.reset(dpr); rec.scale(U * zoom, U * zoom); rec.translate(shiftX, 0); drawFront(rec, set);
     if (rec.nops) {
       const b = rec.bounds(Math.ceil(16 * dpr));
       const front = pen.renderDrawing(rec, { scale: S, box: { x: b.x, y: b.y, w: b.w, h: b.h }, paperX: b.x, paperY: b.y });
@@ -135,14 +138,14 @@ export function mountSetsBench(root: HTMLElement) {
       el.style.fontSize = `${((h * fs) / SET_W) * 100}cqw`;
       html.append(el);
     };
-    if (q.get('text') !== '0' && !grid) {
+    if (q.get('text') !== '0' && !grid && !room) {
       const G = GEOM[set];
       for (const l of G.labels ?? []) { const e = document.createElement('div'); e.className = 'sb-sign'; e.textContent = l.text; place(e, l.rect.x, l.rect.y, l.rect.w, l.rect.h, 0.44); }
       G.menu?.rows.forEach((rw, i) => { const e = document.createElement('div'); e.className = 'sb-row'; e.textContent = SAMPLE_MENU[i] ?? ''; place(e, rw.x, rw.y, rw.w, rw.h, G.menu!.font / rw.h); });
     }
 
     /* GEOM outline overlay */
-    if (q.get('geom') === '1' && !grid) {
+    if (q.get('geom') === '1' && !grid && !room) {
       ov.width = cw; ov.height = ch;
       const g = ov.getContext('2d')!, G = GEOM[set], k = U * dpr;
       g.lineWidth = Math.max(1, 1.5 * dpr); g.font = `${Math.max(10, 13 * dpr)}px system-ui, sans-serif`;

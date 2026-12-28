@@ -3,8 +3,10 @@
 | File | What it holds |
 |---|---|
 | `cast.ts` | The cast: which lab animal plays whom, and how each is customised. Also lesson poses → lab poses. |
+| `lab-extras.ts` | What the stage adds to the lab's tables without editing them: faces, ways of walking, the ice cream smear. |
+| `treat-art.ts` | The ice creams as small pictures in the same pencil and watercolour (thought bubbles, mini-game). |
 | `customise.ts` | Merges a cast entry's changes over its lab character. |
-| `sets.ts` | The sets, cones and ingredients, and `GEOM` (where people stand, the menu board, the tubs). |
+| `sets.ts` | The sets, cones and ingredients, `GEOM` (where people stand, the menu board, the tubs) and `WORLD` (which part of a painting a set shows). |
 | `stage.ts` | Draws and animates it all. |
 
 ## Add an animal
@@ -13,12 +15,12 @@
 2. **Add an entry** to `CAST` in `cast.ts`, and its id to `CastId`:
 
    ```ts
-   hare: { name: 'the hare', character: 'rabbits-belgian-hare', presets: ['kid'], tweaks: shirt('hsl(20 80% 62%)'), gait: 'Brisk', tall: KID, lift: 1.75 },
+   hare: { name: 'the hare', character: 'rabbits-belgian-hare', presets: ['kid'], tweaks: shirt('…'), gait: 'site-bouncy', tall: KID, lift: 1.75 },
    ```
 
 3. **Run `npm run sync-characters`** in `site/`. It copies the lab's library and picks the animals `cast.ts` names into `vendor/characters/cast.json`. If the animal was already switched on at the last sync, `npm run sync-characters -- --cast-only` is enough and touches nothing else.
 
-Lesson files can then use the id in `who:`. For a voice, add the id to `audio/lessons/casting.json`.
+Lesson files can then use the id in `who:`. For a voice, add the id to `audio/lessons/casting.json`: a voice from the lab, or `"own"` for a character with a voice actor.
 
 ## Customise one
 
@@ -38,21 +40,40 @@ Both have the same parts, all optional:
 | `times` | Multiplies the numbers there so far: `times: { params: { legLen: 0.7 } }`. Prefer it in presets, since it fits any animal. |
 | `ranges` | How far individuals vary. Lessons use the middle. |
 
-Two settings are about the stage, not the animal:
+These settings are about the stage, not the animal:
 
 - `tall`: standing height in set units (the picture is 900 high), floor to crown, without ears or antlers. The animal is scaled to it whatever its proportions, so changing `kid` never changes anyone's height.
 - `lift`: where speech bubbles point, in head radii above the middle of the head. About 1.75 for upright ears, 1.3 for flat ones.
 
+- `gait`: its way of walking, one of the `site-…` gaits in `lab-extras.ts`. Give each animal its own, so a line never moves in step. They all cover close to 200 set units a second; the line keeps its order because nobody may close up on the one ahead.
+- `glide`: a multiplier for legs too short to keep up (the puffin).
+
 Keep shirts and coats at 36% lightness or more, or the pencil shades them as graphite.
+
+## Faces
+
+Everybody smiles gently unless told otherwise. A scene can ask for `face:` `big-smile`, `accepting`, `surprised`, `glum` or `pondering`. Only `surprised` has ring eyes; `accepting` blinks once, then smiles under sad brows. A framed line gets its own face (go-ahead resolute, get-oneself content, end-up resigned) and eases back to the smile; the moose only smiles.
+
+## Sets
+
+- `counter` and `aisle` are **one painting**, 2840 units wide: `aisle` is the view 1240 units (`PAN`) further right. That is what lets `follow()` slide the camera. Paint a change once, in `shopBack`/`shopFront`.
+- `plain` (bare wash) and `boardwalk` (quiet, outdoors) take actors anywhere. `card` is for a treat alone.
+- Stand people with `GEOM.counter.gapFor(n)` and `GEOM.aisle.spotsFor(n)`, in set units (halve them for `at`).
+
+## Big pictures
+
+`size` enlarges an actor, `centre: 'cone'` puts the cone in the middle and holds it out, `smear: 'mint'` puts ice cream on the face. Use `smear` at size 1.5 or more, or it doesn't read.
 
 ## Check by eye
 
 With the dev server running, open a still scene (quote the JSON as a URL parameter):
 
 ```
-/ref_grammar/lessons/stage-cover/?id=c1-l2&q=normal&scene={"set":"counter","actors":[{"who":"moose","at":400,"look":"left"},{"who":"bun","at":82,"look":"right","pose":"hold","holds":"cone:mint"}]}
+/ref_grammar/lessons/stage-cover/?id=c1-l2&q=normal&scene={"set":"counter","actors":[{"who":"moose","at":555,"look":"left"},{"who":"bun","at":305,"look":"right","pose":"hold","holds":"cone:mint"}]}
 ```
 
-`at` runs 0–800. Look at the animal standing, holding a cone (`hold`, `up`), and doing `wave` and `after-you`, facing both ways, on `street` and `counter`. The cone should clear the eyes, and the shirt should differ from everyone else's. Then play a lesson to see it walk. The first scene takes several seconds to paint.
+The same page plays ready-made shows with `&show=`: `cast` (`&n=0|1`), `faces` (`&who=`), `smear` (`&flavors=`, `&size=`), `plop` (`&treat=`), `cheer`, `walk` (`&who=`), `follow`, `icons`. `&do=[["cheer","bun"]]` runs any stage calls, and `&log=1` prints drawing times. Sets alone: `/lessons/stage-sets/?set=boardwalk`, `&geom=1` for the measurements, `?set=counter&room=1` for the whole shop.
+
+`at` runs 0–800. Look at the animal standing, holding a cone (`hold`, `up`), and doing `wave` and `after-you`, facing both ways, on `street`, `counter` and `aisle`. The cone should clear the eyes, and the shirt should differ from everyone else's. Then play a lesson to see it walk. The first scene takes several seconds to paint.
 
 Changed the cast or a set? The lesson covers are pictures made in advance: re-render them with `scripts/stage-covers.mjs`.

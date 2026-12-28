@@ -234,7 +234,6 @@ a.ry-vocab {
 .ry-onward { display: flex; gap: 1.2rem; margin-top: 1.6rem; flex-wrap: wrap; }
 
 /* — landing page — */
-.ry-course-intro { font-size: 1.1em; }
 .ry-deck {
   background: var(--cl-example-bg);
   border-left: var(--cl-example-rule);
@@ -259,29 +258,6 @@ a.ry-vocab {
 .ry-grade { display: flex; gap: 0.6rem; }
 .ry-grade-btn[data-ok] { border-color: var(--cl-badge-settled); }
 .ry-deck-tools { display: flex; gap: 0.6rem; margin-top: 0.8rem; font-size: 0.85em; }
-.ry-units {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-.ry-unit {
-  background: var(--cl-card-bg);
-  border: 1px solid var(--cl-card-border);
-  border-radius: var(--cl-example-radius);
-  padding: 1em 1.2em;
-}
-.ry-unit h3 { margin-top: 0; }
-.ry-unit-n {
-  display: block;
-  font-size: 0.75em;
-  color: var(--cl-accent);
-  font-variant: var(--cl-heading-variant);
-}
-.ry-unit-planned { opacity: 0.6; }
-.ry-planned-tag { color: var(--cl-ui-muted); font-style: italic; }
-.ry-lesson-list { padding-left: 1.1em; }
-.ry-course-note { color: var(--cl-ui-muted); margin-top: 2rem; }
 
 /* — small screens — */
 @media (max-width: 40rem) {

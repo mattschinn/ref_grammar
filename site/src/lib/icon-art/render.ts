@@ -2,14 +2,17 @@
 // watercolour) sits on a paper cut-out that follows its outline, so the dark
 // pencil reads on a dark page and the pale wash on a light one.
 
-import { Recorder, Pencil } from '../../vendor/characters/lib/pencil.js';
+import { Recorder, Pencil, PENCIL_DEFAULTS } from '../../vendor/characters/lib/pencil.js';
 import { ICON_ART } from './icons';
 import type { IconName } from '../lesson-icons';
+import type { Frame } from './frames';
 
 const SIZE = 400;
 const PAPER = '#F9F5EC';
 const EDGE = '#8E867A';
 const RIM = 15; // the paper border, px of 400
+/** icons are read small, so their pencil is softer, heavier and darker than the pictures' */
+const LEAD = { grade: 6, weight: 2.3, pres: 1.5 };
 let pen: any;
 
 const canvas = () => Object.assign(document.createElement('canvas'), { width: SIZE, height: SIZE });
@@ -45,7 +48,7 @@ function silhouette(art: HTMLCanvasElement) {
 }
 
 export function paintIcon(name: IconName): HTMLCanvasElement {
-  pen ??= new Pencil({ dpr: 1 });
+  pen ??= new Pencil({ dpr: 1, opts: { ...PENCIL_DEFAULTS, ...LEAD } });
   const rec: any = new Recorder();
   rec.reset(1);
   ICON_ART[name](rec);
@@ -58,5 +61,24 @@ export function paintIcon(name: IconName): HTMLCanvasElement {
   g.drawImage(cutout(solid, RIM + 3, EDGE), 0, 0);
   g.drawImage(cutout(solid, RIM, PAPER), 0, 0);
   g.drawImage(art, 0, 0);
+  g.globalAlpha = 0.6; g.drawImage(art, 0, 0); // gone over again: the pencil has to read at 24 px
   return out;
+}
+
+/** a paper piece (frames.ts) at twice its CSS size, transparent round it */
+export function paintFrame(f: Frame): HTMLCanvasElement {
+  const p: any = new Pencil({ dpr: 2, opts: { ...PENCIL_DEFAULTS, ...LEAD, weight: 1.3, ...f.lead } });
+  const rec: any = new Recorder();
+  rec.reset(1);
+  rec.scale(2, 2);
+  f.draw(rec);
+  rec.part = 'body'; rec.tag = null; rec.globalAlpha = 1;
+  const cv = Object.assign(document.createElement('canvas'), { width: f.w * 2, height: f.h * 2 }), g = cv.getContext('2d')!;
+  g.scale(2, 2);
+  if (f.under) { g.fillStyle = f.paper ?? PAPER; g.beginPath(); f.under(g); g.fill(); }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const r = p.renderDrawing(rec, { box: { x: 0, y: 0, w: f.w * 2, h: f.h * 2 }, scale: 2.4, boil: 0, flick: 0 });
+  // the darkest pieces are gone over a second time
+  for (let i = 0; i < ((f.lead?.pres ?? 0) > 1.4 ? 2 : 1); i++) g.drawImage(r.canvas, 0, 0, r.w, r.h, r.x, r.y, r.w, r.h);
+  return cv;
 }

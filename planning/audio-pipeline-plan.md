@@ -317,6 +317,7 @@ formants are moved on purpose and the rest is the model's rendering (see the for
   own takes are used. `"own"` is the take as recorded; `"own:plum:high"` re-voices it with a
   voice made from the child's own timbre (`tools/audio-voice-options.py` says how) and a pitch.
   The profile and voices are git-ignored, in `audio/lessons/takes-icecream-kids/voices/`.
+  `"own:slow-2:deep"` makes a take deeper (`tools/audio-voice-deep.py`, for the moose).
 - **Published to** `site/public/audio/lessons/<lesson-id>/`: `<key>.mp3` (polished, the
   author's voice) and `<key>.<castId>.mp3` (polished, then converted), 128 kbps mono.
 - **Order: polish → convert → gain only.** One lip-sync cue file, timed on the polished

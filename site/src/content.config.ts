@@ -56,23 +56,45 @@ const lessons = defineCollection({
 // Unlike `lessons`, forms are carried inline for now: the author's sketch
 // forms aren't corpus entries yet (planning/lessons-plan.md §14). Ids are
 // cross-checked at build time by src/lib/picture-lessons.ts.
-const pose = z.enum(['rest', 'wave', 'up', 'offer', 'hold', 'after-you', 'point']);
-const mood = z.enum(['happy', 'joy', 'sad', 'puzzled', 'think', 'calm']);
+// (Everything here is checked again, ids and all, by src/lib/picture-lessons.ts.)
+const pose = z.enum(['rest', 'wave', 'up', 'offer', 'hold', 'after-you', 'point', 'hop', 'nod', 'shake']);
+const mood = z.enum(['happy', 'joy', 'sad', 'puzzled', 'think', 'calm', 'glee']);
+const face = z.enum(['smile', 'big-smile', 'accepting', 'surprised', 'glum', 'pondering']);
 const look = z.enum(['left', 'right', 'up', 'down', 'center', 'up-left', 'up-right']);
+// an ice cream (src/lib/stage/treat.ts): "cone:mint", "cup:mint+mint" (two scoops), "cone:chocolate*" (sprinkles), "cup:" (empty)
+const treat = z.string().regex(/^(cone|cup):([a-z]+(\+[a-z]+){0,2})?\*?$/);
+// what a sentence says beyond the flavour (src/lib/lesson-sentences.ts)
+const parts = z.array(z.enum(['count', 'vessel', 'topping'])).optional();
+const set = z.enum(['street', 'counter', 'aisle', 'card', 'plain', 'boardwalk']);
 const actor = z.object({
 	who: z.string(),
 	at: z.number(),
 	pose: pose.optional(),
 	mood: mood.optional(),
 	look: look.optional(),
-	holds: z.string().optional(), // "cone:mint" or "cone:mint+mango"
-	// moments only: walk on from / off to this side the first time the moment is shown
+	face: face.optional(), // default: from the mood, else a smile
+	holds: treat.optional(),
+	size: z.number().optional(), // times the usual height
+	smear: z.string().optional(), // flavour id: ice cream round the mouth
+	centre: z.literal('cone').optional(), // `at` is where the cone goes
+});
+// a moment's people. At the counter `at` can be left out: they stand in line in the order given
+const momentActor = actor.extend({
+	at: z.number().optional(),
+	// walk on from / off to this side when the moment is shown
 	enter: z.enum(['left', 'right']).optional(),
 	exit: z.enum(['left', 'right']).optional(),
+	thinks: z.boolean().optional(), // still making up their mind, for as long as the moment lasts (or until a `decide`)
 });
+// what happens before a line: an ice cream handed over, someone lost in thought, a mind made up
+const beat = z.discriminatedUnion('do', [
+	z.object({ do: z.literal('serve'), who: z.string(), holds: treat }),
+	z.object({ do: z.literal('ponder'), who: z.string() }),
+	z.object({ do: z.literal('decide'), who: z.string() }),
+]);
 // drag: word tiles into the bubble; type: spell it with letter tiles (accent marks don't count)
 const mode = z.enum(['drag', 'type']);
-const icon = z.enum(ICON_NAMES as [IconName, ...IconName[]]); // the section card's picture: src/lib/lesson-icons.ts
+const icon = z.enum(ICON_NAMES as [IconName, ...IconName[]]); // a section's picture in the menu: src/lib/lesson-icons.ts
 // a verb frame: its bubble icon and (when the speaker is its subject) the speaker's face.
 // The frame → face mapping is src/lib/frame-faces.ts (planning/lessons-plan.md §15).
 const frame = z.enum(['go-ahead', 'get-oneself', 'end-up']);
@@ -84,41 +106,47 @@ const pictureLessons = defineCollection({
 		chapterTitle: z.string(),
 		title: z.string(),
 		blurb: z.string(),
-		cover: z.object({ set: z.enum(['street', 'counter', 'card']), actors: z.array(actor) }),
+		menu: z.array(z.string()).max(5).optional(), // the chalkboard in the shop; default: the lesson's flavours
+		cover: z.object({ set, actors: z.array(actor) }),
 		words: z.array(
 			z.object({
 				id: z.string(),
-				kind: z.enum(['word', 'flavor']).default('word'),
+				kind: z.enum(['word', 'flavor', 'count', 'phrase']).default('word'),
 				form: z.string(),
-				gloss: z.string(),
-				root: z.string().optional(),
-				note: z.string().optional(),
+				draft: z.string().optional(), // a form the author hasn't given or confirmed: why (listed at build)
+				gloss: z.string(), // never on screen: for screen readers and the author
 				frame: frame.optional(), // every line that says this word uses the frame
 			})
 		),
 		pattern: z
 			.object({
-				form: z.string(), // the fixed words before the flavour, e.g. "Ounahe eth"
+				form: z.string(), // the fixed words before the flavour, e.g. "Ounahe ṙith"
 				gloss: z.string(),
-				root: z.string(),
-				note: z.string().optional(),
 				frame: frame.optional(), // every sentence built on the pattern uses the frame
 			})
 			.optional(),
+		// lessons 3+: one pattern per verb frame; sentences are built from these and the words (src/lib/lesson-sentences.ts)
+		patterns: z
+			.partialRecord(frame, z.object({ form: z.string(), gloss: z.string(), draft: z.string().optional() }))
+			.default({}),
 		moments: z
 			.record(
 				z.string(),
 				z.object({
-					set: z.enum(['street', 'counter']),
-					actors: z.array(actor),
+					set,
+					actors: z.array(momentActor),
 					lines: z.array(
 						z.object({
 							who: z.string(),
 							say: z.string(),
+							// a recording made for this line; without one, the word's usual recording plays
+							clip: z.string().optional(),
 							pose: pose.optional(),
 							mood: mood.optional(),
 							look: look.optional(),
-							holds: z.string().optional(),
+							face: face.optional(),
+							holds: treat.optional(),
+							before: z.array(beat).optional(),
 							// overrides the frame of the word said; 'none' drops it
 							frame: z.union([frame, z.literal('none')]).optional(),
 							// who the frame's subject is; only a speaker who is the subject changes face
@@ -130,6 +158,8 @@ const pictureLessons = defineCollection({
 			.default({}),
 		steps: z.array(
 			z.discriminatedUnion('type', [
+				// a section starts here: a marker for the menu (label: its name for screen readers), never a slide.
+				// A section's people come in together, so each customer has one turn in it
 				z.object({ type: z.literal('phase'), icon, label: z.string() }),
 				z.object({ type: z.literal('present'), moment: z.string() }),
 				z.object({
@@ -139,10 +169,12 @@ const pictureLessons = defineCollection({
 					mode,
 					options: z.array(z.string()).optional(), // word ids; first = correct (shuffled in play)
 				}),
-				z.object({ type: z.literal('flavor-meet'), flavor: z.string() }),
+				// cast: the children eating it (the middle one says the word)
+				z.object({ type: z.literal('flavor-meet'), flavor: z.string(), cast: z.array(z.string()).min(1).max(4) }),
 				z.object({
 					type: z.literal('flavor-name'),
 					flavor: z.string(),
+					cast: z.array(z.string()).min(1).max(4),
 					mode,
 					options: z.array(z.string()).optional(),
 				}),
@@ -159,12 +191,33 @@ const pictureLessons = defineCollection({
 					mode,
 					distractors: z.array(z.string()).optional(), // extra word ids for drag tiles
 				}),
+				// a word and its picture: `pic` is a treat, held by `who` (a count drops its last scoop on), or "sprinkles": a heap of them
+				z.object({ type: z.literal('word-meet'), word: z.string(), pic: z.string(), who: z.string() }),
+				z.object({ type: z.literal('word-name'), word: z.string(), pic: z.string(), who: z.string(), mode, options: z.array(z.string()).optional() }),
+				// two or three people, a tile for each
 				z.object({
-					type: z.literal('roots'),
-					words: z.array(z.string()),
-					spotlight: z.string().optional(),
-					pattern: z.boolean().optional(),
+					type: z.literal('match'),
+					set: z.enum(['boardwalk', 'plain']).default('boardwalk'),
+					items: z.array(z.object({ who: z.string(), say: z.string(), pose: pose.optional(), mood: mood.optional(), holds: treat.optional() })).min(2).max(3),
 				}),
+				// a customer holding `has` says they got `says`: yes or no? (wanted: what they had asked for)
+				z.object({ type: z.literal('judge'), customer: z.string(), has: treat, says: treat, wanted: treat.optional(), parts }),
+				// how it went: "got myself …", or "ended up with …" when `wanted` is something else
+				z.object({
+					type: z.literal('tell'),
+					customer: z.string(),
+					has: treat,
+					wanted: treat.optional(),
+					parts,
+					mode: z.enum(['listen', 'drag', 'type']),
+					distractors: z.array(z.string()).optional(), // word ids, or "frame:<frame>" for another frame's words
+				}),
+				// the whole visit: order at the counter, get `gets` (default: the order), say how it went
+				z.object({ type: z.literal('chain'), customer: z.string(), order: treat, gets: treat.optional(), parts, mode, distractors: z.array(z.string()).optional() }),
+				// an ice cream alone, described without a frame: "chocolate with sprinkles"
+				z.object({ type: z.literal('build'), who: z.string(), pic: treat, parts, mode, distractors: z.array(z.string()).optional() }),
+				// the mini-game: a shift of eight customers, then close up or go on
+				z.object({ type: z.literal('serve') }),
 			])
 		),
 	}),

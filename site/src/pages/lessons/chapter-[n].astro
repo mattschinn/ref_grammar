@@ -1,0 +1,47 @@
+---
+// One chapter: its lessons as cards, finished ones ticked. /lessons/chapter-1/
+// (the player itself is chapter/[id].astro, /lessons/chapter/c1-l1/).
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { preparePictureLesson, coverURL } from '../../lib/picture-lessons';
+import { iconHTML } from '../../lib/lesson-icons';
+import '../../styles/lesson-icons.css';
+
+export async function getStaticPaths() {
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  const all = (await getCollection('pictureLessons'))
+    .filter((l) => preparePictureLesson(l.id, l.data, base))
+    .sort((a, b) => a.data.lesson - b.data.lesson);
+  return [...new Set(all.map((l) => l.data.chapter))].map((n) => ({ params: { n: String(n) }, props: { lessons: all.filter((l) => l.data.chapter === n) } }));
+}
+
+const { lessons } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const title = lessons[0].data.chapterTitle;
+---
+
+<StarlightPage frontmatter={{ title, tableOfContents: false, pagefind: false, prev: false, next: false }}>
+  <div class="pl-index is-chapter not-content">
+    <a class="pl-up" href={`${base}lessons/`} aria-label="All chapters" title="All chapters"><Fragment set:html={iconHTML('back', base)} /></a>
+    <div class="pl-cards">
+      {lessons.map((l) => (
+        <a class="pl-card" href={`${base}lessons/chapter/${l.id}/`} data-lesson-id={l.id}>
+          {coverURL(l.id, base) ? <img class="pl-card-cover" src={coverURL(l.id, base)} alt="" width="800" height="450" /> : <span class="pl-card-cover is-missing" aria-hidden="true" />}
+          <span class="pl-card-body">
+            <span class="pl-card-kicker">Lesson {l.data.lesson}</span>
+            <span class="pl-card-title">{l.data.title}</span>
+            <span class="pl-card-blurb">{l.data.blurb}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</StarlightPage>
+
+<script>
+  // tick the lessons already finished on this device
+  try {
+    const done = new Set(JSON.parse(localStorage.getItem('pl-done') || '[]'));
+    document.querySelectorAll<HTMLElement>('.pl-card').forEach((c) => c.classList.toggle('is-done', done.has(c.dataset.lessonId)));
+  } catch {}
+</script>

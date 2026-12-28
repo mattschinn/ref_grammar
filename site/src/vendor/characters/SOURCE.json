@@ -24,6 +24,7 @@
     "lib/pencil.js": "f1ea897e5dfd8a12704037a29ce5538de85174992b50a3b367e220fc4f2645df",
     "lib/portrait.js": "f8e99c59f41facfbbcc75cde881414b61591471765c0b56f1ec90e23886b96fe",
     "lib/pose.js": "1c272ca5851dd656759d675d4bb0151da2af7b92bdf01234f2322d6783e87646",
+    "lib/reactions.js": "45d1751963ad1e7db95c94a2a9f259af24fcb01647f0c31e8b075a1b43bd22e8",
     "lib/roster-format.js": "b9ba4254f181d16b2b68b1ba68fe020d5fbdb3c2e48bb180100e3ba6044ef364",
     "lib/roster.js": "2704941f4dc5a6087974a7b358d6b8c448980663595286d32472c80de4309c3d",
     "lib/species-all.js": "a3c62fb0365d1f7bbc854da6d63a16f23bca66df040ba6161d9d98f3d1d682e5",

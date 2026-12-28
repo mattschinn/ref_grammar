@@ -6,8 +6,10 @@
 //
 // Keep TypeScript syntax erasable (no enums/namespaces), like scene-art.ts.
 
+import type { Face } from './lab-extras';
+
 /** The lesson cast. Ids are what lesson files use in `who:`. */
-export type CastId = 'moose' | 'bun' | 'dutch' | 'lop' | 'angora' | 'puffin';
+export type CastId = 'moose' | 'bun' | 'dutch' | 'lop' | 'angora' | 'puffin' | 'hare' | 'hotot' | 'spot' | 'giant' | 'himalayan';
 
 /** Changes laid over a lab character (customise.ts merges them; README.md explains). All parts are optional. */
 export interface Layer {
@@ -34,8 +36,10 @@ export interface CastMember {
   presets?: (keyof typeof PRESETS)[];
   /** this one's own layer, laid on last */
   tweaks?: Layer;
-  /** the lab walk (lib/gait.js GAITS) */
-  gait: 'Normal' | 'Brisk' | 'Tired';
+  /** the walk: the lab's (lib/gait.js GAITS) or one of ours (lab-extras.ts), one per customer so nobody walks in step */
+  gait: 'Normal' | 'Brisk' | 'Tired' | `site-${'bouncy' | 'marching' | 'rolling' | 'pattering' | 'waddling' | 'loping' | 'dainty' | 'skipping' | 'plodding' | 'strolling'}`;
+  /** how far each step carries them beyond what their legs reach (1 = no sliding): lets short legs keep up */
+  glide?: number;
   /** standing height in set units (900 to the picture), floor to the top of the head, ears and antlers not counted */
   tall: number;
   /** where a speech bubble's tail points: this many head radii above the head's centre (ears that stand up need more) */
@@ -59,25 +63,26 @@ const shirt = (colour: string): Layer => ({ head: { shirt: colour } });
 
 /**
  * Who plays whom (author, 2026-12-26). The moose keeps the shop; the customers are
- * children: four breeds of rabbit and one puffin. Shirts differ from each other and
- * from the moose's green.
+ * children: nine breeds of rabbit and one puffin (five more rabbits 2026-12-27, so
+ * lessons can vary who comes in). Shirts differ from each other and from the moose's
+ * green; heights differ a little, by breed.
  */
 export const CAST: Record<CastId, CastMember> = {
   moose: { name: 'the moose', character: 'deer-moose', gait: 'Normal', tall: 492.2, lift: 1.3, keeper: true, sink: 90 },
   bun: {
-    name: 'the pink bunny', character: 'rabbits-bun', presets: ['kid'], gait: 'Brisk', tall: KID, lift: 1.75,
+    name: 'the pink bunny', character: 'rabbits-bun', presets: ['kid'], gait: 'site-bouncy', tall: KID, lift: 1.75,
     // a softer pink than the lab's, with rosy ears and cheeks (they are mint there)
     tweaks: { head: { shirt: 'hsl(218 70% 64%)', sat: 62, light: 85, blushC: '#EE9FB0' } },
   },
-  dutch: { name: 'the Dutch rabbit', character: 'rabbits-dutch', presets: ['kid'], tweaks: shirt('hsl(4 62% 66%)'), gait: 'Brisk', tall: KID, lift: 1.75 },
+  dutch: { name: 'the Dutch rabbit', character: 'rabbits-dutch', presets: ['kid'], tweaks: shirt('hsl(4 62% 66%)'), gait: 'site-marching', tall: KID, lift: 1.75 },
   lop: {
-    name: 'the lop-eared rabbit', character: 'rabbits-english-lop', presets: ['kid'], gait: 'Brisk', tall: KID, lift: 1.3,
+    name: 'the lop-eared rabbit', character: 'rabbits-english-lop', presets: ['kid'], gait: 'site-rolling', tall: KID, lift: 1.3,
     // eyes a little closer and ears a little narrower than the lab's, so both eyes clear the ears at the three-quarter view (side-on, the far eye is behind an ear)
     // silver-grey with a small white muzzle: the lab's brown coat and white blaze read as a beagle here
     tweaks: { head: { shirt: 'hsl(46 72% 66%)', hue: 232, sat: 14, light: 76, earC: '#A9A6BA', parts: [], muzzle: '#FBF6EA', muzzleW: 0.3 }, times: { head: { eyeSpace: 0.88, earW: 0.85 } } },
   },
   angora: {
-    name: 'the woolly rabbit', character: 'rabbits-english-angora', presets: ['kid'], gait: 'Brisk', tall: KID, lift: 1.75,
+    name: 'the woolly rabbit', character: 'rabbits-english-angora', presets: ['kid'], gait: 'site-pattering', tall: KID, lift: 1.75,
     // slimmer than the lab's, whose body swallows short crossed arms;
     // curls instead of the lab's pointed locks, which read as a lion's mane at this size
     tweaks: { ranges: { girth: [1, 1.06] }, head: { shirt: 'hsl(284 34% 68%)', earInner: '#EFC4C0', parts: [
@@ -86,9 +91,28 @@ export const CAST: Record<CastId, CastMember> = {
     ] } },
   },
   puffin: {
-    name: 'the puffin', character: 'waterbirds-atlantic-puffin', presets: ['kid'], gait: 'Brisk', tall: 335, lift: 1.25,
+    name: 'the puffin', character: 'waterbirds-atlantic-puffin', presets: ['kid'], gait: 'site-waddling', glide: 1.12, tall: 335, lift: 1.25,
     // a sailor's striped jersey over the white front
     tweaks: { head: { patterns: { torso: ['stripes', 9, 0.4, '#5C86B8', 0.1, 0] } } },
+  },
+  hare: { name: 'the red hare', character: 'rabbits-belgian-hare', presets: ['kid'], tweaks: shirt('hsl(172 42% 56%)'), gait: 'site-loping', tall: 368, lift: 1.85 },
+  // big dark eyes for the breed's eyeliner: the lab's drawn rings look like hollow eyes, which only surprise has here
+  hotot: { name: 'the white rabbit', character: 'rabbits-blanc-de-hotot', presets: ['kid'], tweaks: { head: { shirt: 'hsl(24 82% 62%)', parts: [], pupil: 0.2 } }, gait: 'site-dainty', tall: 332, lift: 1.7 },
+  spot: {
+    name: 'the spotted rabbit', character: 'rabbits-english-spot', presets: ['kid'],
+    // a smaller, paler butterfly on the nose than the lab's, which reads as a moustache over a smile
+    tweaks: { head: { shirt: 'hsl(338 58% 66%)', parts: [
+      { kind: 'mOval', both: true, colour: '#645C6C', x: 0.48, y: -0.18, rx: 0.19, ry: 0.21 },
+      { kind: 'mOval', both: true, colour: '#8D8493', x: 0.085, y: -0.055, rx: 0.12, ry: 0.085, rot: 24 },
+      { kind: 'mSpots', colour: '#645C6C', at: [[0.8, 0.22, 0.08], [-0.8, 0.22, 0.08], [1.15, 0.1, 0.1], [-1.15, 0.1, 0.1]] },
+    ] } },
+    gait: 'site-skipping', tall: 345, lift: 1.75,
+  },
+  giant: { name: 'the big sandy rabbit', character: 'rabbits-flemish-giant', presets: ['kid'], tweaks: shirt('hsl(200 50% 48%)'), gait: 'site-plodding', tall: 376, lift: 1.8 },
+  himalayan: {
+    name: 'the sooty-eared rabbit', character: 'rabbits-himalayan', presets: ['kid'], gait: 'site-strolling', tall: 342, lift: 1.75,
+    // the soot stays on the nose, clear of the mouth, so the smile shows
+    tweaks: { head: { shirt: 'hsl(250 46% 68%)', parts: [{ kind: 'mOval', colour: '#8A828D', x: 0, y: -0.07, rx: 0.19, ry: 0.15, soft: 0.25 }] } },
   },
 };
 export const CAST_IDS = Object.keys(CAST) as CastId[];
@@ -106,7 +130,12 @@ export const LAB_POSE: Record<string, string> = {
   'after-you': 'sweep-aside',
   up: 'arm-up',
   point: 'stand',
+  hop: 'happy-hop',
+  nod: 'nod-yes',
+  shake: 'head-shake',
 };
+/** Lab poses that go on for as long as the scene is up (a nod that happens once is easily missed). */
+export const LOOPING = new Set(['nod-yes', 'head-shake']);
 
 /**
  * Lab variants the lessons use instead of the lab's default. `sweep-aside`
@@ -132,13 +161,16 @@ export const POSE_ARM: Record<string, { arm: 'R' | 'L'; grips: boolean }> = {
 };
 
 /**
- * Moods no longer change faces: every face is neutral unless a framed line is
- * being spoken by its subject (§15, "Frame faces"). The two moods that carried a
- * story beat (a wrong cone, an order the keeper didn't catch) move to the body.
- * All other moods (happy, joy, calm, think) stand plainly; `look:` still turns
- * the head. Interim, pending the author's mood decision (§15).
+ * The two moods with body language: a wrong cone, an order the keeper didn't catch.
+ * All other moods stand plainly; `look:` still turns the head.
  */
 export const MOOD_POSE: Record<string, string> = {
   sad: 'slump',
   puzzled: 'lean-in',
 };
+
+/**
+ * A mood's face, when a state gives no `face:` of its own. Every other mood, and no
+ * mood at all, is the gentle smile everybody wears at rest (author, 2026-12-27).
+ */
+export const MOOD_FACE: Record<string, Face> = { sad: 'glum', glee: 'big-smile', joy: 'big-smile', think: 'pondering', puzzled: 'pondering' };

@@ -1,70 +1,46 @@
 ---
-// Course landing page + review deck (lessons roadmap L3/L5 preview).
-// The deck is a two-button Leitner ladder over localStorage — no accounts,
-// no backend, JSON export as insurance (planning/lessons-plan.md §9).
+// The lessons: one big card per chapter, leading to that chapter's lessons
+// (chapter-[n].astro). Under it the review deck, only for someone who has one:
+// a two-button Leitner ladder over localStorage — no accounts, no backend,
+// JSON export as insurance (planning/lessons-plan.md §9). Its cards come from the
+// older unit lessons (/lessons/<id>/), which keep their addresses but aren't listed.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
-import { lessonExamplePool, resolveLesson } from '../../lib/lessons';
+import { lessonExamplePool } from '../../lib/lessons';
 import { preparePictureLesson, coverURL } from '../../lib/picture-lessons';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-// Only lessons that got a page are listed (a lesson whose references no longer
-// resolve is left out of the build and reported; see src/lib/content-issues.mjs).
-const lessons = (await getCollection('lessons'))
-  .filter((l) => resolveLesson(l.id, l.data, base))
-  .sort((a, b) => a.data.unit - b.data.unit || a.data.lesson - b.data.lesson);
 const pool = lessonExamplePool(base);
-
-// Picture lessons (Chapter 1+): Rosetta-style scenes, src/content/picture-lessons/.
-const pictureLessons = (await getCollection('pictureLessons'))
+// Only lessons that got a page count (a lesson whose references no longer resolve
+// is left out of the build and reported; see src/lib/content-issues.mjs).
+const lessons = (await getCollection('pictureLessons'))
   .filter((l) => preparePictureLesson(l.id, l.data, base))
   .sort((a, b) => a.data.chapter - b.data.chapter || a.data.lesson - b.data.lesson);
-const chapters = [...new Set(pictureLessons.map((l) => l.data.chapter))].map((n) => ({
-  n,
-  title: pictureLessons.find((l) => l.data.chapter === n)!.data.chapterTitle,
-  lessons: pictureLessons.filter((l) => l.data.chapter === n),
-}));
-
-// Course 1 shape, from planning/lessons-plan.md §5. Only built lessons link.
-const UNITS = [
-  { n: 1, title: 'At the door', blurb: 'Arrivals, greetings, small apologies — the phrases you remember 15 years later.' },
-  { n: 2, title: 'The kitchen table', blurb: 'Food, having, needing. The most picturable words in the language.' },
-  { n: 3, title: 'Coming and going', blurb: 'The family day — and the little helper every verb rides on.' },
-  { n: 4, title: 'Calls and messages', blurb: 'She said she’d come. Talking about talking.' },
-  { n: 5, title: 'Things happen', blurb: 'Spills, oversleeping, blurting things out. The other half of the grammar.' },
-];
+/** the lesson whose cover stands for its chapter (else the chapter's last) */
+const FACE: Record<number, string> = { 1: 'c1-l5' };
+const chapters = [...new Set(lessons.map((l) => l.data.chapter))].map((n) => {
+  const own = lessons.filter((l) => l.data.chapter === n);
+  return { n, title: own[0].data.chapterTitle, ids: own.map((l) => l.id), cover: coverURL(FACE[n] ?? '', base) ?? coverURL(own.at(-1)!.id, base) };
+});
 ---
 
-<StarlightPage frontmatter={{ title: 'Lessons — Rickety Yak, Course 1', tableOfContents: false, pagefind: false }}>
-  <p class="ry-course-intro">
-    Short visual lessons in the household Rickety Yak of one middle-class family.
-    Ten minutes each: watch a scene, catch the lines, say them big, then flip them
-    over to find the English hiding underneath. No tables, no drills — the grammar
-    only ever whispers.
-  </p>
-
-  {chapters.map((c) => (
-    <section class="pl-chapter">
-      <h2>Chapter {c.n}: {c.title}</h2>
-      <div class="pl-cards">
-        {c.lessons.map((l) => (
-          <a class="pl-card" href={`${base}lessons/chapter/${l.id}/`} data-lesson-id={l.id}>
-            {coverURL(l.id, base) ? <img class="pl-card-cover" src={coverURL(l.id, base)} alt="" loading="lazy" width="800" height="450" /> : <span class="pl-card-cover is-missing" aria-hidden="true" />}
-            <span class="pl-card-body">
-              <span class="pl-card-kicker">Lesson {l.data.lesson}</span>
-              <span class="pl-card-title">{l.data.title}</span>
-              <span class="pl-card-blurb">{l.data.blurb}</span>
-            </span>
-          </a>
-        ))}
-      </div>
-    </section>
-  ))}
+<StarlightPage frontmatter={{ title: 'LESSONS', tableOfContents: false, pagefind: false, prev: false, next: false }}>
+  <div class="pl-index not-content">
+    {chapters.map((c) => (
+      <a class="pl-card pl-chapter-card" href={`${base}lessons/chapter-${c.n}/`} data-lesson-ids={c.ids.join(' ')}>
+        {c.cover ? <img class="pl-card-cover" src={c.cover} alt="" width="800" height="450" /> : <span class="pl-card-cover is-missing" aria-hidden="true" />}
+        <span class="pl-card-body">
+          <span class="pl-card-kicker">Chapter {c.n}</span>
+          <span class="pl-card-title">{c.title}</span>
+        </span>
+      </a>
+    ))}
+  </div>
 
   <!-- Review deck -->
-  <section class="ry-deck" data-pool={JSON.stringify(pool)}>
+  <section class="ry-deck" hidden data-pool={JSON.stringify(pool)}>
     <h2>Review</h2>
-    <div class="ry-deck-status"><p class="ry-deck-msg">Checking your deck…</p></div>
+    <div class="ry-deck-status"><p class="ry-deck-msg"></p></div>
     <div class="ry-deck-card" hidden>
       <p class="ry-deck-count"></p>
       <div class="ry-card">
@@ -85,38 +61,6 @@ const UNITS = [
       <label class="ry-import-label">Import<input type="file" class="ry-import" accept=".json" hidden /></label>
     </div>
   </section>
-
-  <!-- Units -->
-  <section class="ry-units">
-    {UNITS.map((u) => {
-      const built = lessons.filter((l) => l.data.unit === u.n);
-      return (
-        <div class={`ry-unit ${built.length ? '' : 'ry-unit-planned'}`}>
-          <h3><span class="ry-unit-n">Unit {u.n}</span> {u.title}</h3>
-          <p>{u.blurb}</p>
-          {built.length ? (
-            <ul class="ry-lesson-list">
-              {built.map((l) => (
-                <li>
-                  <a href={`${base}lessons/${l.id}/`}>
-                    Lesson {l.data.lesson} — {l.data.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p class="ry-planned-tag">planned</p>
-          )}
-        </div>
-      );
-    })}
-  </section>
-
-  <p class="ry-course-note">
-    Every sentence in these lessons lives in the same corpus the
-    <a href={base + 'reference/language_reference/'}>reference grammar</a> and
-    <a href={base + 'dictionary/dictionary/'}>dictionary</a> cite — one language, three doors in.
-  </p>
 </StarlightPage>
 
 <script>
@@ -146,11 +90,10 @@ const UNITS = [
     function refresh() {
       store = load();
       due = Object.keys(store.items).filter((e) => store.items[e].due <= Date.now() && pool[e]);
-      const total = Object.keys(store.items).length;
-      if (!total) {
-        msg.textContent = 'Nothing in your deck yet — finish a lesson and its lines land here.';
-        cardWrap.hidden = true;
-      } else if (!due.length) {
+      const total = Object.keys(store.items ?? {}).length;
+      deck.hidden = !total; // nothing to review yet: no deck to see
+      if (!total) return;
+      if (!due.length) {
         const nextDue = Math.min(...Object.values<any>(store.items).map((i) => i.due));
         msg.textContent = `All ${total} lines rested. Next review ${new Date(nextDue).toLocaleDateString()}.`;
         cardWrap.hidden = true;
@@ -213,9 +156,9 @@ const UNITS = [
 </script>
 
 <script>
-  // tick picture lessons already finished on this device
+  // tick chapters finished on this device
   try {
     const done = new Set(JSON.parse(localStorage.getItem('pl-done') || '[]'));
-    document.querySelectorAll<HTMLElement>('.pl-card').forEach((c) => c.classList.toggle('is-done', done.has(c.dataset.lessonId)));
+    document.querySelectorAll<HTMLElement>('.pl-chapter-card').forEach((c) => c.classList.toggle('is-done', c.dataset.lessonIds!.split(' ').every((id) => done.has(id))));
   } catch {}
 </script>

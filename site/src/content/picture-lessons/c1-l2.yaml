@@ -1,7 +1,7 @@
 # Chapter 1 · Lesson 2: choosing a flavor ("going ahead with…").
-# Flavor names first, in two small batches (drag, then a few spelled with letter tiles);
-# then the first sentence pattern, met as the shopkeeper (listen, then pick the flavor's
-# name) and used as the customer (say it).
+# All five flavor names first (word tiles, then some spelled with letter tiles); then the first
+# sentence pattern, met as the shopkeeper (listen, then pick the flavor's name) and used as the
+# customer (say it).
 # Author's sketch: drafts/chapter-1-ice-cream-sketch.md. Art: the canvas stage, src/lib/stage/ (cast in stage/cast.ts).
 #
 # FIVE FLAVORS (author, 2026-12-26): vanilla, chocolate, strawberry, mint, coconut.
@@ -14,65 +14,63 @@
 # Chocolate is *hoho* /hoˈho/ "cacao" (author, 2026-12-26; tentative), replacing the
 # sketch's *etyauklt*. It contrasts with *hóho* /ˈhoho/ "cocoa, hot chocolate". The word
 # keeps the id `chocolate`: the art and the recording names go by it.
-# *Ounahe eth* is not yet a corpus sentence.
+# *Ounahe ṙith* is not yet a corpus sentence. "with" is *ṙith* (author, 2026-12-27; it was *eth*).
 chapter: 1
 lesson: 2
 chapterTitle: "At the ice cream shop"
 title: "Choosing a flavor"
 blurb: "Five flavors, one big decision, and your first sentence."
-cover: { set: counter, actors: [ { who: moose, at: 400, look: left }, { who: lop, at: 82, look: up-right, mood: think } ] }
+cover: { set: counter, actors: [ { who: moose, at: 555, look: left }, { who: lop, at: 305, look: up-right, mood: think }, { who: himalayan, at: 207, look: right }, { who: giant, at: 109, look: right } ] }
 
 words:
-  - { id: vanilla,    kind: flavor, form: "bąuiiä",     gloss: "vanilla",    root: "vanilla" }
-  - { id: chocolate,  kind: flavor, form: "hoho",       gloss: "chocolate (cacao)", root: "cacao", note: "Stress the end: ho-HO. Hóho, HO-ho, is cocoa, the drink." }
-  - { id: strawberry, kind: flavor, form: "thráweii",   gloss: "strawberry", root: "strawberry" }
-  - { id: mint,       kind: flavor, form: "benh",       gloss: "mint",       root: "mint" }
-  - { id: coconut,    kind: flavor, form: "hóhońt",     gloss: "coconut",    root: "coconut",    note: "The ń is a syllable all by itself." }
-  - { id: go-ahead,   form: "Ouhe!",  gloss: "go ahead!", root: "go ahead!" }
-  - { id: thanks,     form: "O!",     gloss: "thanks!",   root: "owe (you)!" }
+  - { id: vanilla,    kind: flavor, form: "bąuiiä",     gloss: "vanilla" }
+  - { id: chocolate,  kind: flavor, form: "hoho",       gloss: "chocolate (cacao)" }
+  - { id: strawberry, kind: flavor, form: "thráweii",   gloss: "strawberry" }
+  - { id: mint,       kind: flavor, form: "benh",       gloss: "mint" }
+  - { id: coconut,    kind: flavor, form: "hóhońt",     gloss: "coconut" }
+  - { id: go-ahead,   form: "Ouhe!",  gloss: "go ahead!" }
+  - { id: thanks,     form: "O!",     gloss: "thanks!" }
 
 # The sentence pattern: form + flavor. On the letter board, learners spell the whole thing.
 # frame: the verb frame (planning/lessons-plan.md §15). Every order sentence shows its
 # bubble icon; a line in a moment can override a word's frame with frame: (or none).
 pattern:
-  form: "Ounahe eth"
+  form: "Ounahe ṙith"
   frame: go-ahead
   gloss: "(I'm) going ahead with …"
-  root: "going ahead with …"
-  note: "Ouhe means \"go ahead\". Ounahe is the same word, now saying what you're going ahead with."
 
+# A phase starts a section: a marker for the menu, never a slide. Its people come in together, so
+# nobody has two turns in one section. New words go on tiles first, then on the spelling board.
 steps:
   - { type: phase, icon: cone, label: "Flavors" }
-  - { type: flavor-meet, flavor: vanilla }
-  - { type: flavor-meet, flavor: chocolate }
-  - { type: flavor-meet, flavor: strawberry }
-  - { type: flavor-name, flavor: strawberry, mode: drag, options: [strawberry, chocolate, vanilla] }
-  - { type: flavor-name, flavor: chocolate,  mode: drag, options: [chocolate, vanilla, strawberry] }
+  - { type: flavor-meet, flavor: vanilla,    cast: [himalayan, lop, hotot] }
+  - { type: flavor-meet, flavor: chocolate,  cast: [bun, giant, lop] }
+  - { type: flavor-meet, flavor: strawberry, cast: [hotot, himalayan, giant] }
+  - { type: flavor-meet, flavor: mint,       cast: [lop, bun, himalayan] }
+  - { type: flavor-meet, flavor: coconut,    cast: [giant, hotot, bun] }
 
-  - { type: flavor-meet, flavor: mint }
-  - { type: flavor-meet, flavor: coconut }
-  - { type: flavor-name, flavor: coconut,    mode: drag, options: [coconut, chocolate, mint] }
-  - { type: flavor-name, flavor: vanilla,    mode: drag, options: [vanilla, mint, strawberry] }
-  - { type: flavor-name, flavor: mint,       mode: drag, options: [mint, coconut, vanilla] }
+  - { type: phase, icon: drag, label: "Which flavor?" }
+  - { type: flavor-name, flavor: strawberry, cast: [giant, hotot, lop],       mode: drag, options: [strawberry, chocolate, vanilla] }
+  - { type: flavor-name, flavor: chocolate,  cast: [himalayan, bun, hotot],   mode: drag, options: [chocolate, mint, strawberry] }
+  - { type: flavor-name, flavor: coconut,    cast: [bun, lop, giant],         mode: drag, options: [coconut, chocolate, mint] }
+  - { type: flavor-name, flavor: vanilla,    cast: [hotot, giant, himalayan], mode: drag, options: [vanilla, coconut, strawberry] }
+  - { type: flavor-name, flavor: mint,       cast: [lop, himalayan, bun],     mode: drag, options: [mint, coconut, vanilla] }
 
   # strawberry and vanilla are spelled later, in the orders
-  - { type: phase, icon: letters, label: "Now spell them" }
-  - { type: flavor-name, flavor: mint,       mode: type }
-  - { type: flavor-name, flavor: chocolate,  mode: type }
-  - { type: flavor-name, flavor: coconut,    mode: type }
+  - { type: phase, icon: letters, label: "Spelling" }
+  - { type: flavor-name, flavor: mint,       cast: [himalayan, hotot, giant], mode: type }
+  - { type: flavor-name, flavor: chocolate,  cast: [lop, giant, bun],         mode: type }
+  - { type: flavor-name, flavor: coconut,    cast: [hotot, lop, himalayan],   mode: type }
 
   # the choice of names grows; no options: all five
-  - { type: phase, icon: keeper, label: "You're the shopkeeper. What did they ask for?" }
-  - { type: order-listen, customer: lop,    flavor: strawberry, options: [strawberry, mint, vanilla] }
-  - { type: order-listen, customer: puffin, flavor: mint,       options: [mint, vanilla, chocolate, strawberry] }
-  - { type: order-listen, customer: bun,    flavor: coconut }
-  - { type: order-listen, customer: angora, flavor: chocolate }
+  - { type: phase, icon: keeper, label: "You are the shopkeeper: what did they ask for?" }
+  - { type: order-listen, customer: lop,       flavor: strawberry, options: [strawberry, mint, vanilla] }
+  - { type: order-listen, customer: himalayan, flavor: mint,       options: [mint, vanilla, chocolate, strawberry] }
+  - { type: order-listen, customer: giant,     flavor: coconut }
+  - { type: order-listen, customer: hotot,     flavor: chocolate }
 
-  - { type: phase, icon: customer, label: "Now you're the customer. Say what you want." }
-  - { type: order-say, customer: dutch,  flavor: mint,       mode: drag, distractors: [go-ahead, strawberry] }
-  - { type: order-say, customer: puffin, flavor: coconut,    mode: drag, distractors: [thanks, chocolate, vanilla] }
-  - { type: order-say, customer: angora, flavor: vanilla,    mode: type }
-  - { type: order-say, customer: lop,    flavor: strawberry, mode: type }
-
-  - { type: phase, icon: roots, label: "Where the words come from" }
-  - { type: roots, words: [vanilla, chocolate, strawberry, mint, coconut], spotlight: chocolate, pattern: true }
+  - { type: phase, icon: customer, label: "You are the customer: say what you want" }
+  - { type: order-say, customer: bun,       flavor: mint,       mode: drag, distractors: [go-ahead, strawberry] }
+  - { type: order-say, customer: hotot,     flavor: coconut,    mode: drag, distractors: [thanks, chocolate, vanilla] }
+  - { type: order-say, customer: lop,       flavor: vanilla,    mode: type }
+  - { type: order-say, customer: giant,     flavor: strawberry, mode: type }

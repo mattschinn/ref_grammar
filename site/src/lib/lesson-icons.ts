@@ -4,11 +4,13 @@
 
 export type IconName =
   | 'look' | 'drag' | 'letters' | 'cone' | 'keeper' | 'customer' | 'roots' | 'party'
-  | 'sound-on' | 'sound-off' | 'ear' | 'bell' | 'thought' | 'replay' | 'skip' | 'mic';
+  | 'sound-on' | 'sound-off' | 'ear' | 'bell' | 'thought' | 'replay' | 'skip' | 'mic'
+  | 'thumbs-up' | 'next' | 'back' | 'sections' | 'words' | 'notepad' | 'book';
 
 export const ICON_NAMES: IconName[] = [
   'look', 'drag', 'letters', 'cone', 'keeper', 'customer', 'roots', 'party',
   'sound-on', 'sound-off', 'ear', 'bell', 'thought', 'replay', 'skip', 'mic',
+  'thumbs-up', 'next', 'back', 'sections', 'words', 'notepad', 'book',
 ];
 
 /** A decorative icon; its size comes from CSS (.ry-icon, 1.5em by default). */
