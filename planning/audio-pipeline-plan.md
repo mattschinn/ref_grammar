@@ -313,6 +313,10 @@ formants are moved on purpose and the rest is the model's rendering (see the for
   lab holds a library of voices that belong to no character; this file is the only link
   between the two. A character not listed uses the plain recording. Voices are adult only
   (author ruling 2026-12-24: adult-to-child conversion sounded squeaky and uncanny).
+  Since 2026-12-28 all ten children are `"own"`: a child actor recorded them, so only their
+  own takes are used. `"own"` is the take as recorded; `"own:plum:high"` re-voices it with a
+  voice made from the child's own timbre (`tools/audio-voice-options.py` says how) and a pitch.
+  The profile and voices are git-ignored, in `audio/lessons/takes-icecream-kids/voices/`.
 - **Published to** `site/public/audio/lessons/<lesson-id>/`: `<key>.mp3` (polished, the
   author's voice) and `<key>.<castId>.mp3` (polished, then converted), 128 kbps mono.
 - **Order: polish → convert → gain only.** One lip-sync cue file, timed on the polished

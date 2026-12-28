@@ -1,4 +1,12 @@
 {
- "bun": "wren",
- "lop": "marten"
+ "bun": "own:plum:mid",
+ "angora": "own:daisy:low",
+ "hare": "own",
+ "himalayan": "own:bramble:low",
+ "spot": "own",
+ "hotot": "own:daisy:high",
+ "puffin": "own:own:low",
+ "giant": "own:acorn:low",
+ "lop": "own:own:high",
+ "dutch": "own:plum:high"
 }

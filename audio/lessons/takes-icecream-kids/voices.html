@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choose the animals' voices</title>
+<style>
+:root{color-scheme:light dark;--line:#8884;--on:#2a7d55}
+body{font:16px/1.45 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:1.5rem 1rem 4rem}h1{font-size:1.6rem;margin:0 0 .3rem}h2{font-size:1.1rem;margin:1.8rem 0 .2rem}p{max-width:68ch;margin:.3rem 0}
+.top{position:sticky;top:0;background:Canvas;padding:.7rem 0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;border-bottom:1px solid var(--line);z-index:1}
+.row{display:grid;grid-template-columns:11rem 1fr;gap:.4rem 1rem;padding:.8rem 0;border-top:1px solid var(--line)}.row.now{background:#2a7d5522}.c{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+button,select{font:inherit;padding:.35rem .7rem;min-height:2.4rem;cursor:pointer}label{display:inline-flex;gap:.35rem;align-items:center}small{opacity:.75}.w{color:#c2571a;opacity:1}textarea{width:100%;font:14px/1.5 ui-monospace,monospace;margin-top:.5rem}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+<h1>Choose the animals' voices</h1>
+<p>Each recorded voice plays two animals. Give each animal its own sound: keep the kid as recorded, or pick one of eight new voices built from the kid's own, then set how high it is. “Try every voice” plays them all in turn.</p>
+<div class="top"><button id="all">▶ Everyone says Ohii!</button><button id="stop">Stop</button><button id="copy">Copy my choices</button><button id="reset">Reset</button><span id="msg" role="status"></span></div>
+<main id="m"></main><h2>My choices</h2><textarea id="out" rows="11" readonly aria-label="My choices"></textarea>
+<script>
+const G=[["zippy","Zippy",[["bun","Pink bunny","own","mid"],["angora","Woolly rabbit","minnow","high"]]],["dreamy","Dreamy",[["hare","Red hare","own","mid"],["himalayan","Sooty-eared rabbit","bramble","mid"]]],["showy","Showy",[["spot","Spotted rabbit","own","mid"],["hotot","White rabbit","thistle","high"]]],["puffin","Serious",[["puffin","Puffin","own","mid"],["giant","Big sandy rabbit","acorn","low"]]],["cheeky","Cheeky",[["lop","Lop-eared rabbit","own","mid"],["dutch","Dutch rabbit","plum","high"]]]];
+const V=["acorn", "bramble", "daisy", "minnow", "pebble", "plum", "sorrel", "thistle"],Z=[["low","Lower"],["mid","As is"],["high","Higher"]],L=[["ohii","Ohii!"],["oubello","Ou bello!"]],RASP={"zippy": ["pebble_low", "pebble_mid", "sorrel_low"], "dreamy": ["daisy_low", "daisy_mid", "pebble_low"], "showy": ["daisy_low"], "puffin": [], "cheeky": ["daisy_low", "daisy_mid"]};
+const cap=s=>s[0].toUpperCase()+s.slice(1),$=i=>document.getElementById(i),A=G.flatMap(([p,,as])=>as.map(a=>({p,id:a[0],name:a[1],v:a[2],z:a[3]})));
+const def=()=>Object.fromEntries(A.map(a=>[a.id,{v:a.v,z:a.z}]));let C=def();try{C={...C,...JSON.parse(localStorage.kidvoices2||"{}")}}catch{}
+const opts=`<option value="own">Kid as recorded</option>`+V.map(v=>`<option value="${v}">${cap(v)}</option>`).join("");
+$("m").innerHTML=G.map(([p,n,as])=>`<h2>${n}</h2>`+as.map(([id,name])=>`<div class="row" id="r-${id}"><div><b>${name}</b></div><div class="c"><label>Voice <select data-a="${id}" data-k="v">${opts}</select></label><label>Pitch <select data-a="${id}" data-k="z">${Z.map(([z,t])=>`<option value="${z}">${t}</option>`).join("")}</select></label>${L.map(([l,t])=>`<button data-p="${id}" data-l="${l}">▶ ${t}</button>`).join("")}<button data-t="${id}">Try every voice</button><button data-p="${id}" data-l="ohii" data-o="1"><small>▶ Original</small></button><small class="w" id="w-${id}" role="status"></small></div></div>`).join("")).join("");
+const by=Object.fromEntries(A.map(a=>[a.id,a]));let au=null,run=0;
+const src=(id,l,o)=>`voices/${by[id].p}/${l}_${o?"own_mid":C[id].v+"_"+C[id].z}.mp3`;
+const clear=()=>document.querySelectorAll(".now").forEach(e=>e.classList.remove("now"));
+const one=(id,l,o,f)=>new Promise(r=>{clear();$("r-"+id).classList.add("now");au=new Audio(f||src(id,l,o));au.onended=()=>{clear();r()};au.onerror=()=>{$("msg").textContent="Couldn't play "+src(id,l,o);r()};au.play().catch(r)});
+const halt=()=>{run++;au&&au.pause();clear()};
+function save(){try{localStorage.kidvoices2=JSON.stringify(C)}catch{}document.querySelectorAll("select").forEach(s=>s.value=C[s.dataset.a][s.dataset.k]);A.forEach(a=>$("w-"+a.id).textContent=RASP[a.p].includes(C[a.id].v+"_"+C[a.id].z)?"May sound raspy":"");$("out").value=A.map(a=>`${a.id}: ${C[a.id].v}, ${C[a.id].z}`).join("\n")}
+document.addEventListener("change",e=>{const d=e.target.dataset;if(!d.a)return;C[d.a][d.k]=e.target.value;save();halt();one(d.a,"ohii")});
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){halt();one(b.dataset.p,b.dataset.l,b.dataset.o)}});
+document.addEventListener("click",async e=>{const id=e.target.dataset.t;if(!id)return;halt();const me=run;for(const v of ["own",...V]){if(me!==run)return;$("msg").textContent=by[id].name+": "+(v=="own"?"Kid as recorded":cap(v));await one(id,"ohii",0,`voices/${by[id].p}/ohii_${v}_${C[id].z}.mp3`)}$("msg").textContent=""});
+$("all").onclick=async()=>{halt();const me=run;for(const a of A){if(me!==run)return;await one(a.id,"ohii")}};$("stop").onclick=halt;$("reset").onclick=()=>{halt();C=def();save()};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("out").value)}catch{$("out").select();document.execCommand("copy")}$("msg").textContent="Copied. Paste it into Claude Code."};save();
+</script></html>

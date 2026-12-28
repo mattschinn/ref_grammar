@@ -26,7 +26,11 @@ Out:  site/public/audio/lessons/<lesson-id>/<key>.mp3            polished
 <key> is a word id, or pattern-<flavor-id> for an order sentence. <castId> is an id from
 site/src/lib/stage/cast.ts. audio/lessons/casting.json gives each castId a voice from the
 lab's library ({"bun": "wren"}); a character not listed there gets no file of their own,
-and the site plays the plain recording.
+and the site plays the plain recording. The voice "own" ({"bun": "own"}) is for a character
+played by a real voice actor: only takes performed for them (<key>.<castId>.wav) are used,
+polished and not converted. "own:plum:high" also re-voices them with one of the childlike
+voices (audio-voice-kid.py) and a pitch: low, mid or high. A take is kept once, in the first lesson that speaks it; the
+site finds it from the chapter's other lessons.
 
 Design notes
 ------------
@@ -88,6 +92,10 @@ CONVERTER_SR = 22050
 # The lab's saved profile of the person recorded. Fixed on purpose: describing the author
 # from whatever is recorded so far would make every voice drift as lessons are added.
 SPEAKER = "author"
+# in casting.json: this character has a voice actor, so only takes performed for them are used
+OWN = "own"
+# the child's timbre profile and the voices made from it (git-ignored)
+KID_VOICES = Path("audio") / "lessons" / "takes-icecream-kids" / "voices"
 
 
 def sha256(path):
@@ -98,10 +106,26 @@ def flavors(d):
     return [w["id"] for w in d["words"] if w.get("kind") == "flavor"]
 
 
+# the recording of a verb frame with a flavour is <prefix>-<flavour>
+CLIP_PREFIX = {"go-ahead": "pattern", "get-oneself": "got", "end-up": "ended"}
+CUSTOMERS = ["bun", "dutch", "lop", "angora", "puffin", "hare", "hotot", "spot", "giant", "himalayan"]
+COUNTS = ["one", "two", "three"]
+
+
+def word_ids(treat, parts):
+    """The ids of the words that describe an ice cream (wordIds() in site/src/lib/lesson-sentences.ts)."""
+    vessel, rest = treat.split(":")
+    fl = rest.rstrip("*").split("+")
+    return [fl[0]] + ([COUNTS[len(fl) - 1]] if "count" in parts else []) + \
+        (["in-" + vessel] if "vessel" in parts else []) + \
+        (["with-sprinkles"] if "topping" in parts and rest.endswith("*") else [])
+
+
 def lesson_keys(d):
     """Every plain recording a lesson wants (as in site/src/lib/picture-lessons.ts)."""
     return [w["id"] for w in d["words"]] + \
-        (["pattern-" + f for f in flavors(d)] if d.get("pattern") else [])
+        (["pattern-" + f for f in flavors(d)] if d.get("pattern") else []) + \
+        [CLIP_PREFIX[p] + "-" + f for p in d.get("patterns", {}) for f in flavors(d)]
 
 
 def spoken_pairs(d):
@@ -118,7 +142,14 @@ def spoken_pairs(d):
                 blank = int(s["blank"])
                 lines = lines[max(0, blank - 1):blank + 1]
             for l in lines:
-                out[l["say"], l["who"]] = True
+                out[l.get("clip", l["say"]), l["who"]] = True
+        elif t in ("flavor-meet", "flavor-name"):   # of the children on the slide, the middle one says it
+            out[s["flavor"], s["cast"][len(s["cast"]) // 2]] = True
+        elif t in ("word-meet", "word-name"):
+            out[s["word"], s["who"]] = True
+        elif t == "build":
+            for w in word_ids(s["pic"], s.get("parts", [])):
+                out[w, s["who"]] = True
         elif t == "order-listen":
             out["pattern-" + s["flavor"], s["customer"]] = True
         elif t == "order-say":      # a wrong order is said too: any flavour on offer
@@ -127,6 +158,21 @@ def spoken_pairs(d):
                 [s["flavor"]] + [w for w in s.get("distractors", []) if w in fl]
             for f in said:
                 out["pattern-" + f, s["customer"]] = True
+    # sentences built from parts: whoever speaks in one may need any of the lesson's clips
+    speakers = {}
+    for s in d["steps"]:
+        if s["type"] == "serve":
+            speakers.update(dict.fromkeys(CUSTOMERS))
+        elif s["type"] in ("judge", "tell", "chain"):
+            speakers[s["customer"]] = None
+        elif s["type"] == "match":
+            for it in s["items"]:
+                out[it["say"], it["who"]] = True
+    plain = set(flavors(d))     # yes and no are said too: a claim is put right with one of them first
+    for who in speakers:
+        for k in lesson_keys(d):
+            if k not in plain:
+                out[k, who] = True
     return list(out)
 
 
@@ -134,14 +180,17 @@ class Job:
     """One MP3 to publish. who is None for the plain file."""
 
     def __init__(self, root, lab, lesson, key, who, voice=None):
-        self.who, self.voice = who, voice
+        own_voice = bool(voice) and voice.split(":")[0] == OWN
+        self.kid = voice.split(":")[1:] if own_voice and ":" in voice else None  # [voice, pitch]
+        self.who, self.voice = who, None if own_voice and not self.kid else voice
         self.name = key + ("." + who if who else "")
         self.id = "%s/%s" % (lesson, self.name)
         rec = root / "audio" / "lessons" / lesson
         own = rec / (self.name + ".wav")
-        self.src = own if own.exists() else rec / (key + ".wav")
+        self.src = own if own_voice or own.exists() else rec / (key + ".wav")
         self.recorded = self.src.exists()
-        self.recipe = lab / "voice-conversion" / "voices" / (voice + ".json") if who else None
+        self.recipe = root / KID_VOICES / "kid-voices.json" if self.kid else \
+            lab / "voice-conversion" / "voices" / (voice + ".json") if self.voice else None
         self.out = root / "site" / "public" / "audio" / "lessons" / lesson / (self.name + ".mp3")
 
     def stamp(self):
@@ -194,6 +243,7 @@ def convert(jobs, polished, lab, tmp):
     vc = lab / "voice-conversion"
     py = vc / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     script, models = vc / "scripts" / "convert.py", vc / "models"
+    kids = [k for k, j in enumerate(jobs) if j.kid]
     if not vc.is_dir():
         raise RuntimeError("no voice-conversion/ in %s (set --lab or CHARACTERS_DIR)" % lab)
     if not py.exists():
@@ -209,11 +259,26 @@ def convert(jobs, polished, lab, tmp):
         ins[src] = tmp / ("in-%03d.wav" % len(ins))
         wavfile.write(str(ins[src]), sr, x.astype(np.float32))
     outs = [tmp / ("out-%03d.wav" % i) for i in range(len(jobs))]
+    # a child's lines: three processes, each with its own copy of the model
+    parts = [p for p in (kids[k::3] for k in range(3)) if p]
+    procs = []
+    for n, part in enumerate(parts):
+        f = tmp / ("kid-jobs-%d.json" % n)
+        f.write_text(json.dumps([{"voice": jobs[k].kid[0], "pitch": jobs[k].kid[1],
+                                  "in": str(ins[jobs[k].src]), "out": str(outs[k])}
+                                 for k in part]), encoding="utf-8")
+        procs.append(subprocess.Popen([str(py), str(TOOLS / "audio-voice-kid.py"), str(vc),
+                                       str(TOOLS.parent / KID_VOICES), str(f)]))
+    if any([p.wait() for p in procs]):
+        raise RuntimeError("the child-voice converter failed; its own message is above")
+    adult = [(j, o) for j, o in zip(jobs, outs) if not j.kid]
+    if not adult:
+        return outs
     spec = tmp / "jobs.json"
     spec.write_text(json.dumps({
         "speaker": SPEAKER,
         "jobs": [{"voice": j.voice, "name": j.id, "in": str(ins[j.src]), "out": str(o)}
-                 for j, o in zip(jobs, outs)]}, ensure_ascii=False, indent=1), encoding="utf-8")
+                 for j, o in adult]}, ensure_ascii=False, indent=1), encoding="utf-8")
     print("converting %d line(s)" % len(jobs), flush=True)
     code = subprocess.run([str(py), str(script), "--jobs", str(spec)]).returncode
     if code:
@@ -242,10 +307,10 @@ def render(todo, root, lab, manifest):
                 problems.append("%s: %s" % (src, e))
         todo = [j for j in todo if j.src in polished]
         for j in todo:
-            if not j.who:
+            if not j.voice:
                 publish(j, *polished[j.src], stamps[j.id], manifest, tmp)
                 done += 1
-        voiced = [j for j in todo if j.who]
+        voiced = [j for j in todo if j.voice]
         if voiced:
             try:
                 wavs = convert(voiced, {j.src: polished[j.src] for j in voiced},
