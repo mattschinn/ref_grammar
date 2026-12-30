@@ -129,7 +129,7 @@ function citations() {
     }
   }
 }
-const GLOSS = { esquup: 'scoop', bélló: 'a whole lot', ei: 'one', a: 'a', ṙith: 'with', tóem: 'two', thriiem: 'three', hiía: 'see you', enhhii: 'inside', ounaheth: 'going ahead with', rímmii: 'got me', ŕlthsné: 'the shop’s name' };   // words the lessons gloss only inside a phrase
+const GLOSS = { esquúp: 'scoop', bélló: 'a whole lot', ei: 'one', a: 'a', ṙith: 'with', tóem: 'two', thriíem: 'three', hiía: 'see you', enhhií: 'inside', ounahéth: 'going ahead with', rímmii: 'got me', ŕlthsné: 'the shop’s name' };   // words the lessons gloss only inside a phrase
 const strip = s => s.replace(/<!--.*?-->/g, '').replace(/\[(?:Open|Provisional)[^\]]*\]/g, '').replace(/\*\*?|`/g, '').replace(/\s+/g, ' ').trim();
 const clip = (s, n = 70) => s.length > n ? s.slice(0, n).replace(/\s\S*$/, '') + '…' : s;
 const words = [];                       // { w, ipa, gloss, src, segs, why }

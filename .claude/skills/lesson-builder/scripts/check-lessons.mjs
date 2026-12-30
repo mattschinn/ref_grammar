@@ -140,7 +140,7 @@ function settledForms() {
 const settled = settledForms();
 /** The row for a lesson's form: the one that agrees with it, else the one with its id. */
 const settledFor = (id, form) => settled?.find((r) => clean(r.settled) === clean(form) && r.id.startsWith('frame:') === id.startsWith('frame:')) ?? settled?.find((r) => r.id === id)
-  // one word of a settled phrase: "enhhii" of "enhhii a rhip"
+  // one word of a settled phrase: "enhhií" of "enhhií a rhip"
   ?? (settled?.some((r) => clean(r.settled).split(' ').includes(clean(form))) ? { id, settled: form, old: [] } : undefined);
 
 // --- the dictionary's headwords

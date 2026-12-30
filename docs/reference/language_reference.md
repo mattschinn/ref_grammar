@@ -1,6 +1,6 @@
 # Language Reference: Working Sketch
 
-**Version:** v3.33 (December 2026)
+**Version:** v3.34 (December 2026)
 **Predecessor:** v2.7 and earlier — see §9 (Versioning Notes).
 
 A starting-point descriptive grammar for the conlang, an a priori language derived from General American English (GA) through a designed cascade of regular sound changes and grammaticalizations. Many features are still under analysis; this document captures current commitments and flags open questions. It is the top-level document of a set — see §8 for the full document hierarchy.
@@ -75,7 +75,7 @@ The opening end-up frame says that things turned out this way, the go-ahead fram
 
 > **Orientation abstract** — canonical content in `orthography.md`. This text is copied from that document's Abstract; edit it there, never here.
 >
-> The writing system is Latin script with load-bearing diacritics in the manner of Vietnamese: the marks are not decorative, and ignoring them collapses minimal pairs. The marks follow one plan. The tune of a word — its pitch accent and its stress — is written above the letter, with the acute. Nasality is written below it, with the ogonek. Voicelessness, the dental fricatives, the glottal stop, length and gemination are spelled with letters. Several conventions deliberately invert what a GA-literate reader expects, including `s` read as [z], `x` as a glottal stop, and doubled vowels that never mark length. This document is the canonical reference for the grapheme inventory, the diacritic placement rules, and the open spelling questions.
+> The writing system is Latin script with load-bearing diacritics in the manner of Vietnamese: the marks are not decorative, and ignoring them collapses minimal pairs. The marks follow one plan. The tune of a word — its pitch accent and its stress — is written above the letter, with the acute. In a word of two or more syllables the stress is always written. Nasality is written below it, with the ogonek. Voicelessness, the dental fricatives, the glottal stop, length and gemination are spelled with letters. Several conventions deliberately invert what a GA-literate reader expects, including `s` read as [z], `x` as a glottal stop, and doubled vowels that never mark length. This document is the canonical reference for the grapheme inventory, the diacritic placement rules, and the open spelling questions.
 
 ## 3. Morphology
 
@@ -120,7 +120,7 @@ Open questions, scoped to the morphology:
 
 The GA definite article *the* has not survived as such, and no general definite article has re-emerged. Instead, definiteness is recapitulated across several smaller systems — syntax and pragmatics doing the work GA morphology did:
 
-- **The merged article *o*.** GA *the* (in its referential use) and *a* collapsed into a single article *o*, neutral for definiteness: *Ritm o ṙémstwé* "(I) got them the book." Its recognitional sibling *th ~ y* is the other half of the doublet (§3.2.1). GA *a* also survives on its own as an article *a*: *Énrpth a rhip* "I ended up with a cup" (E076), *enhhii a rhip* "in a cup." **[Provisional — author ruling 2026-12-29]** How *a* and *o* divide the work is **[Open]**.
+- **The merged article *o*.** GA *the* (in its referential use) and *a* collapsed into a single article *o*, neutral for definiteness: *Ritm o ṙémstwé* "(I) got them the book." Its recognitional sibling *th ~ y* is the other half of the doublet (§3.2.1). GA *a* also survives on its own as an article *a*: *Énrpth a rhip* "I ended up with a cup" (E076), *enhhií a rhip* "in a cup." **[Provisional — author ruling 2026-12-29]** How *a* and *o* divide the work is **[Open]**.
 - **The definite-object suffix *-et*** (from GA *it*), fused onto the verb, presupposing an already-established referent: *beąhen nou·et* "went ahead and committed it to memory." **[Provisional — distribution to be confirmed]** `[Lexicon: -et pending]`
 - **The visibility particles** (§3.7) carry referent-tracking and shared-reference signaling through a [±VIS] dimension rather than a [±DEFINITE] one.
 - **Dislocated topics are definite.** A topic postposed by right dislocation retains definite coloring even with its visibility particle stripped (§3.7.3).
@@ -187,13 +187,13 @@ The numeral "one", *ei*, stands before the noun. "Two" and "three" follow it, an
 
 | Form | IPA of the numeral (read off the spelling) | Gloss |
 |---|---|---|
-| *ei esquup* | /ei/ | "one scoop" |
-| *esquup tóem* | /ˈto.ɛm/ | "two scoops" |
-| *esquup thríiem* | /ˈθɻiɛm/ | "three scoops" |
+| *ei esquúp* | /ei/ | "one scoop" |
+| *esquúp tóem* | /ˈto.ɛm/ | "two scoops" |
+| *esquúp thriíem* | /ˈθɻiɛm/ | "three scoops" |
 
 <!-- example: E065 -->
 <!-- preview E065 · auto-generated from examples.md · do not edit -->
-> *Rímmase benh, esquup tóem.*  
+> *Rímmase benh, esquúp tóem.*  
 > got.myself mint, scoop two.  
 > "I got myself mint, two scoops."  
 <!-- /preview -->
@@ -203,8 +203,8 @@ A number word that counts a noun, on either side of it, is a **counting numeral*
 **Open questions.**
 
 - Numerals above three, and ordinals ("second"). **[Open]**
-- Whether other nouns behave like *esquup*, and what irregular plurals do before a numeral. **[Open]**
-- Whether *tóem* and *thríiem* can stand alone, in counting aloud or as answers. Their shared *-em* may continue GA *of them* (*two of 'em*), which would explain why they follow the noun. **[Open]**
+- Whether other nouns behave like *esquúp*, and what irregular plurals do before a numeral. **[Open]**
+- Whether *tóem* and *thriíem* can stand alone, in counting aloud or as answers. Their shared *-em* may continue GA *of them* (*two of 'em*), which would explain why they follow the noun. **[Open]**
 
 ### 3.3 Adjectives and Descriptive Modification
 
@@ -624,7 +624,7 @@ A small handful of attested derivations to anchor the system — **illustrative 
 Areas where the grammar is not yet committed:
 
 - **Pitch contrastiveness** (placement is settled); **sentence intonation**, including whether pitch marks focus (Appendix A.7); the `phonology.md` §5 backlog, including the /ai/ conditioning bucket and the compound-junction rules.
-- **Number marking** and basic noun morphology. **Politeness register** and greeting forms. **Numerals** above three, and with nouns other than *esquup* (§3.2.4).
+- **Number marking** and basic noun morphology. **Politeness register** and greeting forms. **Numerals** above three, and with nouns other than *esquúp* (§3.2.4).
 - **Adjectives:** the class boundary, ordering and stacking, and **comparative and superlative formation** among four candidate sources, and the *-er* form inside the describing constructions (§3.3).
 - **The side and end constructions:** their attested shapes, the side construction's pronoun forms, and the division of labor with *-wiis* (§3.10).
 - **The innovated noun-side preposition layer** beyond the goal words *outo* and *outou* (§3.6); **motion verb morphology.**
@@ -991,6 +991,10 @@ This is more apparatus than current dictionary entries carry, and most of it can
 ---
 
 ## 9. Versioning Notes
+
+### v3.34, December 2026 — stress always written
+
+The orthography abstract (§2) states the new rule: stress is always written in a word of two or more syllables (`orthography.md` v4.7, **[Provisional]**). Respelt: *ouhé* "go ahead" (was *óuhe*), *thriíem* "three" (*thríiem*), *ohií* "hello" (*ohii*), *esquúp* "scoop" (*esquup*), *esprínkws* "sprinkles" (*esprinkws*), *enhhií* "inside" (*enhhii*).
 
 ### v3.33, December 2026 — *thríiem*
 

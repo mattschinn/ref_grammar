@@ -16,7 +16,7 @@ The schema is `site/src/content.config.ts`; what each step teaches is `scripts/s
 
 Count the slides in the checker's heading: about 16 to 27. A new version should not grow without a reason. **Over 8 new items, propose a split to the author**, with the cut placed where both halves can end on whole visits. To shorten, let one `match` of three replace three single questions, and drop slides that ask again what was just asked.
 
-**What counts as an item:** each word, set phrase and verb frame the checker lists under "New". A small word that is written apart (*a* in *enhhii a rhip*) is a word of its own: give it an id and count it, and teach it with the words around it (`start-meet` with `start: [in, a]`), since it has no picture. The parts of a phrase learned whole (*ei esquup* "one scoop") are not counted; the checker's "no panel of its own" is then fine, with a reason in the yaml.
+**What counts as an item:** each word, set phrase and verb frame the checker lists under "New". A small word that is written apart (*a* in *enhhií a rhip*) is a word of its own: give it an id and count it, and teach it with the words around it (`start-meet` with `start: [in, a]`), since it has no picture. The parts of a phrase learned whole (*ei esquúp* "one scoop") are not counted; the checker's "no panel of its own" is then fine, with a reason in the yaml.
 
 ## Introducing a frame
 

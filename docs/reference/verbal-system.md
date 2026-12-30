@@ -1,6 +1,6 @@
 # The Verbal System
 
-**Version:** v2.32 (December 2026)
+**Version:** v2.33 (December 2026)
 **Status:** Sibling reference document, parallel to `phonology.md` and `orthography.md`. The language reference's §3.4 is a high-level summary that points here. Supersession history: §17.
 
 **Abstract.** The verbal system grammaticalizes the subject's relationship to the event. Four frames carry it. The volitional go-ahead frame says the subject deliberately undertook the event; the end-up frame says the event turned out so, unsought; the get-oneself frame turns the event back on the subject and dilutes the volition expressed without denying it; and the get frame has the subject bring something about for someone else. They rest on two choices: the subject's stance (go-ahead or end-up) and whom *get* acts on (oneself or another). The get-oneself frame is the richest, hosting three readings — backdrop, effortful self-benefit, and threshold — selected jointly by frame aspect, concord shape, and the verb's own event structure. The frames combine with a pronominal system in which pronouns are aspect carriers, and with a small class of matrix particles that scaffold whole clauses with modal meaning and carry some of the language's clearest tense contrasts. A possession construction derives having, getting, choosing, and giving from frame-plus-nominal combination, with the recognitional-iterative nominal as its deverbal special case; three stative-domain strategies carry the meanings the morphology cannot host. This document is the canonical reference for all of these systems; the verb-lexicon-building methodology lives in `language_reference.md` Appendix B.
@@ -963,7 +963,7 @@ Each probe below is a **designed test item, not attested data** — a sentence w
 
 ## 12. Quotation
 
-The language has no lexical verb "say." Reported speech and thought both run on a single quotative verb, *o* (< GA *go*), which takes its content after it — either the quoted material itself or, when nothing is quoted, an obligatory ideophone that carries the manner. Bare *o* reports something said aloud; an unspoken thought is marked by the adverb *enhhii* "inside" (§12.2). Whether a quote is **direct** or **indirect** is signalled by particle choice, not by a complementizer.
+The language has no lexical verb "say." Reported speech and thought both run on a single quotative verb, *o* (< GA *go*), which takes its content after it — either the quoted material itself or, when nothing is quoted, an obligatory ideophone that carries the manner. Bare *o* reports something said aloud; an unspoken thought is marked by the adverb *enhhií* "inside" (§12.2). Whether a quote is **direct** or **indirect** is signalled by particle choice, not by a complementizer.
 
 <!-- example: E009 -->
 <!-- preview E009 · auto-generated from examples.md · do not edit -->
@@ -1016,17 +1016,17 @@ A **direct** quote is set off by a clause-initial *quo* plus the opener *o*, and
 > "She was like, 'I'll come.'"  
 <!-- /preview -->
 
-**Inner thought: *enhhii*.** Bare *o* reports something said aloud: *E o, "thiíaii"* "I said, 'Finally'" (E042). An unspoken reaction takes the adverb *enhhii* "inside." Speakers usually put it first, which puts the weight on "inside" and sets the thought against what was said aloud:
+**Inner thought: *enhhií*.** Bare *o* reports something said aloud: *E o, "thiíaii"* "I said, 'Finally'" (E042). An unspoken reaction takes the adverb *enhhií* "inside." Speakers usually put it first, which puts the weight on "inside" and sets the thought against what was said aloud:
 
 <!-- example: E063 -->
 <!-- preview E063 · auto-generated from examples.md · do not edit -->
-> *Enhhii, e o, "thiíaii".*  
+> *Enhhií, e o, "thiíaii".*  
 > inside, I go, "finally"  
 > inside, 1SG QUOT "finally"  
 > "Inside, I was like, 'Finally!'"  
 <!-- /preview -->
 
-*enhhii* is not limited to the first person: *Ei o enhhii, thiíaii* "She was like, inside, 'finally.'" Its partner *ṙithoupii* (< GA *without a peep*) works differently: it says nothing was spoken, rather than placing the words inside someone's head (*Ṙithoupii, ei o, thiíaii*). **[Provisional]** *(Reported thought overlaps the territory of cognition verbs — to be treated when that domain is worked.)*
+*enhhií* is not limited to the first person: *Ei o enhhií, thiíaii* "She was like, inside, 'finally.'" Its partner *ṙithoupii* (< GA *without a peep*) works differently: it says nothing was spoken, rather than placing the words inside someone's head (*Ṙithoupii, ei o, thiíaii*). **[Provisional]** *(Reported thought overlaps the territory of cognition verbs — to be treated when that domain is worked.)*
 
 ### 12.3 Distribution
 
@@ -1060,7 +1060,7 @@ Tags: `QUOT` (the verb *o*; perfect `QUOT.PRF` ~ *say.PRF*), `QUO` (*quo*), `Q.O
 ### 12.7 Open questions
 
 - The *talk/speak* register split — whether *ospii* (< *speak*) and the *o*-plus-ideophone strategy divide by formality — is unresolved on a weak diagnostic. **[Open — round 3]**
-- Whether fronting *enhhii* is the default for reported thought or a focus option, and how *enhhii*-marked thought relates to cognition verbs. **[Open]**
+- Whether fronting *enhhií* is the default for reported thought or a focus option, and how *enhhií*-marked thought relates to cognition verbs. **[Open]**
 - The fine semantics of *quo*-position (salience vs doubt). **[Open]**
 
 ---
@@ -1205,6 +1205,10 @@ Negated clauses replace the bare pronoun with a not-quite fusion (§5.2.1); the 
 ---
 
 ## 17. Versioning notes
+
+### v2.33, December 2026 — *enhhií*
+
+Stress is now always written (`orthography.md` v4.7), so "inside" is *enhhií* (was *enhhii*). The go-ahead cells *ohean*, *osohean*, *ounohean* and *beąhen* are unchanged; whether they take a mark is with the author.
 
 ### v2.32, December 2026 — *ounahéth*, *eaá*
 

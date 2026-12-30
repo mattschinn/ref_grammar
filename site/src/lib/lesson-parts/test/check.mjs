@@ -119,7 +119,7 @@ try {
   eq('sprinkles alone: none made up, and a reason', s.none, Array(3).fill([0, true]));
 
   // "in a cup" as three words, whatever the lesson file has at the moment
-  const three = await page.run(`(() => { const { patterns: p, parseTreat: t } = T, f = (id) => id.startsWith('in-') ? 'enhhii ' + T.form('a') + ' ' + T.form(id.slice(3)) : T.form(id);
+  const three = await page.run(`(() => { const { patterns: p, parseTreat: t } = T, f = (id) => id.startsWith('in-') ? 'enhhií ' + T.form('a') + ' ' + T.form(id.slice(3)) : T.form(id);
     const L = (o) => o.tokens.map((k) => k.label);
     /** set the tiles of one order down from the left: does each fit, and nothing of the other order once they have parted? */
     const lay = (o, k) => { const down = L(o[k]).map(() => undefined), mine = L(o[k]), other = L(o[1 - k]); let apart = false; return mine.every((l, i) => { const fine = T.fitsSomeOrder(o, down, i, l) && !(apart && other[i] !== l && T.fitsSomeOrder(o, down, i, other[i])); down[i] = l; apart ||= other[i] !== l; return fine; }); };
@@ -178,7 +178,7 @@ try {
   ok(`every lesson word’s entry is there (${slugs.length})`, slugs.length > 20 && !lost.length, lost);
   await page.run(`void T.pane.openEntry('O', { word: { form: 'O!', lemma: 'o-thanks' } })`); await page.until(`document.querySelector('.lp-headword')`);
   eq('“O!” opens its own entry, not the other o', await page.run(`document.querySelector('.cl-entry-more a').hash`).then(decodeURIComponent), '#o-thanks'); await page.key('Escape'); await page.sleep(300);
-  for (const phrase of ['enhhii a rhip', 'enhhii a hǫ']) {
+  for (const phrase of ['enhhií a rhip', 'enhhií a hǫ']) {
     await page.run(`T.say(${JSON.stringify(phrase)})`);
     const opened = [];
     for (let i = 0; i < 3; i++) {

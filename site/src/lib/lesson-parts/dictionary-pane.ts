@@ -170,7 +170,7 @@ export function createDictionaryPane(o: PaneOptions) {
 
 export interface BubbleOptions {
   base: string;
-  /** the line as written: "Rímmase bąuiia, ei esquup" */ text: string;
+  /** the line as written: "Rímmase bąiía, ei esquúp" */ text: string;
   /** a word's gloss and entry, by its form without punctuation */ word?: (form: string) => Omit<LessonWord, 'form'> | undefined;
   open: (ref: string, opt: { word: LessonWord; from: HTMLElement }) => unknown;
   /** play the line; left out when it isn't recorded, and the speaker icon with it */ play?: (() => void) | null;

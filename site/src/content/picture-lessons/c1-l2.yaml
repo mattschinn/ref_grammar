@@ -18,7 +18,7 @@ words:
   - { id: strawberry, kind: flavor, form: "thráaweii", gloss: "strawberry" }
   - { id: mint,       kind: flavor, form: "benh",    gloss: "mint" }
   - { id: coconut,    kind: flavor, form: "hóhońt",  gloss: "coconut" }
-  - { id: go-ahead,   form: "Óuhe!",  gloss: "go ahead!" }
+  - { id: go-ahead,   form: "Ouhé!",  gloss: "go ahead!" }
   - { id: thanks,     form: "O!",     gloss: "thanks!" }
 
 patterns:

@@ -52,11 +52,11 @@
 | éiem | /ˈeiɛm/ | n. | A.M.; the morning | e |
 | emhiiy | /ɛˈm̥iː/ | n.; v. | a smile | e |
 | emmáwwé | /ɛmːˈɐwːɛ/ | adv. (interrogative). | how; in what way; by what means | e |
-| enhhii | /ɛˈn̥hi/ | adv. | (adv.) inside; internally | e |
+| enhhií | /ɛˈn̥hi/ | adv. | (adv.) inside; internally | e |
 | énrp | /ˈɛn̩ɻ̩p/ | v. (frame) | ended up | e |
 | eplii | /ˈɛpli/ | v. | to put, place, or spread something on something else (paint, ointment, a label) | e |
-| esprinkws | /ɛˈspɻɪnkw̩z/ | n. pl. | sprinkles | e |
-| esquup | /ɛˈskʷɨːp/ | n. | a scoop (of ice cream) | e |
+| esprínkws | /ɛˈspɻɪnkw̩z/ | n. pl. | sprinkles | e |
+| esquúp | /ɛˈskʷɨːp/ | n. | a scoop (of ice cream) | e |
 | ęy | /ɛ̃j̃/ | aux. (VOL.NEG concord reinforcer; doubly restricted NPI). | *(aux., VOL.NEG concord reinforcer)* emphatic floor-of-the-scale particle, sitting with the action or object quantified over; licensed only by *skwkw* within the LVC | ę |
 | hitsn | /ˈhitsn̩/ | n. | kitchen | h |
 | hiía nobéx | /ˈhi.ɐ noˈbɛʔ/ | interj. | bye; see you soon | h |
@@ -91,7 +91,7 @@
 | o (quot.) | /ˈo/ | v. (quotative). | (quotative) to say; to go (introducing reported speech or an ideophone) | o |
 | o (thanks) | /ˈo/ | interj. | thanks; thank you | o |
 | ohei | /oˈhei/ | part. | (part.) direct-question marker; opens a direct question | o |
-| ohii | /oˈhi/ | interj. | hello | o |
+| ohií | /oˈhi/ | interj. | hello | o |
 | oho | /oˈho/ | interj. | *(interj.)* oh I see; aha; I understand now | o |
 | óhó | /ˈoho/ | interj. | *(interj.)* hey!; hi!; (attention-getter, greeting) | o |
 | ospii | /oˈspi/ | v. | to speak; to talk | o |
@@ -99,7 +99,7 @@
 | ossii | /oˈsːiː/ | n. | the outside; the outdoors | o |
 | ou bélló | /oː bɛˈlːo/ | interj. | thank you very much | o |
 | oudhea | /oːˈðɛː/ | adv. | (adv.) there; over there (distal) | o |
-| óuhe | /ˈoːhɛ/ | interj. | go ahead; after you | o |
+| ouhé | /oːˈhɛ/ | interj. | go ahead; after you | o |
 | ounahé | /oːnɐˈhɛ/ | v. (frame) | going ahead | o |
 | ouss | /ˈoːsː/ | proper n. | August (the month) | o |
 | ǫ | /ˈõ/ | v. | to own; to have (neutral, non-constructional) | ǫ |
@@ -178,6 +178,6 @@
 | thoṙeiíǫ | /θoɻɛˈiõ/ | adv. | (adv.) for a long time; for ages | th |
 | thox | /ˈθoʔ/ | n. | a thought; an idea | th |
 | thráaweii | /ˈθɻɑwɛi/ | n. | strawberry (the fruit and the flavor) | th |
-| thríiem | /ˈθɻiɛm/ | num. | three | th |
+| thriíem | /ˈθɻiɛm/ | num. | three | th |
 | uu | /uː/ | interj. | ooh! | u |
 | -wiis | /-wiz/ | suffix. | (suffix) -wise; concerning; with respect to; about | w |

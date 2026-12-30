@@ -18,13 +18,13 @@ words:
   - { id: strawberry, kind: flavor, form: "thráaweii", gloss: "strawberry" }
   - { id: mint,       kind: flavor, form: "benh",    gloss: "mint" }
   - { id: coconut,    kind: flavor, form: "hóhońt",  gloss: "coconut" }
-  - { id: one,   kind: count, form: "ei esquup",      gloss: "one scoop" }
-  - { id: two,   kind: count, form: "esquup tóem",    gloss: "two scoops" }
-  - { id: three, kind: count, form: "esquup thríiem", gloss: "three scoops" }
-  # "in a" is two words, enhhii + the article a; ei is the number one, not an article (author, 2026-12-29)
-  - { id: in-cup,  kind: phrase, form: "enhhii a rhip", gloss: "in a cup" }
-  - { id: in-cone, kind: phrase, form: "enhhii a hǫ",   gloss: "in a cone" }
-  - { id: with-sprinkles, kind: phrase, form: "ṙith esprinkws", gloss: "with sprinkles" }
+  - { id: one,   kind: count, form: "ei esquúp",      gloss: "one scoop" }
+  - { id: two,   kind: count, form: "esquúp tóem",    gloss: "two scoops" }
+  - { id: three, kind: count, form: "esquúp thriíem", gloss: "three scoops" }
+  # "in a" is two words, enhhií + the article a; ei is the number one, not an article (author, 2026-12-29)
+  - { id: in-cup,  kind: phrase, form: "enhhií a rhip", gloss: "in a cup" }
+  - { id: in-cone, kind: phrase, form: "enhhií a hǫ",   gloss: "in a cone" }
+  - { id: with-sprinkles, kind: phrase, form: "ṙith esprínkws", gloss: "with sprinkles" }
   # for "ended up with a cup", "… a cone"
   - { id: a,    form: "a",    gloss: "a (the article)" }
   - { id: cup,  form: "rhip", gloss: "cup" }

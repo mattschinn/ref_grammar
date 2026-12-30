@@ -1,6 +1,6 @@
 # Phonology Reference
 
-**Version:** v4.22 (December 2026)
+**Version:** v4.23 (December 2026)
 **Predecessor:** v3 and earlier — see §7 (Versioning Notes).
 
 **Abstract.** The phonology derives from General American English through a designed cascade of regular sound changes, frozen at a synchronic stage. Its character: a small, reorganized consonant inventory; widespread vowel clusters and long vowels from intervocalic elision; permissive onsets against restricted codas; post-stress syllabic-consonant material housed in a prosodic appendix; and pitch dissociated from stress, analyzed as the residue of GA prominence where stress migrated into the word's final vowels. Suprasegmentals — pitch, length, nasalization, breathy voice — do as much expressive work as segments. This document is the canonical reference for the inventories, the syllable and metrical structure, the rule cascade with worked derivations, and the phonological open-questions backlog.
@@ -70,11 +70,11 @@ The language has eighteen consonant **phonemes** — sounds that on their own ca
 
 **/t/ and /ʔ/.** **[Settled]** /t/ never closes a syllable on its own. A stem-final /t/ is /ʔ/ at the end of a word (*reax* /ˈɾɛːʔ/ "to bring") and returns as /t/ when a suffix gives it a following vowel (*reato* /ɾɛːˈto/). It survives inside a consonant cluster (*splix* keeps it before the /n/ of its inflected forms). /ʔ/ is a phoneme in its own right and the most stable coda in the language: it does not drop under the regular rules, apart from lexical exceptions in grammaticalized particles (the out-drop, §4.4.11).
 
-**/h/ and its [k] allophone.** [h] and [k] are one phoneme, written /h/: two **allophones** — predictable variants of the same sound. It is [h] directly before a vowel (*hoho* /hoˈho/ "why", *ohei* /oˈhei/, *enhhii* /ɛˈn̥hi/ "inside"). It is [k] everywhere else: at the end of a syllable (*meikx* /ˈmeikʔ/ "to arrive"), inside a cluster (*kli* /ˈkli/ "to click", *ṙelkmlkm*), and after another obstruent even when a vowel follows (*benskyi* /bɛnˈski/ "small"). Suffixes show the alternation directly: *kli* ~ progressive *klihiį*; *ospii* "to speak" ~ progressive *ospiihiį*. /h/ has no doubled form. Between vowels it is realized as breathy voice (§2.3). Transcriptions write the [k] allophone as ⟨k⟩. **[Open]** — see §5.2 for what would test it.
+**/h/ and its [k] allophone.** [h] and [k] are one phoneme, written /h/: two **allophones** — predictable variants of the same sound. It is [h] directly before a vowel (*hoho* /hoˈho/ "why", *ohei* /oˈhei/, *enhhií* /ɛˈn̥hi/ "inside"). It is [k] everywhere else: at the end of a syllable (*meikx* /ˈmeikʔ/ "to arrive"), inside a cluster (*kli* /ˈkli/ "to click", *ṙelkmlkm*), and after another obstruent even when a vowel follows (*benskyi* /bɛnˈski/ "small"). Suffixes show the alternation directly: *kli* ~ progressive *klihiį*; *ospii* "to speak" ~ progressive *ospiihiį*. /h/ has no doubled form. Between vowels it is realized as breathy voice (§2.3). Transcriptions write the [k] allophone as ⟨k⟩. **[Open]** — see §5.2 for what would test it.
 
 **/kʷ/.** **[Provisional]** A single rounded velar stop, not /k/ followed by /w/. It stands alone between vowels (*piquo* /pɪˈkʷoː/ "to pick out", *réquií* /ɾɛˈkʷi/ "victory"), begins words (*quo*), and doubles as one long rounded stop (*nocquii* /noˈkʷːi/). It is spelled ⟨qu⟩. Word-final ⟨kw⟩, as in *baenkw* /ˈbɑɾnkw̩/, is a different sequence: [k] followed by a syllabic /w̩/ (`orthography.md` §2.5).
 
-**The voiceless sonorants /ɾ̥, m̥, n̥/.** **[Provisional]** These are phonemes, not /h/ + sonorant sequences: nothing about their position predicts them. *rhe* /ˈɾ̥ɛ/ "today" and *res* /ˈɾɛs/ "I guess" start the same stressed syllable, as do *emhiiy* /ɛˈm̥iː/ "a smile" and *meikx* /ˈmeikʔ/ "to arrive". /ɾ̥/ is well attested, always as a single consonant at the start of a syllable (*barhep*, *rheash*, *rheax*). /m̥/ and /n̥/ rest on one word each (*emhiiy*; *enhhii*). The spelling writes them `rh mh nh` (`orthography.md` §2.3).
+**The voiceless sonorants /ɾ̥, m̥, n̥/.** **[Provisional]** These are phonemes, not /h/ + sonorant sequences: nothing about their position predicts them. *rhe* /ˈɾ̥ɛ/ "today" and *res* /ˈɾɛs/ "I guess" start the same stressed syllable, as do *emhiiy* /ɛˈm̥iː/ "a smile" and *meikx* /ˈmeikʔ/ "to arrive". /ɾ̥/ is well attested, always as a single consonant at the start of a syllable (*barhep*, *rheash*, *rheax*). /m̥/ and /n̥/ rest on one word each (*emhiiy*; *enhhií*). The spelling writes them `rh mh nh` (`orthography.md` §2.3).
 
 **The tap /ɾ/ and [l].** **[Settled]** /ɾ/ is a tap, and the tap itself never occurs in a cluster. Next to a consonant /ɾ/ surfaces as [l] (*kli*, *splix*, *ṙelkmlkm*), and [l] occurs nowhere else. The tap behaves like an obstruent: it is never syllabic and never clusters.
 
@@ -103,7 +103,7 @@ Geminates come from two sources. (1) **GA ambisyllabic consonants** — consonan
 
 /ɐ/ is a short low vowel, the short counterpart of /ɑ/: *báiį* /ˈbɐĩ/ "money", *hiía* /ˈhi.ɐ/ "see ya", *piiquóa* /piˈkʷo.ɐ/ "to peek over at". No pair of words is yet known to differ only in /ɐ/ and /ɑ/. The two have separate spellings: `a` is always /ɐ/ and `aa` is /ɑ/ (author, 2026-12-30; `orthography.md` §3.1–3.2).
 
-**The vowel spelled `uu`.** It is usually [ɨː], as in *esquup* "scoop" and *ryuus* "juice", and can be [uː~ɯː]. In the exclamation *Uu!* "ooh!" it is [uː]. **[Provisional — author statement 2026-12-30]** Its usual value is that of long /ɨː/, spelled `iu`. Whether the two are one vowel is **[Open]**. In *ryuus* /ˈɾʲɨːs/ a palatal /j/ also colors the tap; no other word shows this, and its exact value is unsettled **[Provisional]**.
+**The vowel spelled `uu`.** It is usually [ɨː], as in *esquúp* "scoop" and *ryuus* "juice", and can be [uː~ɯː]. In the exclamation *Uu!* "ooh!" it is [uː]. **[Provisional — author statement 2026-12-30]** Its usual value is that of long /ɨː/, spelled `iu`. Whether the two are one vowel is **[Open]**. In *ryuus* /ˈɾʲɨːs/ a palatal /j/ also colors the tap; no other word shows this, and its exact value is unsettled **[Provisional]**.
 
 Surface [ɨ] is an allophone of /ɪ/, and surface [ɔ] an allophone of /ɑ/; neither is an independent phoneme.
 
@@ -156,7 +156,7 @@ Feet may be one or two syllables. **Degenerate (single-syllable) feet are licens
 
 ### 3.3 Stress placement
 
-**Stress falls on the last vowel of the word.** A word that ends in a string of vowels may instead stress an earlier vowel of that string, and the spelling then marks it (`orthography.md` §3.7). About five dictionary words in six stress the last vowel. **[Provisional — author ruling 2026-11-25]**
+**Stress falls on the last vowel of the word.** A word that ends in a string of vowels may instead stress an earlier vowel of that string, and the acute shows which (`orthography.md` §3.7). About five dictionary words in six stress the last vowel. **[Provisional — author ruling 2026-11-25]**
 
 - Last vowel: *ohei* /oˈhei/ (direct-question marker), *baaṙits* /bɑˈɻɪts/ "bridge", *bąeą́* /bɐ̃ˈɛ̃ː/ "banana".
 - Earlier vowel of the string: *báiį* /ˈbɐĩ/ "money", *hóiiǫ* /ˈhoiõ/ "salt", *thoṙeiíǫ* /θoɻɛˈiõ/ "for ages".
@@ -259,7 +259,7 @@ A "true" pitch-accent system fully grammaticalized away from its stress origin w
 
 #### Orthography
 
-The **acute** writes both kinds of prominence. A pitch accent is always written. Stress is written beside a pitch accent, and wherever a reader couldn't predict its position. Where the two fall together, one acute writes both. **[Provisional — working statement, 2026-12-29; `orthography.md` §3.7]** This follows from the loosened stress rule (§3.3): stress may fall on any vowel of the final run, and some consonants don't end the run, so a pitch mark alone no longer tells a reader where the stress is.
+The **acute** writes both kinds of prominence. In a word of two or more syllables the stress is always written. A pitch accent on another syllable gets an acute of its own, before it; where the two fall together, one acute writes both. **[Provisional — author ruling 2026-12-30; `orthography.md` §3.7]** This follows from the loosened stress rule (§3.3): stress may fall on any vowel of the final run, and some consonants don't end the run, so a reader can't always place it. Most of the dictionary is not yet respelt.
 
 The pitch accent is written in all registers because it is lexical, regardless of whether it is analyzed as a feature target or as residue.
 
@@ -688,7 +688,7 @@ Outside the dictionary, *eaá* "at all" and *ṙémstwé* "book" also have short
 **smile prothesis** · vowel resolution · stratum [Open] · **[Provisional — author statement 2026-11-21]**
 - **Statement:** a prothetic /ɛ/ appears before a word-initial voiceless nasal.
 - **Ordering:** follows the rise of the voiceless nasal (/sm/ → /m̥/ in *emhiiy*), which it needs as input.
-- **Attestations:** *emhiiy* /ɛˈm̥iː/ (< *smile*). /n̥/ is predicted to behave the same, but no word begins with it (*enhhii*'s /ɛ/ is from GA *in-*). Initial /ɾ̥/ is not recorded with it (*rhe*, *rheax*); whether only the nasals trigger it is **[Open]**.
+- **Attestations:** *emhiiy* /ɛˈm̥iː/ (< *smile*). /n̥/ is predicted to behave the same, but no word begins with it (*enhhií*'s /ɛ/ is from GA *in-*). Initial /ɾ̥/ is not recorded with it (*rhe*, *rheax*); whether only the nasals trigger it is **[Open]**.
 - **Notes:** the prothetic vowel is /ɛ/, against squeaky prothesis's /o/. Whether it surfaces after a vowel-final word is **[Open]**. Surfaced in the Dimples spelling round, where the voiceless nasals are spelled `emh`/`enh` (`drafts/dimples-orthography.md`).
 
 
@@ -1064,6 +1064,10 @@ Technical vocabulary used throughout. Inline short definitions appear in earlier
 ---
 
 ## 7. Versioning notes
+
+### v4.23, December 2026 — stress always written
+
+§3.4 "Orthography" follows `orthography.md` v4.7: stress is always written in a word of two or more syllables (author, 2026-12-30) **[Provisional]**. Respelt: *enhhií* (was *enhhii*), *esquúp* (*esquup*). No sound rule changed.
 
 ### v4.22, December 2026 — *nobéx*, *eaá*
 

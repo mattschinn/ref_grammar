@@ -1,9 +1,9 @@
 # Orthography
 
-**Version:** v4.6 (December 2026)
+**Version:** v4.7 (December 2026)
 **Predecessor:** v4.0 and earlier — see §7 (Versioning Notes), whose v4.0 entry holds the old → new correspondence table.
 
-**Abstract.** The writing system is Latin script with load-bearing diacritics in the manner of Vietnamese: the marks are not decorative, and ignoring them collapses minimal pairs. The marks follow one plan. The tune of a word — its pitch accent and its stress — is written above the letter, with the acute. Nasality is written below it, with the ogonek. Voicelessness, the dental fricatives, the glottal stop, length and gemination are spelled with letters. Several conventions deliberately invert what a GA-literate reader expects, including `s` read as [z], `x` as a glottal stop, and doubled vowels that never mark length. This document is the canonical reference for the grapheme inventory, the diacritic placement rules, and the open spelling questions.
+**Abstract.** The writing system is Latin script with load-bearing diacritics in the manner of Vietnamese: the marks are not decorative, and ignoring them collapses minimal pairs. The marks follow one plan. The tune of a word — its pitch accent and its stress — is written above the letter, with the acute. In a word of two or more syllables the stress is always written. Nasality is written below it, with the ogonek. Voicelessness, the dental fricatives, the glottal stop, length and gemination are spelled with letters. Several conventions deliberately invert what a GA-literate reader expects, including `s` read as [z], `x` as a glottal stop, and doubled vowels that never mark length. This document is the canonical reference for the grapheme inventory, the diacritic placement rules, and the open spelling questions.
 
 Status tags ( **[Settled]** / **[Provisional]** / **[Open]** ) and the reading conventions for forms and IPA are explained in `language_reference.md`, "How to read this document set." Terminology follows `terminology-registry.md`.
 
@@ -13,7 +13,7 @@ Status tags ( **[Settled]** / **[Provisional]** / **[Open]** ) and the reading c
 
 **Each side of the letter has one job.** **[Settled — author ruling 2026-11-21]**
 
-- **Above the letter: the tune.** The acute marks a pitch accent, or a stress whose position can't be predicted (§3.7). The other marks above are fixed parts of two letters: the diaeresis of `oö` and the dot of `ṙ`, which gives way to an acute in `ŕ`.
+- **Above the letter: the tune.** The acute marks stress, and a pitch accent where the word has one (§3.7). The other marks above are fixed parts of two letters: the diaeresis of `oö` and the dot of `ṙ`, which gives way to an acute in `ŕ`.
 - **Below the letter: the nose.** The ogonek marks a nasal vowel or glide (§3.6).
 
 A letter carries at most one mark on each side, so a stressed nasal vowel has an acute above and an ogonek below (*bąeą́* "banana").
@@ -79,13 +79,13 @@ The voiceless sonorants are spelled as `h` digraphs:
 
 | Grapheme | IPA | Example |
 |---|---|---|
-| `nh` | /n̥/ | *enhhii* /ɛˈn̥hi/ "inside" |
+| `nh` | /n̥/ | *enhhií* /ɛˈn̥hi/ "inside" |
 | `mh` | /m̥/ | *emhiiy* /ɛˈm̥iː/ "a smile" |
 | `rh` | /ɾ̥/ | *rhe* /ˈɾ̥ɛ/ "today", *rheax* "carrot", *barhaamss* "to promise" |
 
 **A word-initial voiceless nasal has a prothetic /ɛ/ before it**, written `e`: *emhiiy* (`phonology.md` §4.4.10, smile prothesis). So the digraphs `enh` and `emh` begin words, and no word begins with `nh` or `mh`. **[Provisional]**
 
-**A following /h/** is written after the digraph: *enhhii* is `e` + `nh` + `hii`.
+**A following /h/** is written after the digraph: *enhhií* is `e` + `nh` + `hii`.
 
 The voiceless sonorants are phonemes (`phonology.md` §2.1). They arose as reflexes of elided coda obstruents and of GA /kr-/ and /sm-/ onsets.
 
@@ -162,7 +162,7 @@ Note that bare `u` does **not** occur as a grapheme: it appears only as the seco
 
 **`a` is always /ɐ/**, the short low vowel (`phonology.md` §2.2): *báiį* "money", *hiía* "see ya", *ounahé* "going ahead", *rékriiá* "chat". **[Provisional — author rulings 2026-12-29 and 2026-12-30]** The other low vowel, /ɑ/, is `aa` (§3.2).
 
-**`uu` is usually [ɨː]**, and can be [uː~ɯː]. The exclamation *Uu!* "ooh!" has [uː]. The vowel of *esquup* "scoop" and *ryuus* "juice" is /ɨː/. **[Provisional — author statement 2026-12-30]** `iu` also spells /ɨː/ (§3.2); whether one of the two spellings should give way is **[Open]** (§6).
+**`uu` is usually [ɨː]**, and can be [uː~ɯː]. The exclamation *Uu!* "ooh!" has [uː]. The vowel of *esquúp* "scoop" and *ryuus* "juice" is /ɨː/. **[Provisional — author statement 2026-12-30]** `iu` also spells /ɨː/ (§3.2); whether one of the two spellings should give way is **[Open]** (§6).
 
 **`ä` is retired.** It spelled /æ/, which the language no longer has. Every `ä` is now `a`.
 
@@ -308,36 +308,34 @@ A word can have two prominent syllables (`phonology.md` §3.3–3.4):
 - The **stressed** syllable is the loud one. It falls in the word's **final vowel run**, the last string of vowels, and may be any vowel in it. Each digraph or diphthong (`ea iu ou`, `aa`, `ii`, `iiy`, `ei`, `iie`, `oö`) counts as one vowel, and some consonants don't break the run (`phonology.md` §3.3).
 - The **pitch-accented** syllable is high. It is the vowel that carried GA primary stress. Where the stress has moved off that vowel, pitch and stress are on different syllables; otherwise they fall together.
 
-**The acute writes both.** **[Provisional — working statement]** It is read off forms the author gave on 2026-12-29, not stated by the author as a rule:
+**The acute writes both, and stress is always written.** **[Provisional — author ruling 2026-12-30]**
 
-1. **Two acutes where pitch and stress part.** The first is the pitch, the second the stress: *bélló* in *ou bélló* "thank you very much", *Ŕlthsné* "Wolf's Neck", *éaskrií* "ice cream".
-2. **One acute where they fall together** on a vowel a reader couldn't predict: *tóem* "two", *hiía* "see ya", *báiį* "money", *rímmase* "got myself", *énrpth* "ended up with".
-3. **No acute where nothing needs saying:** the last vowel is both loud and high, as in *ohei* (the question marker) and *hoho* "why".
+1. **One acute where pitch and stress fall together, or where the word has no pitch accent:** *tóem* "two", *hiía* "see ya", *ohií* "hello", *esquúp* "scoop", *esprínkws* "sprinkles". It is written on the last vowel as on any other.
+2. **Two acutes where pitch and stress part.** The first is the pitch, the second the stress: *bélló* in *ou bélló* "thank you very much", *Ŕlthsné* "Wolf's Neck", *éaskrií* "ice cream".
 
-**Some words mark stress on the last vowel all the same.** The author writes the acute there in *hohó* "chocolate", *nobéx* "soon" and *ounahé* "going ahead", where case 3 would leave it out. **[Provisional — author spellings 2026-12-30]** In *hohó* it separates the word from *hoho* "why". Whether other words follow, or these are special, is **[Open]**.
+**One-syllable words stay unmarked:** *rhip* "cup", *benh* "mint", *ṙii* "yes". **[Provisional — not stated by the author; read off the lesson words]** Whether a syllabic consonant counts as a syllable here is **[Open]**: *retm* "get them" and *ṙelkmlkm* "welcome" have one full vowel and are written without a mark, but *énrp* "ended up" has one. *thriíem* "three" is also marked, although `iie` counts as one vowel.
 
-**The verb frames** are unstressed next to their stem. Their acute shows where the stress falls when they carry one: *rímmase*, *rímmii*, *énrpth* (`verbal-system.md` §4.1). **[Provisional — author statement 2026-12-30]**
+**The verb frames** are unstressed next to their stem. Their acute shows where the stress falls when they carry one: *rímmase*, *rímmii*, *énrpth*, *ounahéth* (`verbal-system.md` §4.1). **[Provisional — author statement 2026-12-30]**
 
-**What changed.** The older practice wrote only the pitch when a word had both, because the stress was largely predictable: it sat on the last vowel. That has loosened. Stress can now fall on any vowel of the last string, and since some consonants don't break the string, its position is less predictable. Stress is therefore written wherever a reader couldn't place it.
+**Why it is always written.** Older practice left the stress out where a reader could place it, because it sat on the last vowel. It can now fall on any vowel of the last string, and since some consonants don't break the string, its position is less predictable.
 
-**The wider dictionary has not been respelt for this.** A few words still carry a lone acute that marks pitch only, such as *bényǫ* "opinion" /bɛˈnjõ/, which the statement above would write *bényǫ́*. They are listed with proposed forms in `planning/stress-marking-candidates.md`.
+**The dictionary has not been respelt yet.** The lesson words follow the rule. The other headwords keep their older spelling until the author approves the list in `planning/stress-marking-candidates.md`. Until then an unmarked word there may have two or more syllables, as *ohei* (the question marker) does, and a lone acute may mark pitch only, as in *bényǫ* "opinion" /bɛˈnjõ/, which the rule would write *bényǫ́*.
 
-[Open, where existing forms and the statement don't agree:
-
-- *bąeą́* "banana", *noé* "no way" and *ṙeiiém* "here" mark a stress that is on the last vowel, which case 3 would leave unmarked.
-- Formal text used to write the stress beside a pitch accent and casual text left it out. Whether casual text may still do so is undecided.]
+[Open: *hoho* "why" is stressed on its last vowel, so the rule would write it *hohó*, the spelling of "chocolate". Whether the two may be spelled alike is undecided.]
 
 #### Reading the acute
 
 1. **Two acutes:** the first is pitch, the second is stress. (*hóhońt* is the exception: its second acute marks a syllabic `ń`, §2.5.)
-2. **One acute:** pitch and stress together. In a word not yet respelt, a lone acute before the final vowel run marks pitch only, and the stress is on the last vowel.
-3. **No acute:** stress on the last vowel.
+2. **One acute:** stress, with the pitch accent on the same vowel if there is one.
+3. **No acute:** a one-syllable word.
+
+In a word not yet respelt, a lone acute before the final vowel run marks pitch only, and an unwritten stress is on the last vowel.
 
 #### Placement on digraphs and syllabic consonants
 
-- **Length digraph:** a pitch accent lands on the first letter, stress on the second, parallel to the ogonek: *réąthẃ* "Jennifer" (pitch accent), *bąeą́* "banana" (stress).
-- **`aa`:** the acute goes on the first letter, also where it marks the stress: *eáa* "no", *thráaweii* "strawberry". But *eaá* "at all" has it on the second. No difference of meaning or sound is claimed for the placement. **[Provisional — author spellings]**
-- **`ii` and `iiy`:** a pitch accent lands on the first `i`, stress on the second. The trailing `y` of `iiy` is never marked — it is a semivowel recording the lengthened realization, not a vowel. Both letters keep their dots: the acute replaces the dot of the `i` it sits on, and the other `i` is written normally (*béntsiíy* "later"; *thiíaii* "finally").
+- **Length digraph, and `uu`:** a pitch accent lands on the first letter, stress on the second, parallel to the ogonek: *réąthẃ* "Jennifer" (pitch accent), *bąeą́* "banana" and *esquúp* "scoop" (stress).
+- **`aa`:** the acute goes on the first letter, also where it marks the stress: *eáa* "no", *thráaweii* "strawberry". But *eaá* "at all" has it on the second. No difference of meaning or sound is claimed for the placement. **[Provisional — author spellings]** Which letter other words should use, such as *barhaass*, is **[Open]**.
+- **`ii` and `iiy`:** a pitch accent lands on the first `i`, stress on the second, as in *ohií* "hello". `iie` works the same way: *thriíem* "three". The trailing `y` of `iiy` is never marked — it is a semivowel recording the lengthened realization, not a vowel. Both letters keep their dots: the acute replaces the dot of the `i` it sits on, and the other `i` is written normally (*béntsiíy* "later"; *thiíaii* "finally").
 - **`oö`:** every mark on the `o` (§3.4).
 - **Syllabic consonants:** the acute is borne by the consonant: `ẃ`, and `ŕ` for `ṙ` (§2.6).
 
@@ -349,8 +347,8 @@ A word can have two prominent syllables (`phonology.md` §3.3–3.4):
 | Emily (*Emily*) | moved | `émiíy` | `émiiy` | pitch on `e`, stress on `iiy` |
 | Jennifer (*Jennifer*) | moved | `réąthẃ` | `réąthw` | pitch on `eą`, stress on syllabic `w` |
 | hey (*OH hey*) | moved | `óhó` | `óho` | pitch on the first `o`, stress on the second |
-| aha; I see (*oh I SEE*) | stayed | `oho` | same | nothing |
-| carrot (*carrot*) | stayed | `rheax` | same | nothing |
+| aha; I see (*oh I SEE*) | stayed | `ohó` (dictionary: *oho*) | `oho` | stress |
+| carrot (*carrot*) | stayed | `rheax` | same | nothing: one syllable |
 | money (*MOney*) | stayed | `báiį` | same | pitch and stress together, before the last vowel |
 | banana (*baNAna*) | stayed | `bąeą́` | same | stress, in a two-vowel run |
 | no idea (*NO iDEa*) | stayed | `nóeiíe` | same | pitch accent and stress, both in the run |
@@ -368,7 +366,7 @@ The pair *óho* "hey" (< *OH hey*) and *oho* "aha" (< *oh I see*) is **acoustica
 
 | Device | On consonants | On vowels |
 |---|---|---|
-| Acute (`´`) above | A prominent syllabic consonant: `ẃ`; `ŕ`, a high-pitched `ṙ` | Pitch accent; stress where unpredictable or apart from the pitch (§3.7) |
+| Acute (`´`) above | A prominent syllabic consonant: `ẃ`; `ŕ`, a high-pitched `ṙ` | Stress, always, in a word of two or more syllables; a pitch accent (§3.7) |
 | Ogonek (`˛`) below | Nasal glides `y̨ w̨` (rare) | Nasal: `ą ę į ǫ`; on the second letter of a length digraph: `aą eą ių oų` |
 | Diaeresis (`¨`) above | — | The diphthong `oö` |
 | Dot (`˙`) above | `ṙ` /ɻ/ | — |
@@ -405,9 +403,9 @@ The richest minimal-pair territories are:
 - **Spelling convention for /iː/ outside the etymological-glide environment.** Working rule is `iiy` where there's a glide source; the convention for /iː/ from other pathways (if any are attested) is undecided. Bare `ii` for non-glide-source /iː/, or extension of `iiy` by analogy?
 - **Standardization of /kʷː/ spelling.** Both `cqu` and `kkw` are valid (see §2.4). Which becomes canonical is open.
 - **Whether the interpunct will eventually become obligatory** in any context, or remain a register feature. *nóus·she* already writes it in every register.
-- **`uu` beside `iu`** (§3.1). Both can spell /ɨː/. Whether `iu` words should be written with `uu` has not been ruled on; "juice" has moved, from *rius* to *ryuus*. Whether *riųs* "news" and the others follow, and with `ry` or plain `r`, is open. In *esquup* it is also unclear whether the letters divide as `qu` + `u` or `q` + `uu`.
+- **`uu` beside `iu`** (§3.1). Both can spell /ɨː/. Whether `iu` words should be written with `uu` has not been ruled on; "juice" has moved, from *rius* to *ryuus*. Whether *riųs* "news" and the others follow, and with `ry` or plain `r`, is open. In *esquúp* it is also unclear whether the letters divide as `qu` + `u` or `q` + `uu`.
 - **`aa` for /ɑ/** (§3.2) is new and may be adjusted. "At all" is *eaá* and "no" is *eáa*; whether "no" should also be *eaá* is undecided.
-- **How the acute is used** (§3.7): the statement there is read off a few forms. It leaves open whether casual text may leave the stress out.
+- **Always writing the stress** (§3.7) leaves three things open: whether a syllabic consonant makes a word long enough to need a mark; whether *hoho* "why" becomes *hohó*, like "chocolate"; and which letter of `aa` takes the acute. The rule makes no exception for casual text, but the author was not asked about it separately.
 - **The acute on `ń`** (§2.5) marks a syllabic consonant in *hóhońt* and a stressed one in `ẃ`. Either the reading rule of §3.7 gains a syllabicity case, or the spelling changes.
 - **Spellings for /ɾː/ and /tː/** if ever attested. `rr` and `tt` are now free for them (§2.4).
 - **Word-final sibilant voicing** (§2.2). The spelling no longer records it. `phonology.md` §2.1 treats it as lexical; the *news* / *news is* alternation suggests it depends on what follows.
@@ -418,6 +416,10 @@ The richest minimal-pair territories are:
 ---
 
 ## 7. Versioning Notes
+
+### v4.7, December 2026 — stress is always written
+
+Author ruling, 2026-12-30 **[Provisional]**: "I think the rule should be always to write it." §3.7 is rewritten around it. Its third case, no acute where stress is on the last vowel, is gone, and with it the open items on *hohó*, *bąeą́* and similar words, which now simply follow the rule. Two readings are added that the author has not stated: one-syllable words stay unmarked, and stress on `ii` or `uu` goes on the second letter. Respelt: *ouhé* "go ahead" (was *óuhe*), *thriíem* "three" (*thríiem*), *ohií* "hello" (*ohii*), *esquúp* "scoop" (*esquup*), *esprínkws* "sprinkles" (*esprinkws*), *enhhií* "inside" (*enhhii*). The first two correct v4.6-era spellings. The dictionary at large is not respelt.
 
 ### v4.6, December 2026 — a written stress on the last vowel; *eaá*
 

@@ -150,7 +150,7 @@ export default {
 
   /* ------------------------------------------------------------- inside */
   inside: {
-    slug: "enhhii", en: "inside", alt: "Mabel the cat sitting inside an open cardboard box",
+    slug: "enhhií", en: "inside", alt: "Mabel the cat sitting inside an open cardboard box",
     idle: { frames: 4, hold: [1.6, 0.16, 0.5, 0.5] },   // blinks, glances about
     tap: { frames: 8, fps: 6 },                         // ducks right down inside; the box wiggles; pops back up
     draw(c, s) {

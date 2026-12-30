@@ -1,6 +1,6 @@
 # Orthography Quick Reference
 
-*Extracted from `orthography.md` v4.6. Tables only — no prose. Rebuild via `skills/quickref-updater.md` after any §2–4 revision.*
+*Extracted from `orthography.md` v4.7. Tables only — no prose. Rebuild via `skills/quickref-updater.md` after any §2–4 revision.*
 
 ## 2. Consonants
 
@@ -34,7 +34,7 @@
 
 | Grapheme | IPA | Example |
 |---|---|---|
-| `nh` | /n̥/ | *enhhii* /ɛˈn̥hi/ "inside" |
+| `nh` | /n̥/ | *enhhií* /ɛˈn̥hi/ "inside" |
 | `mh` | /m̥/ | *emhiiy* /ɛˈm̥iː/ "a smile" |
 | `rh` | /ɾ̥/ | *rhe* /ˈɾ̥ɛ/ "today", *rheax* "carrot", *barhaamss* "to promise" |
 
@@ -150,21 +150,22 @@
 | Emily (*Emily*) | moved | `émiíy` | `émiiy` | pitch on `e`, stress on `iiy` |
 | Jennifer (*Jennifer*) | moved | `réąthẃ` | `réąthw` | pitch on `eą`, stress on syllabic `w` |
 | hey (*OH hey*) | moved | `óhó` | `óho` | pitch on the first `o`, stress on the second |
-| aha; I see (*oh I SEE*) | stayed | `oho` | same | nothing |
-| carrot (*carrot*) | stayed | `rheax` | same | nothing |
+| aha; I see (*oh I SEE*) | stayed | `ohó` (dictionary: *oho*) | `oho` | stress |
+| carrot (*carrot*) | stayed | `rheax` | same | nothing: one syllable |
 | money (*MOney*) | stayed | `báiį` | same | pitch and stress together, before the last vowel |
 | banana (*baNAna*) | stayed | `bąeą́` | same | stress, in a two-vowel run |
 | no idea (*NO iDEa*) | stayed | `nóeiíe` | same | pitch accent and stress, both in the run |
 | yak, chat (*YAkitty-YAK*) | moved | `rékriiá` | same | pitch accent, then stress |
 
-- Working statement **[Provisional]**: two acutes where pitch and stress part (first pitch, second stress); one where they fall together and a reader couldn't predict the place; none otherwise. The author also writes a final stress in *hohó*, *nobéx*, *ounahé*.
-- The wider dictionary is not respelt for this. A lone acute before the final vowel run may still mark pitch only.
+- Stress is always written in a word of two or more syllables **[Provisional]**. Two acutes where pitch and stress part (first pitch, second stress); one otherwise. One-syllable words have none.
+- On `ii`, `uu` and length digraphs stress goes on the second letter.
+- Most of the dictionary is not yet respelt.
 
 ## 4. Quick Reference Table
 
 | Device | On consonants | On vowels |
 |---|---|---|
-| Acute (`´`) above | A prominent syllabic consonant: `ẃ`; `ŕ`, a high-pitched `ṙ` | Pitch accent; stress where unpredictable or apart from the pitch (§3.7) |
+| Acute (`´`) above | A prominent syllabic consonant: `ẃ`; `ŕ`, a high-pitched `ṙ` | Stress, always, in a word of two or more syllables; a pitch accent (§3.7) |
 | Ogonek (`˛`) below | Nasal glides `y̨ w̨` (rare) | Nasal: `ą ę į ǫ`; on the second letter of a length digraph: `aą eą ių oų` |
 | Diaeresis (`¨`) above | — | The diphthong `oö` |
 | Dot (`˙`) above | `ṙ` /ɻ/ | — |

@@ -1,6 +1,6 @@
 # Terminology Registry
 
-**Version:** v1.19 (December 2026)
+**Version:** v1.20 (December 2026)
 **Status:** Canonical registry of the conlang's descriptive terminology. Maintained under `skills/reference-grammar-section-drafting-and-integration.md` §1.7. Prose in the reference documents must match the canonical terms here; this file is also the home for term history, so rejected alternatives never need to be re-litigated in body prose.
 
 ---
@@ -295,7 +295,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Counting numeral
 - **Shorthand:** *numeral*.
 - **Gloss tag:** none; glosses give the number.
-- **Definition:** A number word that counts a noun: *ei esquup* "one scoop", *esquup tóem* "two scoops". *ei* precedes its noun; the others follow, and the noun takes no plural *-s*.
+- **Definition:** A number word that counts a noun: *ei esquúp* "one scoop", *esquúp tóem* "two scoops". *ei* precedes its noun; the others follow, and the noun takes no plural *-s*.
 - **Status:** `[Proposed]` (December 2026).
 - **Canonical home:** `language_reference.md` §3.2.4.
 - **History & alternatives:** none.
@@ -467,6 +467,10 @@ Seeded from the May 2026 terminology state across `verbal-system.md` §14/§9.5,
 ---
 
 ## Versioning notes
+
+### v1.20, December 2026 — *esquúp*
+
+"Scoop" is written *esquúp* (was *esquup*; `orthography.md` v4.7).
 
 ### v1.19, December 2026 — respelt forms
 

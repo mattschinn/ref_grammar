@@ -14,14 +14,14 @@ cover: { set: aisle, actors: [ { who: spot, at: 330, look: right, pose: hold, ho
 words:
   - { id: cup,       form: "rhip",      gloss: "cup" }
   - { id: cone,      form: "hǫ",        gloss: "cone" }
-  - { id: sprinkles, form: "esprinkws", gloss: "sprinkles" }
-  - { id: in, form: "enhhii", gloss: "in" }
+  - { id: sprinkles, form: "esprínkws", gloss: "sprinkles" }
+  - { id: in, form: "enhhií", gloss: "in" }
   - { id: a,  form: "a",      gloss: "a (the article)" }
-  # "in a" is two words, enhhii + the article a; ei is the number one, not an article (author, 2026-12-29)
-  - { id: in-cup,  kind: phrase, form: "enhhii a rhip", gloss: "in a cup" }
-  - { id: in-cone, kind: phrase, form: "enhhii a hǫ",   gloss: "in a cone" }
-  - { id: with-sprinkles, kind: phrase, form: "ṙith esprinkws", gloss: "with sprinkles" }
-  - { id: two,   kind: count, form: "esquup tóem",    gloss: "two scoops" }
+  # "in a" is two words, enhhií + the article a; ei is the number one, not an article (author, 2026-12-29)
+  - { id: in-cup,  kind: phrase, form: "enhhií a rhip", gloss: "in a cup" }
+  - { id: in-cone, kind: phrase, form: "enhhií a hǫ",   gloss: "in a cone" }
+  - { id: with-sprinkles, kind: phrase, form: "ṙith esprínkws", gloss: "with sprinkles" }
+  - { id: two,   kind: count, form: "esquúp tóem",    gloss: "two scoops" }
   - { id: vanilla,    kind: flavor, form: "bąiía",   gloss: "vanilla" }
   - { id: chocolate,  kind: flavor, form: "hohó",    gloss: "chocolate (cacao)" }
   - { id: strawberry, kind: flavor, form: "thráaweii", gloss: "strawberry" }

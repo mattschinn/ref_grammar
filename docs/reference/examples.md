@@ -1,6 +1,6 @@
 # Examples
 
-**Version:** v0.16 (December 2026)
+**Version:** v0.17 (December 2026)
 **Status:** Sibling reference document, parallel to `phonology.md`, `orthography.md`, `verbal-system.md`, and `dictionary.md`. Holds a single source of truth for glossed example sentences; other reference documents and dictionary entries cite by ID rather than reproducing glosses inline.
 
 A working corpus of glossed example sentences in the conlang. Each entry is a numbered, dated block with five gloss layers (Conlang, IPA, Etymological, Leipzig, Translation) plus metadata. The corpus is not a translation set or a teaching grammar — it is a record of material that surfaced something interesting about phonology, morphology, syntax, or pragmatics, retained so the observation is recoverable later.
@@ -267,7 +267,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `verbal-system.md` §12.2 (to v2.14; no longer cited)
 - **Added:** 2026-06-28
 - **Revised:** 2026-11-06 — thought reading withdrawn (author ruling; `verbal-system.md` v2.15).
-- **Notes:** Ported from the inline glossed block in `verbal-system.md` §12.2 (quote-oneself). Etymological line deferred. **The quote-oneself reading is withdrawn:** *quo* introduces a reported utterance only (like English *that*), so the sentence no longer marks an unspoken reaction — inner thought is marked by *enhhii* (E063). Free translation kept pending author review; the left-dislocated strong pronoun *baayen* still reads as taking a conversational turn.
+- **Notes:** Ported from the inline glossed block in `verbal-system.md` §12.2 (quote-oneself). Etymological line deferred. **The quote-oneself reading is withdrawn:** *quo* introduces a reported utterance only (like English *that*), so the sentence no longer marks an unspoken reaction — inner thought is marked by *enhhií* (E063). Free translation kept pending author review; the left-dislocated strong pronoun *baayen* still reads as taking a conversational turn.
 
 ### E014 {#E014}
 
@@ -598,7 +598,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§C.10.b)
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {I go, 'finally'}. Plain first-person quotative: bare *o* reports something said aloud — contrast E063, where fronted *enhhii* marks the same words as unspoken thought. (Earlier contrast with E013's quote-oneself withdrawn 2026-11-06.)
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {I go, 'finally'}. Plain first-person quotative: bare *o* reports something said aloud — contrast E063, where fronted *enhhií* marks the same words as unspoken thought. (Earlier contrast with E013's quote-oneself withdrawn 2026-11-06.)
 
 ### E043 {#E043}
 
@@ -817,7 +817,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E063 {#E063}
 
-- **Conlang:** Enhhii, | e | o, | "thiíaii".
+- **Conlang:** Enhhií, | e | o, | "thiíaii".
 - **Etymological:** inside, | I | go, | "finally"
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** inside, 1SG QUOT "finally"
@@ -826,7 +826,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `verbal-system.md` §12.2
 - **Added:** 2026-11-06
 - **Revised:** —
-- **Notes:** **[Provisional]** Author ruling 2026-11-06. Fronted *enhhii* "inside" marks the quote as unspoken thought and contrasts it with speech; without it, *E o, "thiíaii"* (E042) reports an utterance. Supersedes E013's quote-oneself as the thought strategy.
+- **Notes:** **[Provisional]** Author ruling 2026-11-06. Fronted *enhhií* "inside" marks the quote as unspoken thought and contrasts it with speech; without it, *E o, "thiíaii"* (E042) reports an utterance. Supersedes E013's quote-oneself as the thought strategy.
 
 ### E064 {#E064}
 
@@ -842,15 +842,15 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E065 {#E065}
 
-- **Conlang:** Rímmase | benh, | esquup | tóem.
+- **Conlang:** Rímmase | benh, | esquúp | tóem.
 - **Etymological:** got.myself | mint, | scoop | two.
 - **IPA:** /—/ — pending phonology pass
 - **Translation:** "I got myself mint, two scoops."
 - **Tags:** #lesson #frame #possession #counting
-- **Cited from:** `dictionary.md` (rímmase, esquup, tóem); `language_reference.md` §3.2.4
+- **Cited from:** `dictionary.md` (rímmase, esquúp, tóem); `language_reference.md` §3.2.4
 - **Added:** 2026-12-29
 - **Revised:** —
-- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 3 pattern. The count follows the flavor, and *esquup* takes no plural *-s*. The etymological line gives *tóem* by meaning; its source is not recorded.
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 3 pattern. The count follows the flavor, and *esquúp* takes no plural *-s*. The etymological line gives *tóem* by meaning; its source is not recorded.
 
 ### E066 {#E066}
 
@@ -866,7 +866,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E067 {#E067}
 
-- **Conlang:** Énrpth | ei | esquup.
+- **Conlang:** Énrpth | ei | esquúp.
 - **Etymological:** ended.up.with | one | scoop.
 - **IPA:** /—/ — pending phonology pass
 - **Translation:** "I ended up with one scoop."
@@ -890,39 +890,39 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E069 {#E069}
 
-- **Conlang:** Rímmase | hohó | enhhii | a | rhip | ṙith | esprinkws.
+- **Conlang:** Rímmase | hohó | enhhií | a | rhip | ṙith | esprínkws.
 - **Etymological:** got.myself | cacao | inside | a | cup | with | sprinkles.
 - **IPA:** /—/ — pending phonology pass
 - **Translation:** "I got myself chocolate in a cup with sprinkles."
 - **Tags:** #lesson #frame #possession
-- **Cited from:** `dictionary.md` (rhip, ṙith, esprinkws, enhhii)
+- **Cited from:** `dictionary.md` (rhip, ṙith, esprínkws, enhhií)
 - **Added:** 2026-12-29
 - **Revised:** —
 - **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 4 pattern. "With sprinkles in a cup" is equally right (author ruling 2026-12-29).
 
 ### E070 {#E070}
 
-- **Conlang:** Rímmase | thráaweii | enhhii | a | hǫ.
+- **Conlang:** Rímmase | thráaweii | enhhií | a | hǫ.
 - **Etymological:** got.myself | strawberry | inside | a | cone.
 - **IPA:** /—/ — pending phonology pass
 - **Translation:** "I got myself strawberry in a cone."
 - **Tags:** #lesson #frame #possession
-- **Cited from:** `dictionary.md` (thráaweii, hǫ, rímmase, enhhii)
+- **Cited from:** `dictionary.md` (thráaweii, hǫ, rímmase, enhhií)
 - **Added:** 2026-12-29
 - **Revised:** —
 - **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 4 pattern.
 
 ### E071 {#E071}
 
-- **Conlang:** Rímmase | hóhońt, | esquup | thríiem.
+- **Conlang:** Rímmase | hóhońt, | esquúp | thriíem.
 - **Etymological:** got.myself | coconut, | scoop | three.
 - **IPA:** /—/ — pending phonology pass
 - **Translation:** "I got myself coconut, three scoops."
 - **Tags:** #lesson #frame #possession #counting
-- **Cited from:** `dictionary.md` (thríiem, esquup, hóhońt)
+- **Cited from:** `dictionary.md` (thriíem, esquúp, hóhońt)
 - **Added:** 2026-12-29
 - **Revised:** —
-- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 3 pattern. The etymological line gives *thríiem* by meaning; its source is not recorded.
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 3 pattern. The etymological line gives *thriíem* by meaning; its source is not recorded.
 
 ### E072 {#E072}
 
@@ -1010,6 +1010,10 @@ An inline `§E001` *mention* (as opposed to the transclusion token) resolves to 
 ---
 
 ## Versioning notes
+
+### v0.17, December 2026 — stress written
+
+Author rulings, 2026-12-30: *ouhé* "go ahead" (was *óuhe*), *thriíem* "three" (*thríiem*), *ohií* "hello" (*ohii*), *esquúp* "scoop" (*esquup*), *esprínkws* "sprinkles" (*esprinkws*), *enhhií* "inside" (*enhhii*). No translation changed.
 
 ### v0.16, December 2026 — corrected forms
 

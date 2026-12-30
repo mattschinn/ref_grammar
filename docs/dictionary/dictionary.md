@@ -71,7 +71,7 @@ A few conventions clarified during early entry-writing, supplementing `orthograp
 
 - **Both dots of `ii` are kept.** An acute replaces the dot of the `i` it sits on, and the other `i` is written normally: *béntsiíy* (`orthography.md` §3.7).
 
-- **Headword register.** A headword is written with the tune marks of its register. Where a word has a pitch accent, the headword usually gives the formal form, which also writes the stress: *béntsiíy*, *bárkennó*. A word whose stress stayed, in a one-vowel final run, has no tune mark in either register: *rheax*, *ohei* (`orthography.md` §3.7).
+- **Tune marks.** A headword of two or more syllables should show its stress with an acute, and its pitch accent with another where the two part: *esquúp*, *béntsiíy*. A one-syllable headword has none: *rheax*, *rhip*. **[Provisional — author ruling 2026-12-30]** Many headwords are not yet respelt, such as *ohei*; `planning/stress-marking-candidates.md` lists them (`orthography.md` §3.7).
 
 ---
 
@@ -90,7 +90,7 @@ Cross-refs: *ei (num.)* "one", from the strong form of the same word; *o (art.)*
 
 #### Definition
 
-1. **[Provisional]** a, an. A separate word before its noun, also after a preposition: *enhhii a rhip* "in a cup". — <!-- example: E076 --><!-- preview E076 · auto-generated from examples.md · do not edit -->*Énrpth a rhip.* "I ended up with a cup."<!-- /preview --> <!-- example: E069 --><!-- preview E069 · auto-generated from examples.md · do not edit -->*Rímmase hohó enhhii a rhip ṙith esprinkws.* "I got myself chocolate in a cup with sprinkles."<!-- /preview -->
+1. **[Provisional]** a, an. A separate word before its noun, also after a preposition: *enhhií a rhip* "in a cup". — <!-- example: E076 --><!-- preview E076 · auto-generated from examples.md · do not edit -->*Énrpth a rhip.* "I ended up with a cup."<!-- /preview --> <!-- example: E069 --><!-- preview E069 · auto-generated from examples.md · do not edit -->*Rímmase hohó enhhií a rhip ṙith esprínkws.* "I got myself chocolate in a cup with sprinkles."<!-- /preview -->
 
 #### Notes
 
@@ -640,7 +640,7 @@ Anaphoric — anchors to the contextually available reference time, not necessar
 
 **Domains:** mind, talking.
 
-Phonological development: initial /ə/ → ∅ [Open: aphesis]; /p/→/b/ (pass-out, medial at the etymon stage); /ɪ/→/ɛ/ [Open: lowering]; /jən/→/jõ/ (§3.6). Pitch accent on *é* (etymon stress); the final *ǫ* carries the stress, written with an acute only in formal register (*bényǫ́*; `orthography.md` §3.7).
+Phonological development: initial /ə/ → ∅ [Open: aphesis]; /p/→/b/ (pass-out, medial at the etymon stage); /ɪ/→/ɛ/ [Open: lowering]; /jən/→/jõ/ (§3.6). Pitch accent on *é* (etymon stress); the final *ǫ* carries the stress, not yet written (*bényǫ́* by `orthography.md` §3.7).
 
 #### Definition
 1. an opinion; a view.
@@ -889,11 +889,11 @@ The strong, accented form of the GA indefinite article *a* ("ey"). Homophonous w
 
 **Domains:** little-words.
 
-Cross-refs: *tóem*, *thríiem*, which follow the noun; *a*, the article.
+Cross-refs: *tóem*, *thriíem*, which follow the noun; *a*, the article.
 
 #### Definition
 
-1. one. It stands before its noun: *ei esquup* "one scoop" (`language_reference.md` §3.2.4). — <!-- example: E067 --><!-- preview E067 · auto-generated from examples.md · do not edit -->*Énrpth ei esquup.* "I ended up with one scoop."<!-- /preview -->
+1. one. It stands before its noun: *ei esquúp* "one scoop" (`language_reference.md` §3.2.4). — <!-- example: E067 --><!-- preview E067 · auto-generated from examples.md · do not edit -->*Énrpth ei esquúp.* "I ended up with one scoop."<!-- /preview -->
 
 ---
 
@@ -947,7 +947,7 @@ Phonological development: [Open — the reduction of a three-word phrase /ɪn.w�
 
 ---
 
-### enhhii
+### enhhií
 
 #### Etymology
 Adverb "inside; internally." [Etymon [Open].]
@@ -961,7 +961,7 @@ Phonological development [Open: etymon/derivation pending]; `enh` = devoiced /n�
 #### Definition
 
 1. (adv.) inside; internally.
-2. (prep.) in, inside. The article after it is a separate word: *enhhii a rhip* "in a cup". [Provisional] — <!-- example: E069 --><!-- preview E069 · auto-generated from examples.md · do not edit -->*Rímmase hohó enhhii a rhip ṙith esprinkws.* "I got myself chocolate in a cup with sprinkles."<!-- /preview --> <!-- example: E070 --><!-- preview E070 · auto-generated from examples.md · do not edit -->*Rímmase thráaweii enhhii a hǫ.* "I got myself strawberry in a cone."<!-- /preview -->
+2. (prep.) in, inside. The article after it is a separate word: *enhhií a rhip* "in a cup". [Provisional] — <!-- example: E069 --><!-- preview E069 · auto-generated from examples.md · do not edit -->*Rímmase hohó enhhií a rhip ṙith esprínkws.* "I got myself chocolate in a cup with sprinkles."<!-- /preview --> <!-- example: E070 --><!-- preview E070 · auto-generated from examples.md · do not edit -->*Rímmase thráaweii enhhií a hǫ.* "I got myself strawberry in a cone."<!-- /preview -->
 
 ---
 
@@ -980,7 +980,7 @@ Phonological development: /n/ and /ɻ/ are both syllabic (author, 2026-12-29), s
 
 #### Definition
 
-1. ended up: an outcome the speaker did not seek. With *with*, *énrpth*: ended up with. See `verbal-system.md` §4.5. — <!-- example: E066 --><!-- preview E066 · auto-generated from examples.md · do not edit -->*Iip! Énrpth hohó.* "Yikes! I ended up with chocolate."<!-- /preview --> <!-- example: E067 --><!-- preview E067 · auto-generated from examples.md · do not edit -->*Énrpth ei esquup.* "I ended up with one scoop."<!-- /preview --> <!-- example: E076 --><!-- preview E076 · auto-generated from examples.md · do not edit -->*Énrpth a rhip.* "I ended up with a cup."<!-- /preview -->
+1. ended up: an outcome the speaker did not seek. With *with*, *énrpth*: ended up with. See `verbal-system.md` §4.5. — <!-- example: E066 --><!-- preview E066 · auto-generated from examples.md · do not edit -->*Iip! Énrpth hohó.* "Yikes! I ended up with chocolate."<!-- /preview --> <!-- example: E067 --><!-- preview E067 · auto-generated from examples.md · do not edit -->*Énrpth ei esquúp.* "I ended up with one scoop."<!-- /preview --> <!-- example: E076 --><!-- preview E076 · auto-generated from examples.md · do not edit -->*Énrpth a rhip.* "I ended up with a cup."<!-- /preview -->
 
 ---
 
@@ -1005,7 +1005,7 @@ Cross-refs: *ṙiiy* (morpheme entry for the `ṙiiy-` prefix); *ṙiiysseannou*
 
 ---
 
-### esprinkws
+### esprínkws
 
 #### Etymology
 *sprinkles* — the ice cream topping.
@@ -1018,11 +1018,11 @@ Phonological development: prothetic /ɛ/ before /sp/ [Open: other words have pro
 
 #### Definition
 
-1. sprinkles. — <!-- example: E069 --><!-- preview E069 · auto-generated from examples.md · do not edit -->*Rímmase hohó enhhii a rhip ṙith esprinkws.* "I got myself chocolate in a cup with sprinkles."<!-- /preview -->
+1. sprinkles. — <!-- example: E069 --><!-- preview E069 · auto-generated from examples.md · do not edit -->*Rímmase hohó enhhií a rhip ṙith esprínkws.* "I got myself chocolate in a cup with sprinkles."<!-- /preview -->
 
 ---
 
-### esquup
+### esquúp
 
 #### Etymology
 *scoop* — a measure of ice cream.
@@ -1035,7 +1035,7 @@ Phonological development: prothetic /ɛ/ before /sk/ [Open: other words have pro
 
 #### Definition
 
-1. a scoop (of ice cream). No plural *-s* before a counting numeral: *esquup tóem* "two scoops" (`language_reference.md` §3.2.4). — <!-- example: E065 --><!-- preview E065 · auto-generated from examples.md · do not edit -->*Rímmase benh, esquup tóem.* "I got myself mint, two scoops."<!-- /preview --> <!-- example: E071 --><!-- preview E071 · auto-generated from examples.md · do not edit -->*Rímmase hóhońt, esquup thríiem.* "I got myself coconut, three scoops."<!-- /preview -->
+1. a scoop (of ice cream). No plural *-s* before a counting numeral: *esquúp tóem* "two scoops" (`language_reference.md` §3.2.4). — <!-- example: E065 --><!-- preview E065 · auto-generated from examples.md · do not edit -->*Rímmase benh, esquúp tóem.* "I got myself mint, two scoops."<!-- /preview --> <!-- example: E071 --><!-- preview E071 · auto-generated from examples.md · do not edit -->*Rímmase hóhońt, esquúp thriíem.* "I got myself coconut, three scoops."<!-- /preview -->
 
 ---
 
@@ -1110,7 +1110,7 @@ Cross-refs: *nobéx* "soon". *Hiía* is not recorded outside this phrase.
 
 **Domains:** little-words.
 
-Phonological development: *how* /haʊ/: onset /h/→/h/; /aʊ/→/o/ (§4.4.2); *so* /soʊ/: onset /s/→/h/ (debuccalization); /oʊ/→/o/; stress stayed on the final `o` (GA stress and conlang final stress both on the second syllable), so no tune mark is written. The internal `h` (written between the two `o` vowels) marks the boundary; if read as a hiatus-delimiter it is silent; if phonologically active it marks breathy voice on the adjacent vowel (see `orthography.md` §1).
+Phonological development: *how* /haʊ/: onset /h/→/h/; /aʊ/→/o/ (§4.4.2); *so* /soʊ/: onset /s/→/h/ (debuccalization); /oʊ/→/o/; stress stayed on the final `o` (GA stress and conlang final stress both on the second syllable). The internal `h` (written between the two `o` vowels) marks the boundary; if read as a hiatus-delimiter it is silent; if phonologically active it marks breathy voice on the adjacent vowel (see `orthography.md` §1).
 
 #### Definition
 
@@ -1169,7 +1169,7 @@ Phonological development: onset /k/→/h/ twice (§4.4.1, both syllables); /oʊ/
 
 #### Definition
 
-1. coconut (the fruit, and coconut as a flavor). — <!-- example: E071 --><!-- preview E071 · auto-generated from examples.md · do not edit -->*Rímmase hóhońt, esquup thríiem.* "I got myself coconut, three scoops."<!-- /preview -->
+1. coconut (the fruit, and coconut as a flavor). — <!-- example: E071 --><!-- preview E071 · auto-generated from examples.md · do not edit -->*Rímmase hóhońt, esquúp thriíem.* "I got myself coconut, three scoops."<!-- /preview -->
 
 ---
 
@@ -1243,7 +1243,7 @@ Cross-refs: *rhip*.
 
 #### Definition
 
-1. cone; ice cream cone. — <!-- example: E070 --><!-- preview E070 · auto-generated from examples.md · do not edit -->*Rímmase thráaweii enhhii a hǫ.* "I got myself strawberry in a cone."<!-- /preview -->
+1. cone; ice cream cone. — <!-- example: E070 --><!-- preview E070 · auto-generated from examples.md · do not edit -->*Rímmase thráaweii enhhií a hǫ.* "I got myself strawberry in a cone."<!-- /preview -->
 
 ---
 
@@ -1730,7 +1730,7 @@ Phonological development: *oh* /o/ + *hey* /hei/ `ei`.
 
 ---
 
-### ohii
+### ohií
 
 #### Etymology
 Source not recorded [Open]. GA *oh hi* would fit.
@@ -1756,7 +1756,7 @@ Cross-refs: *óhó* "hey".
 
 **Domains:** talking.
 
-Phonological development: /oʊ/→/o/; /aɪ/→∅ [Open: absorbed]; /s/→/h/ (§4.4.1 debuccalization); /iː/→/o/ [Open: /iː/→/o/ pathway not in §4.4.2]. Stress stayed on the final vowel, so no tune mark is written.
+Phonological development: /oʊ/→/o/; /aɪ/→∅ [Open: absorbed]; /s/→/h/ (§4.4.1 debuccalization); /iː/→/o/ [Open: /iː/→/o/ pathway not in §4.4.2]. Stress stayed on the final vowel.
 
 #### Definition
 
@@ -1867,12 +1867,12 @@ Phonological development: *over* → `ou` /oː/ (/v/→∅; /ər/ smoothed); *th
 
 ---
 
-### óuhe
+### ouhé
 
 #### Etymology
 *go ahead* — fixed as a courtesy formula. It is not a use of the go-ahead frame (author, 2026-12-23).
 
-**Part of speech:** interj.  **IPA:** /ˈoːhɛ/ [Provisional: read off the acute]  **Foot:** [Open].
+**Part of speech:** interj.  **IPA:** /oːˈhɛ/  **Foot:** [Open].
 
 **Domains:** talking.
 
@@ -1895,7 +1895,7 @@ Cross-refs: *ounahé*, the verb frame.
 
 **Domains:** little-words, having.
 
-Cross-refs: *óuhe*, the courtesy formula; *énrp*, *rímmase*, *rímmii* (the other frames).
+Cross-refs: *ouhé*, the courtesy formula; *énrp*, *rímmase*, *rímmii* (the other frames).
 
 #### Definition
 
@@ -2001,7 +2001,7 @@ Compound-incorporating forms *pikboṙo*, *piknib·oṙo* (with *-oṙo*; `verba
 
 **Domains:** having.
 
-Phonological development: /p/→/p/ (blocked before /ɪ/); /ɪ/→/ɪ/; coda /k/ labializes absorbing *out*'s /aʊ/ → /kʷ/ [Open: same mechanism as *piiquóa*]; /aʊ/→/oː/; coda /t/→/ʔ/ (E2a) → drops (grammaticalized *out* /ʔ/-drop, §4.4.3 E2d). Stress stayed on the final vowel, so no tune mark is written.
+Phonological development: /p/→/p/ (blocked before /ɪ/); /ɪ/→/ɪ/; coda /k/ labializes absorbing *out*'s /aʊ/ → /kʷ/ [Open: same mechanism as *piiquóa*]; /aʊ/→/oː/; coda /t/→/ʔ/ (E2a) → drops (grammaticalized *out* /ʔ/-drop, §4.4.3 E2d). Stress stayed on the final vowel.
 
 Cross-refs: *ṙiiysseannou* (parallel grammaticalized *out* /ʔ/-drop).
 
@@ -2319,7 +2319,7 @@ Cross-refs: *ounahé*, *énrp*, *rímmii* (the other frames).
 
 #### Definition
 
-1. got myself: the result benefits the speaker. Over a thing, it says what one has got. See `verbal-system.md` §3. — <!-- example: E065 --><!-- preview E065 · auto-generated from examples.md · do not edit -->*Rímmase benh, esquup tóem.* "I got myself mint, two scoops."<!-- /preview --> <!-- example: E070 --><!-- preview E070 · auto-generated from examples.md · do not edit -->*Rímmase thráaweii enhhii a hǫ.* "I got myself strawberry in a cone."<!-- /preview -->
+1. got myself: the result benefits the speaker. Over a thing, it says what one has got. See `verbal-system.md` §3. — <!-- example: E065 --><!-- preview E065 · auto-generated from examples.md · do not edit -->*Rímmase benh, esquúp tóem.* "I got myself mint, two scoops."<!-- /preview --> <!-- example: E070 --><!-- preview E070 · auto-generated from examples.md · do not edit -->*Rímmase thráaweii enhhií a hǫ.* "I got myself strawberry in a cone."<!-- /preview -->
 
 #### Notes
 
@@ -2695,7 +2695,7 @@ Cross-refs: Reduced to *-th* in *ounahéth* "going ahead with" and *énrpth* "en
 
 #### Definition
 
-1. with (accompaniment, or something added). — <!-- example: E069 --><!-- preview E069 · auto-generated from examples.md · do not edit -->*Rímmase hohó enhhii a rhip ṙith esprinkws.* "I got myself chocolate in a cup with sprinkles."<!-- /preview -->
+1. with (accompaniment, or something added). — <!-- example: E069 --><!-- preview E069 · auto-generated from examples.md · do not edit -->*Rímmase hohó enhhií a rhip ṙith esprínkws.* "I got myself chocolate in a cup with sprinkles."<!-- /preview -->
 
 ---
 
@@ -3040,7 +3040,7 @@ Cross-refs: *hǫ*.
 
 #### Definition
 
-1. cup (for ice cream). — <!-- example: E069 --><!-- preview E069 · auto-generated from examples.md · do not edit -->*Rímmase hohó enhhii a rhip ṙith esprinkws.* "I got myself chocolate in a cup with sprinkles."<!-- /preview --> <!-- example: E076 --><!-- preview E076 · auto-generated from examples.md · do not edit -->*Énrpth a rhip.* "I ended up with a cup."<!-- /preview -->
+1. cup (for ice cream). — <!-- example: E069 --><!-- preview E069 · auto-generated from examples.md · do not edit -->*Rímmase hohó enhhií a rhip ṙith esprínkws.* "I got myself chocolate in a cup with sprinkles."<!-- /preview --> <!-- example: E076 --><!-- preview E076 · auto-generated from examples.md · do not edit -->*Énrpth a rhip.* "I ended up with a cup."<!-- /preview -->
 
 ---
 
@@ -3132,17 +3132,17 @@ Phonological development: onset /tʰ/ written `t` (aspiration is unwritten, `ort
 ### tóem
 
 #### Etymology
-Source not recorded [Open]. GA *two of them* would fit, and would explain the ending it shares with *thríiem*.
+Source not recorded [Open]. GA *two of them* would fit, and would explain the ending it shares with *thriíem*.
 
 **Part of speech:** num.  **IPA:** /ˈto.ɛm/  **Foot:** [Open].
 
 **Domains:** little-words.
 
-Cross-refs: *ei (num.)*, *thríiem*.
+Cross-refs: *ei (num.)*, *thriíem*.
 
 #### Definition
 
-1. two. It follows its noun, which takes no plural *-s* (`language_reference.md` §3.2.4). The author's ruling writes *toem*; the acute follows from the stress rule and is [Provisional]. — <!-- example: E065 --><!-- preview E065 · auto-generated from examples.md · do not edit -->*Rímmase benh, esquup tóem.* "I got myself mint, two scoops."<!-- /preview -->
+1. two. It follows its noun, which takes no plural *-s* (`language_reference.md` §3.2.4). The author's ruling writes *toem*; the acute follows from the stress rule and is [Provisional]. — <!-- example: E065 --><!-- preview E065 · auto-generated from examples.md · do not edit -->*Rímmase benh, esquúp tóem.* "I got myself mint, two scoops."<!-- /preview -->
 
 ---
 
@@ -3324,11 +3324,11 @@ Phonological development: stress stayed on *STRAW-*. The vowels /ɑ/, /ɛ/ and /
 
 #### Definition
 
-1. strawberry (the fruit and the flavor). — <!-- example: E070 --><!-- preview E070 · auto-generated from examples.md · do not edit -->*Rímmase thráaweii enhhii a hǫ.* "I got myself strawberry in a cone."<!-- /preview --> <!-- example: E073 --><!-- preview E073 · auto-generated from examples.md · do not edit -->*Uu! Baam rímmii thráaweii!* "Ooh! Mom got me strawberry!"<!-- /preview -->
+1. strawberry (the fruit and the flavor). — <!-- example: E070 --><!-- preview E070 · auto-generated from examples.md · do not edit -->*Rímmase thráaweii enhhií a hǫ.* "I got myself strawberry in a cone."<!-- /preview --> <!-- example: E073 --><!-- preview E073 · auto-generated from examples.md · do not edit -->*Uu! Baam rímmii thráaweii!* "Ooh! Mom got me strawberry!"<!-- /preview -->
 
 ---
 
-### thríiem
+### thriíem
 
 #### Etymology
 Source not recorded [Open]. GA *three of them* would fit; see *tóem*.
@@ -3341,7 +3341,7 @@ Cross-refs: *ei (num.)*, *tóem*.
 
 #### Definition
 
-1. three. It follows its noun, which takes no plural *-s* (`language_reference.md` §3.2.4). — <!-- example: E071 --><!-- preview E071 · auto-generated from examples.md · do not edit -->*Rímmase hóhońt, esquup thríiem.* "I got myself coconut, three scoops."<!-- /preview -->
+1. three. It follows its noun, which takes no plural *-s* (`language_reference.md` §3.2.4). — <!-- example: E071 --><!-- preview E071 · auto-generated from examples.md · do not edit -->*Rímmase hóhońt, esquúp thriíem.* "I got myself coconut, three scoops."<!-- /preview -->
 
 ---
 
@@ -3387,6 +3387,8 @@ Phonological development: *-wise* /waɪz/ → /-wiz/ (/aɪ/→/i/ `ii`; final /z
 
 Author answers.
 
+- **Stress is always written** (author; `orthography.md` v4.7). Applied to the lesson words: *ohii* → *ohií*, *esquup* → *esquúp*, *esprinkws* → *esprínkws*, *enhhii* → *enhhií*. The other headwords wait in `planning/stress-marking-candidates.md`. §3 "Tune marks" replaces "Headword register".
+- **Two corrections:** *óuhe* → *ouhé*, IPA /oːˈhɛ/ again; *thríiem* → *thriíem*.
 - **Marks and spelling, last round:** *ouhe* → *óuhe*, *nobex* → *nobéx*, *hiía nobex* → *hiía nobéx*, *hoho (n.)* → *hohó* "chocolate", *thráaei* → *thráaweii*, *ounahe* → *ounahé*, *thriiem* → *thríiem*. The acute now separates "chocolate" from *hoho* "why", so its headword drops the "(n.)". The particle "at all" is *eaá* (was *eá*).
 - *rius* → *ryuus* "juice", with a palatal coloring of the tap **[Provisional]**. It is no longer the oral partner of *riųs* "news", nor a homophone of *rius* "got us". *ṙelkmlkm* and *nous* "notice" are confirmed as spelled.
 - **Respelt:** *rimmase* → *rímmase* "got myself"; *barnkw* → *baenkw* "to snuggle into", which loses its *r*.

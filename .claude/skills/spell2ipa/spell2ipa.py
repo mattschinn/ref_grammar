@@ -2,8 +2,8 @@
 """
 spell2ipa.py: first-pass spelling -> IPA converter for the dialect.
 
-Pinned to orthography.md v4.6 (Dimples spelling; `a` = /ɐ/, `aa` = /ɑ/) and the
-stress default of phonology.md v4.22 §3.3. Deterministic, not phonetically exact: it
+Pinned to orthography.md v4.7 (Dimples spelling; `a` = /ɐ/, `aa` = /ɑ/) and the
+stress default of phonology.md v4.23 §3.3. Deterministic, not phonetically exact: it
 is a drafter whose output a human reviews. Known, deliberate divergences are
 documented in SKILL.md.
 

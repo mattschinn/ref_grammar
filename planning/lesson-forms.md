@@ -8,11 +8,12 @@ Settled spelling of every word and pattern in `site/src/content/picture-lessons/
 
 ## Which marks are required
 
-The working statement, read off the author's examples of 2026-12-29 and **[Provisional]** (`orthography.md` §3.7):
+The author's rule of 2026-12-30, **[Provisional]** (`orthography.md` §3.7): stress is always written.
 
-- **One acute** when pitch and stress fall on the same vowel and its position isn't predictable: *énrpth*, *rímmii*, *tóem*, *hiía*.
+- **One acute** when pitch and stress fall on the same vowel, wherever it is: *énrpth*, *tóem*, *hiía*, *ohií*, *esprínkws*.
 - **Two acutes** when they part: the first is the pitch, the second the stress: *bélló*, *ŕlthsné*, *éaskrií*.
-- **No acute** when stress is on the last vowel and nothing else is prominent: *ohii*, *esprinkws*. The author writes it there anyway in *hohó*, *nobéx* and *ounahéth*.
+- **No acute** on a one-syllable word: *rhip*, *benh*, *ṙii*.
+- On **ii** and **uu** the stress goes on the second letter: *enhhií*, *esquúp*.
 - **ŕ** is the dotted *ṙ* carrying a high pitch. The acute replaces the dot.
 - **a** spells the short /ɐ/, and **aa** spells /ɑ/ (was *au*). Both are [Provisional]. **ä** is retired.
 - **nh** spells the voiceless n. The acute of *hóhońt* marks a syllabic n.
@@ -27,13 +28,16 @@ The working statement, read off the author's examples of 2026-12-29 and **[Provi
 | bąuiiä | **bąiía** |
 | thráweii | **thráaweii** |
 | hoho | **hohó** |
-| Ouhe! | **Óuhe!** |
+| Ohii! | **Ohií!** |
+| Ouhe! | **Ouhé!** |
 | Rii! | **Ṙii!** |
 | Eaa! | **Eáa!** |
-| esquups touem | **esquup tóem** |
-| esquups thriiem | **esquup thríiem** |
-| eńhiia rhip | **enhhii a rhip** |
-| eńhiia hǫ | **enhhii a hǫ** |
+| ei esquup | **ei esquúp** |
+| esquups touem | **esquúp tóem** |
+| esquups thriiem | **esquúp thriíem** |
+| esprinkws | **esprínkws** |
+| eńhiia rhip | **enhhií a rhip** |
+| eńhiia hǫ | **enhhií a hǫ** |
 | Baum | **Baam** |
 | Ounahe ṙith | **Ounahéth** (one word) |
 | Ennirpth | **Énrpth** |
@@ -43,7 +47,7 @@ The working statement, read off the author's examples of 2026-12-29 and **[Provi
 | (new) getting them | **retnm** |
 | Tenpenny Creamery | **Ŕlthsné Éaskrií** |
 
-Unchanged: *Ohii, O, benh, hóhońt, ei esquup, rhip, hǫ, esprinkws, ṙith esprinkws, Uu, Iip, Retm*.
+Unchanged: *O, benh, hóhońt, rhip, hǫ, ṙith, Uu, Iip, Retm*.
 
 ## Words
 
@@ -51,11 +55,11 @@ IPA is broad. "—" in the IPA column means the spelling has no settled value ye
 
 | Lesson id | In the lesson now | Settled form | IPA | Source | Dictionary headword | Why it changed, or what to ask | Earlier spellings | Dictionary slug |
 |---|---|---|---|---|---|---|---|---|
-| hello | Ohii! | same | /oˈhi/ | *oh hi* (assumed) | *ohii* | Stress on the last vowel: no mark. | — | `ohii` |
+| hello | Ohii! | **Ohií!** | /oˈhi/ | *oh hi* (assumed) | *ohií* | Stress is always written (author, 2026-12-30). | Ohii! | `ohií` |
 | thanks | O! | same | /ˈo/ | *owe (you)* | *o (thanks)* | | — | `o-thanks` |
 | thanks-lots | Ou bello! | **Ou bélló!** | /oː bɛˈlːo/ | *owe a buttload* | *ou bélló* | Ruled: first acute pitch, second stress. An exception: *buttload* should regularly give *a*. | Ou bello!, Ou béllo! | `ou-bélló` |
 | welcome | Relkmlkm! | **Ṙelkmlkm!** | /ˈɻɛlkm̩lkm̩/ | *welcome*, reduplicated | *ṙelkmlkm* | Ruled. | Relkmlkm! | `ṙelkmlkm` |
-| go-ahead | Ouhe! | **Óuhe!** | /ˈoːhɛ/ | *go ahead* | *óuhe* | Corrected by the author, 2026-12-30. The acute is read as pitch and stress together. | Ouhe! | `óuhe` |
+| go-ahead | Ouhe! | **Ouhé!** | /oːˈhɛ/ | *go ahead* | *ouhé* | Corrected by the author, 2026-12-30: stress on the last vowel. | Ouhe!, Óuhe! | `ouhé` |
 | bye | Hiia Nobex! | **Hiía Nobéx!** | /ˈhi.ɐ noˈbɛʔ/ | *see ya in a bit* | *hiía nobéx* | Corrected by the author, 2026-12-30. | Hiia Nobex!, Hiía Nobex! | `hiía-nobéx` |
 | vanilla | bąuiiä | **bąiía** | /bɐ̃ˈi.ɐ/ | *vanilla* | *bąiía* | Ruled: a wholly new form with short *a*. | bąuiiä, bąuxiiä, bąuiía | `bąiía` |
 | chocolate | hoho | **hohó** | /hoˈho/ | *cacao* | *hohó* | Corrected by the author, 2026-12-30. | hoho | `hohó` |
@@ -64,15 +68,15 @@ IPA is broad. "—" in the IPA column means the spelling has no settled value ye
 | coconut | hóhońt | same | /ˈhohon̩t/ | *coconut* | *hóhońt* | The acute on *ń* marks a syllabic n. | — | `hóhońt` |
 | yes | Rii! | **Ṙii!** | /ˈɻi/ | *right* | *ṙii* | Ruled: an irregular variant of *ṙiix*. | Rii! | `ṙii` |
 | no | Eaa! | **Eáa!** | /ɛˈɑ/ | *(not) at all* | *eáa* | Ruled: two syllables, *e* + *áa*. | Eau!, Eaa! | `eáa` |
-| one | ei esquup | same | /ei ɛˈskʷɨːp/ | strong form of the article *a* ("ey"); *scoop* | *ei (num.)*, *esquup* | Ruled: *ei* is the numeral "one", not an article. | ey esquup | `ei-num`, `esquup` |
-| two | esquups touem | **esquup tóem** | /ɛˈskʷɨːp ˈto.ɛm/ | *two of them* (assumed) | *esquup*, *tóem* | Ruled: *toem*, and no plural *-s* before a number. Stress is on the first of two vowels, so it is written. | esquups touem, touem | `esquup`, `tóem` |
-| three | esquups thriiem | **esquup thríiem** | /ɛˈskʷɨːp ˈθɻiɛm/ | *three of them* (assumed) | *esquup*, *thríiem* | No plural *-s*. The acute: corrected by the author, 2026-12-30. | esquups thriiem, esquup thriiem, thriiem | `esquup`, `thríiem` |
+| one | ei esquup | **ei esquúp** | /ei ɛˈskʷɨːp/ | strong form of the article *a* ("ey"); *scoop* | *ei (num.)*, *esquúp* | Ruled: *ei* is the numeral "one", not an article. Stress is always written (author, 2026-12-30). | ey esquup, ei esquup, esquup | `ei-num`, `esquúp` |
+| two | esquups touem | **esquúp tóem** | /ɛˈskʷɨːp ˈto.ɛm/ | *two of them* (assumed) | *esquúp*, *tóem* | Ruled: *toem*, and no plural *-s* before a number. Stress is on the first of two vowels, so it is written. | esquups touem, touem, esquup tóem | `esquúp`, `tóem` |
+| three | esquups thriiem | **esquúp thriíem** | /ɛˈskʷɨːp ˈθɻiɛm/ | *three of them* (assumed) | *esquúp*, *thriíem* | No plural *-s*. The acute on the second *i*: corrected by the author, 2026-12-30. | esquups thriiem, esquup thriiem, thriiem, thríiem | `esquúp`, `thriíem` |
 | cup | rhip | same | /ˈɾ̥ɪp/ | *cup* | *rhip* | One syllable: no mark. | — | `rhip` |
 | cone | hǫ | same | /ˈhõ/ | *cone* | *hǫ* | | — | `hǫ` |
-| sprinkles | esprinkws | same | /ɛˈspɻɪnkw̩z/ | *sprinkles* | *esprinkws* | Stress on the last full vowel: no mark. | — | `esprinkws` |
-| in-cup | eńhiia rhip | **enhhii a rhip** | /ɛˈn̥hi ɐ ˈɾ̥ɪp/ | *inside a cup* | *enhhii*, *a*, *rhip* | Ruled: two words [Provisional]. *enhhii* is stressed on its last vowel, so the mark goes. | eńhiia rhip, eńhii rhip, eńhiia, enhhiía rhip, enhhiía | `enhhii`, `a`, `rhip` |
-| in-cone | eńhiia hǫ | **enhhii a hǫ** | /ɛˈn̥hi ɐ ˈhõ/ | *inside a cone* | *enhhii*, *a*, *hǫ* | As above. | eńhiia hǫ, eńhii hǫ, enhhiía hǫ | `enhhii`, `a`, `hǫ` |
-| with-sprinkles | ṙith esprinkws | same | /ɻɪθ ɛˈspɻɪnkw̩z/ | *with sprinkles* | *ṙith*, *esprinkws* | Two words here, unlike *Ounahéth*. | — | `ṙith`, `esprinkws` |
+| sprinkles | esprinkws | **esprínkws** | /ɛˈspɻɪnkw̩z/ | *sprinkles* | *esprínkws* | Stress is always written (author, 2026-12-30). | esprinkws | `esprínkws` |
+| in-cup | eńhiia rhip | **enhhií a rhip** | /ɛˈn̥hi ɐ ˈɾ̥ɪp/ | *inside a cup* | *enhhií*, *a*, *rhip* | Ruled: two words [Provisional]. Stress is always written (author, 2026-12-30). | eńhiia rhip, eńhii rhip, eńhiia, enhhiía rhip, enhhiía, enhhii a rhip, enhhii | `enhhií`, `a`, `rhip` |
+| in-cone | eńhiia hǫ | **enhhií a hǫ** | /ɛˈn̥hi ɐ ˈhõ/ | *inside a cone* | *enhhií*, *a*, *hǫ* | As above. | eńhiia hǫ, eńhii hǫ, enhhiía hǫ, enhhii a hǫ | `enhhií`, `a`, `hǫ` |
+| with-sprinkles | ṙith esprinkws | **ṙith esprínkws** | /ɻɪθ ɛˈspɻɪnkw̩z/ | *with sprinkles* | *ṙith*, *esprínkws* | Two words here, unlike *Ounahéth*. | ṙith esprinkws | `ṙith`, `esprínkws` |
 | uu | Uu! | same | [uː] | *ooooh* | *uu* | "Ooooh" in this spelling. [uː] in the exclamation; elsewhere *uu* is usually [ɨː]. | — | `uu` |
 | iip | Iip! | same | /ˈip/ | newly coined; compare *eeek!* | *iip* | One syllable: no mark. | — | `iip` |
 | mom | Baum | **Baam** | /ˈbɑm/ | *mom* | *baam* | *au* → *aa* for /ɑ/ [Provisional]. | Baum | `baam` |
@@ -104,6 +108,6 @@ New sentence: **Baam rímmii benh** "mom got me mint".
 1. *Tóem*: is the acute right?
 2. Are *oh hi*, *two of them* and *three of them* the right sources?
 3. "In a" is now two words. Should the *-a* of *rímmasea* "got myself a" (`verbal-system.md` §13) be written apart too?
-4. The acute on a stressed last vowel (*hohó*, *nobéx*, *ounahé*): should the other lesson words with that stress take it, namely *ohii*, *esquup*, *esprinkws* and *enhhii*?
+4. *Ṙelkmlkm*, *retm* and *retnm* have one full vowel and one or more syllabic consonants. Do they take a mark (*ṙélkmlkm*, *rétm*, *rétnm*), or do they count as one syllable?
 5. Do the other forms of the go-ahead frame take a mark: *ohean*, *osohean*, *ounohean*, *beąhen*?
 6. "At all" is now *eaá*. Should *Eáa!* "no" also be *Eaá!*?

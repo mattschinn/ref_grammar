@@ -7,7 +7,7 @@ description: Draft a broad phonemic IPA transcription from a dialect-spelled con
 
 **Version:** v0.3 (December 2026)
 **Companion implementation:** `spell2ipa.py`
-**Pinned to:** `orthography.md` v4.6 and the stress default of `phonology.md` v4.22 §3.3.
+**Pinned to:** `orthography.md` v4.7 and the stress default of `phonology.md` v4.23 §3.3.
 
 A deterministic single-pass converter that turns a dialect-spelled word into a broad IPA transcription. It is a *drafter*, not an oracle: a human reads and corrects the output. It knows only the letters in front of it. It does not consult the lexicon, segment morphemes, or model phonetic detail. The reverse direction (IPA → spelling) is out of scope.
 
@@ -38,7 +38,7 @@ System `python` is a broken stub on this machine; use Anaconda:
    - `ń` is a syllabic /n̩/, not a stressed one (*hóhońt*).
    - `e` + `ii` wins over `ei` + `i` (*réii*), and `e` + `aa` over `ea` + `a` (*eáa*, *eaá*).
    - A final `eá` is the hiatus /ɛ.ˈɐ/, not /ɛː/.
-5. **Read the acutes by position** (`orthography.md` §3.7): two acutes are pitch, then stress; one in the final vowel run is stress; one before it is taken as pitch, although §3.7 now reads it as pitch and stress together (*rímmii*), because the wider dictionary has not been respelt. With no stress written, the last vowel is stressed.
+5. **Read the acutes by position** (`orthography.md` §3.7): two acutes are pitch, then stress; one in the final vowel run is stress; one before it is taken as pitch, although §3.7 now reads it as stress (*rímmii*), because the wider dictionary has not been respelt. With no stress written, the last vowel is stressed.
 
 ## Known divergences
 

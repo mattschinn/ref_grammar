@@ -1,6 +1,6 @@
 # Chapter 1 · Lesson 3: yes and no, how many scoops, and "got myself …".
 # Goal: say what you got, and how many scoops.
-# The numbers are met as whole phrases, one growing cone: *ei*, *tóem*, *thríiem* and *esquup* have no
+# The numbers are met as whole phrases, one growing cone: *ei*, *tóem*, *thriíem* and *esquúp* have no
 # panels of their own on purpose, since the three pictures side by side show which part is which.
 # Outline: planning/chapter-1-outline.md. Forms: planning/lesson-forms.md, copied letter for letter;
 # one still to be confirmed gets `draft:` (why), and the build lists those.
@@ -15,9 +15,9 @@ cover: { set: aisle, actors: [ { who: puffin, at: 330, look: right, pose: hold, 
 words:
   - { id: "yes", form: "Ṙii!", gloss: "yes!" }
   - { id: "no",  form: "Eáa!", gloss: "no!" }
-  - { id: one,   kind: count, form: "ei esquup",      gloss: "one scoop" }
-  - { id: two,   kind: count, form: "esquup tóem",    gloss: "two scoops" }
-  - { id: three, kind: count, form: "esquup thríiem", gloss: "three scoops" }
+  - { id: one,   kind: count, form: "ei esquúp",      gloss: "one scoop" }
+  - { id: two,   kind: count, form: "esquúp tóem",    gloss: "two scoops" }
+  - { id: three, kind: count, form: "esquúp thriíem", gloss: "three scoops" }
   - { id: vanilla,    kind: flavor, form: "bąiía",   gloss: "vanilla" }
   - { id: chocolate,  kind: flavor, form: "hohó",    gloss: "chocolate (cacao)" }
   - { id: strawberry, kind: flavor, form: "thráaweii", gloss: "strawberry" }

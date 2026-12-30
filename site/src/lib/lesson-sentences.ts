@@ -1,7 +1,7 @@
 // Sentences about an ice cream, built from parts (lessons 2-7 of Chapter 1):
 //
 //   frame + flavour [, count] [in a cup / cone] [with sprinkles]
-//   Rímmase benh, esquup tóem enhhii a rhip ṙith esprinkws
+//   Rímmase benh, esquúp tóem enhhií a rhip ṙith esprínkws
 //
 // The forms all come from the lesson file: `patterns:` (one per verb frame) and its
 // words, by id: the flavours; one, two, three; in-cone, in-cup, with-sprinkles.
