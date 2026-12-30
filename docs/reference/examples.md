@@ -1,6 +1,6 @@
 # Examples
 
-**Version:** v0.9 (November 2026)
+**Version:** v0.15 (December 2026)
 **Status:** Sibling reference document, parallel to `phonology.md`, `orthography.md`, `verbal-system.md`, and `dictionary.md`. Holds a single source of truth for glossed example sentences; other reference documents and dictionary entries cite by ID rather than reproducing glosses inline.
 
 A working corpus of glossed example sentences in the conlang. Each entry is a numbered, dated block with five gloss layers (Conlang, IPA, Etymological, Leipzig, Translation) plus metadata. The corpus is not a translation set or a teaching grammar — it is a record of material that surfaced something interesting about phonology, morphology, syntax, or pragmatics, retained so the observation is recoverable later.
@@ -87,6 +87,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - `#onomatopoeia` — onomatopoeic ideophones introduced by *-dhs*
 - `#information-structure` — topic / backgrounding / given-new packaging
 - `#clause-linking` — inter-clause linkers (*ṙishisben*, *kyii*)
+- `#counting` — counted nouns and numerals (`language_reference.md` §3.2.4)
 - `#lesson` — sentence authored for / used by a site lesson (`planning/lessons-plan.md` §7)
 - `#lesson-only` — lesson sentence not (yet) cited by any grammar document or dictionary entry
 
@@ -112,7 +113,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E002 {#E002}
 
-- **Conlang:** Rimmase | spli·othw.
+- **Conlang:** Rímmase | spli·othw.
 - **IPA:** /—/ — pending phonology pass
 - **Etymological:** (I)-got-myself | split-off.
 - **Leipzig:** 1SG.LVC.NVOL.PST split-CONCORD
@@ -121,11 +122,11 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `verbal-system.md` §4.2
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** Ported from the inline glossed block in `verbal-system.md` §4.2 (passive-shaped concord); now transcluded via token (roadmap B1b). Etymological line deferred — source words un-entered (dictionary batch D4). The passive shape is conflated here with the separative satellite *othw*; disambiguating shape from satellite needs an overt-participle stem. **[Open]**
+- **Notes:** Ported from the inline glossed block in `verbal-system.md` §4.2 (passive-shaped concord); now transcluded via token (roadmap B1b). Etymological line deferred — source words un-entered (dictionary batch D4). The passive shape is conflated here with the separative satellite *othw*; disambiguating shape from satellite needs an overt-participle stem. **[Open]** Author judgment, 2026-12-29: "drifted off" belongs to the end-up frame; a replacement form is pending, and this sentence stands for "got split off."
 
 ### E003 {#E003}
 
-- **Conlang:** Ṙii | riausels | rékriiahii | nopiiem.
+- **Conlang:** Ṙii | riaasels | rékriiahii | nopiiem.
 - **IPA:** /—/ — pending phonology pass
 - **Etymological:** We | got-our-selves | yicketty-yacking | in-the-P.M.
 - **Leipzig:** 1PL get.oneself.IPFV chat.IDEO-CONCORD evening
@@ -139,7 +140,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E004 {#E004}
 
-- **Conlang:** Rimmase | ię | thrishs, | o | bayen, | een een.
+- **Conlang:** Rímmase | ię | thrishs, | o | bayen, | een een.
 - **Etymological:** Got-myself | doing | the-dishes, | on | my-end, | again and again.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** 1SG.LVC.NVOL.PST do.CONCORD REC dish-ITER on 1SG.end again again
@@ -161,7 +162,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `verbal-system.md` §11
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** Ported from the inline glossed block in `verbal-system.md` §11 (matrix particles); now transcluded via token. Etymological line deferred (particle members pending dictionary entries). The end-up particle forces the imperfect: the clause surrenders its own aspect to the imperfect frame *ounohean*.
+- **Notes:** Ported from the inline glossed block in `verbal-system.md` §11; now transcluded in §4.5 (end-up frame). Etymological line deferred (*enniip* pending a dictionary entry). The end-up frame forces the imperfect: the clause surrenders its own aspect to the imperfect frame *ounohean*.
 
 ### E006 {#E006}
 
@@ -244,7 +245,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E012 {#E012}
 
-- **Conlang:** Benx | odheṙen | quo, | o | mau | ouhen | meikx.
+- **Conlang:** Benx | odheṙen | quo, | o | maa | ouhen | meikx.
 - **Etymological:** (they)-went | on-their-end | quote, | "Oh, | Imma | go-ahead-and | make-it."
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** say.PST 3SG.STR QUO, Q.OPEN 1SG LVC.VOL.HAB come-CONCORD
@@ -253,11 +254,11 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `verbal-system.md` §12.2
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** Ported from the inline glossed block in `verbal-system.md` §12.2 (direct quote); now transcluded via token. Etymological line deferred; *benx* frame morphology pending. A direct quote is set off by clause-initial *quo* plus the opener *o*, and reproduces the quoted material verbatim — including its own first person (*mau*).
+- **Notes:** Ported from the inline glossed block in `verbal-system.md` §12.2 (direct quote); now transcluded via token. Etymological line deferred; *benx* frame morphology pending. A direct quote is set off by clause-initial *quo* plus the opener *o*, and reproduces the quoted material verbatim — including its own first person (*maa*).
 
 ### E013 {#E013}
 
-- **Conlang:** Bauyen, | e | o | quo | "thiíaii".
+- **Conlang:** Baayen, | e | o | quo | "thiíaii".
 - **Etymological:** (on)-my-end, | I | go | quote | "finally"
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** 1SG.STR, 1SG QUOT QUO "finally"
@@ -266,7 +267,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `verbal-system.md` §12.2 (to v2.14; no longer cited)
 - **Added:** 2026-06-28
 - **Revised:** 2026-11-06 — thought reading withdrawn (author ruling; `verbal-system.md` v2.15).
-- **Notes:** Ported from the inline glossed block in `verbal-system.md` §12.2 (quote-oneself). Etymological line deferred. **The quote-oneself reading is withdrawn:** *quo* introduces a reported utterance only (like English *that*), so the sentence no longer marks an unspoken reaction — inner thought is marked by *enhhii* (E063). Free translation kept pending author review; the left-dislocated strong pronoun *bauyen* still reads as taking a conversational turn.
+- **Notes:** Ported from the inline glossed block in `verbal-system.md` §12.2 (quote-oneself). Etymological line deferred. **The quote-oneself reading is withdrawn:** *quo* introduces a reported utterance only (like English *that*), so the sentence no longer marks an unspoken reaction — inner thought is marked by *enhhii* (E063). Free translation kept pending author review; the left-dislocated strong pronoun *baayen* still reads as taking a conversational turn.
 
 ### E014 {#E014}
 
@@ -283,7 +284,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E015 {#E015}
 
-- **Conlang:** Rimmasea | beikw.
+- **Conlang:** Rímmasea | beikw.
 - **Etymological:** Got-myself-a | vehicle.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** 1SG.LVC.NVOL.PST=ART vehicle
@@ -292,7 +293,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `verbal-system.md` §13
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** Ported from the inline glossed block in `verbal-system.md` §13 (possession construction); now transcluded via token. Literally "got myself a vehicle." Etymological line deferred; the final lengthened vowel of *rimmasea* is the fused etymological article, and its gloss segmentation is pending.
+- **Notes:** Ported from the inline glossed block in `verbal-system.md` §13 (possession construction); now transcluded via token. Literally "got myself a vehicle." Etymological line deferred; the final lengthened vowel of *rímmasea* is the fused etymological article, and its gloss segmentation is pending.
 
 ### E016 {#E016}
 
@@ -305,11 +306,11 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `verbal-system.md` §13.2
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** Ported from the inline glossed block in `verbal-system.md` §13.2 (transfer extension); now transcluded via token. Literally "got them the book." Etymological line deferred. With a recipient in the *get*-slot the possession construction causativizes into giving, volition-neutral by default.
+- **Notes:** Ported from the inline glossed block in `verbal-system.md` §13.2 (transfer extension); now transcluded via token. Literally "got them the book." Etymological line deferred. The get frame with a recipient means giving, volition-neutral by default. Author judgment, 2026-12-29: the giver is understood from context, and is "I" without one; not a passive.
 
 ### E017 {#E017}
 
-- **Conlang:** Beąhen | thil·tm·ę·aų·et, | o | riųs.
+- **Conlang:** Beąhen | thil·tm·ę·aą·et, | o | riųs.
 - **Etymological:** Went-ahead-and | filled-them-in-on-it, | the | news.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** LVC.VOL fill.in-PFV-3PL-on-3SG, ART news
@@ -318,7 +319,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `verbal-system.md` §13.2
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** Ported from the inline glossed block in `verbal-system.md` §13.2 (abstract-possessum transfer / informing); now transcluded via token. Literally "went ahead and filled 'em in on it — the news." Etymological line deferred; fine segmentation of *thil·tm·ę·aų·et* — *thil* fill, *-tm* perfective, *-ę* recipient ('em), *-aų* "on," *-et* theme ('it') — pending confirmation. Definite *riųs* "the news" does not occupy the theme slot (filled by clitic *-et*) and is supplied separately as an appended clarification. **[Open]**
+- **Notes:** Ported from the inline glossed block in `verbal-system.md` §13.2 (abstract-possessum transfer / informing); now transcluded via token. Literally "went ahead and filled 'em in on it — the news." Etymological line deferred; fine segmentation of *thil·tm·ę·aą·et* — *thil* fill, *-tm* perfective, *-ę* recipient ('em), *-aą* "on," *-et* theme ('it') — pending confirmation. Definite *riųs* "the news" does not occupy the theme slot (filled by clitic *-et*) and is supplied separately as an appended clarification. **[Open]**
 
 ### E018 {#E018}
 
@@ -348,25 +349,25 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E020 {#E020}
 
-- **Conlang:** Beąhen | spokwth | o | bäeįyi.
+- **Conlang:** Beąhen | spokwth | o | baeįyi.
 - **Etymological:** (I)-went-ahead-and | spoke-with | the | manager.
 - **Translation:** "I spoke with the manager."
 - **Tags:** #frame #speech
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.4.b)
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** Imported from Translation Exercise #2 (the SAYING round); not yet transcluded anywhere. Demonstrates *ospii* "speak" with the *-wth* "with" suffix (< GA *with*), which preserves the original *-k* coda as *kw* → *ospokwth*. Dictionary check: *ospii*, *ospokwth*, *bäeįyi* "manager", and the article *o* are all attested. Pairs with the talk/speak register contrast (`verbal-system.md` §12.7, **[Open]**).
+- **Notes:** **[Provisional — author review pending]** Imported from Translation Exercise #2 (the SAYING round); not yet transcluded anywhere. Demonstrates *ospii* "speak" with the *-wth* "with" suffix (< GA *with*), which preserves the original *-k* coda as *kw* → *ospokwth*. Dictionary check: *ospii*, *ospokwth*, *baeįyi* "manager", and the article *o* are all attested. Pairs with the talk/speak register contrast (`verbal-system.md` §12.7, **[Open]**).
 
 ### E021 {#E021}
 
-- **Conlang:** Ṙii | riauseto | rékriiá | thoṙeiíǫ.
+- **Conlang:** Ṙii | riaaseto | rékriiá | thoṙeiíǫ.
 - **Etymological:** we | got.ourselves.to | yakitty-yak | for-an-eon.
 - **Translation:** "We talked for hours."
 - **Tags:** #frame #ideophone #duration
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.4.a)
 - **Added:** 2026-06-28
 - **Revised:** 2026-11-15 (*þri·ei·iiǫ* respelt *þorreiiǫ*, author ruling; `dictionary.md` changelog 2026-11-15)
-- **Notes:** **[Provisional — author review pending]** Imported from Translation Exercise #2. The ideophone *rékriiá* "chat / yak" heads the clause under the get-oneself frame (cf. E003), with infinitive-shaped concord reading the chatter as completed. Dictionary check: *rékriiá* and *thoṙeiíǫ* "for a long time" are attested. **Reconciled to canon spelling (flag for review):** the draft wrote *Ṙi* (1PL) → canon *ṙii* (`verbal-system.md` §5.2), and *riaseto* → *riauseto* (the get-oneself stem is *riause-*).
+- **Notes:** **[Provisional — author review pending]** Imported from Translation Exercise #2. The ideophone *rékriiá* "chat / yak" heads the clause under the get-oneself frame (cf. E003), with infinitive-shaped concord reading the chatter as completed. Dictionary check: *rékriiá* and *thoṙeiíǫ* "for a long time" are attested. **Reconciled to canon spelling (flag for review):** the draft wrote *Ṙi* (1PL) → canon *ṙii* (`verbal-system.md` §5.2), and *riaseto* → *riauseto*, now *riaaseto* (the get-oneself stem is *riaase-*).
 
 ### E022 {#E022}
 
@@ -392,18 +393,18 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E024 {#E024}
 
-- **Conlang:** Rimmase | oę, | rékriiá.
+- **Conlang:** Rímmase | oę, | rékriiá.
 - **Etymological:** Got-myself | going, | yakittiy-yak.
 - **Translation:** "It slipped out / I blurted it out."
 - **Tags:** #quotative #ideophone #frame
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.1.b)
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Got myself going, yakitty-yak}. The non-volitional get-oneself frame on the quotative *o* reads as involuntary blurting.
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Got myself going, yakitty-yak}. The get-oneself frame backgrounds the talking and dilutes volition; the blurting is inferred. End-up would be possible, more explicit, and different in meaning (author, 2026-12-29).
 
 ### E025 {#E025}
 
-- **Conlang:** Rimmaseto | o, | ṙemmemmem.
+- **Conlang:** Rímmaseto | o, | ṙemmemmem.
 - **Etymological:** Got-myself-to | go, | boom, boom, boom.
 - **Translation:** "I finally said it."
 - **Tags:** #quotative #frame #frame-aspect
@@ -414,14 +415,14 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E026 {#E026}
 
-- **Conlang:** Rimmase | oę | ṙemmemmem, | ṙishisben | ei | retmseto | baurziį.
+- **Conlang:** Rímmase | oę | ṙemmemmem, | ṙishisben | ei | retmseto | baarziį.
 - **Etymological:** Got-myself | going | boom, boom, boom, | which-is-when | they | got-themself-to | barge-in.
 - **Translation:** "I was saying it when she walked in."
 - **Tags:** #quotative #frame #clause-linking
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§A.2.b)
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Got myself going boom-boom-boom, which is when they go ahead barge in}. The clause linker *ṙishisben* (< "which is when" / "which has been") marks simultaneity/background; the non-volitional frame on *baurziį* "barge in" gives a mild malefactive reading (her walking in then is inconvenient). Reconciled *rhémmen·bèm* → *ṙemmemmem*; the frame form *retmseto* needs verification.
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Got myself going boom-boom-boom, which is when they go ahead barge in}. The clause linker *ṙishisben* (< "which is when" / "which has been") marks simultaneity/background; the get-oneself frame on *baarziį* "barge in" gives a mild malefactive reading (her walking in then is inconvenient). Reconciled *rhémmen·bèm* → *ṙemmemmem*; the frame form *retmseto* needs verification.
 
 ### E027 {#E027}
 
@@ -476,7 +477,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§B.6.b)
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Guess quote, they ended up going ahead and splitting}. Depth-2 matrix stacking: the guess particle merged with *quo* (*resquo*) scaffolds over the end-up particle *enniip*, with the strong pronoun *odheṙen* buffering the join (`verbal-system.md` §11.3). Reconciled *ounohen* → *ounohean*.
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Guess quote, they ended up going ahead and splitting}. The guess particle merged with *quo* (*resquo*) scaffolds over the end-up frame *enniip*, with the strong pronoun *odheṙen* supplying the person (`verbal-system.md` §11.3). Reconciled *ounohen* → *ounohean*.
 
 ### E032 {#E032}
 
@@ -491,7 +492,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E033 {#E033}
 
-- **Conlang:** rimmase | nousę | o | ṙeį.
+- **Conlang:** rímmase | nousę | o | ṙeį.
 - **Etymological:** Got-myself | noticing | the | rain.
 - **Translation:** "I notice the rain."
 - **Tags:** #frame #weather
@@ -502,7 +503,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E034 {#E034}
 
-- **Conlang:** rimmase | nousn | emh | riprprp.
+- **Conlang:** rímmase | nousn | emh | riprprp.
 - **Etymological:** Got-myself | noticing | some | drip, drip, drip. 
 - **Translation:** "...noticing the drip-drip-drip."
 - **Tags:** #ideophone #onomatopoeia
@@ -513,14 +514,14 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E035 {#E035}
 
-- **Conlang:** rimmase | nous | emh | bet bät bet bät.
+- **Conlang:** rímmase | nous | emh | bet bat bet bat.
 - **Etymological:** Got-myself | noticing | some | pitter patter. 
 - **Translation:** "...noticing the pitter-patter."
 - **Tags:** #ideophone #onomatopoeia
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§B.7)
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {got myself noticing-this pitter-patter pitter-patter}. Reduplicated onomatopoeia *bet bät* (< GA *pitter-patter*) via *-dhs*.
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {got myself noticing-this pitter-patter pitter-patter}. Reduplicated onomatopoeia *bet bat* (< GA *pitter-patter*) via *-dhs*.
 
 ### E036 {#E036}
 
@@ -601,7 +602,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E043 {#E043}
 
-- **Conlang:** ṙii | riauseto | rékriiá.
+- **Conlang:** ṙii | riaaseto | rékriiá.
 - **Etymological:** We | got-ourselves-to | yakitty-yack.
 - **Translation:** "We got to chatting."
 - **Tags:** #frame #frame-aspect #ideophone
@@ -612,7 +613,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E044 {#E044}
 
-- **Conlang:** riauseto | bekw | noquoų | ba'ųií.
+- **Conlang:** riaaseto | bekw | noquoų | ba'ųií.
 - **Etymological:** Got-ourselves-to | bicker | (o)n-account-of | money
 - **Translation:** "We argued about money."
 - **Tags:** #frame #reciprocal
@@ -634,23 +635,23 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E046 {#E046}
 
-- **Conlang:** beąhen | berhaumss.
+- **Conlang:** beąhen | berhaamss.
 - **Translation:** "I promised."
 - **Tags:** #frame #speech-act
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§E.16.a)
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Went ahead and promised}. Go-ahead frame + *berhaumss* "promise."
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Went ahead and promised}. Go-ahead frame + *berhaamss* "promise."
 
 ### E047 {#E047}
 
-- **Conlang:** enniip | ounohean | berhaumssm | ą | bauyen.
+- **Conlang:** enniip | ounohean | berhaamssm | ą | baayen.
 - **Translation:** "I ended up promising, on my end."
 - **Tags:** #matrix-particle #speech-act
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§E.16.b); `language_reference.md` §3.5
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Ended up going ahead and promising on my end}. End-up particle *enniip* + the *on-X-end* phrase *ą bauyen* for person disambiguation. Reconciled *ounohen* → *ounohean*.
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Ended up going ahead and promising on my end}. End-up frame *enniip* + the *on-X-end* phrase *ą baayen* for person disambiguation. Reconciled *ounohen* → *ounohean*.
 
 ### E048 {#E048}
 
@@ -664,23 +665,23 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E049 {#E049}
 
-- **Conlang:** beąhen | pauyiist·wm.
+- **Conlang:** beąhen | paayiist·wm.
 - **Translation:** "I apologized to her."
 - **Tags:** #frame #speech-act
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§E.18.a)
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Went ahead and apologized to them}. Go-ahead frame + *pauyiist* "apologize" with indirect-object *-wm*.
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Went ahead and apologized to them}. Go-ahead frame + *paayiist* "apologize" with indirect-object *-wm*.
 
 ### E050 {#E050}
 
-- **Conlang:** ei | o | quo | pauyiis.
+- **Conlang:** ei | o | quo | paayiis.
 - **Translation:** "I was like, 'my bad.'"
 - **Tags:** #quotative #speech-act
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§E.18.b)
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {I go, quote, apologies}. A quotative work-around for apologizing — *pauyiis* "apologies" (interjection) under *quo*.
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {I go, quote, apologies}. A quotative work-around for apologizing — *paayiis* "apologies" (interjection) under *quo*.
 
 ### E051 {#E051}
 
@@ -704,7 +705,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E053 {#E053}
 
-- **Conlang:** riausse | ṙiimm | thoṙeiíǫ.
+- **Conlang:** riaasse | ṙiimm | thoṙeiíǫ.
 - **Translation:** "We're driving for hours."
 - **Tags:** #frame #motion #duration
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (Motion)
@@ -714,13 +715,13 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E054 {#E054}
 
-- **Conlang:** rennausseto | splix | him | éiem.
+- **Conlang:** rennaasseto | splix | him | éiem.
 - **Translation:** "We set off at dawn."
 - **Tags:** #frame #motion
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (Motion)
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Getting ourselves to split come A.M.}. *splix* "leave / set off"; *him éiem* "come A.M. / at dawn." The frame form *rennausseto* needs verification.
+- **Notes:** **[Provisional — author review pending]** TX#2 import. Draft gloss: {Getting ourselves to split come A.M.}. *splix* "leave / set off"; *him éiem* "come A.M. / at dawn." The frame form *rennaasseto* needs verification.
 
 ### E055 {#E055}
 
@@ -756,7 +757,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E058 {#E058}
 
-- **Conlang:** Óhó! | Baurziį!
+- **Conlang:** Óhó! | Baarziį!
 - **Etymological:** oh.hey! | barge.in!
 - **IPA:** /ˈoho ‖ bɑɾˈzĩ/
 - **Translation:** "Hi! Come on in!"
@@ -764,11 +765,11 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `site/src/content/lessons/u1-l1.yaml` (lesson U1-L1)
 - **Added:** 2026-07-11
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** Lesson-pilot entry (L3): U1-L1 line 2 — the daughter returns the greeting and invites the guest in. Two attested formulas juxtaposed (*óhó*, *baurziį* interjection sense 2); no syntax between them.
+- **Notes:** **[Provisional — author review pending]** Lesson-pilot entry (L3): U1-L1 line 2 — the daughter returns the greeting and invites the guest in. Two attested formulas juxtaposed (*óhó*, *baarziį* interjection sense 2); no syntax between them.
 
 ### E059 {#E059}
 
-- **Conlang:** Pauyiis…
+- **Conlang:** Paayiis…
 - **Etymological:** apologies…
 - **IPA:** /pɑˈjis/
 - **Translation:** "My apologies… (I'm late.)"
@@ -776,7 +777,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `site/src/content/lessons/u1-l1.yaml` (lesson U1-L1)
 - **Added:** 2026-07-11
 - **Revised:** —
-- **Notes:** **[Provisional — author review pending]** Lesson-pilot entry (L3): U1-L1 line 3 — the guest, stepping in flustered, apologizes for arriving late. Attested interjection *pauyiis*; the lateness is scene context (image), not encoded linguistically.
+- **Notes:** **[Provisional — author review pending]** Lesson-pilot entry (L3): U1-L1 line 3 — the guest, stepping in flustered, apologizes for arriving late. Attested interjection *paayiis*; the lateness is scene context (image), not encoded linguistically.
 
 ### E060 {#E060}
 
@@ -827,6 +828,162 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Revised:** —
 - **Notes:** **[Provisional]** Author ruling 2026-11-06. Fronted *enhhii* "inside" marks the quote as unspoken thought and contrasts it with speech; without it, *E o, "thiíaii"* (E042) reports an utterance. Supersedes E013's quote-oneself as the thought strategy.
 
+### E064 {#E064}
+
+- **Conlang:** Ounaheth | benh.
+- **Etymological:** going.ahead.with | mint.
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "I'm going ahead with mint."
+- **Tags:** #lesson #frame #possession
+- **Cited from:** `dictionary.md` (ounahe)
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 2 pattern: ordering a flavor. The go-ahead frame marks a deliberate choice.
+
+### E065 {#E065}
+
+- **Conlang:** Rímmase | benh, | esquup | tóem.
+- **Etymological:** got.myself | mint, | scoop | two.
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "I got myself mint, two scoops."
+- **Tags:** #lesson #frame #possession #counting
+- **Cited from:** `dictionary.md` (rímmase, esquup, tóem); `language_reference.md` §3.2.4
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 3 pattern. The count follows the flavor, and *esquup* takes no plural *-s*. The etymological line gives *tóem* by meaning; its source is not recorded.
+
+### E066 {#E066}
+
+- **Conlang:** Iip! | Énrpth | hoho.
+- **Etymological:** [coined] | ended.up.with | cacao.
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "Yikes! I ended up with chocolate."
+- **Tags:** #lesson #frame #possession
+- **Cited from:** `dictionary.md` (énrp, iip, hoho (n.))
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 5: the customer asked for another flavor. The end-up frame marks what was not sought.
+
+### E067 {#E067}
+
+- **Conlang:** Énrpth | ei | esquup.
+- **Etymological:** ended.up.with | one | scoop.
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "I ended up with one scoop."
+- **Tags:** #lesson #frame #possession #counting
+- **Cited from:** `dictionary.md` (énrp, ei (num.))
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 5: only the number of scoops is wrong, so the flavor is left out (author ruling 2026-12-29).
+
+### E068 {#E068}
+
+- **Conlang:** Baam | rímmii | benh.
+- **Etymological:** mom | got.me | mint.
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "Mom got me mint."
+- **Tags:** #lesson #frame #transfer
+- **Cited from:** `dictionary.md` (baam, rímmii)
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Author ruling 2026-12-29. The get frame over a thing means "give", and the giver stands before it.
+
+### E069 {#E069}
+
+- **Conlang:** Rímmase | hoho | enhhii | a | rhip | ṙith | esprinkws.
+- **Etymological:** got.myself | cacao | inside | a | cup | with | sprinkles.
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "I got myself chocolate in a cup with sprinkles."
+- **Tags:** #lesson #frame #possession
+- **Cited from:** `dictionary.md` (rhip, ṙith, esprinkws, enhhii)
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 4 pattern. "With sprinkles in a cup" is equally right (author ruling 2026-12-29).
+
+### E070 {#E070}
+
+- **Conlang:** Rímmase | thráaei | enhhii | a | hǫ.
+- **Etymological:** got.myself | strawberry | inside | a | cone.
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "I got myself strawberry in a cone."
+- **Tags:** #lesson #frame #possession
+- **Cited from:** `dictionary.md` (thráaei, hǫ, rímmase, enhhii)
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 4 pattern.
+
+### E071 {#E071}
+
+- **Conlang:** Rímmase | hóhońt, | esquup | thriiem.
+- **Etymological:** got.myself | coconut, | scoop | three.
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "I got myself coconut, three scoops."
+- **Tags:** #lesson #frame #possession #counting
+- **Cited from:** `dictionary.md` (thriiem, esquup, hóhońt)
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 3 pattern. The etymological line gives *thriiem* by meaning; its source is not recorded.
+
+### E072 {#E072}
+
+- **Conlang:** Eáa, | benh.
+- **Etymological:** at.all, | mint.
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "No, mint."
+- **Tags:** #lesson #speech-act
+- **Cited from:** `dictionary.md` (eáa)
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lessons 4 and 5: correcting a mistaken order.
+
+### E073 {#E073}
+
+- **Conlang:** Uu! | Baam | rímmii | thráaei!
+- **Etymological:** ooooh! | mom | got.me | strawberry!
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "Ooh! Mom got me strawberry!"
+- **Tags:** #lesson #frame #transfer
+- **Cited from:** `dictionary.md` (uu, baam, rímmii, thráaei)
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 6, after the swapped ice creams are put right.
+
+### E074 {#E074}
+
+- **Conlang:** Retm | benh.
+- **Etymological:** get.them | mint.
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "Get them mint."
+- **Tags:** #lesson #frame #transfer
+- **Cited from:** `dictionary.md` (retm)
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). A mother orders for her children. The command form of the get frame.
+
+### E075 {#E075}
+
+- **Conlang:** O! | Rímmase | benh.
+- **Etymological:** owe! | got.myself | mint.
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "Thanks! I got myself mint."
+- **Tags:** #lesson #frame #possession
+- **Cited from:** `dictionary.md` (o (thanks))
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 5, first version (`planning/lessons-plan.md` §14.6).
+
+### E076 {#E076}
+
+- **Conlang:** Énrpth | a | rhip.
+- **Etymological:** ended.up.with | a | cup.
+- **IPA:** /—/ — pending phonology pass
+- **Translation:** "I ended up with a cup."
+- **Tags:** #lesson #frame #possession
+- **Cited from:** `dictionary.md` (énrp, rhip, a)
+- **Added:** 2026-12-29
+- **Revised:** —
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Given by the author without marks; the acute follows the ruled *énrpth*. Only the cup is wrong, so only the cup is named. The article is plain *a*; *ei* (E067) is the numeral "one" (author ruling 2026-12-29).
+
 ---
 
 ## 6. Display conventions
@@ -853,6 +1010,30 @@ An inline `§E001` *mention* (as opposed to the transclusion token) resolves to 
 ---
 
 ## Versioning notes
+
+### v0.15, December 2026 — *rímmase*; lesson sentences accepted for now
+
+"Got myself" is *rímmase* (was *rimmase*), also in *rímmasea* and *rímmaseto*. E064–E076 are marked as accepted for now (author, 2026-12-30). No translation changed.
+
+### v0.14, December 2026 — settled lesson forms; `aa` for `au`
+
+Author rulings, 2026-12-29. E064–E075 take the settled lesson spellings: *Ounaheth* (was *Ounahe ṙith*, now one chunk), *Énrpth* (*Enrpth*), *rímmii* (*rimmii*), *Eáa* (*Eaa*), *thráaei* (*thráweii*). Their etymological lines now give the sources the author named (*ei* < *a*, *rhip* < *cup*, *eáa* < *at all*, *uu* < *ooooh*; *iip* is coined). Every conlang `au` for /ɑ/ is respelt `aa` **[Provisional]** (`planning/aa-respelling.md`). "In a" is two words, *enhhii a*, in E069 and E070 (was *enhhiía*). E067 reads "one scoop", since *ei* is the numeral. No other translation changed. **E076** *Énrpth a rhip* "I ended up with a cup" added (author).
+
+### v0.13, December 2026 — lesson sentences
+
+**E064–E075** added: twelve sentences from the Chapter 1 lessons, in the settled spellings of `planning/lesson-forms.md`. All are cited by dictionary entries. Tag `#counting` registered. Where a word's source is not recorded, the Etymological line says so or gives the meaning, and the Notes say which.
+
+### v0.12, December 2026 — `ä` respelt `a`
+
+*baeįyi* "manager" (E020) and *bet bat* "pitter-patter" (E035) follow `orthography.md` v4.1. No gloss or translation changed.
+
+### v0.11, December 2026 — notes on E002, E024 and E026
+
+Notes updated for `verbal-system.md` v2.25, with the author's judgments on "drifted off" and "it slipped out." No conlang line, gloss or translation changed.
+
+### v0.10, December 2026 — notes follow the four frames
+
+Notes on E005, E016, E031 and E047 updated for `verbal-system.md` v2.24: end-up is a frame, and E016 records the author's judgment that an omitted giver defaults to "I." No conlang line, gloss or translation changed.
 
 ### v0.9, November 2026 — Dimples respell
 

@@ -3,6 +3,9 @@ GO-AHEAD,gnomic/habitual,—,animate (all persons/numbers),go ahead and,ohean,,
 GO-AHEAD,gnomic/habitual,—,inanimate (3SG.INANIM only),goes ahead and,osean,,
 GO-AHEAD,imperfect,—,—,(I'm) going ahead and,ounohean,,Pronoun takes +be; this is the bare LVC gerund shape
 GO-AHEAD,perfect,—,—,went ahead and,beąhen,,
+END-UP,non-past,—,—,end up,enp,,Unmarked for person; forces the imperfect on an inner frame
+END-UP,past,—,—,ended up,enniip,,Before another frame or a location phrase; unmarked for person; forces the imperfect on an inner frame
+END-UP,past,—,—,ended up,énrp,,Directly before a verb (progressive-shaped concord) or noun; relation to enniip open
 GET-ONESELF,gnomic/habitual,I,—,get myself,remase,,
 GET-ONESELF,imperfect,I,—,(I'm) getting myself,remmase,,
 GET-ONESELF,perfect,I,—,got  myself,rimase,,
@@ -24,3 +27,15 @@ GET-ONESELF,perfect,they,—,got themselves,ritmseas,,
 GET-ONESELF,gnomic/habitual,it,inanimate (3SG.INANIM only),get itself,reatse,,
 GET-ONESELF,imperfect,it,inanimate (3SG.INANIM only),(it's) getting itself,retnntse,,
 GET-ONESELF,perfect,it,inanimate (3SG.INANIM only),got itself,riutse,,
+GET,habitual,—,—,get,rex,,Person column is the object
+GET,past,—,—,got,rix,,Person column is the object
+GET,habitual,it,—,get it,reax,,Person column is the object
+GET,habitual,them,—,get them,retm,,Person column is the object
+GET,imperfect,them,—,getting them,retnm,,Person column is the object; author ruling 2026-12-29; provisional
+GET,past,them,—,got them,ritm,,Person column is the object
+GET,habitual,us,—,get us,reus,,Person column is the object
+GET,past,us,—,got us,rius,,Person column is the object
+GET,habitual,me,—,get me,remii,,Person column is the object; derived; unconfirmed
+GET,past,me,—,got me,rímmii,,Person column is the object; author ruling 2026-12-29; provisional
+GET,habitual,you,—,get you,reshi,,Person column is the object; derived; unconfirmed
+GET,past,you,—,got you,rishi,,Person column is the object; derived; unconfirmed

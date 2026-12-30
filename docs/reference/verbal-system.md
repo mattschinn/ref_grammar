@@ -1,9 +1,9 @@
 # The Verbal System
 
-**Version:** v2.22 (December 2026)
+**Version:** v2.31 (December 2026)
 **Status:** Sibling reference document, parallel to `phonology.md` and `orthography.md`. The language reference's §3.4 is a high-level summary that points here. Supersession history: §17.
 
-**Abstract.** The verbal system grammaticalizes the subject's relationship to the event: every framed verb commits to either the volitional go-ahead frame (the subject deliberately undertook the event) or the non-volitional get-oneself frame (the subject's relationship to the event is qualified in some other way). The go-ahead side is deliberately compact; the get-oneself side is richer, hosting four readings — happenstance, effortful self-benefit, threshold, and backdrop — selected jointly by frame aspect, concord shape, and the verb's own event structure. The frames do not stand alone: they combine with a pronominal system in which pronouns are aspect carriers, while the language's clearest tense contrast lives in a small class of matrix particles that scaffold whole clauses with modal meaning. A possession construction derives having, getting, choosing, and giving from frame-plus-nominal combination, with the recognitional-iterative nominal as its deverbal special case; three stative-domain strategies carry the meanings the morphology cannot host. This document is the canonical reference for all of these systems; the verb-lexicon-building methodology lives in `language_reference.md` Appendix B.
+**Abstract.** The verbal system grammaticalizes the subject's relationship to the event. Four frames carry it. The volitional go-ahead frame says the subject deliberately undertook the event; the end-up frame says the event turned out so, unsought; the get-oneself frame turns the event back on the subject and dilutes the volition expressed without denying it; and the get frame has the subject bring something about for someone else. They rest on two choices: the subject's stance (go-ahead or end-up) and whom *get* acts on (oneself or another). The get-oneself frame is the richest, hosting three readings — backdrop, effortful self-benefit, and threshold — selected jointly by frame aspect, concord shape, and the verb's own event structure. The frames combine with a pronominal system in which pronouns are aspect carriers, and with a small class of matrix particles that scaffold whole clauses with modal meaning and carry some of the language's clearest tense contrasts. A possession construction derives having, getting, choosing, and giving from frame-plus-nominal combination, with the recognitional-iterative nominal as its deverbal special case; three stative-domain strategies carry the meanings the morphology cannot host. This document is the canonical reference for all of these systems; the verb-lexicon-building methodology lives in `language_reference.md` Appendix B.
 
 This document describes the verbal system as it currently stands. Where a question is open, it is flagged; the document does not commit to interpretations the data has not yet supported.
 
@@ -13,16 +13,22 @@ Status tags — **[Settled]** committed; **[Provisional]** current best analysis
 
 ## 1. Overview
 
-The verbal system grammaticalizes the subject's relationship to the event. Every framed verb commits to one of two sides:
+The verbal system grammaticalizes the subject's relationship to the event. Every framed verb takes one of four frames, or a combination of them: **[Provisional]**
 
-- The **volitional go-ahead** (shorthand: *go-ahead*) — the subject deliberately undertook the event. From GA *go ahead and-*.
-- The **non-volitional get-oneself** (shorthand: *get-oneself*) — the subject's relationship to the event is qualified in some way other than straightforward agency. From GA *get oneself-*.
+| Frame | What it says about the subject | GA source | Section |
+|---|---|---|---|
+| **Volitional go-ahead** (*go-ahead*) | deliberately undertook the event | *go ahead and-* | §2 |
+| **End-up** | did not seek the event; it befell them | *end up* | §4.5 |
+| **Get-oneself** | took part with less than full volition: worked for it, gained from it, or was in the midst of it | *get oneself-* | §3 |
+| **Get** | makes someone else do, have or feel something | *get X* | §4.6 |
 
-The contrast cuts the action space differently from GA. The attested verb *beassou* (< GA *pass out*) shows it at full power: in the go-ahead frame it means going to bed — a deliberate act — while in the get-oneself frame, on its happenstance reading, it means falling asleep — something that befell the subject. GA needs two different expressions for these; the conlang needs one verb and a choice of frame.
+The four rest on two choices. Go-ahead and end-up set the subject's **stance** toward the event. *Get* sets **whom the subject acts on**: the self (get-oneself) or another party (get). Get-oneself and get therefore share a morpheme and still do different work.
 
-The two sides are asymmetric, and the asymmetry is principled. Deliberateness is a single semantic value, so the go-ahead side does one thing and has a compact paradigm: three frame aspect cells, one concord shape. Non-straightforward agency fans out into several distinct values, so the get-oneself side has a richer paradigm — four frame aspect cells crossed with two concord shapes, hosting four **readings**: **happenstance** (it simply befell the subject), **effortful self-benefit** (the subject brought it about on their own behalf, with effort), **threshold** (the subject is on the approach to a tipping point), and **backdrop** (the activity is the ongoing scene against which something else happens). The go-ahead is the unmarked default — "the subject just did it" — and the get-oneself paradigm carries everything else the language wants to say about how an event and its subject relate. Translation practice contests which frame is unmarked: there, the get-oneself frame reads as the less marked choice, though not a neutral one (§9.6). **[Open]**
+The attested verb *beassou* (< GA *pass out*) shows how much a frame can carry: in the go-ahead frame it means going to bed, a deliberate act; in the end-up frame it means falling asleep, something that befell the subject (*énrp beassnou*). GA needs two different expressions for these; the conlang needs one verb and a choice of frame.
 
-Three further resources extend the system beyond the paradigm proper. When the meaning is a state rather than an event, speakers reach for one of three **stative-domain strategies** (§6). The frames combine directly with nominals in the **possession construction** (§13), which covers having, getting, choosing, and giving; its deverbal special case is the **recognitional-iterative nominal** (§7), marking shared-knowledge type reference and iteration. And above the clause sits a small class of **matrix particles** (§11) — the home of the language's clearest tense contrast — which scaffold the clause with modal and evidential meaning: that it merely ended up so, that the speaker knows it, needs it, gathers it to be so, or, in sum, that *in short* it is so.
+The frames differ in richness. Deliberateness is a single value, so the go-ahead paradigm is compact: three frame aspect cells, one concord shape. The get-oneself paradigm crosses four frame aspect cells with two concord shapes and hosts three **readings**: **backdrop** (the activity is the ongoing scene, and the subject's will recedes with it), **effortful self-benefit** (the subject brought it about on their own behalf, with effort), and **threshold** (the subject is on the approach to a tipping point). Which frame is least marked, and whether any is neutral, is **[Open]** (§9.6).
+
+Three further resources extend the system beyond the paradigm proper. When the meaning is a state rather than an event, speakers reach for one of three **stative-domain strategies** (§6). The frames combine directly with nominals in the **possession construction** (§13), which covers having, getting, choosing, and giving; its deverbal special case is the **recognitional-iterative nominal** (§7), marking shared-knowledge type reference and iteration. And above the clause sits a small class of **matrix particles** (§11) — the home of the language's clearest tense contrast — which scaffold the clause with modal and evidential meaning: that the speaker knows it, needs it, gathers it to be so, or, in sum, that *in short* it is so.
 
 > *Analytical note.* The paradigm-side names, the reading names, and their full naming history (including the retired terms *volitive*, *involitive*, *modulated*, *non-volitive*, and the abbreviations PH/AB/INC/PS) are maintained in `terminology-registry.md`. Prose here uses the registry's canonical terms; interlinear glosses use its compact gloss tags.
 
@@ -67,14 +73,26 @@ The habitual cell covers both habitual and timeless/general statements. The impe
 
 ---
 
-## 3. The non-volitional get-oneself frame
+## 3. The get-oneself frame
 
-The get-oneself side carries the system's expressive richness. Its paradigm:
+**Status:** **[Provisional]**, except where tagged
+
+The get-oneself frame turns the event back on its subject and **dilutes the volition expressed without denying it**. The subject took part, but not by simple decision: they had to work for it, were in the midst of it, or had not quite set out to do it. The three stances show side by side:
+
+| Frame | The subject's will |
+|---|---|
+| Go-ahead (§2) | asserted: they decided on it |
+| Get-oneself | diluted: present, but not in the foreground |
+| End-up (§4.5) | denied: they did not seek it |
+
+The paradigm:
 
 - Four frame aspect cells: habitual, progressive, past, perfect.
 - Two main-verb concord shapes: infinitive-shaped and progressive-shaped.
 - Two of the eight resulting cells are structurally blocked (§3.4), leaving six productive cells.
-- Each productive cell hosts one of the four readings.
+- Three readings, spread over those cells (§3.2).
+
+> *Analytical note.* In typological terms the frame is a **middle**: a form, here descended from a reflexive, for events whose subject is also the one affected. The label identifies the category; the frame keeps its source-anchored name (`terminology-registry.md`).
 
 ### 3.1 Origin: the source frame
 
@@ -84,21 +102,46 @@ The get-oneself frame grammaticalized from the GA *get oneself-* construction: *
 
 | Frame aspect | + infinitive-shaped concord | + progressive-shaped concord |
 |---|---|---|
-| **HABITUAL** | self-benefit (marked) | happenstance (default) |
+| **HABITUAL** | self-benefit (marked) | backdrop (default) |
 | **PROGRESSIVE** | threshold (default) | *(blocked: vacuous redundancy)* |
-| **PAST** | self-benefit | happenstance |
+| **PAST** | self-benefit; a plain event with diluted volition (§3.3) | backdrop |
 | **PERFECT** | *(blocked: result-state requires stative target)* | backdrop |
 
-### 3.3 The four readings
+### 3.3 The three readings
 
-The four readings are working labels; whether they form a unified semantic class — and if so, what the unifying property is — is **[Open]** and translation data are expected to inform it (§9.1). Gloss tags in parentheses.
+Each reading dilutes the subject's volition in its own way. Gloss tags in parentheses.
 
-- **Happenstance** (HAP). The subject finds themselves doing the verb without agency or effort — the event simply befell them. The default reading of the get-oneself frame, hosted by HABITUAL + progressive-shaped and PAST + progressive-shaped concord.
-- **Effortful self-benefit** (SELF.BEN). The subject brought the event about on their own behalf, with effort. The reflexive *myself* in the source phrase retains its dative-of-interest force, so the reading carries effortful and evaluative coloring: it took work, and it served the subject. Hosted by HABITUAL + infinitive-shaped concord (marked) and PAST + infinitive-shaped concord.
-- **Threshold** (THRESH). The subject is in the process of becoming such that the verb will happen — on the approach to a tipping point. The progressive frame supplies the becoming; the infinitive-shaped concord keeps the verb prospective. Hosted by PROGRESSIVE + infinitive-shaped concord.
-- **Backdrop** (BACK). The verb's ongoing activity is the discourse-relevant scene — the *I-was-V-ing-when-X* framing, with experiential or narrative coloring. Hosted by PERFECT + progressive-shaped concord.
+- **Backdrop** (BACK). The activity is presented as already under way, a scene the subject is in the midst of: *I was V-ing when X*. The spotlight moves off the decision to act, so the volition expressed is diluted; the reading does not say the act was involuntary. Hosted by progressive-shaped concord in the habitual, past and perfect.
+- **Effortful self-benefit** (SELF.BEN). The subject brought the event about on their own behalf, with effort. The reflexive *myself* in the source phrase retains its dative-of-interest force, so the reading carries effortful and evaluative coloring: it took work, and it served the subject. The will is there, and it met resistance. Hosted by infinitive-shaped concord in the habitual (marked) and past.
+- **Threshold** (THRESH). The subject is in the process of becoming such that the verb will happen — on the approach to a tipping point. The will has not yet arrived at the act. The progressive frame supplies the becoming; the infinitive-shaped concord keeps the verb prospective. Hosted by PROGRESSIVE + infinitive-shaped concord.
 
-The self-benefit reading's dative-of-interest force can **flip malefactive** in a zero-sum reading, where another party's benefit registers as the subject's detriment. With *baurziį* "barge in," the get-oneself frame gives the intrusion a mildly undesirable color — *…ṙishisben ei retmseto baurziį* "…when she barged in (on me)" — against the neutral go-ahead alternative *…rhishisben ei ouheun baurziį*. A single attestation; whether the flip is productive is **[Provisional]**. `[Lexicon: baurziį pending]`
+The self-benefit reading's dative-of-interest force can **flip malefactive** in a zero-sum reading, where another party's benefit registers as the subject's detriment. With *baarziį* "barge in," the get-oneself frame gives the intrusion a mildly undesirable color — *…ṙishisben ei retmseto baarziį* "…when she barged in (on me)" — against the neutral go-ahead alternative *…rhishisben ei ouheun baarziį*. A single attestation; whether the flip is productive is **[Provisional]**. `[Lexicon: baarziį pending]`
+
+**What follows the frame sorts the colorings.** Benefit, effort and background each have a construction where they show most clearly:
+
+| What follows get-oneself | Clearest coloring | Attested |
+|---|---|---|
+| A noun (§13.1) | benefit to the subject | *Rímmasea ṙink* "got myself a drink" |
+| A verb with infinitive-shaped concord | effort, when the verb can be resisted | *Rímmaseto o* "I finally said it" (E025) |
+| A verb with progressive-shaped concord | ongoing background | *Rímmase oę…* "I was saying it (when she walked in)" (E026) |
+
+The word that follows can override the coloring:
+
+- **Nouns.** An unsought noun is rejected: \**Rímmasea thlii* "got myself the flu" is out, and the end-up frame takes its place (§4.5).
+- **Infinitive-shaped verbs.** Effort needs something to push against. *Nous* "notice" offers nothing to resist, so *Rímmaseto nous o twíitó* "I saw a bird" ("got myself to notice a bird") carries no effort. It reports a completed event that the subject took part in without quite setting out to.
+- **Progressive-shaped verbs.** Context can push the diluted volition further. In *Rímmase oę, rékriiá* "it slipped out" ("got myself going, yakitty-yak," E024), the frame puts the talking in the background and the ideophone supplies the runaway chatter; the accident is inferred, not stated. The same shape also covers repetition (E004).
+
+**Diluted or denied: get-oneself against end-up.** Where the event simply befell the subject, get-oneself is the wrong frame. Where the subject took some part, both frames work and paint different pictures. End-up lowers volition further and leans toward a bad result:
+
+| Event | Get-oneself | End-up |
+|---|---|---|
+| fall asleep, drift off | not the natural choice | *Énrp beassnou* "ended up passing out" |
+| blurt something out | *Rímmase oę, rékriiá* (E024): how far it was willed stays ambiguous; the result may be slightly bad, but need not be | "ended up going, blah blah": a longer lead-up to an involuntary outburst, and a bad result |
+| notice a bird | "got myself noticing a bird": gazing out the window, and a bird caught my eye | "ended up noticing the bird": I would rather not have seen it, and seeing it was somehow bad |
+
+`[Placeholder: calques in quotation marks await conlang forms]`
+
+So the self-benefit reading joins two colorings that the constructions partly separate: benefit is direct with a noun and at most implied with a verb. Whether to split the reading in two is **[Open]** (§9.3). Whether the effortless completed event of *Rímmaseto nous* deserves a reading of its own is **[Open]** (§9.4).
 
 ### 3.4 The two blocked cells
 
@@ -108,12 +151,12 @@ The self-benefit reading's dative-of-interest force can **flip malefactive** in 
 
 ### 3.5 Soft preferences within productive cells
 
-- HABITUAL defaults to progressive-shaped concord (happenstance); the infinitive-shaped variant is available but marked, carrying the self-benefit reading.
-- PAST permits both shapes productively; the choice is semantically loaded (self-benefit on infinitive-shaped, happenstance on progressive-shaped), not stylistic.
+- HABITUAL defaults to progressive-shaped concord (backdrop); the infinitive-shaped variant is available but marked, carrying the self-benefit reading.
+- PAST permits both shapes productively; the choice is semantically loaded (self-benefit on infinitive-shaped, backdrop on progressive-shaped), not stylistic.
 
 ### 3.6 Readings and verb class
 
-The readings interact with lexical aspect. Stative verbs access happenstance, threshold, and backdrop within the get-oneself paradigm but are blocked from the self-benefit reading, since it requires an action the subject can undertake on their own behalf. The restriction follows directly from what the readings denote. **[Settled]**
+The readings interact with lexical aspect. Stative verbs access threshold and backdrop within the get-oneself paradigm but are blocked from the self-benefit reading, since it requires an action the subject can undertake on their own behalf. The restriction follows directly from what the readings denote. **[Settled]**
 
 How the self-benefit reading selects on counter-benefactive verbs (*catch a cold*, *fall*), whether the threshold reading extends to states or is restricted to action-hosts, and whether HABITUAL + infinitive-shaped concord consistently carries self-benefit or sometimes a weaker effortful flavor, are live questions documented in `verb-paradigm-verdict.md` §1.5. **[Open]**
 
@@ -139,9 +182,11 @@ GA sources: habitual from *get [oneself]-*, imperfect/progressive from *getting 
 
 ### 4.1 The frame
 
-The grammaticalized unit that carries volition, frame aspect, and (defective) person/number agreement is the **frame** — the go-ahead frame and the get-oneself frame of §2–3. The frame metaphor captures its function: the same lexical event gets *placed in* an attitudinal context. In morphology-internal discussion the frame is called the **light verb complex (LVC)**, and composite gloss tags use `LVC` (e.g., `LVC.VOL.HAB`).
+The grammaticalized unit that carries volition, frame aspect, and (defective) person/number agreement is the **frame** — the go-ahead and get-oneself frames of §2–3, the end-up frame of §4.5 and the get frame of §4.6. The frame metaphor captures its function: the same lexical event gets *placed in* an attitudinal context. In morphology-internal discussion the frame is called the **light verb complex (LVC)**, and composite gloss tags use `LVC` (e.g., `LVC.VOL.HAB`).
 
 The frame is not a bleached helper. It carries the bulk of the grammatical work and is the heart of the predicate. It is also the locus of the polarity dimension (§10) and of stacking phenomena like nested negation.
+
+**A frame is unstressed next to its stem.** The verb or noun after it carries the main stress. When a frame does carry stress, it falls on a fixed syllable, which the acute marks: *rímmase* "got myself". *rímmii* "got me" and *énrp* "ended up" are read the same way. **[Provisional — author statement 2026-12-30]** That syllable need not be in the word's final vowel run, where ordinary words are stressed (`phonology.md` §3.3).
 
 Open questions about the frame's grammar:
 
@@ -163,7 +208,7 @@ A third shape is attested: the **passive-shaped concord**, patterned on the GA p
 
 <!-- example: E002 -->
 <!-- preview E002 · auto-generated from examples.md · do not edit -->
-> *Rimmase spli·othw.*  
+> *Rímmase spli·othw.*  
 > (I)-got-myself split-off.  
 > 1SG.LVC.NVOL.PST split-CONCORD  
 > "I drifted off / I got split off (from the group)."  
@@ -171,19 +216,19 @@ A third shape is attested: the **passive-shaped concord**, patterned on the GA p
 
 The passive shape fills a gap the other two cannot: it delivers a completed event under the get-oneself frame without the threshold coloring of the infinitive shape and without the imperfect aspect of the progressive shape. The same stem across all three shapes:
 
-- *Rimmase spli·othw* — passive-shaped: completed, happenstance. The natural rendering of "I drifted off."
-- *Rimmase splitnothw* — progressive-shaped: imperfect; wrong aspect for a completed departure.
-- *Rimmaseto splitothw* — infinitive-shaped: right aspect, but threshold-colored — the splitting off took effort.
+- *Rímmase spli·othw* — passive-shaped: completed. "I got split off (from the group)." In the sense "I drifted off," where nothing of the subject's will is left, the end-up frame is the natural choice (§3.3).
+- *Rímmase splitnothw* — progressive-shaped: imperfect; wrong aspect for a completed departure.
+- *Rímmaseto splitothw* — infinitive-shaped: right aspect, but threshold-colored — the splitting off took effort.
 
 > *Analytical note.* In the discovery example the passive shape is conflated with the separative satellite *othw* (§13 Interactions; `terminology-registry.md`), because GA *split* has a zero-marked participle — all the visible material belongs to the satellite. Disambiguating the shape from the satellite needs a verb with overt participle morphology (a *got myself taken-* class form). **[Open: passive-shaped concord — confirm with an overt-participle stem]**
 
-**Readings are compositional.** Translation data show that the reading a clause receives is not a property of a paradigm cell alone: it is the joint product of **frame aspect × concord shape × the stem's own event structure**, with the matrix particles (§11) available as a further scaffolding layer when the bare frame under-delivers. Three regularities recur:
+**Readings are compositional.** Translation data show that the reading a clause receives is not a property of a paradigm cell alone: it is the joint product of **frame aspect × concord shape × the stem's own event structure**, with the end-up frame (§4.5) available outside it. Three regularities recur:
 
-1. The threshold reading tracks **prospectivity**, surfacing wherever the infinitive shape meets an effortful stem — including past cells (*Rimmaseto splitothw* above).
+1. The threshold reading tracks **prospectivity**, surfacing wherever the infinitive shape meets an effortful stem — including past cells (*Rímmaseto splitothw* above).
 2. Beginning-readings ("first noticing," onsets) are intrinsically **imperfect**: available only where the frame aspect supplies ongoing time, never from a perfective cell.
-3. Stems whose GA source is lexically volitional resist the happenstance reading bare, and take the get-oneself frame only with scaffolding — a satellite supplying a befall-able event shape, or a matrix particle supplying the happenstance from above (*Enniip remmaseto split* "I ended up leaving").
+3. The get-oneself frame alone never states that an event was unsought. A clause that has to say so adds the end-up frame: *Enniip remmaseto split* "I ended up leaving."
 
-The shape contrast shows on a fresh stem in the quotative *o* (§12): *Rimmaseto o* "I finally said it" — infinitive-shaped, the effortful threshold reading, with the "finally" carried by the shape rather than a separate word — beside *Rimmase oę* "I was saying it (when…)" — progressive-shaped, speech caught mid-act (backdrop).
+The shape contrast shows on a fresh stem in the quotative *o* (§12): *Rímmaseto o* "I finally said it" — infinitive-shaped, the effortful threshold reading, with the "finally" carried by the shape rather than a separate word — beside *Rímmase oę* "I was saying it (when…)" — progressive-shaped, speech caught mid-act (backdrop).
 
 This is direct evidence on the concord term's standing question: the stem's event structure does grammatical work alongside the shape contrast. The term remains **[Provisional]** on exactly this point. **[Open: concord-affix surface inventory — unchanged; the compositional findings sharpen what the inventory must capture]**
 
@@ -212,10 +257,10 @@ The June 2026 **B12 elicitation** (battery: every verb lemma in `dictionary.md` 
 | Db voiced stop | *ṙiib* (drive), *rib* (give) | *ṙiimm*, *rimm* | *ṙob*, *reib* (str.) | /b/ → geminate nasal **/mː/** under PROG, suffix absorbed |
 | Tp voiceless stop | *splix* (split), *bęink* (panic) | *spliyiį*, *bęinkiį* | *splix* (str.), *bęinkt* | stop kept; PROG suffix, PRET *‑t* (the ⟨y⟩ of *spliyiį* is an orthographic syllable-divider only) |
 | Glt glottal | *nox* (note) | *noiį* | *nouri* | glottal = eroded /t/; PROG bare, PRET tap **/‑ri/** |
-| S sibilant /s sː/ | *nous* (notice), *pauyiis* (apologize) | *nouhiį*, *pauyiisiį* | *noust*, *pauyiist* | singleton /s/ **breathes to /h/** before PROG; geminate/cluster /sː/ resists (*thokssiį*); PRET *‑t* |
+| S sibilant /s sː/ | *nous* (notice), *paayiis* (apologize) | *nouhiį*, *paayiisiį* | *noust*, *paayiist* | singleton /s/ **breathes to /h/** before PROG; geminate/cluster /sː/ resists (*thokssiį*); PRET *‑t* |
 | Sh /ʃ/ | *rheash* (cherish) | *rheashiį* | *rheasht* | /ʃ/ kept; PROG suffix, PRET *‑t* |
 | W /w̩/ (‑er) | *bekw* (bicker), *ṙinnw* (wonder) | *bekṙiį*, *ṙinzṙiį* | *bekw*, *ṙinnw* | **linking-r returns** before PROG (→ /‑rːı̃/); PRET covert in citation, rhotic resurfaces intervocalically under further suffix (*bemmoṙet*) |
-| W /w̩/ (‑le) | *barnkw* (barnacle) | *barnklm* | *barnklt* | **lateral returns** — not rhotacism (resolves the survey's open ‑le question) |
+| W /w̩/ (‑le) | *baenkw* (barnacle) | *baenklm* | *baenklt* | **lateral returns** — not rhotacism (resolves the survey's open ‑le question) |
 
 **Infixation — phrasal and object-incorporating stems.** Where the stem is a fused GA verb-plus-particle or verb-plus-object, the increment is **infixed at the root–particle seam**, not suffixed: PROG infixes the nasal **‑n‑**, PRET infixes the coronal **‑t‑**.
 
@@ -223,7 +268,7 @@ The June 2026 **B12 elicitation** (battery: every verb lemma in `dictionary.md` 
 |---|---|---|
 | *piquo* (pick out) | *pikno* | — |
 | *beassou* (pass out) | *beassnou* | *beastou* |
-| *baurziį* (barge in) | *baurzniį* | *baurztiį* |
+| *baarziį* (barge in) | *baarzniį* | *baarztiį* |
 | *pikwp* (pick up) | *piknip* | *pikxp* |
 | *toutw* (total to) | *tolntw* | *toultw* |
 | *rhequothw* (check off) | *rheknothw* | *rhektothw* |
@@ -246,7 +291,7 @@ An ideophone (§12; `ideophones.md`) is not confined to following the quotative 
 
 <!-- example: E003 | -gesture -->
 <!-- preview E003 · auto-generated from examples.md · do not edit -->
-> *Ṙii riausels rékriiahii nopiiem.*  
+> *Ṙii riaasels rékriiahii nopiiem.*  
 > We got-our-selves yicketty-yacking in-the-P.M.  
 > 1PL get.oneself.IPFV chat.IDEO-CONCORD evening  
 > "We were chatting in the evening."  
@@ -263,6 +308,159 @@ This is the productive bridge between the expressive layer and the verbal system
 
 The frame *ohean* carries the volition and the frame aspect (habitual); the main verb carries the progressive-shaped concord. The pronoun and frame forms are attested (§2.4, §5.2); the main verb is a placeholder. For fuller assembled clauses, see §15 (A clause, assembled).
 
+### 4.4 Choosing a frame in context
+
+**Status:** **[Provisional]**
+
+The same event takes a different frame in a different situation. The choice tells the listener how the speaker stood toward the event, and often something about the occasion itself. Five situations for "I left the party," as the author frames them:
+
+| Situation | Choice | What it conveys |
+|---|---|---|
+| The speaker planned to leave at nine, and did | went ahead and left | a decision carried out |
+| The speaker was enjoying it and had to tear themselves away | got myself to leave | effort against a pull |
+| The speaker stepped out for air and never went back | ended up leaving | an outcome no one planned |
+| The speaker was on the way out when a friend arrived | got myself leaving when… | the background to another event |
+| Someone asks when the speaker left; nothing special happened | went ahead and left, *or* got myself to leave | the first: leaving was the speaker's own doing; the second: the party was fun |
+
+`[Placeholder: GA calques; conlang surface forms pending. Attested nearby: *beąhen splix* "went ahead and left" (E007), *enniip ounohean splitn* "ended up going ahead and leaving" (E005)]`
+
+**No choice is empty.** Even the last situation, a plain report, leaves a faint trace of the speaker's stance. *Got myself to leave* says nothing about the party, yet the listener infers a good one, because leaving took effort.
+
+**Frames combine when one is not enough.** For leaving without a goodbye when the host is hurt, the author finds no single best choice. Go-ahead with an explanation is the likeliest; *ended up going ahead and leaving* and *went ahead and got myself to leave* are also possible, depending on the context. The first combination is attested (E005). The second, go-ahead over get-oneself, is not yet attested in the conlang. **[Open]** For the order of frames, see §4.7.
+
+**Open questions.**
+
+- Whether the inferences in the table hold for other verbs, and for subjects other than the speaker. **[Open]**
+- How frame choice manages blame and apology. **[Open]**
+- Whether go-ahead over get-oneself is well-formed in the conlang. **[Open]**
+
+### 4.5 The end-up frame
+
+**Status:** **[Provisional]**
+
+The end-up frame presents an event as an outcome the subject did not seek.
+
+> *Énrp beassnou.*
+> Ended-up passing-out.
+> "(I) ended up passing out."
+
+**Forms.** Directly before a verb or a noun the frame is *énrp* "ended up": *Énrp beassnou* "ended up passing out." Before another frame or a location phrase, the attested form is *enniip*, with non-past *enp*. No form marks person: the frame reports an outcome without saying whose. A strong pronoun supplies the person when it matters, as *ą baayen* "on my end" does in E047.
+
+The non-past combines freely with habitual and future time adverbs; the past asserts a realized state of affairs. `[Placeholder: adverb-combination examples pending — "always end up …", "tomorrow, probably end up …" attested as judgments only]`
+
+**What follows it.**
+
+| What follows | Meaning | Example |
+|---|---|---|
+| A verb with progressive-shaped concord | an event that befell the subject | *Énrp beassnou* "ended up passing out" |
+| A noun, with *with* | unsought possession | *Énrpth…* "ended up with…" |
+| A location phrase | an unsought state | *Enniip aą osquihii hii, o hitsn* "the kitchen ended up clean" (literally "on the squeaky side") |
+| A go-ahead verb | an unsought outcome of deliberate acts | *Enniip ounohean splitn* (E005) |
+| A get-oneself verb | the same, with reluctance or effort | *Enniip remmaseto split* "I ended up leaving" |
+
+With a second frame inside:
+
+<!-- example: E005 -->
+<!-- preview E005 · auto-generated from examples.md · do not edit -->
+> *Enniip ounohean splitn.*  
+> Ended-up going-ahead-and splitting.  
+> MP.ENDUP.PST LVC.VOL.IPFV split-CONCORD  
+> "It ended up that (they) went ahead and left."  
+<!-- /preview -->
+
+Whatever verb form comes next is progressive or imperfect, whatever the time of the event. The main verb takes progressive-shaped concord (*beassou*, *beassnou*), and an inner frame stands in the imperfect: *beąhen splix* "went ahead and left," but *enniip **ounohean** splitn*.
+
+**Function.** End-up has two effects, and both are stronger than their get-oneself counterparts (§3.3):
+
+- **Volition is denied.** The frame is the natural one for events the subject has no part in willing, such as falling asleep and drifting off, and for things no one sets out to get. "I ended up with the flu" takes it, and the get-oneself version is rejected: \**Rímmasea thlii* "got myself the flu."
+- **The result leans bad.** "Ended up noticing the bird" suggests the speaker would rather not have seen it. The lean is not a requirement: "the kitchen ended up clean" reports nothing bad.
+
+With an act of speaking, the frame also draws out the lead-up, the run of circumstances that ended in the outburst. Whether it does so with other verbs is **[Open]**.
+
+> *Origin.* The frame began as a marker above the clause. GA *(it) ended up* was a matrix clause, and its descendant *enniip* scaffolded a whole clause, as the matrix particles still do (§11). A clause already has a frame of its own, which is why *enniip* stands before a second frame in *enniip ounohean splitn*. The marker has since shifted down into the frame position, where it takes a verb directly (*énrp beassnou*) or a noun (*Énrpth…*). The stacked sentences preserve the older pattern. The shift runs from clause to verb phrase, and the verb keeps the imperfect or progressive shape that the marker always required.
+
+> *Analytical note.* That required shape recalls the conjunct order of Algonquian languages such as Ojibwe, where a subordinating element selects a dedicated dependent verb form.
+
+**Open questions.**
+
+- **The older pattern today.** Whether *enniip* + framed verb is still in ordinary use beside *énrp* + verb, and whether the two mean different things. **[Open]**
+- **Énrp and enniip.** Whether these are two forms with separate jobs or one form in two spellings, and what the non-past before a verb is. **[Open]**
+- Whether the past and non-past forms mark tense, as they appear to, when the other frames mostly mark aspect (§9.7). **[Open]**
+
+### 4.6 The get frame
+
+**Status:** **[Provisional]**
+
+The get frame, without *-self*, has its subject bring something about for someone or something else.
+
+<!-- example: E045 -->
+<!-- preview E045 · auto-generated from examples.md · do not edit -->
+> *riusto bekw, o ba'ųií.*  
+> Got-us-to bicker, the money  
+> "Money got us arguing."  
+<!-- /preview -->
+
+Here *rius* is "got us": the money is the cause, and the people arguing are the ones affected.
+
+**The pronoun inside the frame is the object.** This separates get from get-oneself, whose pronoun matches the subject: *ritm* is "(someone) got **them**," *ritmse* is "**they** got themselves."
+
+**Forms.** The forms are the get-oneself forms (§3.7) minus the reflexive, with the same vowels: *re-* habitual, *ri-* past.
+
+| | Habitual, command | Ongoing | Past | Evidence |
+|---|---|---|---|---|
+| *get* | *rex* | — | *rix* | author ruling: final /t/ is /ʔ/, also before a vowel-initial word |
+| *get it* | *reax* | — | — | attested (E056) |
+| *get them* | *retm* | *retnm* | *ritm* | past attested (E016); ongoing by author ruling |
+| *get us* | *reus* | — | *rius* | past attested before *-to* (E045) |
+| *get me* | *remii* | — | *rímmii* | past by author ruling; *remii* derived (*mii* "me" is attested in *reato mii* "get it to me") |
+| *get you* | *reshi* | — | *rishi* | derived |
+
+Subtraction alone gives the right form where the reflexive contains an object pronoun (*retmse* "get themselves" gives *retm*; *reatse* "get itself" gives *reat*, word-final *reax*). It does not where the reflexive contains a possessive (*my-self*, *our-selves*), so *me* and *us* take their object forms. Even then the past "got me" is not predicted: it is *rímmii*, with a double *m* and an acute on *rím-*, the syllable that takes stress when the frame has any (§4.1). *Retnm* "getting them" has an *-n-* that its reflexive partner *retmmse* lacks. The derived cells are therefore guesses until each is confirmed.
+
+**Function.** What follows the frame decides what is brought about:
+
+| What follows | Meaning | Example |
+|---|---|---|
+| A person + a verb | make someone do it | *riusto bekw, o ba'ųií* "money got us arguing" (E045) |
+| A person + an emotion verb | make someone feel it | *retsmiio emhiiy* "(this tune) gets me to smile" |
+| A person + a noun | give | *Ritm o ṙémstwé* "got them the book" (E016, §13.2) |
+| A thing + a place or person | take, bring | *reax oudhea* "take it there" (E056); *reato mii* "bring it to me" (E055) |
+| A place alone | go, come | *Rex outo ṙeiiém ṙilqui?* "Get over here real quick?" `[Placeholder: constructed]` |
+
+As a command, get is softer than get-oneself (§14).
+
+**An omitted subject is recovered from context, and is "I" by default.** Out of context, *Ritm o ṙémstwé* means "(I) got them the book"; in context the giver can be anyone. Omission therefore does not make a passive: a giver is always understood. The nearest thing to a passive is the get-oneself frame with passive-shaped concord (§4.2).
+
+**Open questions.**
+
+- **Bare get with a noun.** GA *got the flu* has no *-self* and no one else affected; it is neither get-oneself nor causative. Whether the conlang has this use (*rix* + noun, "come to have") is undecided; for unsought things the end-up frame is the better fit. **[Open]**
+- **A mark for the subject.** The *-s-* of *retsmiio* "gets me to" looks like the ending of GA *gets*, which would make it the one get form that marks its subject as well as its object. Neither derived *remii* nor *rímmii* has such a mark. **[Open]**
+- **An unnamed cause.** "Got me eating the vegetables" (GA calque) leaves the cause unspecified. Whether the conlang allows it, against the "I" default, is untested. **[Open]**
+- The ongoing forms (*getting*) other than *retnm* "getting them". *Retnm* and *retnaseas* "getting ourselves" both point to *retn-*. **[Open]**
+- Whether "get me" and "get you" double their consonant as *rímmii* does. **[Open]**
+- The unconfirmed past of *get it*. **[Open]** `[Lexicon: rex and its series not yet entered, apart from pointer entries for retm and rímmii]`
+
+### 4.7 The four frames together
+
+**Status:** **[Provisional]**
+
+**Order.** A clause can stack its frames, and the outer one qualifies the inner: **end-up > go-ahead > get-oneself or get**. End-up over go-ahead and end-up over get-oneself are attested, in the pattern that preserves end-up's older place above the clause (§4.5). Because get-oneself and get differ only in whom they act on, they fill one position and should not combine with each other. Stance over get ("ended up getting her upset") is predicted and unattested. **[Open]**
+
+**Across meanings.** The same four-way choice runs through possession, location, emotion and action. GA calques stand in quotation marks where no conlang form is attested:
+
+| | Go-ahead | End-up | Get-oneself | Get |
+|---|---|---|---|---|
+| **Possession** (§13) | choose: "went ahead with the golden retriever" | have, unsought: *Énrpth…* "ended up with…" | have: *Rímmasea beikw* (E015) | give: *Ritm o ṙémstwé* (E016) |
+| **Location** | set off: *beąhen splix* "went ahead and left" (E007) | land somewhere, unsought: "ended up at school" | get there: "got myself home" | bring, take: *reax oudhea* (E056) |
+| **Emotion** | choose to dwell in it: *ounahean rheashiię·aa* "consciously cherishing it all" | feel it unbidden, usually a bad feeling: "ended up upset" | be in it: *Rímmase rheashiię·aa* "I'm happy" | make someone feel it: *retsmiio emhiiy* "gets me to smile" |
+| **Action** | opt to do it: *beąhen splix* (E007) | do it without meaning to: *Énrp beassnou* "ended up passing out" | do it with effort or for oneself: *Rímmaseto o* (E025) | make someone do it: *riusto bekw* (E045) |
+
+Three limits keep the table from being fully regular:
+
+- **States are results.** The get-oneself column reads as a state ("have," "be at") only in the past cell, where having got something amounts to having it. The ongoing cell means acquiring or approaching (§13.1).
+- **Being somewhere** has no attested get-oneself example; the attested ones are about movement (*reshiseto ṙeiiém*, E051). Plain existence goes to *pons* (§4.1).
+- **Go-ahead emotions need an activity verb.** The frame rejects true statives (§2.3), so *rheash* "cherish" is possible where "be happy" is not (§6.1).
+
 ---
 
 ## 5. The Pronominal System
@@ -275,12 +473,13 @@ This holds for the **weak pronouns**, described here. The **strong pronouns** ca
 
 ### 5.1 Overview and asymmetry
 
-GO-AHEAD and GET-ONESELF pattern differently with respect to what they agree with:
+The frames differ in what they agree with:
 
 - **GO-AHEAD** (go-ahead frame) agrees for **animacy only**, and only at the habitual cell (§2.4). All other cells are invariant; the pronoun supplies person/number.
+- **END-UP** (end-up frame) does not agree at all (§4.5), and **GET** (get frame) marks its object, not its subject (§4.6).
 - **GET-ONESELF** (get-oneself frame) agrees for **full person and number** across all cells (§3.7). Both the pronominal and frame forms are person-anchored, doubly anchoring the predicate to its subject.
 
-This asymmetry follows from the GA sources: *go ahead and-* did not encode person/number robustly, while *get oneself-* contains the reflexive, which is person-anchored by definition.
+The contrast between the first and last follows from the GA sources: *go ahead and-* did not encode person/number robustly, while *get oneself-* contains the reflexive, which is person-anchored by definition.
 
 ### 5.2 Weak (clitic) pronouns
 
@@ -307,8 +506,8 @@ The 1SG form is irregular for its GA source (weak pronouns are always unstressed
 | 2SG | *ṙia* | — |
 | 3SG | *eiia* | *es* |
 | 1PL | *ṙiia* | — |
-| 2PL | *ṙiauä* | — |
-| 3PL | *eiiauä* | — |
+| 2PL | *ṙiaa·a* | — |
+| 3PL | *eiiaa·a* | — |
 
 In the imperfect construction, the pronoun takes the +be fusion and the frame appears in its bare gerund shape (*ounohean* for GO-AHEAD; the person-marked GET-ONESELF form for the get-oneself frame).
 
@@ -372,7 +571,7 @@ The weak paradigm is **defective** at several modal cells: 2PL and 3PL are syncr
 
 ### 5.3 Strong (tonic) pronouns
 
-The strong pronouns (*bayen ~ bauyen* "on my end," *yoen*, *theren*, *nitsen*, *nauen*) carry none of the weak pronouns' fusions. They mark emphasis, possession and topic frames, tag right-dislocated topics (§5.4), and buffer stacked matrix particles (§11). A strong pronoun sets a discourse frame that the clause's weak pronoun and frame fill in. The paradigm, its readings and its open questions are in `language_reference.md` §3.5.
+The strong pronouns (*bayen ~ baayen* "on my end," *yoen*, *theren*, *nitsen*, *naaen*) carry none of the weak pronouns' fusions. They mark emphasis, possession and topic frames, tag right-dislocated topics (§5.4), and buffer stacked matrix particles (§11). A strong pronoun sets a discourse frame that the clause's weak pronoun and frame fill in. The paradigm, its readings and its open questions are in `language_reference.md` §3.5.
 
 ### 5.4 Left dislocation and resumptive pronouns
 
@@ -433,7 +632,7 @@ A WERE-based irrealis particle is hypothesized on the basis of GA *if I were, as
 
 When the meaning is a state — feelings, attitudes, internal conditions — the go-ahead frame is unavailable, and the get-oneself frame is available only in restricted form (§3.6). Speakers reach for one of three constructional strategies. This section treats them as a unified set of resources, without yet committing to whether they are part of the same broader system as the morphological paradigm (§9.2).
 
-All examples in this section are GA-calque placeholders; conlang surface forms await lexicon derivation. `[Placeholder: all §6 example sentences]`
+Unless marked as conlang forms, the examples in this section are GA-calque placeholders awaiting lexicon derivation. `[Placeholder: §6 calques]`
 
 ### 6.1 Activity-coercion
 
@@ -458,9 +657,13 @@ A pragmatic question the construction has to handle: whether the promoted stimul
 
 ### 6.3 Causative
 
-A periphrastic strategy. The causative reuses the get-oneself paradigm's *get X to V* shape with a third-party causer in the *get*-slot.
+The get frame (§4.6) with an emotion or its outward sign: the trigger is the subject, and the one who feels it is the object.
 
-> *the math professor, they get me to pass out all the time* — the auto-causative *I get myself to pass out* with an external subject.
+> *Nous thių, retsmiio emhiiy.*
+> You-know tune, gets-me-to smile.
+> "I like this song." (literally "this tune gets me to smile")
+
+> *the math professor, they get me to pass out all the time* — against *I get myself to pass out*, where cause and sleeper are one person.
 > *Emma, they get me to smile all the time* — used where GA might say *I like Emma*.
 
 The causative externalizes the trigger as an agent acting on the experiencer, where stimulus-promotion (§6.2) externalizes the trigger as a quality of the stimulus. The two strategies are not synonymous even when targeting the same GA gloss; they package the relationship differently.
@@ -469,7 +672,7 @@ The causative requires an action-host main verb, since *get X to V* selects for 
 
 ### 6.4 Idiom-level frame blocking
 
-At least one idiom blocks the volitional axis as a unit even though its parts do not. The negated-possession idiom *oo rius* "out of juice" (≈ tired, depleted) accepts the get-oneself frame (*Rimmase oo rius* "I got worn out"), the become-verb (*Benh oo rius*), bare predication (*Au oo rius a bauyen* "all out of juice, on my end"), and the imperfect (*Em oun oo rius* "I'm running out of juice") — but not the go-ahead frame. Ordinary "on the X side" adjectival predication, by contrast, combines with both axes. Blocking at the idiom level rather than the verb level is a phenomenon class of its own. **[Open: collect further idiom-level blocks before generalizing]** `[Lexicon: rius, oo not yet entered]`
+At least one idiom blocks the volitional axis as a unit even though its parts do not. The negated-possession idiom *oo ryuus* "out of juice" (≈ tired, depleted) accepts the get-oneself frame (*Rímmase oo ryuus* "I got worn out"), the become-verb (*Benh oo ryuus*), bare predication (*Aa oo ryuus a baayen* "all out of juice, on my end"), and the imperfect (*Em oun oo ryuus* "I'm running out of juice") — but not the go-ahead frame. Ordinary "on the X side" adjectival predication, by contrast, combines with both axes. Blocking at the idiom level rather than the verb level is a phenomenon class of its own. **[Open: collect further idiom-level blocks before generalizing]** `[Lexicon: oo not yet entered]`
 
 ### 6.5 Open structural questions about the strategies
 
@@ -493,7 +696,7 @@ The construction stacks the **recognitional marker** (REC, *th ~ y*, from GA *th
 
 <!-- example: E004 -->
 <!-- preview E004 · auto-generated from examples.md · do not edit -->
-> *Rimmase ię thrishs, o bayen, een een.*  
+> *Rímmase ię thrishs, o bayen, een een.*  
 > Got-myself doing the-dishes, on my-end, again and again.  
 > 1SG.LVC.NVOL.PST do.CONCORD REC dish-ITER on 1SG.end again again  
 > "I got (myself) doing the dishes, on my end, again and again."  
@@ -526,19 +729,19 @@ This section is the descriptive home for the lexicon-side facts that bear on whi
 
 ### 8.1 Three relationships between verbs and the volition contrast
 
-Verbs sit in one of three relationships to the volition system, a property of the verb's inherent semantics interacting with the go-ahead/get-oneself contrast.
+Verbs sit in one of three relationships to the volition system, a property of the verb's inherent semantics interacting with the contrast between go-ahead and the less volitional frames.
 
-**Polysemy-resolving.** GA already lexicalized two semantically related events under one form, and the conlang's frame choice disambiguates. *beassou* (< *pass out*): go to bed (go-ahead) vs. fall asleep (get-oneself, happenstance). This category is small and found, not constructed — the verbs are inherited from GA's polysemy. Likely candidates: *fall, catch, drop, lose, take, get*.
+**Polysemy-resolving.** GA already lexicalized two semantically related events under one form, and the conlang's frame choice disambiguates. *beassou* (< *pass out*): go to bed (go-ahead) vs. fall asleep (end-up: *énrp beassnou*, §4.5). This category is small and found, not constructed — the verbs are inherited from GA's polysemy. Likely candidates: *fall, catch, drop, lose, take, get*.
 
-**Aspectual-shift.** The two frames do not name different events; the get-oneself reading shifts the aspectual profile of the same event. The go-ahead cell tends to be punctual, agentive, bounded; the get-oneself cell processual, stative-like, unbounded. *remember*: deliberate retrieval (go-ahead) vs. involuntary slide into a state of remembering (get-oneself, happenstance). Cognitive and perceptual verbs (*notice, realize, see, understand, learn, recognize*) are typical here.
+**Aspectual-shift.** The two frames do not name different events; the get-oneself reading shifts the aspectual profile of the same event. The go-ahead cell tends to be punctual, agentive, bounded; the get-oneself cell processual, stative-like, unbounded. *remember*: deliberate retrieval (go-ahead) vs. a memory surfacing without quite being sought (get-oneself, §3.3). Cognitive and perceptual verbs (*notice, realize, see, understand, learn, recognize*) are typical here.
 
-**Attitudinal.** The frame choice does evaluative work: same action, different framing of how the subject came to be doing it. *chit-chat*: a deliberately maintained Sunday routine (go-ahead) vs. getting roped into one at the store (get-oneself, happenstance). Most of the verb stock lives here.
+**Attitudinal.** The frame choice does evaluative work: same action, different framing of how the subject came to be doing it. *chit-chat*: a deliberately maintained Sunday routine (go-ahead) vs. finding oneself in the middle of one at the store (get-oneself, backdrop). Most of the verb stock lives here.
 
 The proportions matter: polysemy-resolving is small and closed; attitudinal is the workhorse open category.
 
 ### 8.2 Stative verbs
 
-Stative verbs (*know, want, have, be*) need a principled handling decision before entering the system — they do not sit in the go-ahead frame at all, and the get-oneself frame gives them only restricted access (happenstance, threshold, backdrop, but not self-benefit; §3.6).
+Stative verbs (*know, want, have, be*) need a principled handling decision before entering the system — they do not sit in the go-ahead frame at all, and the get-oneself frame gives them only restricted access (threshold and backdrop, but not self-benefit; §3.6).
 
 The three stative-domain strategies (§6) handle most of the territory the morphological paradigm cannot host. Many stative meanings will end up expressed via the strategies rather than by direct stative entries; the bare lexical stative (the *ṙiiynii* class, "need/want") is reserved for the irreducibly internal cases. How statives that resist all three strategies are handled — suppletion, simply not framing, or some other mechanism — is **[Open]**.
 
@@ -564,18 +767,11 @@ Three semantic shift patterns recur across these processes: **narrowing** (a bro
 
 Several questions about the system's structure are explicitly held open. They are not gaps to be filled by guessing; they are questions waiting on data.
 
-### 9.1 Are the four readings a unified semantic class?
+### 9.1 Are the three readings a unified semantic class?
 
-Happenstance, self-benefit, threshold, and backdrop share a frame (the get-oneself paradigm) and a selection mechanism (frame aspect × concord shape). Whether they share a *semantic dimension* is unclear.
+They appear to be: backdrop, self-benefit and threshold each leave the subject's volition present and diluted (§3.3). It is met by resistance (self-benefit), still on its way (threshold), or out of the spotlight (backdrop). None denies it, which is the end-up frame's work. **[Provisional]**
 
-Three of them can be ordered roughly along a scale of how the subject's agency is qualified — agency removed (happenstance), agency on a trajectory (threshold), agency turned inward and effortful (self-benefit). Backdrop is harder to place: it is about discourse status rather than agency per se, though one reading is that "agency backgrounded" is just discourse-framing seen from the agency side.
-
-Two views are live:
-
-- **Unified umbrella.** All four are forms of agency-modulation, with backdrop as the discourse-end of the dimension. This view supports a unifying term for the inventory.
-- **Co-grammaticalized.** Three are agency-modulation; backdrop is a discourse-framing function that shares morphology with the others by co-grammaticalization, as is typologically common. This view treats the inventory as a structural set, not a semantic class.
-
-Translation-task data are expected to bear on this — particularly whether backdrop surfaces in discourse contexts similar to the others or in distinctly narrative ones. **[Open]**
+One doubt remains. Backdrop also does a discourse job, setting a scene for another event, and may owe its place in the paradigm to that job more than to volition. Translation data should show whether it turns up in plain reports or only in narrative. **[Open]**
 
 ### 9.2 Are the stative-domain strategies part of the same broader system?
 
@@ -583,11 +779,11 @@ The strategies (§6) are functionally continuous with the morphological paradigm
 
 ### 9.3 Is the self-benefit reading on equal billing?
 
-The self-benefit reading is distinctive — the only reading that adds evaluative coloring rather than reducing or qualifying agency — and may also be the rarest. Whether to treat it as a full reading on equal billing or as a marked emphatic with a more specialized term depends on its frequency and contexts of use. **[Open]**
+The self-benefit reading is distinctive — the only reading that adds evaluative coloring rather than reducing or qualifying agency — and may also be the rarest. Whether to treat it as a full reading on equal billing or as a marked emphatic with a more specialized term depends on its frequency and contexts of use. The answer may be to divide it: benefit shows most clearly with a noun, effort with an infinitive-shaped verb (§3.3). **[Open]**
 
 ### 9.4 Are there readings the current inventory is missing?
 
-The four readings were identified through systematic exploration of the frame-aspect × concord-shape grid. Translation tasks may surface meanings the inventory cannot host gracefully — candidates noted include avertive (*almost V-ed*), evidential (*must have V-ed*), and try-but-fail. Whether any warrants a new reading, a new strategy, or simply lexical handling is **[Open]**.
+The readings were identified through systematic exploration of the frame-aspect × concord-shape grid. Translation tasks may surface meanings the inventory cannot host gracefully — candidates noted include the effortless completed event of *Rímmaseto nous* (§3.3), avertive (*almost V-ed*), evidential (*must have V-ed*), and try-but-fail. Whether any warrants a new reading, a new strategy, or simply lexical handling is **[Open]**.
 
 ### 9.5 Terminology status
 
@@ -595,11 +791,13 @@ The terminology in this document is tracked in `terminology-registry.md`, which 
 
 ### 9.6 Which frame is unmarked? **[Open]**
 
-§1 treats the go-ahead frame as the unmarked default, on the strength of its compact paradigm: deliberateness is one value, so the go-ahead side does one thing. Translation practice points the other way, though not all the way. For an everyday clause where volition is beside the point (*I'm walking to the store*), the get-oneself frame jars least. Its colorings are several and mild (light self-benefit, some effort put in, an informal, folksy register). Because none dominates it reads loosely, but it still produces awkward moments: it is less marked, not unmarked. The go-ahead frame carries one strong coloring and asserts it every time, presenting the event as a decision: *Ounahe eth X* "(I'm) going ahead with X" is what a customer says once a flavor is chosen (lesson pattern, `drafts/chapter-1-ice-cream-sketch.md`; `[Lexicon: form not yet canon]`). The end-up particle (§11) is marked wherever it appears. Three observations bear on the question:
+The compact paradigm makes the go-ahead frame one candidate: deliberateness is one value, so the go-ahead side does one thing. Translation practice points the other way, though not all the way. For an everyday clause where volition is beside the point (*I'm walking to the store*), the get-oneself frame jars least. Its colorings are several and mild (light self-benefit, some effort put in, an informal, folksy register). Because none dominates it reads loosely, but it still produces awkward moments: it is less marked, not unmarked. The go-ahead frame carries one strong coloring and asserts it every time, presenting the event as a decision: *Ounaheth X* "(I'm) going ahead with X" is what a customer says once a flavor is chosen (lesson pattern; E064). The end-up frame (§4.5) is marked wherever it appears. Three observations bear on the question:
 
 - **Paradigm shape cuts both ways.** A defective paradigm more often marks the marked member of a pair. The go-ahead frame lacks a perfect (§2.2) and agrees only for animacy (§2.4); the get-oneself frame agrees for full person and number (§3.7).
 - **Corpus frequency is not yet informative.** The two frames occur about equally often in `examples.md`, but the translation exercises were built to test the frames, so their frequency says little about everyday use.
-- **The default reading would need restating.** The happenstance reading (§3.3) describes an event that befell the subject, which does not fit a plain *I'm walking to the store*. A get-oneself that recedes this way could be a faded happenstance, a blend of mild colorings, or a reading the inventory lacks (§9.4).
+- **A plain report accepts both frames.** Asked when they left, with nothing special to signal, the author accepts go-ahead and get-oneself alike, each with a faint coloring of its own (§4.4). That supports "less marked, not unmarked" and suggests there may be no neutral frame to find. **[Provisional]**
+- **The exercise notes also favor go-ahead in places.** Under the end-up frame, with "the dishes," and with *baarziį* "come in," the author's notes call go-ahead the more neutral choice. Which frame is less marked may vary with the verb and the construction.
+- **Diluted volition fits a plain report.** The frame's core value (§3) leaves the subject's will present and out of the foreground, which suits *I'm walking to the store* better than a decision or an accident does.
 
 > *Origin.* The register coloring traces to the reflexive in GA *get oneself-*, folksy in GA itself (*got myself a truck*); its self-interest is the same dative-of-interest force that the self-benefit reading carries at full strength (§3.3).
 
@@ -607,7 +805,7 @@ The question wants elicitation that puts one clause under several contexts and c
 
 ### 9.7 Is the past cell tense or aspect? **[Open]**
 
-Both frames have a cell labelled *past* (*beąhen* "went ahead and," *rimase* "got myself"). The label leaves open what the cell means: that the event lies in the past (**tense**), that it is viewed as a completed whole (**perfective** aspect), or that its result still holds (**perfect** aspect). The two frames may not agree.
+The go-ahead and get-oneself frames each have a cell labelled *past* (*beąhen* "went ahead and," *rimase* "got myself"). The label leaves open what the cell means: that the event lies in the past (**tense**), that it is viewed as a completed whole (**perfective** aspect), or that its result still holds (**perfect** aspect). The two frames may not agree.
 
 The first evidence is a pair of author judgements on GA calques with *now*:
 
@@ -639,7 +837,7 @@ A form that passes both *now* and *yesterday* is an ordinary outcome: French *je
 
 **Status: [Provisional — the polarity dimension predates the §2–3 paradigm structure and awaits reconciliation with it; see the analytical note below.]**
 
-The system has a **polarity** dimension (positive vs. negative) alongside volition. The two negative values grammaticalized from distinct GA source phrases, each pairing with one paradigm side:
+The system has a **polarity** dimension (positive vs. negative) alongside volition. The two negative values grammaticalized from distinct GA source phrases, one pairing with go-ahead and one with get-oneself. How the end-up and get frames negate is **[Open]**.
 
 | | Positive | Negative |
 |---|---|---|
@@ -667,43 +865,13 @@ Open questions:
 
 ### 10.2 The reconciliation problem
 
-> *Analytical note.* The polarity framework above was developed before the §2–3 paradigm structure (three go-ahead cells; six productive get-oneself cells with readings) and has not yet been integrated with it. Specific tensions: (1) the four-cell grid uses a binary contrast — how does polarity distribute over the richer paradigms; does each productive cell have a negative counterpart, or is polarity more selective? (2) *pass on-* and *not quite-* are GA periphrases on the same model as the frame sources — are they frames in their own right, with their own aspect grids, or polarity markers within the existing frames? **[Open]** (3) How does each reading negate — does happenstance negate as "didn't happen to V," as "happened to not-V," or both? (4) How do the stative-domain strategies interact with negation? **[Open]** The polarity dimension is one of the conlang's distinctive features and is not being deprecated; it needs re-fitting to the more articulated paradigm structure.
+> *Analytical note.* The polarity framework above was developed before the §2–3 paradigm structure (three go-ahead cells; six productive get-oneself cells with readings) and has not yet been integrated with it. Specific tensions: (1) the four-cell grid uses a binary contrast — how does polarity distribute over the richer paradigms; does each productive cell have a negative counterpart, or is polarity more selective? (2) *pass on-* and *not quite-* are GA periphrases on the same model as the frame sources — are they frames in their own right, with their own aspect grids, or polarity markers within the existing frames? **[Open]** (3) How does each reading negate — does backdrop negate the activity or the scene it sets? (4) How do the stative-domain strategies interact with negation? **[Open]** The polarity dimension is one of the conlang's distinctive features and is not being deprecated; it needs re-fitting to the more articulated paradigm structure.
 
 ---
 
 ## 11. The matrix particles
 
-A small class of particles places a whole clause inside a modal or evidential frame — that something merely *ended up* so, that the speaker *knows* it, *needs* it, *gathers* it to be so, or, summing up, that *in short* it is so. These are the **matrix particles** (informally, *scaffold particles*): each colors everything that follows it, and each sits at the front of its clause.
-
-<!-- example: E005 -->
-<!-- preview E005 · auto-generated from examples.md · do not edit -->
-> *Enniip ounohean splitn.*  
-> Ended-up going-ahead-and splitting.  
-> MP.ENDUP.PST LVC.VOL.IPFV split-CONCORD  
-> "It ended up that (they) went ahead and left."  
-<!-- /preview -->
-
-The class is defined **syntactically**, by two diagnostics: a matrix particle takes **clause scope** (it colors a whole clause, not one constituent) and a **fixed clause-initial position**. Membership does not turn on what the particle is made of — most members are eroded GA matrix clauses (*it ended up…, I know that…, what I need is…*), but at least one, the summary particle, descends from an adverbial phrase with no verb in it at all (§11.5).
-
-Two further facts matter. First, the class is the **home of the language's clearest tense contrast**. The rest of the verbal system runs mostly on aspect, carried by the weak pronouns (§5.2) and the frames, though the frames' past cells may carry some tense too (§9.7, **[Open]**). The members descended from a finite GA clause carry a past/non-past contrast inherited from it — though, as the syntactic criterion implies, not every member does (the guess and summary particles are tenseless). Second, the particles are unmarked for **person** — *enniip* reports an outcome without saying whose.
-
-### 11.1 Forms
-
-| Member | Non-past | Past | GA source | Meaning |
-|---|---|---|---|---|
-| end-up particle | *enp* | *enniip* | *(it) end(ed) up …* | happenstance outcome |
-| know-that particle | *no* | *nii* | *(I) know/knew (that) …* | knowledge, awareness |
-| really-need particle | *ṙi·iiniies* | *ṙi·iiniir·ros* | *what I need(ed) is …* | desire; weak obligation |
-| guess particle | *res* | — *(tenseless)* | *I guess …* | indirect evidence: hearsay or inference |
-| summary particle | *nóus·shé* | — *(tenseless)* | *in a nutshell …* | summation; "in short" |
-
-The really-need particle has a reduplicated intensive, *ṙi·ii·ṙii·niies*, from GA *what I **really** need is …*. The guess particle is tenseless because its source, GA *I guess*, has converged in form with *I guessed* — there is no surface contrast left to carry tense (§11.5). `[Lexicon: all five members pending dictionary entries]`
-
-### 11.2 Function
-
-Among the three members that carry tense, the contrast is **privative**: the non-past member is unmarked and combines freely with habitual and future time adverbs, while the past member asserts a realized state of affairs. `[Placeholder: adverb-combination examples pending — "always end up …", "tomorrow, probably end up …" attested as judgments only]` The guess and summary particles have no such contrast (§11.1).
-
-The really-need particle codes want and, more weakly, must:
+A small class of particles places a whole clause inside a modal or evidential frame — that the speaker *knows* it, *needs* it, *gathers* it to be so, or, summing up, that *in short* it is so. These are the **matrix particles** (informally, *scaffold particles*): each colors everything that follows it, and each sits at the front of its clause.
 
 <!-- example: E006 -->
 <!-- preview E006 · auto-generated from examples.md · do not edit -->
@@ -712,6 +880,27 @@ The really-need particle codes want and, more weakly, must:
 > MP.NEED LVC.VOL.HAB split-CONCORD  
 > "What I need is to leave."  
 <!-- /preview -->
+
+The class is defined **syntactically**, by two diagnostics: a matrix particle takes **clause scope** (it colors a whole clause, not one constituent) and a **fixed clause-initial position**. Membership does not turn on what the particle is made of — most members are eroded GA matrix clauses (*I know that…, what I need is…*), but at least one, the summary particle, descends from an adverbial phrase with no verb in it at all (§11.5).
+
+Two further facts matter. First, the class is the **home of the language's clearest tense contrast**. The rest of the verbal system runs mostly on aspect, carried by the weak pronouns (§5.2) and the frames, though the end-up frame has a tense pair of its own (§4.5) and the other frames' past cells may carry some tense too (§9.7, **[Open]**). The members descended from a finite GA clause carry a past/non-past contrast inherited from it — though, as the syntactic criterion implies, not every member does (the guess and summary particles are tenseless). Second, the particles are unmarked for **person**.
+
+### 11.1 Forms
+
+| Member | Non-past | Past | GA source | Meaning |
+|---|---|---|---|---|
+| know-that particle | *no* | *nii* | *(I) know/knew (that) …* | knowledge, awareness |
+| really-need particle | *ṙi·iiniies* | *ṙi·iiniir·ros* | *what I need(ed) is …* | desire; weak obligation |
+| guess particle | *res* | — *(tenseless)* | *I guess …* | indirect evidence: hearsay or inference |
+| summary particle | *nóus·shé* | — *(tenseless)* | *in a nutshell …* | summation; "in short" |
+
+The really-need particle has a reduplicated intensive, *ṙi·ii·ṙii·niies*, from GA *what I **really** need is …*. The guess particle is tenseless because its source, GA *I guess*, has converged in form with *I guessed* — there is no surface contrast left to carry tense (§11.5). `[Lexicon: all four members pending dictionary entries]`
+
+### 11.2 Function
+
+In the two members that carry tense, the contrast is **privative**: the non-past member is unmarked, while the past member asserts a realized state of affairs. The guess and summary particles have no such contrast (§11.1).
+
+The really-need particle codes want and, more weakly, must (E006, above).
 
 The **guess particle** *res* marks the clause as something the speaker holds at one remove — by hearsay or by inference, with no commitment to which (the source phrase *I guess* spans both, and so does the particle):
 
@@ -738,37 +927,37 @@ The **summary particle** *nóus·shé* caps a clause as a summation — "in shor
 ### 11.3 Distribution
 
 - **Position.** The matrix particle precedes the clause it scaffolds; a topic precedes the matrix particle: **topic particle > matrix particle > clause**.
-- **Aspect government.** Each tensed particle lexically specifies whether the scaffolded clause keeps its own aspect. The end-up particle forces the imperfect — the clause surrenders its aspect (*Beąhen splix* "went ahead and left," but *Enniip **ounohean** splitn*, with the imperfect frame). The know-that particle imposes nothing: *No ei beąhen splix* "I know that they went ahead and left." The government of the guess and summary particles is not yet surveyed (§11.7). **[Open]**
+- **Aspect government.** The know-that particle leaves the scaffolded clause its own aspect: *No ei beąhen splix* "I know that they went ahead and left." (Contrast the end-up frame, which forces the imperfect on the frame inside it, §4.5.) The government of the guess and summary particles is not yet surveyed (§11.7). **[Open]**
 - **Person.** Unmarked throughout. Ambiguity is resolved, when needed, by a strong-pronoun *on-X-end* phrase (`language_reference.md` §3.5), with flexible placement.
-- **Stacking.** Matrix particles stack over each other and under topics, but parseability demands strong-pronoun buffering between the layers; speakers avoid depth beyond two. Attested at depth two: *Resquo enniip ounohen splitm odheṙen* "I heard she ended up leaving," where the guess particle (merged with the quotation marker *quo*, see *Quotation*) scaffolds over the end-up particle, and the strong pronoun *odheṙen* buffers the join. **[Provisional]**
+- **Stacking.** A matrix particle can scaffold a clause that opens with the end-up frame: *Resquo enniip ounohen splitm odheṙen* "I heard she ended up leaving," where the guess particle is merged with the quotation marker *quo* (see *Quotation*) and the strong pronoun *odheṙen* supplies the person. Two matrix particles over one clause are not yet attested; the expectation is that they would need a strong pronoun between them to be understood. **[Open]**
 - **Questions.** The polarity-question particle *eá* applies to a scaffolded clause as to any other (§5.5). `[Placeholder: example pending]`
 - **Negation.** Interaction with the negators of §10 is undecided; the reduced negator *nokw* and the merged *resquo* are the first data (§11.7). **[Open]**
 
 ### 11.4 Interactions
 
-- **With the visibility particles.** The know-that particle is homophonous with the know-particle but syntactically distinct: matrix *no* takes a noun phrase or a full clause and yields a complete sentence; the topic particle's clausal form *noho* instead raises a topic the listener expects elaborated. The two can co-occur (*No Báuyá, no Báuyá* — topic, then assertion).
-- **With the frames.** The end-up particle supplies happenstance from above when the bare get-oneself frame under-delivers it (§4.2): *Enniip remmaseto split* "I ended up leaving."
-- **With the evidential division of labor.** Under the **guess particle**, the choice of visibility particle distinguishes perceptible from non-perceptible evidence: *Hiie ossii, res aų nibii hii* "Look at the outside — it looks nippy" versus *Nou ossii, res aų nibii hii* "You know the outside — it seems nippy." A personal or quoted source is added instead with the quotation marker *quo*, which fuses with *res* → *resquo* (see *Quotation*).
+- **With the visibility particles.** The know-that particle is homophonous with the know-particle but syntactically distinct: matrix *no* takes a noun phrase or a full clause and yields a complete sentence; the topic particle's clausal form *noho* instead raises a topic the listener expects elaborated. The two can co-occur (*No Báayá, no Báayá* — topic, then assertion).
+- **With the frames.** A particle precedes the whole stack of frames (§4.7).
+- **With the evidential division of labor.** Under the **guess particle**, the choice of visibility particle distinguishes perceptible from non-perceptible evidence: *Hiie ossii, res aą nibii hii* "Look at the outside — it looks nippy" versus *Nou ossii, res aą nibii hii* "You know the outside — it seems nippy." A personal or quoted source is added instead with the quotation marker *quo*, which fuses with *res* → *resquo* (see *Quotation*).
 - **With mood.** The really-need particle carries the desiderative territory §14 anticipates; the guess and know-that particles carry evidential territory.
 
 ### 11.5 Origin
 
-Most members fuse a GA matrix clause — finite verb included — into a single particle: *it ended up*, *I know that*, *what I need is*. That shared source is why the class is named for the *matrix* clause and why several members bear tense — the finite verb brought its past/non-past contrast along. But the source is a **correlate, not the membership criterion** (§11): the summary particle *nóus·shé* descends from the verbless adverbial *in a nutshell* yet behaves exactly like the others — clause-scoping and clause-initial — which is what shows the class to be held together by syntax rather than by etymology. The guess particle *res* is the revealing intermediate case: it comes from a finite clause (*I guess*) but is tenseless, because *I guess* and *I guessed* erode to the same form, leaving no contrast to inherit.
+Most members fuse a GA matrix clause — finite verb included — into a single particle: *I know that*, *what I need is*. That shared source is why the class is named for the *matrix* clause and why several members bear tense — the finite verb brought its past/non-past contrast along. But the source is a **correlate, not the membership criterion** (§11): the summary particle *nóus·shé* descends from the verbless adverbial *in a nutshell* yet behaves exactly like the others — clause-scoping and clause-initial — which is what shows the class to be held together by syntax rather than by etymology. The guess particle *res* is the revealing intermediate case: it comes from a finite clause (*I guess*) but is tenseless, because *I guess* and *I guessed* erode to the same form, leaving no contrast to inherit.
 
-The grammaticalization path is well-attested cross-linguistically. Latin American Spanish *dizque* (from *dice que* "says that") is a matrix verb fused with its complementizer into a hearsay particle — a close parallel to the guess particle, which covers the same hearsay-and-inference territory. The person syncretism follows from phonetic erosion at the pronominal slot: in *what I need is*, the GA pronouns */i, jɪ, ɛj, ɻi/* merge acoustically after /ɻ/ and before /iː/. The end-up particle's aspect government recalls the conjunct order of Algonquian languages such as Ojibwe, where a subordinating element selects a dedicated dependent verb form.
+One former member has moved on: the end-up marker shifted from above the clause into the frame position (§4.5). The path from matrix clause to particle is well attested cross-linguistically. Latin American Spanish *dizque* (from *dice que* "says that") is a matrix verb fused with its complementizer into a hearsay particle — a close parallel to the guess particle, which covers the same hearsay-and-inference territory. The person syncretism follows from phonetic erosion at the pronominal slot: in *what I need is*, the GA pronouns */i, jɪ, ɛj, ɻi/* merge acoustically after /ɻ/ and before /iː/.
 
 ### 11.6 Glossing
 
-Composite tags: `MP.ENDUP`, `MP.KNOW`, `MP.NEED`, `MP.GUESS`, `MP.SUMM`, with `.PST` on the past member of the three tensed particles (`MP.ENDUP.PST` = *enniip*). The guess and summary particles take no `.PST`.
+Composite tags: `MP.KNOW`, `MP.NEED`, `MP.GUESS`, `MP.SUMM`, with `.PST` on the past member of the two tensed particles. The end-up frame is still glossed `MP.ENDUP` / `MP.ENDUP.PST` in the examples, pending a retagging of all the frames. The guess and summary particles take no `.PST`.
 
 ### 11.7 Open questions
 
 Each probe below is a **designed test item, not attested data** — a sentence whose acceptability or reading would settle the question.
 
-- **Government class per particle.** Each matrix particle either forces an aspect on the clause it scaffolds (as the end-up particle forces the imperfect) or leaves the clause's own aspect intact (as the know-that particle does). Which behavior the really-need, guess, and summary particles show is unsurveyed. *Probe:* place a particle over the same clause in two aspects and see whether both survive — *Res beąhen splix* "guess she left" beside *Res ounohean splitn* "guess she's leaving"; if both stand with their aspect intact, *res* governs nothing, unlike *enniip*, which forces the imperfect. **[Open]**
+- **Government class per particle.** Each matrix particle either forces an aspect on the clause it scaffolds (as the end-up frame does to the frame inside it) or leaves the clause's own aspect intact (as the know-that particle does). Which behavior the really-need, guess, and summary particles show is unsurveyed. *Probe:* place a particle over the same clause in two aspects and see whether both survive — *Res beąhen splix* "guess she left" beside *Res ounohean splitn* "guess she's leaving"; if both stand with their aspect intact, *res* governs nothing, unlike *enniip*, which forces the imperfect. **[Open]**
 - **Negation interaction.** How the negators of §10 combine with a matrix particle is undecided: whether a negator can scope the particle itself ("it is not the case that one gathers…") or only the clause beneath it, and how the reduced negator *nokw* and the merged *resquo* behave. *Probe:* negate inside and, if possible, outside the scaffold — *Res nokw rin riiy* "guess it doesn't run" (negation under the particle) against any form that denies the gathering itself; whichever is grammatical fixes the scope. **[Open]**
-- **Stacking depth and ordering.** Matrix particles stack, buffered by strong pronouns (§11.3), but the maximum depth and whether the order is fixed are open. *Probe:* reverse an attested two-particle stack and push to three — beside attested *Resquo enniip … odheṙen* "I heard she ended up leaving," test *enniip resquo …* for a meaning difference, and add a third particle to find where parseability breaks. **[Open]**
-- **The summary particle's distribution.** Whether *nóus·shé* governs the aspect of its clause, and whether (and where) it stacks — in particular whether "in short" must sit outermost, summarizing a clause another particle has already scaffolded. *Probe:* *Nóus·shé enniip …* "long story short, she ended up…" — test whether the summary particle can sit above the end-up particle while the end-up's imperfect government still reaches the verb. **[Open]**
+- **Stacking depth and ordering.** Whether two matrix particles can scaffold one clause, in what order, and to what depth is open. *Probe:* put the guess particle over the know-that particle, with and without a strong pronoun between, then reverse them. **[Open]**
+- **The summary particle's distribution.** Whether *nóus·shé* governs the aspect of its clause, and whether (and where) it stacks — in particular whether "in short" must sit outermost, summarizing a clause another particle has already scaffolded. *Probe:* *Nóus·shé enniip …* "long story short, she ended up…" — test whether the summary particle can sit above the end-up particle while the end-up frame's imperfect still reaches the verb. **[Open]**
 
 ---
 
@@ -821,7 +1010,7 @@ A **direct** quote is set off by a clause-initial *quo* plus the opener *o*, and
 
 <!-- example: E012 -->
 <!-- preview E012 · auto-generated from examples.md · do not edit -->
-> *Benx odheṙen quo, o mau ouhen meikx.*  
+> *Benx odheṙen quo, o maa ouhen meikx.*  
 > (they)-went on-their-end quote, "Oh, Imma go-ahead-and make-it."  
 > say.PST 3SG.STR QUO, Q.OPEN 1SG LVC.VOL.HAB come-CONCORD  
 > "She was like, 'I'll come.'"  
@@ -857,7 +1046,7 @@ A **direct** quote is set off by a clause-initial *quo* plus the opener *o*, and
 - **Split TAM (confirmation).** The quotative confirms the language's division of labor: aspect is hosted on the weak pronoun (*ei*, *e*), while *o* stays the bare lexical verb — exactly the aspect-on-pronoun pattern of §5.2. The quotative carries no tense or aspect of its own.
 - **With the matrix particles.** After the guess particle, *quo* fuses with *res* → *resquo*, layering a personal/quoted source onto indirect evidence (§11.3–§11.4): *Resquo enniip ounohen splitm odheṙen* "I heard she ended up leaving."
 - **With the ideophone layer.** When *o* introduces no quoted content — the bare "say it / blurt it" use — the slot after it is filled obligatorily by an **ideophone** characterizing the manner of the act (as in §12.1's *ṙemmemmem*). The ideophone class, its phonotactics, and its co-speech gesture are described in `ideophones.md`.
-- **With the strong pronouns.** A left-dislocated strong pronoun (*bauyen*, *odheṙen*) frames a quote as a conversational turn or sets up a direct report (`language_reference.md` §3.5).
+- **With the strong pronouns.** A left-dislocated strong pronoun (*baayen*, *odheṙen*) frames a quote as a conversational turn or sets up a direct report (`language_reference.md` §3.5).
 - **The three *o*'s.** Quotative *o* (< *go*), the opener *o* (< *oh*), and the referential article *o* (< merged *the/a*) are distinct lexemes that have fallen together in form; context and position keep them apart.
 
 ### 12.5 Origin
@@ -882,25 +1071,26 @@ The language has no everyday verb *have*. Possession, acquisition, choosing, and
 
 <!-- example: E015 -->
 <!-- preview E015 · auto-generated from examples.md · do not edit -->
-> *Rimmasea beikw.*  
+> *Rímmasea beikw.*  
 > Got-myself-a vehicle.  
 > 1SG.LVC.NVOL.PST=ART vehicle  
 > "I have a vehicle."  
 <!-- /preview -->
 
-The final lengthened vowel of *rimmasea* is the fused etymological article. `[Placeholder: gloss segmentation of the article fusion pending]`
+The final lengthened vowel of *rímmasea* is the fused etymological article. `[Placeholder: gloss segmentation of the article fusion pending]`
 
 ### 13.1 Forms and function
 
-- **get-oneself + nominal, perfect frame aspect** → possession ("have"): *Rimmasea beikw*.
+- **get-oneself + nominal, perfect frame aspect** → possession ("have"): *Rímmasea beikw*.
 - **get-oneself + nominal, imperfect frame aspect** → acquisition in progress ("getting"). `[Placeholder: example pending]`
-- **go-ahead (+ *with*) + nominal** → deliberate selection ("picking and choosing"). `[Placeholder: plain-noun example pending; the deverbal case is attested at §7.2]`
-- The frame choice carries the usual coloring: *Rimmasea ṙink* "got myself a drink" reads self-benefit; *Rimmasea thlii* "got the flu" reads affliction — the same construction, with the nominal's semantics selecting the flavor.
+- **go-ahead (+ *with*) + nominal** → deliberate selection ("picking and choosing"): *Ounaheth benh* "going ahead with mint" (E064), where *with* has fused onto the frame as *-th*, as it does in *énrpth*. `[Placeholder: finite plain-noun example pending; the deverbal case is attested at §7.2]`
+- **end-up (+ *with*) + nominal** → unsought possession: *Énrpth…* "ended up with…" (§4.5).
+- The frame choice carries the usual coloring. Get-oneself reads as benefit, *Rímmasea ṙink* "got myself a drink," and rejects what no one seeks: \**Rímmasea thlii* "got myself the flu." **[Provisional]**
 - **Lexical alternatives** modulate intentionality: *rib* "give" for explicit volition in transfer; *ǫiį* "own" for neutral mere-having. `[Lexicon: rib, ǫiį not yet entered]`
 
 ### 13.2 The transfer extension
 
-With a recipient in the *get*-slot, the construction causativizes into giving, volition-neutral by default:
+The get frame (§4.6) with a recipient and a noun means giving, volition-neutral by default:
 
 <!-- example: E016 -->
 <!-- preview E016 · auto-generated from examples.md · do not edit -->
@@ -910,44 +1100,25 @@ With a recipient in the *get*-slot, the construction causativizes into giving, v
 > "(I/they) gave them the book."  
 <!-- /preview -->
 
-The extension resists a topic-marked definite object; explicit-volition *rib* with the go-ahead frame is used instead. **[Open: transfer-extension object restrictions]**
+With no giver named, the default is "I" (§4.6). The extension resists a topic-marked definite object; explicit-volition *rib* with the go-ahead frame is used instead. **[Open: transfer-extension object restrictions]**
 
 **Abstract possessa: informing.** The transfer pattern reaches beyond handing over objects to causing someone to come to possess *information*. The verb *thilnn* (< GA *fill in*) "fill (someone) in, inform" instantiates it with an abstract possessum: the recipient and the thing told agglutinate in sequence onto the perfective stem.
 
 <!-- example: E017 -->
 <!-- preview E017 · auto-generated from examples.md · do not edit -->
-> *Beąhen thil·tm·ę·aų·et, o riųs.*  
+> *Beąhen thil·tm·ę·aą·et, o riųs.*  
 > Went-ahead-and filled-them-in-on-it, the news.  
 > LVC.VOL fill.in-PFV-3PL-on-3SG, ART news  
 > "I told her the news."  
 <!-- /preview -->
 
-`[Placeholder: fine segmentation of *thil·tm·ę·aų·et* — *thil* fill, *-tm* perfective, *-ę* recipient ('em), *-aų* "on," *-et* theme ('it') — pending confirmation]`
+`[Placeholder: fine segmentation of *thil·tm·ę·aą·et* — *thil* fill, *-tm* perfective, *-ę* recipient ('em), *-aą* "on," *-et* theme ('it') — pending confirmation]`
 
 The go-ahead frame matches the deliberateness of informing. The same **definite-object restriction** seen above recurs on the abstract possessum: definite *riųs* "the news" does not occupy the theme slot — that is filled by the clitic *-et* "it" — and the possessum is supplied separately, as an appended clarification. A second attestation of the constraint, now on an abstract possessum, strengthens it. **[Open]** `[Lexicon: thilnn pending — senses: inform / replace-substitute / intransitive "read the room"; dictionary batch D4]`
 
-#### 13.2.1 Plain *get* **[Provisional]**
-
-*Get* also occurs without *-self*, before a place, a thing or a recipient. Its forms are the get-oneself forms (§3.7) minus the reflexive, with the same vowels: *re-* habitual, *ri-* past.
-
-| | Habitual, command | Past | Evidence |
-|---|---|---|---|
-| *get* | *rex* | *rix* | author ruling: final /t/ is /ʔ/, also before a vowel-initial word |
-| *get it* | *reax* | — | attested (E056) |
-| *get them* | *retm* | *ritm* | past attested (E016) |
-| *get us* | *reus* | *rius* | past attested before *-to* (E045) |
-| *get me* | *remii* | *rimii* | derived; *mii* "me" is attested in *reato mii* "get it to me" |
-| *get you* | *reshi* | *rishi* | derived |
-
-> *Rex outo ṙeiiém ṙilqui?* — "Get over here real quick?" `[Placeholder: constructed]`
-
-Subtraction alone gives the right form where the reflexive contains an object pronoun (*retmse* "get themselves" gives *retm*; *reatse* "get itself" gives *reat*, word-final *reax*). It does not where the reflexive contains a possessive (*my-self*, *our-selves*), so *me* and *us* take their object forms.
-
-- **Open.** The ongoing forms (*getting*), for which *retnaseas* suggests *retn-*; the unconfirmed past of *get it*; and *rius* "got us," identical to *rius* "juice." **[Open]** `[Lexicon: rex and its series not yet entered]`
-
 ### 13.3 The deverbal special case and the helper-verb question
 
-A deverbal nominal in the construction is the recognitional-iterative nominal of §7, distinguished by the recognitional exponent (*th ~ y* for merged *o*) and by **helper-verb support** on the get-oneself side (*Rimmase ię th rishs* — §7.2).
+A deverbal nominal in the construction is the recognitional-iterative nominal of §7, distinguished by the recognitional exponent (*th ~ y* for merged *o*) and by **helper-verb support** on the get-oneself side (*Rímmase ię th rishs* — §7.2).
 
 **The helper-verb question is deliberately open.** *Do* is the default helper, but GA's own collocations vary by lexical item (*do* the dishes, but *take out* the trash, *pull* the trigger, *push* the issue), and importing that variety wholesale would both drift toward relexification and nest light verbs inside the already-grammaticalized frames. The working disposition, **[Open]** in all four parts:
 
@@ -975,12 +1146,12 @@ A deverbal nominal in the construction is the recognitional-iterative nominal of
 
 ## 14. Mood
 
-Beyond the go-ahead/get-oneself contrast (which arguably is mood), the system likely includes:
+Beyond the choice of frame (which arguably is mood), the system likely includes:
 
 - **Imperative** — formation and inventory not yet committed. **[Open]** One contrast is: a command in the get-oneself frame is **pushy**, or intimate, because *-self* puts the listener's own effort in the spotlight. *Get* without *-self* is softer, and *ṙilqui* "real quick" and question intonation soften it further. **[Provisional]**
 
   > *reshise outo ṙeiiém ṙilqui* — "get yourself over here real quick": pushy. `[Placeholder: constructed; the attested form is reshiseto ṙeiiém ṙilqui, E051]`
-  > *rex outo ṙeiiém ṙilqui?* — "get over here real quick?": softer. `[Placeholder: constructed; plain get is described in §13.2.1]`
+  > *rex outo ṙeiiém ṙilqui?* — "get over here real quick?": softer. `[Placeholder: constructed; the get frame is described in §4.6]`
 
   A request for a thing uses the same plain *get* with a recipient, the volition-neutral transfer extension of §13.2: *remii…* "get me the salt real quick?" **[Provisional]** The goal word *outo* is described in `language_reference.md` §3.6.
 - **Optative / desiderative** — the desiderative territory is carried by the really-need particle (§11); whether a separate *want to*-derived optative also exists is **[Open]**.
@@ -1006,11 +1177,11 @@ The pieces described above combine as: (optional dislocated NP topic) + weak pro
 > 1SG.be    go.ahead.LVC.VOL.IPFV    drink-CONCORD
 > "I'm going ahead and drinking (it)" — ongoing, deliberate
 
-**Get-oneself, past, happenstance (progressive-shaped concord):**
+**Get-oneself, past, backdrop (progressive-shaped concord):**
 
-> *e rimase beassourin* — `[Placeholder: concord shape on beassou unverified]`
-> 1SG    get.oneself.LVC.NVOL.PST.1SG    fall.asleep-CONCORD
-> "I got myself falling asleep" = "I fell asleep" — it befell me
+> *e rimase relaxin* — `[Placeholder: relaxin]`
+> 1SG    get.oneself.LVC.NVOL.PST.1SG    relax-CONCORD
+> "I got myself relaxing" = "I was relaxing (when…)"
 
 **With a dislocated NP topic and resumptive pronoun (§5.4):**
 
@@ -1034,6 +1205,73 @@ Negated clauses replace the bare pronoun with a not-quite fusion (§5.2.1); the 
 ---
 
 ## 17. Versioning notes
+
+### v2.31, December 2026 — *ryuus* "juice"
+
+"Juice" is respelt *ryuus* (was *rius*; author, 2026-12-30), so the idiom of §6.4 is *oo ryuus*. *rius* "got us" keeps its form, and the question about their homophony (§4.6) closes.
+
+### v2.30, December 2026 — stress in the frames (§4.1)
+
+Author statement, 2026-12-30 **[Provisional]**: the frames are unstressed next to the stem, and the acute shows where stress falls when a frame has it. "Got myself" is *rímmase* (was *rimmase*), also in *rímmasea* and *rímmaseto*. The paradigm cells *remase*, *remmase* and *rimase* (§3.7) are unchanged, since the ruling did not cover them. The barnacle verb is *baenkw* (was *barnkw*).
+
+### v2.29, December 2026 — *énrp*, *rímmii*, *ounaheth*
+
+Author rulings, 2026-12-29. The end-up form before a verb or noun is written *énrp* (was *enrp*) and "got me" is *rímmii* (was *rimmii*), both with the acute; §4.6 records what the acute on *rím-* leaves open. "Going ahead with" is one word, *ounaheth* (was *ounahe ṙith*): §9.6 and §13.1. Conlang `au` for /ɑ/ is respelt `aa` **[Provisional]** (`planning/aa-respelling.md`), so *ṙiaua* and *eiiaua* are *ṙiaa·a* and *eiiaa·a*. No analysis changed.
+
+### v2.28, December 2026 — pointer entries
+
+The dictionary now has short entries for *ounahe*, *rimmase*, *enrp*, *retm* and *rimmii* that point here; the lexicon flag in §4.6 is narrowed. The passage on the go-ahead frame's strong coloring cites the lesson pattern as *Ounahe ṙith* (was *Ounahe eth*) and as `examples.md` E064. No grammar changed.
+
+### v2.27, December 2026 — *enrp*, *retnm*, *rimmii* (§4.5, §4.6)
+
+Author rulings, 2026-12-29; all **[Provisional]**.
+
+- **End-up** directly before a verb or noun is *enrp*, formerly *ennirp*; with *with*, *enrpth*. Its relation to *enniip* stays **[Open]**.
+- **§4.6** gains an ongoing column with one form, *retnm* "getting them," which narrows the open question on the ongoing forms.
+- **"Got me" is *rimmii*,** the author's form. It replaces the derived *rimii* and shows that the subtraction rule does not predict this cell. The other derived cells are unchanged.
+- **Weak pronouns** *ṙiauä* and *eiiauä* are respelt *ṙiaua* and *eiiaua*, since `ä` is retired (`orthography.md` v4.1).
+
+### v2.26, December 2026 — end-up's shift from clause marker to frame (§3.3, §4.5, §11.5)
+
+**The shift.** The author explained on 2026-12-29 why every attested end-up verb has a second frame inside it: end-up used to be a clause-level marker and has shifted to a frame. As a frame it takes the verb directly, *ennirp beassnou* "ended up passing out." §4.5 gives the direct form first and tells the shift under Origin; the stacked sentences (E005, E031, E047) are described as the older pattern. This answers the question v2.24 left open, whether end-up can stand directly before a verb. *Beassnou* matches the progressive form §4.2.2 already lists. The relation of *ennirp* to *enniip* is left **[Open]**.
+
+**The result leans bad.** v2.24 said end-up is "unsought, not unwelcome." That was Claude's claim, and the author's judgments contradict it: "ended up going blah blah" and "ended up noticing the bird" both suggest a bad result, more than get-oneself does. §4.5 and §3.3 now say so, and §4.7's emotion example changes from "loving it" to "upset," in line with the author's original matrix, which gave end-up the negative emotions.
+
+Companion edits: `terminology-registry.md` v1.17, `dictionary.md`, `lvc-paradigm.csv`.
+
+### v2.25, December 2026 — get-oneself dilutes volition; happenstance leaves it (§3, §4.5, §9.1)
+
+**§3** is rewritten around the author's judgments of 2026-12-29. Get-oneself + V-ing has a backgrounding effect that dilutes volition without expressing involuntariness. "Drifted off" and "fell asleep" belong to the end-up frame. "It slipped out" ("got myself going") and "I saw a bird" ("got myself to notice") are legitimate with get-oneself and reduce volition; end-up is possible there, reduces it more explicitly, and means something different.
+
+**Happenstance is no longer a reading of get-oneself.** It is what the end-up frame means. The grid's habitual and past progressive-shaped cells become backdrop, and the readings number three. This settles v2.23's "Left for the author": E024 stays with get-oneself, its accident inferred from context.
+
+**The showcase verb.** *Beassou* now contrasts go-ahead "go to bed" with end-up "fall asleep" (§1, §8.1). §15's get-oneself example changes verb. E002 is kept for "got split off," with its "drifted off" sense noted as end-up's.
+
+**§9.1** moves from **[Open]** to **[Provisional]**: with happenstance gone, the remaining readings share diluted volition. The backdrop doubt stays open. The wording that sorts the three readings by the state of the subject's will is Claude's, drawn from the judgments above.
+
+Companion edits: `language_reference.md` v3.28, `terminology-registry.md` v1.16, `examples.md` v0.11, `dictionary.md`.
+
+### v2.24, December 2026 — four frames (§1, §3, §4.5–4.7, §11, §13)
+
+The system is restated as **four frames** instead of two sides, on the author's proposal of 2026-12-29: go-ahead, end-up, get-oneself and get. All of it is **[Provisional]**. Section numbers are unchanged except that §13.2.1 is gone.
+
+**Get as its own frame (new §4.6).** The causative (§6.3), giving (§13.2) and plain *get* (formerly §13.2.1, moved whole) were described separately; §4.6 gathers them. The analysis adopted is two choices, stance and whom *get* acts on, because the first three frames describe the subject's part in their own event while get adds a second participant. *Retsmiio emhiiy*, from translation exercise 1, is now cited; §6 had called all its examples calques.
+
+**No passive by omission.** The proposal first read get with an omitted subject as a passive. The author's judgment on E016 decided against it: with no context the omitted giver is "I."
+
+**End-up as a frame (new §4.5).** It leaves the matrix particles (§11), as `planning/end-up-frame-promotion-plan.md` proposed. §11's emblem example is now E006, and its only attested two-deep stack (E031) becomes a particle over a frame, so stacking of two matrix particles is reopened. Gloss tags are not yet changed.
+
+**"Got the flu."** The author stars *Rimmasea thlii* (attested in exercise 1 as "I got a cold") and prefers end-up; GA's bare *got the flu* is, in their words, neither middle nor causative. §3.3 and §13.1 are corrected. The ruling covers nouns. Whether involuntary *verbs* follow is left **[Open]** in §4.5, and no example was reframed.
+
+**Names.** Get-oneself drops the modifier *non-volitional*, which its effortful reading contradicts. *Middle* is recorded as an analytical identification only. §1 no longer calls go-ahead the unmarked default; §9.6 keeps the question open.
+
+Modals were discussed in the same session and deliberately left out; the proposal is in the planning file. Companion edits: `language_reference.md` v3.27, `terminology-registry.md` v1.15, `examples.md` v0.10, `dictionary.md`, `lvc-paradigm.csv`.
+
+### v2.23, December 2026 — what follows the frame; choosing a frame in context (§3.2, §3.3, §4.4)
+
+**§3.3** records the author's judgements of 2026-12-26 and 2026-12-27: get-oneself with a noun reads as benefit, with infinitive-shaped concord as effort, and with progressive-shaped concord as background. A reading of translation exercises 1 and 2 supports all three and adds a limit: infinitive-shaped concord carries effort only with verbs that can be resisted, since *nous* "notice" and *bemmw* "remember" take the same shape without it. **§3.2** adds backdrop to the past + progressive-shaped cell, on the evidence of E026 and the author's "got myself leaving when…"; happenstance stays there because of E024. New **§4.4** sets out one event in five situations and leaves the apology case open. **§9.3** and **§9.6** gain the new evidence. All additions are **[Provisional]** or **[Open]**, and the four readings and their names are unchanged.
+
+**Left for the author.** If happenstance moves to the end-up particle, as `planning/end-up-frame-promotion-plan.md` proposes, the past + progressive-shaped cell becomes plain backdrop, but E024 "it slipped out" would need a new analysis. Separately, §3.7 calls the perfect form a candidate pending confirmation, while exercise 1 has one: *hæmase* "had myself" (pre-Dimples spelling), in "I was making dinner when she called." Companion edit: `terminology-registry.md` v1.14.
 
 ### v2.22, December 2026 — the no-tense claim softened; what the past cell means (§9.7)
 

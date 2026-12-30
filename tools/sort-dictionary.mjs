@@ -6,7 +6,7 @@
 import fs from 'fs';
 
 const FILE = 'docs/dictionary/dictionary.md';
-const ORDER = ['a', 'ą', 'ä', 'b', 'c', 'dh', 'd', 'e', 'ę', 'f', 'g', 'h', 'i', 'į', 'ii', 'j', 'k', 'l', 'm', 'n',
+const ORDER = ['a', 'ą', 'b', 'c', 'dh', 'd', 'e', 'ę', 'f', 'g', 'h', 'i', 'į', 'ii', 'j', 'k', 'l', 'm', 'n',
   'o', 'ǫ', 'ö', 'p', 'q', 'r', 'ṙ', 'rh', 's', 't', 'th', 'u', 'ų', 'v', 'w', 'w̨', 'x', 'y', 'y̨', 'z'];
 const RANK = new Map(ORDER.map((u, i) => [u, i]));
 const UNITS = ['dh', 'rh', 'th', 'ii', 'w̨', 'y̨'];

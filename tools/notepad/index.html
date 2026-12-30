@@ -416,7 +416,7 @@ const MARKS = [
   { c: '̌', n: 'caron (háček)', g: 'acc', h: 's', ex: 'š' },
   { c: '̃', n: 'tilde (nasal)', g: 'acc', h: 'i', ex: 'ñ' },
   { c: '̄', n: 'macron (long, mid tone)', g: 'acc', ex: 'ā' },
-  { c: '̈', n: 'diaeresis (umlaut; IPA centralized)', g: 'acc', h: 'a', ex: 'ä' },
+  { c: '̈', n: 'diaeresis (umlaut; IPA centralized)', g: 'acc', h: 'o', ex: 'ä' },
   { c: '̆', n: 'breve (extra-short)', g: 'acc', ex: 'ă' },
   { c: '̇', n: 'dot above', g: 'acc', h: 'r', ex: 'ż' },
   { c: '̊', n: 'ring above', g: 'acc', ex: 'å' },
@@ -468,13 +468,15 @@ const markGlyph = m => m.show || ((m.h || Array.from((m.ex || 'a').normalize('NF
    the letter, then a mark key. The mark keys are letters the conlang never writes
    (f j v), so there is no Alt, no Shift and no symbol row. f and j sit under the index
    fingers: f for the tune above the letter, j for the nose below it. v puts the dot on
-   r and the diaeresis on a and o: the letter decides which, since the two never compete.
-     - a different key on the same side replaces the mark there (ä + f → á), and the two sides stack (ą + f → ą́)
+   r and the diaeresis on o: the letter decides which, since the two never compete. (ä is
+   retired: no key makes it, and one already in a text is left as it is.) The acute also goes
+   on n (ń, a syllabic n) and on r: ŕ is a dotted ṙ with the pitch on it.
+     - a different key on the same side replaces the mark there (ö + f → ó, ṙ + f → ŕ), and the two sides stack (ą + f → ą́)
      - the same key twice takes the mark off and types the letter itself (a f f → af) */
 const TYPER_KEYS = {
-  f: { mark: '́', side: 'above', on: 'aeiouwy', job: 'tune: pitch accent or stress', ex: 'é ẃ ǫ́' },
+  f: { mark: '́', side: 'above', on: 'aeiouwynr', job: 'tune: pitch accent or stress; syllabic ń', ex: 'é ẃ ǫ́ ń ŕ' },
   j: { mark: '̨', side: 'below', on: 'aeiouwy', job: 'nose: nasal vowel or glide', ex: 'ǫ ę į w̨' },
-  v: { mark: { a: '̈', o: '̈', r: '̇' }, side: 'above', on: 'aor', job: 'ä /æ/, oö /oe/, ṙ /ɻ/', ex: 'ä oö ṙ' },
+  v: { mark: { o: '̈', r: '̇' }, side: 'above', on: 'or', job: 'oö /oe/, ṙ /ɻ/', ex: 'oö ṙ' },
 };
 // The marks the current orthography writes, in the order the Marks tab shows them.
 const DIALECT_MARKS = ['́', '̨', '̈', '̇'];
@@ -700,6 +702,7 @@ function toggleMark(g, mark, norm) {
   const d = Array.from(g.normalize('NFD'));
   const i = d.indexOf(mark, 1);
   const on = i < 1;
+  if (on && d[0].toLowerCase() === 'r' && (mark === '́' || mark === '̇')) d.splice(1, d.length, ...d.slice(1).filter(m => m !== '́' && m !== '̇'));   // ŕ is ṙ with the pitch on it: the acute stands in for the dot
   if (on) d.push(mark); else d.splice(i, 1);
   return { text: d.join('').normalize(norm), on };
 }
@@ -1830,7 +1833,7 @@ function updateStatus(caretOnly) {
   const ctx = typingContext(ta.value, ta.selectionStart, P.layout);
   const lay = `<button class="lay${P.layout === 'dia' ? ' on' : ''}" title="Keyboard layout. Tap Right Alt, or Ctrl+;, to switch">${P.layout === 'dia' ? 'Dialect' : 'English'}</button>`;
   $('#st-mode').innerHTML = (ctx === 'ipa' ? `<span class="mode">IPA keys</span> ' ˈ · , ˌ · : ː · ~ 0 _ · = cycle `
-    : ctx === 'conlang' ? 'f tune · j nose · v ä ṙ ' : '') + lay;
+    : ctx === 'conlang' ? 'f tune · j nose · v oö ṙ ' : '') + lay;
   if (P.view === 'read') $('#st-mode').innerHTML = $('#st-char').innerHTML = '';   // nothing to type in Read
   if (caretOnly) return;
   clearTimeout(countTimer);
@@ -2154,7 +2157,7 @@ function jumpToLine(line) {
 const KB_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm.'];
 const KB_START = [1, 2, 4];   // grid column where each row starts (half-key units), for the stagger
 // Key names are capitals, as on real keycaps: a lone capital is bigger than a lowercase letter
-// at the same size, so it reads at a glance. What a key makes (é, ǫ, äṙ) stays lowercase.
+// at the same size, so it reads at a glance. What a key makes (é, ǫ, öṙ) stays lowercase.
 // The IPA keys, live inside /slashes/: [key, mark it puts on or symbol it types, what it does]
 const IPA_KB = [["'", 'ˈ', 'primary stress'], [',', 'ˌ', 'secondary stress'], [':', 'ː', 'long'], ['=', '', 'cycle IPA look-alikes: e → ɛ → ə …, n → ŋ, ? → ʔ'],
   ['~', '̃', 'nasalized'], ['0', '̥', 'voiceless'], ['_', '̩', 'syllabic']];
@@ -2163,7 +2166,7 @@ let KEY_FACE = {};
 
 function buildKb() {
   const t = TYPER_KEYS;
-  KEY_FACE = { f: markGlyph(mkOf(t.f.mark)), j: markGlyph(mkOf(t.j.mark)), v: 'äṙ', '.': '·', '=': 'ɛ↻' };
+  KEY_FACE = { f: markGlyph(mkOf(t.f.mark)), j: markGlyph(mkOf(t.j.mark)), v: 'öṙ', '.': '·', '=': 'ɛ↻' };
   for (const [k, s] of IPA_KB) if (s) KEY_FACE[k] = /^\p{M}/u.test(s) ? markGlyph(mkOf(s)) : s;
   $('#kb').innerHTML = KB_ROWS.map((row, r) => Array.from(row).map((ch, c) => {
     const m = t[ch], dot = ch === '.';
@@ -2211,7 +2214,7 @@ function kbSay(html) {
     const ta = curTa();
     const ctx = ta ? typingContext(ta.value, ta.selectionStart, P.layout) : 'plain';
     R.innerHTML = !ta ? ''
-      : ctx === 'conlang' ? 'Type the letter, then its mark key: <kbd>f</kbd> tune · <kbd>j</kbd> nose · <kbd>v</kbd> ä oö ṙ. The key twice types the letter and the key.'
+      : ctx === 'conlang' ? 'Type the letter, then its mark key: <kbd>f</kbd> tune · <kbd>j</kbd> nose · <kbd>v</kbd> oö ṙ. The key twice types the letter and the key.'
       : ctx === 'ipa' ? 'IPA keys: <kbd>\'</kbd> ˈ <kbd>,</kbd> ˌ <kbd>:</kbd> ː · <kbd>~</kbd> nasal <kbd>0</kbd> voiceless <kbd>_</kbd> syllabic · <kbd>=</kbd> after a letter cycles (e → ɛ → ə).'
       : 'English layout: every key types what is printed on it. Tap <kbd>Right Alt</kbd> (or Ctrl+;) for Dialect.';
     return;
@@ -2277,9 +2280,9 @@ function groupHtml(label, inner, extra = '') { return `<div class="cg"><span cla
 
 // The marks the dialect spells with (orthography.md v4.0), as keys beside the keyboard: [character, what it does, its key].
 const DIALECT_BTNS = [
-  ['́', 'acute: the tune, a pitch accent or stress (é ẃ ǫ́)', 'f'],
+  ['́', 'acute: the tune, a pitch accent or stress (é ẃ ǫ́), a syllabic ń, ŕ for ṙ with the pitch', 'f'],
   ['̨', 'ogonek: the nose, a nasal vowel or glide (ǫ ę į w̨)', 'j'],
-  ['̈', 'diaeresis: ä /æ/ and the diphthong oö', 'v'],
+  ['̈', 'diaeresis: the diphthong oö', 'v'],
   ['̇', 'dot above: ṙ /ɻ/', 'v'],
   ['·', 'interpunct: an optional break (r·r s·sh); or type . between the two letters', '.'],
 ];

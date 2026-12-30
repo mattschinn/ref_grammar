@@ -1,195 +1,218 @@
 #!/usr/bin/env python3
 """
-spell2ipa.py — first-pass spelling -> IPA converter for the dialect.
+spell2ipa.py: first-pass spelling -> IPA converter for the dialect.
 
-Deterministic single pass. Not phonetically exact: it is a drafter whose
-output a human reviews. Known, deliberate divergences from surface phonetics
-are documented in the companion skill file (spell2ipa-skill.md).
+Pinned to orthography.md v4.5 (Dimples spelling; `a` = /ɐ/, `aa` = /ɑ/) and the
+stress default of phonology.md v4.21 §3.3. Deterministic, not phonetically exact: it
+is a drafter whose output a human reviews. Known, deliberate divergences are
+documented in SKILL.md.
 
 Pipeline:
-  1. NFC-normalize; map dotless i -> i; interpunct -> syllable dot.
-  2. Peel pitch/stress (acute/grave/circumflex on VOWELS) off into side
-     channels; keep nasalization (ogonek/tilde) and consonant devoicing
-     (acute/caron on consonants) attached to the grapheme.
+  1. NFC-normalize; note interpuncts, then drop them.
+  2. Peel the acute off vowels and glides into a side channel; keep the ogonek,
+     the diaeresis of oö and the dot of ṙ attached to the letter.
   3. Maximal-munch tokenize against an ordered grapheme list.
-  4. Resolve s-voicing, gemination, labialized stops, syllabic appendix.
-  5. Reapply pitch (high tone on the vowel) and place final stress.
+  4. Resolve s-voicing, gemination, cluster r, kw, final kh, syllabic appendix.
+  5. Read the acutes by position (orthography.md §3.7) and place pitch and stress.
+
+  python spell2ipa.py WORD ...     convert words
+  python spell2ipa.py --check      compare with every dictionary headword's IPA
 """
 
+import re
+import sys
 import unicodedata
+from pathlib import Path
 
-ACUTE, GRAVE, CIRC = "\u0301", "\u0300", "\u0302"
-OGONEK, TILDE, CARON = "\u0328", "\u0303", "\u030c"
-VOWEL_BASES = set("aeiou")            # y is a consonant in this orthography
-VOICELESS_OBSTR = set("ptk")          # for s-adjacency devoicing
-IPA_VOWELS = set("ɑɛɪioeaæɨ")         # bare vowel symbols pitch can land on
+ACUTE, OGONEK, TILDE = "\u0301", "\u0328", "\u0303"
+SYLL = "\u0329"
+VOWEL_BASES = set("aeiou")            # y and w are consonants in this orthography
+VOICELESS = set("ptkʔθʃ")             # for s-adjacency voicing
+IPA_VOWELS = set("ɐɑɛɪioeɨ")
+BREAK = "·"                           # interpunct: blocks digraphs across it
 
 # --- Ordered multigraph table: longest first. (grapheme, ipa) -------------
 MULTI = [
-    # 3-unit
-    ("iiy", "iː"), ("iia", "i.a"), ("iyi", "i.i"), ("iie", "iɛ"),
-    ("aų", "ɑ̃ː"), ("eų", "ɛ̃ː"), ("ių", "ɪ̃ː"), ("oų", "õː"),
-    # 2-unit
-    ("rh", "ɻ"), ("rr", "ɻ"), ("tt", "ʔ"), ("ts", "ts"),
-    ("cqu", "kʷː"), ("kkw", "kʷː"), ("qu", "kʷ"),
-    ("au", "ɑ"), ("eu", "ɛː"), ("iu", "ɪː"), ("ou", "oː"),
-    ("ei", "ei"),
-    ("ii", "i"), ("i" + "ĩ", "ĩ"), ("ia", "ia"),
-    ("ea", "e.a"), ("aa", "a.a"), ("ee", "e.e"), ("oo", "o.o"),
+    ("iiy", "iː"), ("iyi", "i.i"), ("iie", "iɛ"),
+    ("ryuu", "ɾʲɨː"), ("quu", "kʷɨː"), ("cqu", "kʷː"), ("kkw", "kʷː"),
+    ("rh", "ɾ̥"), ("nh", "n̥"), ("mh", "m̥"),
+    ("sh", "ʃ"), ("th", "θ"), ("dh", "ð"), ("ts", "ts"), ("qu", "kʷ"),
+    ("aą", "ɑ̃ː"), ("eą", "ɛ̃ː"), ("ių", "ɪ̃ː"), ("oų", "õː"),
+    ("aa", "ɑ"), ("uu", "ɨː"), ("ea", "ɛː"), ("iu", "ɪː"), ("ou", "oː"),
+    ("ei", "ei"), ("oö", "oe"), ("iį", "ĩ"), ("ii", "i"),
 ]
 # --- Single graphemes ------------------------------------------------------
 SINGLE = {
-    "ś": "s", "š": "ʃ", "r": "ɾ", "ŕ": "ɾ̥", "ń": "n̥", "ḿ": "m̥",
-    "þ": "θ", "ð": "ð", "y": "j", "w": "w",
-    "b": "b", "d": "d", "f": "f", "g": "g", "h": "h", "k": "k",
-    "l": "l", "m": "m", "n": "n", "p": "p", "t": "t", "ʔ": "ʔ",
-    "i": "ɪ", "e": "ɛ", "a": "ɑ", "o": "o", "æ": "æ", "œ": "oe",
-    "ą": "ɑ̃", "ę": "ɛ̃", "ǫ": "õ", "ĩ": "ĩ",
+    "r": "ɾ", "ṙ": "ɻ", "x": "ʔ", "y": "j", "w": "w", "s": "z",
+    "b": "b", "h": "h", "k": "k", "l": "l", "m": "m", "n": "n",
+    "p": "p", "t": "t",
+    "i": "ɪ", "e": "ɛ", "a": "ɐ", "o": "o",
+    "ą": "ɐ̃", "ę": "ɛ̃", "į": "ĩ", "ǫ": "õ",
+    "y" + OGONEK: "j̃", "w" + OGONEK: "w̃",
 }
-# nasalized approximants (base + combining tilde, no precomposed form)
-SINGLE["y" + TILDE] = "j̃"
-SINGLE["w" + TILDE] = "w̃"
-
-CONSONANT_LETTERS = set("bdfghklmnpqrstwyþðśšŕńḿ")
+CONSONANT_LETTERS = set("bhklmnpqrstwxyṙ")
 
 
 def _peel(s):
-    """Split into (units, pitch_idx, stress_idx) where units are letter-level
-    graphemes (precomposed where possible) and the index sets mark which units
-    carry pitch / stress."""
-    s = unicodedata.normalize("NFD", s)
+    """-> (letters, set of indices that carry an acute)."""
     groups = []
-    for ch in s:
+    for ch in unicodedata.normalize("NFD", s):
         if unicodedata.combining(ch) and groups:
             groups[-1].append(ch)
         else:
             groups.append([ch])
-    units, pitch, stress = [], set(), set()
-    for g in groups:
-        base, marks, keep = g[0], g[1:], []
-        is_vowel = base in VOWEL_BASES
-        for m in marks:
-            if m == ACUTE and is_vowel:
-                pitch.add(len(units))
-            elif m == GRAVE:
-                stress.add(len(units))
-            elif m == CIRC:
-                pitch.add(len(units)); stress.add(len(units))
-            else:
-                keep.append(m)          # ogonek, tilde, caron, consonant acute
-        units.append(unicodedata.normalize("NFC", base + "".join(keep)))
-    return units, pitch, stress
+    letters, acute = [], set()
+    for base, *marks in groups:
+        if ACUTE in marks:
+            acute.add(len(letters))
+            marks.remove(ACUTE)
+            if base == "r" and not marks:     # ŕ is ṙ; the acute replaces the dot (§2.6)
+                marks.append("\u0307")
+        letters.append(unicodedata.normalize("NFC", base + "".join(marks)))
+    return letters, acute
 
 
-def _tokenize(units):
-    """Greedy longest-match into [(grapheme, ipa, start_idx, end_idx)]."""
-    toks, i, n = [], 0, len(units)
+def _tokenize(letters, acute):
+    """Greedy longest-match into [grapheme, ipa, start, end]."""
+    toks, i, n = [], 0, len(letters)
     while i < n:
-        matched = False
-        # kw is labialized /kʷ/ only before a vowel; word-final w is a
-        # syllabic appendix (handled later), so don't consume it here.
-        if (units[i] == "k" and i + 1 < n and units[i + 1] == "w"
-                and i + 2 < n and _is_vowel_unit(units[i + 2])):
-            toks.append(("kw", "kʷ", i, i + 2)); i += 2; continue
-        for graph, ipa in MULTI:
-            glen = len(graph)               # grapheme key length in codepoints
-            # build candidate by consuming whole units until we cover graph
-            cand, j = "", i
-            while j < n and len(cand) < glen:
-                cand += units[j]; j += 1
-            if cand == graph:
-                toks.append((graph, ipa, i, j)); i = j; matched = True
-                break
-        if matched:
+        if letters[i] == BREAK:
+            i += 1
             continue
-        u = units[i]
-        # general doubled-consonant gemination (subsumes ss/nn/pp/mm/ww/ll)
-        if (i + 1 < n and u == units[i + 1]
-                and u in CONSONANT_LETTERS and u not in "ty"):
-            base_ipa = SINGLE.get(u, u)
-            toks.append((u + u, base_ipa + "ː", i, i + 2)); i += 2; continue
-        toks.append((u, SINGLE.get(u, u), i, i + 1)); i += 1
+        # kw is /kʷ/ only before a vowel; word-final w is an appendix nucleus
+        if (letters[i] == "k" and letters[i + 1:i + 2] == ["w"]
+                and i + 2 < n and letters[i + 2][0] in VOWEL_BASES):
+            toks.append(["kw", "kʷ", i, i + 2]); i += 2
+            continue
+        for graph, ipa in MULTI:
+            j = i + len(graph)
+            if "".join(letters[i:j]) != graph:
+                continue
+            # a stressed /e.a/ hiatus is written eá: an acute on the second
+            # letter of a word-final oral `ea` that no other acute precedes
+            if graph == "ea" and j == n and i + 1 in acute and len(acute) == 1:
+                continue
+            # e + aa, not ea + a (eáa)
+            if graph == "ea" and letters[j:j + 1] == ["a"]:
+                continue
+            # e + ii, not ei + i (réii)
+            if graph == "ei" and letters[j:j + 1] in (["i"], ["į"]):
+                continue
+            toks.append([graph, ipa, i, j]); i = j
+            break
+        else:
+            u = letters[i]
+            if letters[i + 1:i + 2] == [u] and u in CONSONANT_LETTERS:
+                base = "s" if u == "s" else SINGLE.get(u, u)
+                toks.append([u + u, base + "ː", i, i + 2]); i += 2
+            else:
+                toks.append([u, SINGLE.get(u, u), i, i + 1]); i += 1
     return toks
 
 
-def _is_voiceless_edge(ipa, left):
-    if not ipa:
-        return False
-    seg = ipa[-1] if left else ipa[0]
-    return seg in VOICELESS_OBSTR or seg == "ʔ"
-
-
-def _is_vowel_unit(u):
-    return bool(u) and (u[0] in VOWEL_BASES or u[0] in "æœąęǫĩ")
-
-
-def convert(word, mark_stress=True):
-    word = unicodedata.normalize("NFC", word).replace("ı", "i").replace("·", "")
-    units, pitch, stress = _peel(word)
-    toks = _tokenize(units)
-    out = []
-    vowel_tok_positions = []            # indices into `out` that are syllable nuclei
-    for ti, (graph, ipa, a, b) in enumerate(toks):
-        # s-voicing: word-initial OR adjacent to a voiceless obstruent -> /s/
-        if graph == "s":
-            word_initial = (a == 0)
-            prev_ipa = toks[ti - 1][1] if ti > 0 else ""
-            next_ipa = toks[ti + 1][1] if ti + 1 < len(toks) else ""
-            voiceless_ctx = (_is_voiceless_edge(prev_ipa, left=True)
-                             or _is_voiceless_edge(next_ipa, left=False))
-            ipa = "s" if (word_initial or voiceless_ctx) else "z"
-        # syllabic appendix: word-final w/y after a consonant
-        if graph in ("y", "w") and b == len(units) and ti > 0:
-            prev_graph = toks[ti - 1][0]
-            if prev_graph and prev_graph[-1] in CONSONANT_LETTERS:
-                ipa = ("j" if graph == "y" else "w") + "\u0329"  # syllabic
-        # nasalized glide after a nasalized vowel (predictable, §3.6)
-        if graph in ("y", "w") and out and TILDE in unicodedata.normalize("NFD", out[-1]):
-            ipa = ("j" if graph == "y" else "w") + TILDE
-        # pitch: acute on any source unit in this grapheme -> high tone
-        if any(k in pitch for k in range(a, b)):
-            ipa = _add_pitch(ipa)
-        out.append(ipa)
-        if _has_vowel(ipa) or "\u0329" in ipa:
-            vowel_tok_positions.append((len(out) - 1, any(k in stress
-                                       for k in range(a, b))))
-    # stress placement
-    if mark_stress and vowel_tok_positions:
-        target = None
-        for pos, marked in vowel_tok_positions:
-            if marked:
-                target = pos; break
-        if target is None:
-            target = vowel_tok_positions[-1][0]      # predictable final
-        # back up over the onset consonants of that syllable
-        ins = target
-        while ins > 0 and not _has_vowel(out[ins - 1]) and "\u0329" not in out[ins - 1]:
-            ins -= 1
-        out.insert(ins, "ˈ")
-    return "/" + "".join(out) + "/"
-
-
-def _has_vowel(ipa):
-    return any(c in IPA_VOWELS for c in ipa)
+def _is_vowel(ipa):
+    return any(c in IPA_VOWELS for c in unicodedata.normalize("NFD", ipa))
 
 
 def _add_pitch(ipa):
-    for idx, c in enumerate(ipa):
-        if c in IPA_VOWELS:
-            return ipa[:idx + 1] + ACUTE + ipa[idx + 1:]
+    d = unicodedata.normalize("NFD", ipa)
+    for k, c in enumerate(d):
+        if c in IPA_VOWELS or c in "wjn":
+            return d[:k + 1] + ACUTE + d[k + 1:]
     return ipa
 
 
-# --------------------------------------------------------------------------
+def convert(word, mark_stress=True):
+    letters, acute = _peel(unicodedata.normalize("NFC", word).lower().strip("-"))
+    toks = _tokenize(letters, acute)
+    n = len(toks)
+    for t in range(n):
+        graph, ipa, a, b = toks[t]
+        prev = toks[t - 1][1] if t else ""
+        nxt = toks[t + 1][1] if t + 1 < n else ""
+        if graph == "s":            # [s] next to a voiceless consonant (§2.2)
+            ipa = "s" if (prev[-1:] in VOICELESS and prev) or (nxt[:1] in VOICELESS and nxt) else "z"
+        elif graph == "r":          # a cluster r is /ɻ/ (§2.6)
+            if (prev and not _is_vowel(prev)) or (nxt and not _is_vowel(nxt)):
+                ipa = "ɻ"
+        if graph in ("r", "ṙ") and not _is_vowel(prev) and not _is_vowel(nxt):
+            ipa = "ɻ" + SYLL        # between consonants [Provisional]
+        elif graph in ("m", "n", "mm") and prev and not _is_vowel(prev) \
+                and "ɻ" not in prev and not _is_vowel(nxt) and a not in acute:
+            ipa = ipa[0] + SYLL + ipa[1:]   # stranded nasal
+        elif graph in ("y", "w"):
+            if prev and TILDE in unicodedata.normalize("NFD", prev):
+                ipa += TILDE        # predictable nasal glide (§3.6)
+            elif t == n - 1 and prev and not _is_vowel(prev):
+                ipa += SYLL         # appendix (§2.5)
+        elif graph == "n" and a in acute:
+            ipa += SYLL             # ń: syllabic, not stressed (§2.5)
+            acute.discard(a)
+        toks[t][1] = ipa
+
+    vowels = [t for t in range(n) if _is_vowel(toks[t][1])]
+    marked = [t for t in range(n) if any(k in acute for k in range(toks[t][2], toks[t][3]))]
+    # The final vowel run: back from the last vowel, through w j ɻ h ʔ (§3.3).
+    run = []
+    if vowels:
+        t = vowels[-1]
+        while t >= 0 and (t in vowels or toks[t][0] in ("w", "y", "ṙ", "h", "x")):
+            if t in vowels:
+                run.insert(0, t)
+            t -= 1
+    if len(marked) >= 2:
+        pitch, stress = marked[:-1], marked[-1]
+    elif marked and (marked[0] in run or marked[0] not in vowels):
+        pitch, stress = [], marked[0]
+    else:
+        pitch, stress = marked, (vowels[-1] if vowels else None)
+    if stress is None:              # no full vowel: which consonant is Open (§5.3)
+        syl = [t for t in range(n) if SYLL in toks[t][1]]
+        stress = syl[0] if syl else None
+
+    out = [_add_pitch(tok[1]) if t in pitch else tok[1] for t, tok in enumerate(toks)]
+    if mark_stress and stress is not None:
+        ins = stress
+        while ins > 0 and not _is_vowel(toks[ins - 1][1]) and SYLL not in toks[ins - 1][1]:
+            ins -= 1
+        # keep only the last consonant of a medial cluster with the stressed vowel
+        if ins > 0 and stress - ins > 1:
+            ins = stress - 1
+        out.insert(ins, "ˈ")
+    return "/" + unicodedata.normalize("NFC", "".join(out)) + "/"
+
+
+def _segments(ipa):
+    """IPA without stress, pitch, syllable dots and other notation the check ignores."""
+    d = unicodedata.normalize("NFD", ipa).replace(ACUTE, "")
+    return re.sub(r"[ˈˌ./ʰ\s]", "", d).replace("ɨː", "ɪː").replace("eː", "ɛː")
+
+
+def check(path):
+    text = path.read_text(encoding="utf-8").split("## 5. Changelog")[0]
+    ok = total = 0
+    for entry in re.split(r"(?m)^### ", text.split("## 4. Entries")[1])[1:]:
+        head = entry.split("\n")[0].strip()
+        m = re.search(r"\*\*IPA:\*\*\s*/([^/]+)/", entry)
+        if not m:
+            continue
+        total += 1
+        got = convert(re.sub(r"\s*\(.*\)$", "", head).replace(" ", ""))
+        if _segments(got) == _segments(m.group(1)):
+            ok += 1
+        else:
+            print(f"{head}\tdictionary /{m.group(1)}/\tconverter {got}")
+    print(f"{ok}/{total} headwords agree on segments")
+
+
 if __name__ == "__main__":
-    import sys
-    # IPA output is UTF-8; the Windows console defaults to cp1252 and would
-    # raise UnicodeEncodeError on glyphs like /ɻ/. Force UTF-8 where supported
-    # (Python 3.7+), so the CLI works without a PYTHONUTF8/PYTHONIOENCODING env.
+    # The Windows console defaults to cp1252 and can't print IPA.
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except (AttributeError, ValueError):
         pass
-    if len(sys.argv) > 1:
+    if sys.argv[1:] == ["--check"]:
+        check(Path(__file__).resolve().parents[3] / "docs/dictionary/dictionary.md")
+    else:
         for w in sys.argv[1:]:
             print(f"{w}\t{convert(w)}")

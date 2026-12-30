@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three vowels: a spelling tester</title>
+<!-- Built by build.mjs from template.html + engine.js + the docs. Edit those, not index.html. -->
+<style>
+@font-face { font-family: "EBG"; src: url("%%FONT:EBG-normal.woff2%%") format("woff2"); font-display: swap; }
+@font-face { font-family: "BrillX"; src: url("%%FONT:BrillX-normal.woff2%%") format("woff2"); font-display: swap; }
+@font-face { font-family: "CrimsonX"; src: url("%%FONT:CrimsonX-normal.woff2%%") format("woff2"); font-display: swap; }
+@font-face { font-family: "DMSansX"; src: url("%%FONT:DMSansX-normal.woff2%%") format("woff2"); font-weight: 100 1000; font-display: swap; }
+:root {
+  --paper: #edf0ec; --page: #f9faf7; --ink: #1b2220; --muted: #5b6561; --rule: #c5ccc7; --accent: #3443a8;
+  --O: #a63d1f; --A: #2447a5; --U: #1d6b45; --E: #7a4a94;
+  --f-ortho: "EBG", "BrillX", Georgia, serif;
+  --f-ui: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --paper: #131816; --page: #1a201e; --ink: #e4e9e5; --muted: #95a09a; --rule: #2f3834; --accent: #9ba7ff;
+  --O: #ff9d7c; --A: #9db4ff; --U: #7fd3a5; --E: #d5a5ee; color-scheme: dark; } }
+:root[data-face="brill"] { --f-ortho: "BrillX", Georgia, serif; }
+:root[data-face="crimson"] { --f-ortho: "CrimsonX", "BrillX", Georgia, serif; }
+:root[data-face="dmsans"] { --f-ortho: "DMSansX", "BrillX", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 var(--f-ui); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 18px; }
+.o { font-family: var(--f-ortho); font-size: 1.3em; line-height: 1.4; }
+header h1 { font: 400 30px/1.2 var(--f-ortho); margin: 24px 0 4px; }
+header p { margin: 0 0 14px; color: var(--muted); max-width: 46rem; }
+.rail { position: sticky; top: 0; z-index: 5; background: var(--paper); border-block: 1px solid var(--rule); }
+.rail .wrap, .opts { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding-block: 9px; }
+.group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.lab { font-size: 12px; color: var(--muted); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--page); }
+button, input, textarea { font: inherit; color: var(--ink); }
+.seg button, .turn { font-size: 13.5px; background: transparent; border: 0; padding: 5px 11px; cursor: pointer; min-height: 32px; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg .o { font-size: 18px; line-height: 1; }
+.turn { border: 1px solid var(--rule); border-radius: 6px; background: var(--page); }
+.turn.main { background: var(--accent); border-color: var(--accent); color: var(--page); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+section { margin: 30px 0; }
+h2 { font: 400 23px/1.25 var(--f-ortho); margin: 0 0 4px; }
+h3 { font-size: 15px; margin: 18px 0 4px; }
+.note { color: var(--muted); font-size: 13.5px; margin: 0 0 10px; max-width: 48rem; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 30px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+.stats b { color: var(--ink); font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 3px; }
+.card { background: var(--page); border: 1px solid var(--rule); }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 500; font-size: 12.5px; color: var(--muted); padding: 7px 14px; border-bottom: 1px solid var(--rule); }
+td { padding: 6px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; overflow-wrap: anywhere; }
+tr:last-child td { border-bottom: 0; }
+td.w { width: 27%; } td.s { width: 50%; }
+.meta { color: var(--muted); font-size: 13px; }
+[hidden] { display: none !important; }
+body.plain .meta.hide, body.plain .col-x { display: none; }
+mark { background: none; color: inherit; text-decoration: underline 2px; text-underline-offset: 4px; }
+mark.O { color: var(--O); } mark.A, mark.a { color: var(--A); } mark.U { color: var(--U); } mark.E { color: var(--E); }
+.wd { cursor: help; }
+.unsure { border-bottom: 1px dotted var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 28px; }
+ul.list { list-style: none; margin: 0; padding: 0; } ul.list li { padding: 5px 0; border-bottom: 1px solid var(--rule); }
+.empty { color: var(--muted); padding: 5px 0; }
+.scroll { max-height: 560px; overflow: auto; }
+.scroll th { position: sticky; top: 0; background: var(--page); }
+#tip { position: fixed; z-index: 9; max-width: 320px; background: var(--ink); color: var(--paper); padding: 7px 11px; border-radius: 6px; font-size: 13.5px; pointer-events: none; }
+#search { border: 1px solid var(--rule); border-radius: 6px; background: var(--page); padding: 5px 10px; width: 190px; }
+textarea { width: 100%; border: 1px solid var(--rule); border-radius: 6px; background: var(--page); padding: 9px 12px; }
+.decide td { vertical-align: middle; }
+footer { color: var(--muted); font-size: 12.5px; padding: 0 0 40px; }
+@media (max-width: 700px) { .rail { position: static; } td, th { padding-inline: 8px; } .col-x { display: none; } td.w { width: 40%; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Three vowels, two ways to spell each</h1>
+  <p>The docs now spell /ɑ/ as aa. Switch each vowel on its own and compare with today’s spelling. Changed letters are underlined and coloured by vowel. Point at a word, or tab to it, for its IPA and meaning.</p>
+</header>
+
+<div class="rail"><div class="wrap">
+  <div class="group"><span class="lab">Try</span><div class="seg" id="presets"></div></div>
+  <div class="group"><span class="lab">/oː/</span><div class="seg" data-tog="O"></div></div>
+  <div class="group"><span class="lab">/ɑ/</span><div class="seg" data-tog="A"></div></div>
+  <div class="group"><span class="lab">/ɪː/, “u”</span><div class="seg" data-tog="U"></div></div>
+  <div class="group"><button class="turn" id="fav" type="button">Save as favorite</button><button class="turn main" data-copy type="button">Copy summary</button></div>
+</div></div>
+
+<main class="wrap">
+  <div class="opts">
+    <div class="group" id="g-E"><span class="lab">/ɐ/ (ruled)</span><div class="seg" data-tog="E"></div></div>
+    <div class="group"><span class="lab">A plain <span class="o">a</span> said /ɑ/</span><div class="seg" data-tog="a"></div></div>
+    <div class="group"><span class="lab">Pitch and stress marks</span><div class="seg" data-tog="tune"></div></div>
+    <div class="group"><span class="lab">Nasal hook</span><div class="seg" data-tog="nose"></div></div>
+    <div class="group"><span class="lab">Typeface</span><div class="seg" data-tog="face"></div></div>
+    <div class="group"><span class="lab">IPA and meaning</span><div class="seg" data-tog="info"></div></div>
+  </div>
+  <ul class="stats" id="stats" aria-live="polite"></ul>
+
+  <section><h2>In the lessons</h2><p class="note">Every word and phrase of Chapter 1, with sentences built the way the lessons build them, in the settled spellings of <i>lesson-forms.md</i>.</p><div class="card"><table id="t-lesson"></table></div></section>
+  <section><h2>In the example sentences</h2><p class="note">The sentences from <i>examples.md</i> that hold the most of these vowels.</p><div class="card"><table id="t-corpus"></table></div></section>
+  <section><h2>In the dictionary</h2><p class="note">Headwords and verb-table forms with any of these vowels.</p>
+    <div class="opts"><div class="seg" data-tog="show"></div><input id="search" type="search" placeholder="Find a word or meaning" aria-label="Find a word or meaning"></div>
+    <div class="card scroll"><table id="t-dict"></table></div></section>
+  <section><h2>/ɐ/ beside /ɑ/</h2><p class="note">The ruled <span class="o">a</span> for /ɐ/, next to the spelling of /ɑ/ in this choice.</p><div class="cols" id="pairing"></div></section>
+  <section><h2>Where the marks land</h2><p class="note" id="mark-note"></p><div class="card"><table id="t-marks"></table></div></section>
+  <section><h2>Collisions</h2><p class="note">Checked over every word on this page, for the choice you have on now.</p><div id="coll"></div></section>
+  <section><h2>What each spelling stands for</h2><p class="note">One spelling with two sounds is a reading problem. One sound with two spellings is a writing problem.</p><div class="card"><table id="t-sounds"></table></div></section>
+  <section><h2>Not sure</h2><p class="note">Words the page could not respell with certainty. In the texts they have a dotted line under them.</p><div id="unsure"></div></section>
+  <section id="decision"><h2>Your decision</h2><p class="note">Pick a favorite for each vowel. Saved in this browser.</p>
+    <div class="card"><table class="decide" id="t-decide"></table></div>
+    <h3>Saved favorites</h3><ul class="list" id="favs"></ul>
+    <h3><label for="notes">Notes</label></h3><textarea id="notes" rows="2"></textarea>
+    <h3><label for="summary">Summary</label></h3><textarea id="summary" rows="16" readonly></textarea>
+    <p><button class="turn main" data-copy type="button">Copy summary</button> <span id="copied" role="status"></span></p>
+  </section>
+  <footer id="foot"></footer>
+</main>
+<div id="tip" hidden></div>
+
+<script>
+/*%%ENGINE%%*/
+/*%%DATA%%*/
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const O = s => `<span class="o">${s}</span>`;
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('lvt2.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('lvt2.' + k, JSON.stringify(v)); } catch {} } };
+
+const DEFAULT = { O: false, A: true, U: true, a: false, E: true, tune: 'today', nose: 'second' };
+let st = { ...DEFAULT, ...store.get('state', {}) };
+let ui = { face: 'ebg', info: true, show: 'changed', ...store.get('ui', {}) };
+let picks = store.get('picks', { O: '', A: '', U: '' }), favs = store.get('favs', []);
+const PRESETS = [['Now', { A: 1 }], ['Before (au)', {}], ['uu only', { A: 1, U: 1 }], ['oo only', { A: 1, O: 1 }], ['aa, uu and oo', { A: 1, O: 1, U: 1 }]];
+const TOGGLES = {
+  O: [[false, 'ou'], [true, 'oo']], A: [[true, 'aa'], [false, 'au']], U: [[false, 'iu'], [true, 'uu']], E: [[false, 'ä'], [true, 'a']],
+  a: [[false, 'stays a'], [true, 'changes too']],
+  tune: [['today', 'as today'], ['split', 'pitch 1st, stress 2nd'], ['first', '1st letter'], ['second', '2nd letter'], ['both', 'both']],
+  nose: [['second', '2nd letter'], ['first', '1st letter'], ['both', 'both']],
+  face: [['ebg', 'EB Garamond'], ['brill', 'Brill'], ['crimson', 'Crimson'], ['dmsans', 'DM Sans']],
+  info: [[true, 'shown'], [false, 'hidden']], show: [['changed', 'Changed'], ['all', 'All with these vowels']],
+};
+const isUi = k => k in { face: 1, info: 1, show: 1 };
+const NAMES = { O: ['/oː/', 'ou', 'oo'], A: ['/ɑ/', 'aa', 'au'], U: ['/ɪː/ (“u”)', 'iu', 'uu'] };
+
+const doubt = w => w.why.length > 0;
+function markup(w, o, cap) {
+  let first = true;
+  return w.segs.map(s => {
+    let t = segOut(s, o); const ch = typeof s !== 'string' && t !== s.t;
+    if (cap && first) t = t[0].toUpperCase() + t.slice(1);
+    first = false;
+    return ch ? `<mark class="${s.k}">${esc(t)}</mark>` : esc(t);
+  }).join('');
+}
+const word = (i, o, cap) => { const w = DATA.words[i]; return `<span class="wd${doubt(w) ? ' unsure' : ''}" tabindex="0" data-w="${i}">${markup(w, o, cap)}</span>`; };
+const line = (s, o) => s.toks.map(t => typeof t === 'string' ? esc(t) : word(t.i, o, t.cap)).join('');
+const row = s => `<tr><td class="s">${O(line(s, NOW))}<div class="meta hide">${esc(s.gloss)}</div></td><td class="s">${O(line(s, st))}<div class="meta hide">${s.ipa ? esc(s.ipa) : esc(s.toks.filter(t => t.i !== undefined).map(t => DATA.words[t.i].ipa).every(Boolean) ? '/' + s.toks.filter(t => t.i !== undefined).map(t => DATA.words[t.i].ipa).join(' ') + '/' : '')}</div></td></tr>`;
+const HEAD = '<tr><th scope="col">Now</th><th scope="col">With this choice</th></tr>';
+const HAS_E = DATA.words.some(w => w.segs.some(s => s.k === 'E'));
+const short = s => s.k === 'E' || s.snd === '/ɐ/';
+const doubledNow = (s, o) => s.k && s.k !== 'q' && s.k !== 'E' && target(s, o).length === 2;
+const touches = w => w.segs.some(s => s.k && (s.k !== 'q' || short(s)));
+const weight = s => s.toks.filter(t => t.i !== undefined && DATA.words[t.i].segs.some(x => 'OAUa'.includes(x.k))).length;
+const CORPUS = DATA.sentences.filter(s => s.set === 'corpus' && weight(s)).map((s, i) => [s, i]).sort((a, b) => weight(b[0]) - weight(a[0]) || a[1] - b[1]).slice(0, 14).map(x => x[0]);
+const LESSON = DATA.sentences.filter(s => s.set === 'lesson');
+const plural = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const nowOut = r => r.now === r.out ? O(esc(r.now)) : `${O(esc(r.now))} → ${O(esc(r.out))}`;
+const item = r => `${nowOut(r)} <span class="meta">“${esc(r.w.gloss || 'no gloss')}”</span>`;
+
+function choice(o) { return ['O', 'A', 'U'].map(k => `${NAMES[k][0]} ${TOGGLES[k].find(x => x[0] === !!o[k])[1]}`).join(', '); }
+const label = (k, v) => TOGGLES[k].find(x => x[0] === v)[1];
+const marksText = o => `pitch and stress: ${label('tune', o.tune)}; nasal hook: ${label('nose', o.nose)}` + `; a plain a said /ɑ/ ${o.a ? 'becomes ' + (o.A ? 'aa' : 'au') : 'stays a'}`;
+
+function summary(r) {
+  const L = [`Spelling of three vowels (${new Date().toISOString().slice(0, 10)}, docs read ${DATA.built})`, ''];
+  L.push('My picks:');
+  for (const k of ['O', 'A', 'U']) L.push(`- ${NAMES[k][0]}: ${picks[k] ? (picks[k] === 'new' ? `${NAMES[k][2]} (change ${k === 'A' ? 'back ' : ''}from ${NAMES[k][1]})` : `${NAMES[k][1]} (keep)`) : 'undecided'}`);
+  if (favs.length) { L.push('', 'Saved favorites:'); favs.forEach((f, i) => L.push(`${i + 1}. ${choice(f)}; ${marksText(f)}`)); }
+  L.push('', `On screen: ${choice(st)}`, `Marks: ${marksText(st)}`, `/ɐ/: ${st.E ? 'a' : 'ä where it stands today'}`);
+  const r3 = analyse(DATA.words, { ...st, E: false });
+  L.push(`Words changed: ${r3.changed.length} of ${DATA.words.length}, not counting /ɐ/; average length change ${signed(r3.avg)} letters`);
+  L.push(`Same spelling, different words: ${r.same.length ? r.same.map(p => `${p[0].out} (now ${p.map(x => x.now).join(' and ')})`).join('; ') : 'none new'}`);
+  L.push(`Now differ only by a mark: ${r.near.length ? r.near.map(p => p.map(x => x.out).join(' / ')).join('; ') : 'none new'}`);
+  L.push(`Not readable by the rules: ${r.odd.length ? r.odd.map(x => x.r.out).join(', ') : 'none'}`);
+  const n = $('notes').value.trim(); if (n) L.push('', 'Notes: ' + n);
+  return L.join('\n');
+}
+const signed = n => (n > 0 ? '+' : '') + n.toFixed(2);
+
+function render() {
+  document.documentElement.dataset.face = ui.face;
+  document.body.classList.toggle('plain', !ui.info);
+  for (const [k, list] of Object.entries(TOGGLES)) {
+    const box = document.querySelector(`[data-tog="${k}"]`), cur = isUi(k) ? ui[k] : st[k];
+    if (!box.children.length) box.innerHTML = list.map(([, t], i) => `<button type="button" data-k="${k}" data-i="${i}">${'OAUE'.includes(k) ? O(t) : t}</button>`).join('');
+    [...box.children].forEach((b, i) => b.setAttribute('aria-pressed', String(list[i][0] === cur)));
+  }
+  $('presets').innerHTML = PRESETS.map(([n, p], i) => `<button type="button" data-preset="${i}" aria-pressed="${['O', 'A', 'U'].every(k => !!p[k] === st[k])}">${n}</button>`).join('');
+
+  const r = analyse(DATA.words, st), three = { ...st, E: false }, r3 = analyse(DATA.words, three);
+  $('stats').innerHTML = [
+    [r3.changed.length, `of ${DATA.words.length} words change`],
+    ...(st.A ? [] : [[r.by.A, 'have au for aa']]), [r.by.U, 'have uu for iu'], [r.by.O, 'have oo for ou'], [r.by.a, `have ${st.A ? 'aa' : 'au'} for a plain a`],
+    [signed(r3.avg), 'letters, on average'], ...(HAS_E ? [[r.by.E, 'have a for ä']] : []),
+    [r.same.length, 'become the same word'], [r.near.length, r.near.length === 1 ? 'pair now differs only by a mark' : 'pairs now differ only by a mark'],
+  ].map(([n, t]) => `<li><b>${n}</b> ${t}</li>`).join('');
+
+  $('t-lesson').innerHTML = HEAD + LESSON.map(row).join('');
+  $('t-corpus').innerHTML = HEAD + CORPUS.map(row).join('');
+  const q = $('search').value.trim().toLowerCase().normalize('NFC');
+  const rows = r.rows.filter(x => ['dictionary', 'verb table'].includes(x.w.src) && touches(x.w) && (ui.show === 'all' || x.now !== x.out)
+    && (!q || [x.now, x.out, noMarks(x.now), noMarks(x.out), x.w.gloss].some(s => s.toLowerCase().includes(q))));
+  $('t-dict').innerHTML = '<tr><th scope="col">Now</th><th scope="col">With this choice</th><th scope="col" class="col-x">IPA</th><th scope="col" class="col-x">Meaning</th></tr>' + (rows.map(x => {
+    const i = DATA.words.indexOf(x.w);
+    return `<tr><td class="w">${O(word(i, NOW))}</td><td class="w">${O(word(i, st))}</td><td class="col-x meta">${x.w.ipa ? '/' + esc(x.w.ipa) + '/' : 'none recorded'}</td><td class="col-x meta">${esc(x.w.gloss)}</td></tr>`;
+  }).join('') || '<tr><td colspan="4" class="empty">Nothing to show here.</td></tr>');
+
+  $('g-E').hidden = !HAS_E;
+  const gl = (x, f) => `<li>${O(x.w.segs.map(s => { const t = esc(segOut(s, st)); return s.k && f(s) ? `<mark class="${short(s) ? 'E' : 'A'}">${t}</mark>` : t; }).join(''))} <span class="meta">${esc(x.w.gloss)}${x.w.ipa ? ' /' + esc(x.w.ipa) + '/' : ''}</span></li>`;
+  const col = (t, f, n) => { const xs = r.rows.filter(x => x.w.segs.some(s => s.k && f(s))); return `<div><h3>${t} (${xs.length} words)</h3><ul class="list">${xs.slice(0, n).map(x => gl(x, f)).join('')}</ul></div>`; };
+  $('pairing').innerHTML = col('/ɐ/', short, 12) + col('/ɑ/, already aa', s => s.k === 'A', 12) + col('/ɑ/, written a plain a today', s => s.k === 'a', 12);
+
+  // marks: every word that carries one on a vowel now doubled, plus what each placement looks like
+  const marked = r.rows.filter(x => x.w.segs.some(s => doubledNow(s, st) && (s.p || s.s || s.n)));
+  $('mark-note').textContent = marked.length
+    ? 'Today a pitch accent sits on the first letter of ou and iu, and stress on the second. On aa the author has put stress on the first letter too (eáa, thráaei), which is still open. The nasal hook sits on the second. '
+      + ({ today: 'This choice keeps that.', split: 'This choice gives aa the same rule as ou and iu.', first: 'With one fixed letter, position in the word is the only way to tell pitch from stress.', second: 'With one fixed letter, position in the word is the only way to tell pitch from stress.', both: 'With both letters marked, position in the word is the only way to tell pitch from stress.' })[st.tune]
+    : 'No word has a mark on a doubled vowel under this choice.';
+  const tunes = TOGGLES.tune.map(x => x[0]);
+  $('t-marks').innerHTML = marked.length ? '<tr><th scope="col">Now</th>' + '<th scope="col">With this choice</th><th scope="col">Every placement</th><th scope="col" class="col-x">Mark</th></tr>' + marked.map(x => {
+    const i = DATA.words.indexOf(x.w), forms = new Set();
+    for (const tune of tunes) for (const nose of ['second', 'first', 'both']) forms.add(spell(x.w.segs, { ...st, tune, nose }));
+    const on = x.w.segs.filter(s => doubledNow(s, st));
+    const kinds = [['p', 'pitch'], ['s', 'stress'], ['n', 'nasal']].filter(([k]) => on.some(s => s[k])).map(k => k[1]);
+    return `<tr><td>${O(word(i, NOW))}</td><td>${O(word(i, st))}</td><td>${O([...forms].map(esc).join(' &nbsp; '))}</td><td class="col-x meta">${kinds.join(', ')}</td></tr>`;
+  }).join('') : '';
+
+  const list = (a, f, none) => a.length ? `<ul class="list">${a.map(x => `<li>${f(x)}</li>`).join('')}</ul>` : `<div class="empty">${none}</div>`;
+  const pair = p => p.map(item).join('<br>');
+  $('coll').innerHTML = `<div class="cols">
+    <div><h3>Two words become spelled the same</h3>${list(r.same, pair, 'None.')}</div>
+    <div><h3>Two words now differ only by a mark</h3>${list(r.near, pair, 'None that were not already so.')}</div>
+    <div><h3>The rules can’t read it, or read it two ways</h3>${list(r.odd, x => `${item(x.r)}<div class="meta">${x.after.length ? 'Reads as ' + esc(x.after.join(' or ')) : x.before.length ? 'No reading under this choice.' : 'No reading today either.'}</div>`, 'None.')}</div>
+    <div><h3>Already the same word today</h3>${list(r.already, pair, 'None.')}</div></div>`;
+
+  // "aa" and "oo" already have a job: hiatus
+  const NOTE = { aa: st.A ? 'New and provisional (orthography.md §3.2). Two syllables are written a·a.' : '', au: st.A ? '' : 'The spelling before 2026-12-29.', oo: 'Today oo is two vowels, /o.o/ (orthography.md §3.3). With oo for /oː/, that must be o·o, as in béo·ó. English readers will hear oo as in “moon”.', uu: 'The rules don’t have it yet, but the lessons do: Uu! is literally “ooooh”.', u: 'The rules have no plain u.', a: 'Ruled to be /ɐ/. Some words still have it for /ɑ/, an open question in orthography.md §6.' };
+  const order = ['ou', 'oo', 'au', 'aa', 'a', 'ä', 'iu', 'uu', 'u'];
+  $('t-sounds').innerHTML = '<tr><th scope="col">Spelling</th><th scope="col">Sound: number of words, some of them</th></tr>' + order.filter(k => r.sounds[k]).map(k => {
+    const s = Object.entries(r.sounds[k]);
+    return `<tr><td>${O(k)}${s.filter(x => x[0] !== 'not recorded').length > 1 ? ' <b>two sounds</b>' : ''}</td><td>${s.map(([snd, w]) => `${snd}: ${w.size} <span class="meta">${O([...w].slice(0, 6).map(esc).join(', '))}</span>`).join('<br>')}${NOTE[k] ? `<div class="meta">${NOTE[k]}</div>` : ''}</td></tr>`;
+  }).join('');
+
+  const G = { left: ['Left as they are', 'What the vowel is isn’t recorded.'], look: ['Worth a look', 'The spelling or the IPA is irregular.'], rule: ['Respelled without IPA', 'No IPA is recorded, so ou, aa and iu were read by the spelling rules, which give each only one sound.'] };
+  $('unsure').innerHTML = Object.entries(G).map(([g, [t, d]]) => {
+    const a = r.rows.filter(x => x.w.why.some(y => y[0] === g));
+    const by = {}; for (const x of a) for (const y of x.w.why) if (y[0] === g) (by[y[1]] ??= []).push(x);
+    return `<h3>${t} (${a.length})</h3><p class="note">${d}</p><ul class="list">${Object.entries(by).map(([why, xs]) => `<li>${g === 'rule' ? '' : `<div class="meta">${esc(why)}</div>`}${xs.map(x => x.now === x.out || g === 'left' ? O(esc(x.out)) : nowOut(x)).join(', ')}</li>`).join('')}</ul>`;
+  }).join('');
+
+  $('t-decide').innerHTML = '<tr><th scope="col">Vowel</th><th scope="col">Favorite</th><th scope="col" class="col-x">Words</th></tr>' + ['O', 'A', 'U'].map(k => {
+    const ex = r.rows.filter(x => x.w.segs.some(s => s.k === k)).slice(0, 3), on = { ...NOW, asWritten: false, [k]: k !== 'A' };
+    return `<tr><td>${NAMES[k][0]}</td><td><div class="seg">${[['now', NAMES[k][1]], ['new', NAMES[k][2]], ['', 'undecided']].map(([v, t]) => `<button type="button" data-pick="${k}" data-v="${v}" aria-pressed="${picks[k] === v}">${v ? O(t) : t}</button>`).join('')}</div></td><td class="col-x">${O(ex.map(x => `${esc(x.now)} / ${esc(spell(x.w.segs, on))}`).join(', '))}</td></tr>`;
+  }).join('');
+  $('favs').innerHTML = favs.length ? favs.map((f, i) => `<li>${esc(choice(f))} <span class="meta">${esc(marksText(f))}</span> <button class="turn" type="button" data-load="${i}">Show</button> <button class="turn" type="button" data-drop="${i}">Remove</button></li>`).join('') : '<li class="empty">None yet. “Save as favorite” keeps the choice on screen, marks included.</li>';
+  $('summary').value = summary(r);
+  $('foot').textContent = `${DATA.words.length} words: dictionary headwords, the light-verb table, lesson words and words of the example sentences. Docs read ${DATA.built}. To refresh: node tools/long-vowel-tester/build.mjs`;
+  store.set('state', st); store.set('ui', ui); store.set('picks', picks); store.set('favs', favs);
+}
+
+async function copy() {
+  const t = $('summary').value; let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; }
+  catch { const el = $('summary'); el.focus({ preventScroll: true }); el.select(); try { ok = document.execCommand('copy'); } catch {} }
+  $('copied').textContent = ok ? 'Copied.' : 'Copying was blocked. The summary is selected: press Ctrl+C.';
+  for (const b of document.querySelectorAll('[data-copy]')) { b.textContent = ok ? 'Copied' : 'Copy summary'; setTimeout(() => b.textContent = 'Copy summary', 1800); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('copy' in d) return copy();
+  if (d.k) { const v = TOGGLES[d.k][+d.i][0]; if (isUi(d.k)) ui[d.k] = v; else st[d.k] = v; }
+  else if (d.preset) { const p = PRESETS[+d.preset][1]; for (const k of ['O', 'A', 'U']) st[k] = !!p[k]; }
+  else if (d.pick) picks[d.pick] = d.v;
+  else if (d.load) st = { ...DEFAULT, ...favs[+d.load] };
+  else if (d.drop) favs.splice(+d.drop, 1);
+  else if (b.id === 'fav') { if (!favs.some(f => JSON.stringify(f) === JSON.stringify(st))) favs.push({ ...st }); b.textContent = 'Saved'; setTimeout(() => b.textContent = 'Save as favorite', 1500); }
+  const sel = d.pick ? `[data-pick="${d.pick}"][data-v="${d.v}"]` : d.preset ? `[data-preset="${d.preset}"]` : '';
+  render(); if (sel) document.querySelector(sel)?.focus();
+});
+$('search').addEventListener('input', render);
+$('notes').value = store.get('notes', '');
+$('notes').addEventListener('input', () => { store.set('notes', $('notes').value); render(); });
+const tip = $('tip');
+function showTip(e) {
+  const el = e.target.closest?.('.wd'); if (!el) { tip.hidden = true; return; }
+  const w = DATA.words[+el.dataset.w];
+  tip.textContent = [w.ipa ? `/${w.ipa}/` : 'no IPA recorded', w.gloss, w.src, ...w.why.map(x => x[1])].filter(Boolean).join(' · ');
+  tip.hidden = false; const b = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(b.left, innerWidth - t.width - 8)) + 'px';
+  tip.style.top = (b.bottom + t.height + 8 > innerHeight ? b.top - t.height - 6 : b.bottom + 6) + 'px';
+}
+document.addEventListener('pointerover', showTip); document.addEventListener('focusin', showTip);
+addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+render();
+</script>
+</body>
+</html>

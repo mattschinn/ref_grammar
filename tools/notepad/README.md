@@ -20,12 +20,12 @@ The mark keys work as in the workbench: type the letter, then a bare key. The ke
 
 | Key | Mark | |
 |---|---|---|
-| `f` | acute, the tune (pitch accent or stress) | é ẃ ǫ́ |
+| `f` | acute, the tune (pitch accent or stress); also a syllabic n, and an r with the pitch on it | é ẃ ǫ́ ń ŕ |
 | `j` | ogonek, the nose (nasal vowel or glide) | ǫ ę į w̨ |
-| `v` | diaeresis on a and o, dot on r | ä oö ṙ |
+| `v` | diaeresis on o, dot on r | oö ṙ |
 | `.` | between two letters, the interpunct | s·h r·r |
 
-A different key on the same side replaces the mark there (ä then `f` gives á), and the two sides stack (ą then `f` gives ą́). The same key twice takes the mark off and types the letter and the key (`a f f` gives *af*). Pressing **Backspace** straight after gives back the keys you typed.
+A different key on the same side replaces the mark there (ṙ then `f` gives ŕ), and the two sides stack (ą then `f` gives ą́). The same key twice takes the mark off and types the letter and the key (`a f f` gives *af*). Pressing **Backspace** straight after gives back the keys you typed. The spelling no longer uses ä, so no key makes it; one already in a text stays as it is, and the Symbols view still has the diaeresis.
 
 **IPA keys.** In the Dialect layout, inside `/slashes/`, `'` `,` `:` type ˈ ˌ ː; `~` `0` `_` put the nasal, voiceless and syllabic marks on the letter before; and `=` after a letter steps through its IPA look-alikes (e → ɛ → ə → ɜ …, n → ŋ → ɲ …, ? → ʔ → ʕ).
 
@@ -33,7 +33,7 @@ A different key on the same side replaces the mark there (ä then `f` gives á),
 
 Every character tool sits in the dock under the editor. The switch at its bottom left picks one of three views; the search box beside the layout switch finds any character by name (schwa, esh, retroflex…), and Enter puts in the first match. Hovering a character names it at the bottom of the dock, and the status bar names the character before the cursor and its code points.
 
-The dock is set in the writing font (Iosevka unless you pick another in **Aa**), so a key shows a character exactly as it will look in the text. Iosevka draws every character the dock offers. Key names are capitals, as on real keycaps, because a lone capital reads more easily than a small lowercase letter. What a key makes (é, ǫ, äṙ) stays lowercase, since that is what lands in the text.
+The dock is set in the writing font (Iosevka unless you pick another in **Aa**), so a key shows a character exactly as it will look in the text. Iosevka draws every character the dock offers. Key names are capitals, as on real keycaps, because a lone capital reads more easily than a small lowercase letter. What a key makes (é, ǫ, öṙ) stays lowercase, since that is what lands in the text.
 
 **Keyboard** shows the letter rows with the mark keys in yellow, and the IPA keys beside them. The keys that would act on the letter before the cursor light up and show what they'd make. Clicking a key types it. Next to them, as keys of the same size, are the four marks the dialect spells with (acute, ogonek, diaeresis, dot above) and the interpunct, to click onto the letter before the cursor, and **Recent**, the last twelve characters you clicked.
 
@@ -41,7 +41,7 @@ The dock is set in the writing font (Iosevka unless you pick another in **Aa**),
 
 **Symbols** holds every accent and tone mark, extra letters, quotes and dashes, linguistics signs and Greek.
 
-A clicked mark goes onto the letter before the cursor, or onto every letter you selected; clicking it again takes it off. Each mark is drawn on a real letter. Where the conlang uses a mark, that letter is its most frequent host in `dictionary.md` and `examples.md` (é, ǫ, ä, ṙ, ɾ̥, w̩).
+A clicked mark goes onto the letter before the cursor, or onto every letter you selected; clicking it again takes it off. Each mark is drawn on a real letter. Where the conlang uses a mark, that letter is its most frequent host in `dictionary.md` and `examples.md` (é, ǫ, ö, ṙ, ɾ̥, w̩).
 
 ## Look
 

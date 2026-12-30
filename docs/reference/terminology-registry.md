@@ -1,6 +1,6 @@
 # Terminology Registry
 
-**Version:** v1.13 (December 2026)
+**Version:** v1.19 (December 2026)
 **Status:** Canonical registry of the conlang's descriptive terminology. Maintained under `skills/reference-grammar-section-drafting-and-integration.md` §1.7. Prose in the reference documents must match the canonical terms here; this file is also the home for term history, so rejected alternatives never need to be re-litigated in body prose.
 
 ---
@@ -28,18 +28,34 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Canonical home:** `verbal-system.md` §2.
 - **History & alternatives:** *volitive* (May 2026 term; retired in favor of the spelled-out, source-anchored form). The GA-source name is deliberately part of the term: it is the most intuitive handle for a general reader.
 
-### Non-volitional get-oneself
-- **Shorthand:** *get-oneself*.
-- **Gloss tag:** NVOL.
-- **Definition:** The paradigm side framing the subject's relationship to the event as qualified in some way other than straightforward agency; hosts the four readings (§ below). Grammaticalized from GA *get oneself-*.
-- **Status:** **[Settled]** (user decision, June 2026).
+### Get-oneself
+- **Shorthand:** *get-oneself* (as in "the get-oneself frame").
+- **Gloss tag:** NVOL (known to misdescribe the frame; kept until all frames are retagged together).
+- **Definition:** The frame that turns the event back on its subject and dilutes the volition expressed without denying it; hosts the three readings (§ below). Grammaticalized from GA *get oneself-*. Analytically a **middle**; that label is for typological notes, not a house name.
+- **Status:** **[Provisional]** (name without a modifier, December 2026).
 - **Canonical home:** `verbal-system.md` §3.
-- **History & alternatives:** *involitive* (rejected: privative name for the structurally richer side) → *modulated* (positive but opaque) → *non-volitive* (readable but clipped) → current form. The principled-asymmetry argument lives in `verbal-system.md` §8 prose, not in the term.
+- **History & alternatives:** *involitive* (rejected: privative name for the structurally richer side) → *modulated* (positive but opaque) → *non-volitive* (readable but clipped) → *non-volitional get-oneself* (June 2026; dropped because the effortful reading is, if anything, more deliberate) → current form. *Middle* declined as a house name in August 2026: a GA speaker can intuit *get-oneself* but not *middle*.
+
+### End-up
+- **Shorthand:** *end-up* (as in "the end-up frame").
+- **Gloss tag:** `MP.ENDUP` / `MP.ENDUP.PST` (kept from its former class until all frames are retagged together).
+- **Definition:** The frame presenting the event as an outcome the subject did not seek, with a lean toward a bad result. Form *énrp* directly before a verb or noun; *enp* / past *enniip* before another frame or a location phrase. Unmarked for person. From GA *end up*, by way of a clause-level marker that shifted into the frame position.
+- **Status:** **[Provisional]** (December 2026).
+- **Canonical home:** `verbal-system.md` §4.5.
+- **History & alternatives:** the *end-up particle*, a matrix particle (June–December 2026).
+
+### Get
+- **Shorthand:** *get* (as in "the get frame").
+- **Gloss tag:** none registered; examples gloss it `get` with its object.
+- **Definition:** The frame, without *-self*, whose subject brings something about for someone or something else: making, giving, bringing. The pronoun inside it is the object. An omitted subject defaults to "I", so omission does not make a passive.
+- **Status:** **[Provisional]** (December 2026).
+- **Canonical home:** `verbal-system.md` §4.6.
+- **History & alternatives:** treated earlier under three heads: the causative strategy, the transfer extension of the possession construction, and *plain get*.
 
 ### Frame
 - **Shorthand:** — (already short).
 - **Gloss tag:** none (glosses name the specific frame: VOL / NVOL).
-- **Definition:** The grammaticalized auxiliary unit that places the event in an attitudinal context: the go-ahead frame or the get-oneself frame. Carries volition, frame aspect, and (defective) person/number agreement.
+- **Definition:** The grammaticalized auxiliary unit that places the event in an attitudinal context: the go-ahead, end-up, get-oneself or get frame. A clause can stack more than one (`verbal-system.md` §4.7). Carries the subject's relationship to the event, frame aspect, and (defective) person/number agreement.
 - **Status:** **[Settled]** (accepted June 2026) — promote *frame* from informal synonym to the primary prose term, with *light verb complex* retained as the technical term for morphological discussion.
 - **Canonical home:** `verbal-system.md` §4.
 - **History & alternatives:** *light verb complex (LVC)* was the primary term (May 2026). It remains correct and is kept for morphology-internal prose; *frame* is more transparent for everything else, and the user has endorsed the source-anchored style it enables ("the go-ahead frame").
@@ -70,23 +86,23 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Reading (of the get-oneself frame)
 - **Shorthand:** —.
 - **Gloss tag:** none (the individual readings carry tags).
-- **Definition:** One of the four meanings hosted by the productive cells of the get-oneself paradigm, selected by the combination of frame aspect and concord shape.
-- **Status:** **[Settled]** (accepted June 2026) — *reading* as the primary class term in prose ("the four readings of the get-oneself frame"), with *sub-modality* retained as the technical synonym where the paradigm-structural angle matters.
+- **Definition:** One of the three meanings hosted by the productive cells of the get-oneself paradigm, selected by the combination of frame aspect and concord shape.
+- **Status:** **[Settled]** (accepted June 2026) — *reading* as the primary class term in prose ("the readings of the get-oneself frame"), with *sub-modality* retained as the technical synonym where the paradigm-structural angle matters.
 - **Canonical home:** `verbal-system.md` §3.3.
 - **History & alternatives:** *sub-modality* (May 2026, kept as technical synonym); *modulation cell* (orphaned by the *modulated* → *non-volitive* rename; retired).
 
-### Happenstance reading
-- **Shorthand:** *happenstance*.
-- **Gloss tag:** HAP.
-- **Definition:** The subject finds themselves doing the verb without agency or effort — things that simply befall the subject. The default reading of the get-oneself frame. Hosted by habitual + progressive-shaped concord and past + progressive-shaped concord.
-- **Status:** **[Settled]** (accepted June 2026) (rename of prose term; semantics unchanged).
-- **Canonical home:** `verbal-system.md` §3.3.
-- **History & alternatives:** *PH / pure happenstance* (May 2026). The name was already the best of the four; the change is dropping the opaque abbreviation from prose and registering a transparent gloss tag.
+### Happenstance
+- **Shorthand:** —.
+- **Gloss tag:** HAP (currently used in no example).
+- **Definition:** The event befell the subject, who did not seek it. The meaning of the end-up frame.
+- **Status:** **[Provisional]** (moved from get-oneself to end-up, December 2026).
+- **Canonical home:** `verbal-system.md` §4.5.
+- **History & alternatives:** *PH / pure happenstance* (May 2026); *happenstance reading*, the default reading of the get-oneself frame (June–December 2026). Not to be confused with *backdrop*, which dilutes volition and does not deny it.
 
 ### Effortful self-benefit reading
 - **Shorthand:** *self-benefit*.
 - **Gloss tag:** SELF.BEN.
-- **Definition:** The subject brought the event about on their own behalf, with effort; carries effortful and evaluative coloring (it took work; it served the subject). Inherits the dative-of-interest force of GA *myself*. Hosted by habitual + infinitive-shaped concord (marked) and past + infinitive-shaped concord.
+- **Definition:** The subject brought the event about on their own behalf, with effort; carries effortful and evaluative coloring (it took work; it served the subject). Inherits the dative-of-interest force of GA *myself*. Hosted by habitual + infinitive-shaped concord (marked) and past + infinitive-shaped concord. Benefit shows most clearly with a noun, effort with a verb (`verbal-system.md` §3.3) **[Provisional]**.
 - **Status:** **[Settled]** (accepted June 2026).
 - **Canonical home:** `verbal-system.md` §3.3.
 - **History & alternatives:** *AB / auto-benefactive* (May 2026). *Auto-benefactive* is retained as the typological synonym for analytical notes (it is the literature's term), but it is jargon to a general reader. *Self-serving* rejected (pejorative connotation); *own-behalf* considered, less natural in running prose. The "equal billing" question for this reading (`verbal-system.md` §9.3) is unaffected by the rename; if it is later demoted to a marked emphatic, the term can narrow with it.
@@ -102,7 +118,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Backdrop reading
 - **Shorthand:** *backdrop*.
 - **Gloss tag:** BACK.
-- **Definition:** The verb's ongoing activity is the discourse-relevant backdrop — the *I-was-V-ing-when-X* framing, with experiential or narrative coloring. Hosted by perfect + progressive-shaped concord.
+- **Definition:** The verb's ongoing activity is the discourse-relevant backdrop — the *I-was-V-ing-when-X* framing, with experiential or narrative coloring. Moving the spotlight off the decision to act dilutes the volition expressed; the reading does not say the act was involuntary. Hosted by progressive-shaped concord in the habitual, past and perfect **[Provisional]**.
 - **Status:** **[Settled]** (accepted June 2026).
 - **Canonical home:** `verbal-system.md` §3.3.
 - **History & alternatives:** *PS / pragmatic-stative / experiential* (May 2026) — three names, none of which evoked the function, and *stative* collided with two unrelated uses of the word (stative verbs; stative-domain strategies). *Scene-setting* considered; *backdrop* is shorter and equally transparent. Note: this reading's analytical status (agency-modulation vs. co-grammaticalized discourse function, `verbal-system.md` §9.1) is open; the descriptive name is deliberately neutral between the two views.
@@ -156,7 +172,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Status:** **[Settled]**.
 - **Canonical home:** weak pronouns `verbal-system.md` §5; strong pronouns `language_reference.md` §3.5 (moved from `verbal-system.md` §5.3 in v1.11).
 - **Addendum (v1.2):** a third strong-pronoun function identified 2026-06-11 — **antitopic tagging** in right dislocation (see §3), plus boundary-marking buffering in stacked matrix-particle constructions. Paradigm corrections recorded for Session V: 1SG weak = *e* (not *ea*); go-ahead habitual = *ouhen* (not *ohen*).
-- **Addendum (v1.10):** the strong pronouns are the **end construction** (§3) with a pronoun **[Proposed]**. The possessive reading comes from the end construction's relevance; how it divides ownership "mine" with *bauyǫ* is **[Open]**.
+- **Addendum (v1.10):** the strong pronouns are the **end construction** (§3) with a pronoun **[Proposed]**. The possessive reading comes from the end construction's relevance; how it divides ownership "mine" with *baayǫ* is **[Open]**.
 
 ### Nested negation
 - **Definition:** Stacking a get-oneself negative over a go-ahead negative — "failing to deliberately decline" — to yield obligation ("must do").
@@ -166,14 +182,14 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Matrix particle
 - **Shorthand:** *scaffold particle* (informal; the user's coinage — the particle erects a modal frame the clause sits inside).
 - **Gloss tag:** MP (class tag; members carry composite tags, see next entry).
-- **Definition:** A member of the closed-ish class of particles defined by **two syntactic diagnostics**: (1) **clause scope** — the particle colors a whole clause with modal/evidential meaning — and (2) **fixed clause-initial position**. Many members are grammaticalized from GA matrix clauses (*it ended up..., I know (that)..., what I need is...*), which is the source of the name and of the **tense** that some of them carry (a privative non-past/past pair); but neither a matrix-clause source nor tense is criterial (see History). Members are unmarked for person, and each lexically specifies whether it governs the aspect of its clause.
+- **Definition:** A member of the closed-ish class of particles defined by **two syntactic diagnostics**: (1) **clause scope** — the particle colors a whole clause with modal/evidential meaning — and (2) **fixed clause-initial position**. Many members are grammaticalized from GA matrix clauses (*I know (that)..., what I need is...*), which is the source of the name and of the **tense** that some of them carry (a privative non-past/past pair); but neither a matrix-clause source nor tense is criterial (see History). Members are unmarked for person, and each lexically specifies whether it governs the aspect of its clause.
 - **Status:** **[Settled]** (user decision, 2026-06-11; membership criterion revised to the syntactic diagnostics by user decision 2026-06-18).
 - **Canonical home:** `verbal-system.md` §11; decision records `phase4-triage-2026-06.md` §2.2 and `phase4-triage-saying-2026-06.md` §2.1.
-- **History & alternatives:** *adverbial relativizer* (working label, 06-10) — retired: nothing is relativized. *Propositional modal particle*, *tense particle* considered; *matrix particle* is transparent about the diachronic source and commits to nothing contested. **Membership criterion revised 2026-06-18** (`phase4-triage-saying-2026-06.md` §2.1): the former criterion — *the etymon contains a finite verb* (hence tense-capable) — is **demoted to an origin correlate** (it explains why *enp/enniip* and *no/nii* carry tense; it does not decide membership). The class is now defined by clause-scope + clause-initial position. Consequences: (a) tenseless items are members in good standing (*res*, *nóus·shé*, the retired *piies*); (b) new member **nóus·shé** (< *in a nutshell*; adverbial etymon, no finite verb) directly vindicates the position-based criterion; (c) flexible-position items (*meiyi*, *bauyiis*, *quo*) are **excluded** as modal/flexible adverbs — superseding the earlier finite-verb-based exclusion of *maybe*, *in my eyes*. Name kept (the prototype is still matrix-clause-derived). The **split-TAM** framing is narrowed accordingly: aspect on the weak pronouns is unchanged, but tense is a sub-property of finite-verb-sourced members, **not** a class trait.
+- **History & alternatives:** *adverbial relativizer* (working label, 06-10) — retired: nothing is relativized. *Propositional modal particle*, *tense particle* considered; *matrix particle* is transparent about the diachronic source and commits to nothing contested. **Membership criterion revised 2026-06-18** (`phase4-triage-saying-2026-06.md` §2.1): the former criterion — *the etymon contains a finite verb* (hence tense-capable) — is **demoted to an origin correlate** (it explains why *enp/enniip* and *no/nii* carry tense; it does not decide membership). The class is now defined by clause-scope + clause-initial position. Consequences: (a) tenseless items are members in good standing (*res*, *nóus·shé*, the retired *piies*); (b) new member **nóus·shé** (< *in a nutshell*; adverbial etymon, no finite verb) directly vindicates the position-based criterion; (c) flexible-position items (*meiyi*, *baayiis*, *quo*) are **excluded** as modal/flexible adverbs — superseding the earlier finite-verb-based exclusion of *maybe*, *in my eyes*. Name kept (the prototype is still matrix-clause-derived). The **split-TAM** framing is narrowed accordingly: aspect on the weak pronouns is unchanged, but tense is a sub-property of finite-verb-sourced members, **not** a class trait.
 
 ### Matrix particle members and gloss scheme
-- **Members (prose names, source-anchored per the see-particle pattern):** the **end-up particle** (*enp* / past *enniip*; happenstance outcome), the **know-that particle** (*no* / past *nii*; knowledge — distinct from the know-particle, see homophony note under that entry), the **really-need particle** (*ṙi·iiniies* / past *ṙi·iiniir·ros*; desiderative–weak deontic; reduplicated intensive *ṙi·ii·ṙii·niies*), the **guess particle** (*res* < *I guess*; general indirect evidential — hearsay and inference alike; **tenseless**, no past form), and the **summary particle** (*nóus·shé* < *in a nutshell*; paraphrase / "long story short"). The former **appears particle** (*piies*) is **retired** — superseded by the guess particle (see §6 and the supersession note below).
-- **Gloss tags:** composite MP.x with source-anchored member labels and .PST on the marked tense member: `MP.ENDUP` / `MP.ENDUP.PST`, `MP.KNOW` / `MP.KNOW.PST`, `MP.NEED` / `MP.NEED.PST`, `MP.GUESS` (no tense pair — tenseless), `MP.SUMM`. The reportative predicted for round 2 is filled by the **guess particle** (a general indirect evidential subsuming hearsay and inference), so the reserved `MP.REP` is **not** instantiated.
+- **Members (prose names, source-anchored per the see-particle pattern):** the **know-that particle** (*no* / past *nii*; knowledge — distinct from the know-particle, see homophony note under that entry), the **really-need particle** (*ṙi·iiniies* / past *ṙi·iiniir·ros*; desiderative–weak deontic; reduplicated intensive *ṙi·ii·ṙii·niies*), the **guess particle** (*res* < *I guess*; general indirect evidential — hearsay and inference alike; **tenseless**, no past form), and the **summary particle** (*nóus·shé* < *in a nutshell*; paraphrase / "long story short"). The former **appears particle** (*piies*) is **retired** — superseded by the guess particle (see §6 and the supersession note below).
+- **Gloss tags:** composite MP.x with source-anchored member labels and .PST on the marked tense member: `MP.KNOW` / `MP.KNOW.PST`, `MP.NEED` / `MP.NEED.PST`, `MP.GUESS` (no tense pair — tenseless), `MP.SUMM`. The reportative predicted for round 2 is filled by the **guess particle** (a general indirect evidential subsuming hearsay and inference), so the reserved `MP.REP` is **not** instantiated.
 - **Status:** **[Settled]** for the standing members (accepted June 2026; *really-need particle* by user decision); the *res*/*nóus·shé* additions and the *piies* retirement **[Settled 2026-06-18]** as phenomena, with the member names **guess particle** / **summary particle** and gloss tags `MP.GUESS` / `MP.SUMM` **[Settled]** (Batch III accepted 2026-06-20).
 - **Supersession note (*piies* → *res*).** *res* is structurally **tenseless** (GA *I guess* / *I guessed* converge phonologically — speech-anchored, no surface tense contrast), which is why it can absorb the appearance role that *piies* held without inheriting the "past form unattested" problem (this **closes** `verbal-system.md` §11.7's open question by deletion of the member). The seem/look **division of labor** *piies* carried (perceptible vs non-perceptible appearance) is now borne by **topic-particle choice** under *res*: *hii ossii* (perceptible) vs *no ossii* (non-perceptible). Personal-source vs general hearsay is carried by *res* + the quotative marker *quo* (which can merge → *resquo*; see *quotation markers*).
 - **History & alternatives:** semantic tags HAPP / KNOW / DESID / APPAR (triage draft) — reworked: HAPP collides visually with HAP (happenstance reading), and bare semantic tags hide class membership; the MP.x composite follows the registry's existing composite-tag pattern (`LVC.VOL.HAB`). The *appears particle* (*piies*) was a [candidate] member pending its past form (battery B3, now **CLOSED**); its retirement and the *res* supersession are recorded at `phase4-triage-saying-2026-06.md` §2.2.
@@ -197,7 +213,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Possession construction
 - **Shorthand:** —.
 - **Gloss tag:** none (composite frame tags carry the analysis).
-- **Definition:** The frame-plus-nominal engagement construction: **get-oneself + nominal** in perfect frame aspect expresses possession ("have"), in imperfect frame aspect acquisition in progress ("getting"); **go-ahead (+ *with*) + nominal** expresses deliberate selection ("picking and choosing"). A **causative variant** with the recipient in the *get*-slot expresses transfer ("give"), volition-neutral by default; the lexical verbs *rib* (give) and *ǫiį* (own) supply explicit-volition and mere-having alternatives.
+- **Definition:** The frame-plus-nominal engagement construction: **get-oneself + nominal** in perfect frame aspect expresses possession ("have"), in imperfect frame aspect acquisition in progress ("getting"); **go-ahead (+ *with*) + nominal** expresses deliberate selection ("picking and choosing"); **end-up (+ *with*) + nominal** expresses unsought possession **[Provisional]**. The get frame with a recipient expresses transfer ("give"), volition-neutral by default; the lexical verbs *rib* (give) and *ǫiį* (own) supply explicit-volition and mere-having alternatives.
 - **Status:** **[Settled]** (accepted June 2026).
 - **Canonical home:** `verbal-system.md` §13.
 - **History & alternatives:** none considered yet. Registered consequence: the recognitional-iterative nominal construction is a **special case** of this construction (the demotion decision — see that entry).
@@ -205,7 +221,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Passive-shaped concord
 - **Shorthand:** falls under *concord* once established.
 - **Gloss tag:** CONCORD (shape noted in analysis lines as elsewhere).
-- **Definition:** A third concord shape alongside the infinitive-shaped and progressive-shaped concords, patterned on the GA passive participle; attested in the *spli·othw* class, where it delivers the completed-happenstance reading the progressive shape cannot (right aspect, no threshold coloring).
+- **Definition:** A third concord shape alongside the infinitive-shaped and progressive-shaped concords, patterned on the GA passive participle; attested in the *spli·othw* class, where it delivers the completed event the progressive shape cannot (right aspect, no threshold coloring).
 - **Status:** **[Settled]** as a shape name (accepted June 2026); attestation breadth **[Provisional]**. **Caveat registered:** in the discovery example the shape is conflated with the separative satellite *othw*, because GA *split* has a zero-marked participle; disambiguation needs a verb with overt participle morphology (a *got myself taken-* class form).
 - **Canonical home:** `verbal-system.md` §4.2.
 - **History & alternatives:** the *-shaped* naming follows the settled convention (synchronic shape in prose; derivation claims belong in Origin subsections).
@@ -249,7 +265,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Suppletion
 - **Shorthand:** —.
 - **Gloss tag:** none.
-- **Definition:** Etymologically distinct stems filling cells of a single paradigm. **Attested (2026-06-12): one case** — *thokss/thox*, where *thought*'s reflex serves as the *focus*-verb's deverbal nominal (a paradigm cell, since deverbal nominalization is systematic via the REC construction). Mechanism: **orphaned-derivative adoption** — the nominal outlived its GA base verb and was adopted by the semantically nearest surviving verb; the vowel leveling (*thaux* → *thox*) is the unification evidence, and pre-leveling *thaux* survives as archaic speaker variation (lore-ready). The *nous/not* convergent pair remains two lexemes (2026-06-11); the frame-suppletion prediction (poly-resolving collapse) stays open as a second potential source.
+- **Definition:** Etymologically distinct stems filling cells of a single paradigm. **Attested (2026-06-12): one case** — *thokss/thox*, where *thought*'s reflex serves as the *focus*-verb's deverbal nominal (a paradigm cell, since deverbal nominalization is systematic via the REC construction). Mechanism: **orphaned-derivative adoption** — the nominal outlived its GA base verb and was adopted by the semantically nearest surviving verb; the vowel leveling (*thaax* → *thox*) is the unification evidence, and pre-leveling *thaax* survives as archaic speaker variation (lore-ready). The *nous/not* convergent pair remains two lexemes (2026-06-11); the frame-suppletion prediction (poly-resolving collapse) stays open as a second potential source.
 - **Status:** **[Settled]** as a disposition (user decision, 2026-06-11): the term is held in reserve and must not be used loosely in new prose; the 06-10 working uses are superseded by *inherited irregularity*, *homophonous merger*, *convergent pair*, and *frame-conditioned satellite*.
 - **Canonical home:** `dictionary.md` *thox* and *thokss*; this entry for the term.
 
@@ -274,7 +290,15 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Gloss tag:** NVIS (clausal form NVIS-CLAUSAL).
 - **Definition:** The visibility particle marking the topic as absent, abstract, generic, or discourse-given; from the imperative of GA *know*.
 - **Status:** **[Settled]** (accepted June 2026) (parallel to *see-particle*).
-- **Homophony note (added v1.2):** distinct from the matrix **know-that particle** *no/nii* (§2), which takes an NP or a full clause and yields a complete sentence; the topic particle's clausal form *noho* instead introduces a topic awaiting elaboration. The pair can stack (*No Báuyá, no Báuyá* — topic, then assertion). Both descend from GA *know*; document the relationship in both canonical homes.
+- **Homophony note (added v1.2):** distinct from the matrix **know-that particle** *no/nii* (§2), which takes an NP or a full clause and yields a complete sentence; the topic particle's clausal form *noho* instead introduces a topic awaiting elaboration. The pair can stack (*No Báayá, no Báayá* — topic, then assertion). Both descend from GA *know*; document the relationship in both canonical homes.
+
+### Counting numeral
+- **Shorthand:** *numeral*.
+- **Gloss tag:** none; glosses give the number.
+- **Definition:** A number word that counts a noun: *ei esquup* "one scoop", *esquup tóem* "two scoops". *ei* precedes its noun; the others follow, and the noun takes no plural *-s*.
+- **Status:** `[Proposed]` (December 2026).
+- **Canonical home:** `language_reference.md` §3.2.4.
+- **History & alternatives:** none.
 
 ### Right dislocation
 - **Shorthand:** *antitopic* (the construction); *antitopic tag* (the marking).
@@ -290,7 +314,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Definition:** A member of the productive expressive class that depicts the *manner* of a speech act (or, by extension, another event) — vivid, often onomatopoeic words such as *ṙemmemmem* (bullet-pointed, confrontational argument) or *rékriiá* (speaking in dialect). Ideophones are **obligatory after the quotative verb *o*** (see *quotative construction*, §2), **phonotactically marginal** (they may contain rare or non-phonemes and may bear ultimate-syllable stress, breaking constraints binding on the core lexicon), **verbalizable** (they take frame + concord, e.g. *rékriiákm* "chatting"), and frequently **multimodal** (paired with a conventionalized co-speech hand gesture).
 - **Status:** the class is a **[Settled]** phenomenon (user decision 2026-06-18); the term *ideophone* and gloss tag `IDEO` are **[Settled]** (Batch III accepted 2026-06-20).
 - **Canonical home:** **`ideophones.md`** — a new sibling deep-dive (home ratified 2026-06-20; to be created in Session I). Spokes: phonotactic-exemption rule in `phonology.md`; orthographic conventions (interpunct *·*, glottal-stop *t*, -*dhs*) in `orthography.md`; members in `dictionary.md`. A multimodal / co-speech-**gesture notation** convention is to be established in `ideophones.md`.
-- **History & alternatives:** surfaced in the SAYING round as its largest finding (`phase4-triage-saying-2026-06.md` §2.5). *Ideophone* is the standard cross-linguistic term; *expressive*, *mimetic* held in reserve. Attested members include *ṙemmemmem*, *rékriiá* (overrides the older *rékriiyæ*), *ṙixmmxm*, *bauwouwou*, plus onomatopoeia (*riprprp*, *bet bät*) introduced by -*dhs*.
+- **History & alternatives:** surfaced in the SAYING round as its largest finding (`phase4-triage-saying-2026-06.md` §2.5). *Ideophone* is the standard cross-linguistic term; *expressive*, *mimetic* held in reserve. Attested members include *ṙemmemmem*, *rékriiá* (overrides the older *rékriiyæ*), *ṙixmmxm*, *baawouwou*, plus onomatopoeia (*riprprp*, *bet bät*) introduced by -*dhs*.
 
 ### Existential particle
 - **Shorthand:** *pons*.
@@ -316,15 +340,15 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **Canonical home:** `language_reference.md` (information structure).
 
 ### Side construction
-- **Shorthand:** *side* (after first use in a section). **Forms:** *aų* X*-w* *hii* (with an adjective, which takes *-er*; working shape); pre-rule tokens lack the *-er*; others unattested.
+- **Shorthand:** *side* (after first use in a section). **Forms:** *aą* X*-w* *hii* (with an adjective, which takes *-er*; working shape); pre-rule tokens lack the *-er*; others unattested.
 - **Gloss tag:** SIDE (the closing element).
 - **Definition:** The construction from GA *on the X side*. It compares against a single point, an expectation or a dividing line: in description "more X than expected" (the expectation may come from a set); with a person, contrast ("my side" as against another); with a matter, a facet. A separate lineage use takes kin nouns ("my cousin on my mom's side"). It does not mark possession.
 - **Status:** **[Proposed]** (drafted 2026-12-23), term and gloss tag. The construction's meaning is **[Provisional]** (author judgements 2026-12-23); the possession use was withdrawn the same day.
 - **Canonical home:** `language_reference.md` §3.10.
-- **History & alternatives:** earlier prose called it "adjectival predication" or "the *aų* X *hii* pattern" (`language_reference.md` §3.3 to v3.20); E001 glosses the fused element NMLZ. The typology synthesis (2026-07) considered reserving *side* for description alone; the expectation-versus-set split replaced that proposal.
+- **History & alternatives:** earlier prose called it "adjectival predication" or "the *aą* X *hii* pattern" (`language_reference.md` §3.3 to v3.20); E001 glosses the fused element NMLZ. The typology synthesis (2026-07) considered reserving *side* for description alone; the expectation-versus-set split replaced that proposal.
 
 ### End construction
-- **Shorthand:** *end* (after first use in a section). **Forms:** the strong pronouns (*bauyen* "on my end"); *aų* X*-w* *en* unattested.
+- **Shorthand:** *end* (after first use in a section). **Forms:** the strong pronouns (*baayen* "on my end"); *aą* X*-w* *en* unattested.
 - **Gloss tag:** END (the closing element); strong pronouns keep person + STR.
 - **Definition:** The construction from GA *on the X end*. It places something among the members of a set, which may be left to the listener: in description "more X than most of the set" (with two members, a comparative); with a person, relevance ("what concerns me here"), often read as possession; with a matter, a party to it. With a pronoun it is the strong-pronoun paradigm.
 - **Status:** **[Proposed]** (drafted 2026-12-23), term and gloss tag. The meaning, including the descriptive and two-member comparative readings, is **[Provisional]** (author judgements 2026-12-23); the descriptive form is unattested, and whether the construction becomes *the* comparative is **[Open]**.
@@ -332,7 +356,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 - **History & alternatives:** prose has said "the strong-pronoun *on-X-end* phrase"; that wording remains correct for the pronoun case.
 
 ### Possession relations
-- **Shorthand:** —. **Members:** **kin and body** (frozen GA possessives, *my mom*); **ownership**, the default (an *of*-linker on the possessed noun plus *bauyǫ*).
+- **Shorthand:** —. **Members:** **kin and body** (frozen GA possessives, *my mom*); **ownership**, the default (an *of*-linker on the possessed noun plus *baayǫ*).
 - **Gloss tag:** none (constructional).
 - **Definition:** The relations by which attributive possession chooses its construction. Switching relations changes the meaning.
 - **Status:** **[Proposed]** (drafted 2026-12-23) as terms. The two-way system is **[Provisional]**: the 2026-07-05 three-way ruling, revised by author judgement 2026-12-23.
@@ -342,7 +366,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Reciprocity
 - **Shorthand:** —.
 - **Gloss tag:** none yet.
-- **Definition:** The mutual-action relation ("argue with *each other*"). First data point (2026-06): on a we-subject the get-oneself frame carries reciprocity with **no dedicated marker** (*riauseto bekw* "we bickered (with each other)").
+- **Definition:** The mutual-action relation ("argue with *each other*"). First data point (2026-06): on a we-subject the get-oneself frame carries reciprocity with **no dedicated marker** (*riaaseto bekw* "we bickered (with each other)").
 - **Status:** **[Open]** — stub. Whether reciprocity is ever overtly marked, and the fate of an *each other* exponent, await data (battery B10).
 - **Canonical home:** `language_reference.md` (reciprocity stub).
 
@@ -372,7 +396,7 @@ Entry schema: **Term** (canonical, full) · Shorthand · Gloss tag · Plain-lang
 ### Epenthetic final vowel
 - **Shorthand:** —.
 - **Gloss tag:** none.
-- **Definition:** A weak, extra-short /ĭ/ at the end of a word that lets its last consonant stand where it could not end a word (*bauṙi* /ˈbɑɻĭ/ "water"). It never takes stress or a pitch accent and is outside the final vowel run.
+- **Definition:** A weak, extra-short /ĭ/ at the end of a word that lets its last consonant stand where it could not end a word (*baaṙi* /ˈbɑɻĭ/ "water"). It never takes stress or a pitch accent and is outside the final vowel run.
 - **Status:** **[Proposed]** (drafted 2026-11-25).
 - **Canonical home:** `phonology.md` §3.3.
 - **History & alternatives:** technical synonym *paragogic vowel* (traditional term for a vowel added at a word's end); related: French *voyelle d'appui*, "prop vowel". Not treated as part of the prosodic appendix, which holds syllabic consonants (author: "their own thing", 2026-11-23).
@@ -415,10 +439,12 @@ Must not appear in new prose; listed so they are recognized in older text and se
 
 | Retired term | Replaced by | Where the record lives |
 |---|---|---|
-| *involitive* | non-volitional get-oneself | `verbal-system.md` §17 |
-| *modulated* | non-volitional get-oneself | `verbal-system.md` §17 |
+| *involitive* | get-oneself | `verbal-system.md` §17 |
+| *modulated* | get-oneself | `verbal-system.md` §17 |
 | *volitive* | volitional go-ahead | this file (June 2026) |
-| *non-volitive* | non-volitional get-oneself | this file (June 2026) |
+| *non-volitive* | get-oneself | this file (June 2026) |
+| *non-volitional* (of get-oneself) | get-oneself, with no modifier | this file (v1.15) |
+| *end-up particle* | end-up frame | this file (v1.15) |
 | *modulation cell* | reading (sub-modality) | `verbal-system.md` §9.5 |
 | *sesquisyllabic* | appendix | `phonology.md` §6 |
 | *PH, AB, INC, PS* (in prose) | the four reading names | this file (June 2026) |
@@ -441,6 +467,30 @@ Seeded from the May 2026 terminology state across `verbal-system.md` §14/§9.5,
 ---
 
 ## Versioning notes
+
+### v1.19, December 2026 — respelt forms
+
+*End-up* cites *énrp* (was *enrp*; `verbal-system.md` v2.29). Conlang `au` for /ɑ/ is respelt `aa` **[Provisional]** (`orthography.md` v4.3). *Counting numeral* now includes *ei* "one", which the author rules a numeral.
+
+### v1.18, December 2026 — *Counting numeral* proposed; *enrp*
+
+New `[Proposed]` entry *Counting numeral* (`language_reference.md` §3.2.4). *End-up* cites the form as *enrp*, formerly *ennirp* (`verbal-system.md` v2.27).
+
+### v1.17, December 2026 — *End-up* redefined
+
+The definition gains the lean toward a bad result, the direct form *ennirp*, and the shift from clause marker to frame (`verbal-system.md` v2.26).
+
+### v1.16, December 2026 — happenstance moves to end-up
+
+For `verbal-system.md` v2.25. *Happenstance reading* becomes *Happenstance*, the meaning of the end-up frame. *Get-oneself*, *Reading*, *Backdrop reading* and *Passive-shaped concord* are updated: three readings, all of which dilute volition without denying it.
+
+### v1.15, December 2026 — four frames
+
+For `verbal-system.md` v2.24. New entries *End-up* and *Get*; *Non-volitional get-oneself* becomes *Get-oneself*, with the modifier retired. *Frame*, *Happenstance reading*, *Matrix particle* and its members, and *Possession construction* are updated to match. Gloss tags `VOL`, `NVOL` and `MP.ENDUP` are unchanged, following the author's August 2026 decision to retag once, at the end.
+
+### v1.14, December 2026 — hosts of the backdrop and self-benefit readings
+
+*Backdrop reading* gains a second host, past + progressive-shaped concord. *Effortful self-benefit reading* notes that benefit shows most clearly with a noun and effort with a verb. Both are **[Provisional]** (`verbal-system.md` v2.23, §3.3). No term changes.
 
 ### v1.13, December 2026 — *past* cell flagged
 
