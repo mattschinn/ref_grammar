@@ -11,16 +11,16 @@ blurb: "Hellos, thank-yous and see-you-laters on a summer afternoon."
 cover: { set: street, actors: [ { who: bun, at: 245, pose: wave, look: right }, { who: hare, at: 555, pose: wave, look: left, mood: joy } ] }
 
 # on the chalkboard; the flavours are lesson 2's words
-menu: ["bąiía", "hoho", "thráaei", "benh", "hóhońt"]
+menu: ["bąiía", "hohó", "thráaweii", "benh", "hóhońt"]
 
 words:
   - { id: hello,       form: "Ohii!",       gloss: "hello!" }
   - { id: thanks,      form: "O!",          gloss: "thanks!" }
   - { id: thanks-lots, form: "Ou bélló!",   gloss: "thank you very much!" }
   - { id: welcome,     form: "Ṙelkmlkm!",   gloss: "welcome! / you're welcome!" }
-  # No frame: on purpose. *Ouhe!* is a fixed courtesy formula, not a use of the go-ahead frame (author, 2026-12-23).
-  - { id: go-ahead,    form: "Ouhe!",       gloss: "go ahead! / after you!" }
-  - { id: bye,         form: "Hiía Nobex!", gloss: "bye! see you!" }
+  # No frame: on purpose. *Óuhe!* is a fixed courtesy formula, not a use of the go-ahead frame (author, 2026-12-23).
+  - { id: go-ahead,    form: "Óuhe!",       gloss: "go ahead! / after you!" }
+  - { id: bye,         form: "Hiía Nobéx!", gloss: "bye! see you!" }
 
 # Each moment is a little scene. Actors set the starting picture; each line can
 # change its speaker's pose/mood/look/holds, and those changes accumulate.

@@ -99,7 +99,7 @@ const covers = Object.fromEntries(
       (async () => {
         try {
           // (a bench picture needs no lesson, just some names for the menu)
-          const c = covers[id] ?? (Q.get('id') ? null : { cover: { set: 'counter' }, menu: ['bąiía', 'hoho', 'thraaei', 'benh', 'hóhońt'] });
+          const c = covers[id] ?? (Q.get('id') ? null : { cover: { set: 'counter' }, menu: ['bąiía', 'hohó', 'thráaweii', 'benh', 'hóhońt'] });
           if (!c) throw new Error(`no lesson "${id}"`);
           const stage = createStage(document.querySelector<HTMLElement>('.pl-svg')!, { menu: c.menu });
           const scene = Q.get('scene'), show = SHOWS[Q.get('show') ?? ''], todo = Q.get('do');

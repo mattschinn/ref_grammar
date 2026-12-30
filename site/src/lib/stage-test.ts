@@ -252,7 +252,7 @@ export function mountStageTest(root: HTMLElement) {
     b.className = 'pl-bubble st-bubble'; b.hidden = true; b.title = title; b.innerHTML = html;
     overlay.append(b); return b;
   };
-  const sayB = bubble(`<span class="pl-frame" data-frame="go-ahead" aria-hidden="true">${frameIconSVG('go-ahead')}</span><span class="pl-cl">Ounaheth benh</span>`, '“I’m going ahead with mint”');
+  const sayB = bubble(`<span class="pl-frame" data-frame="go-ahead" aria-hidden="true">${frameIconSVG('go-ahead')}</span><span class="pl-cl">Ounahéth benh</span>`, '“I’m going ahead with mint”');
   const replyB = bubble('<span class="pl-cl">O!</span>', '“thanks!”');
   const anchor = { say: { x: 0, y: 0 }, reply: { x: 0, y: 0 } };
 

@@ -1,6 +1,6 @@
 # The Verbal System
 
-**Version:** v2.31 (December 2026)
+**Version:** v2.32 (December 2026)
 **Status:** Sibling reference document, parallel to `phonology.md` and `orthography.md`. The language reference's §3.4 is a high-level summary that points here. Supersession history: §17.
 
 **Abstract.** The verbal system grammaticalizes the subject's relationship to the event. Four frames carry it. The volitional go-ahead frame says the subject deliberately undertook the event; the end-up frame says the event turned out so, unsought; the get-oneself frame turns the event back on the subject and dilutes the volition expressed without denying it; and the get frame has the subject bring something about for someone else. They rest on two choices: the subject's stance (go-ahead or end-up) and whom *get* acts on (oneself or another). The get-oneself frame is the richest, hosting three readings — backdrop, effortful self-benefit, and threshold — selected jointly by frame aspect, concord shape, and the verb's own event structure. The frames combine with a pronominal system in which pronouns are aspect carriers, and with a small class of matrix particles that scaffold whole clauses with modal meaning and carry some of the language's clearest tense contrasts. A possession construction derives having, getting, choosing, and giving from frame-plus-nominal combination, with the recognitional-iterative nominal as its deverbal special case; three stative-domain strategies carry the meanings the morphology cannot host. This document is the canonical reference for all of these systems; the verb-lexicon-building methodology lives in `language_reference.md` Appendix B.
@@ -186,7 +186,7 @@ The grammaticalized unit that carries volition, frame aspect, and (defective) pe
 
 The frame is not a bleached helper. It carries the bulk of the grammatical work and is the heart of the predicate. It is also the locus of the polarity dimension (§10) and of stacking phenomena like nested negation.
 
-**A frame is unstressed next to its stem.** The verb or noun after it carries the main stress. When a frame does carry stress, it falls on a fixed syllable, which the acute marks: *rímmase* "got myself". *rímmii* "got me" and *énrp* "ended up" are read the same way. **[Provisional — author statement 2026-12-30]** That syllable need not be in the word's final vowel run, where ordinary words are stressed (`phonology.md` §3.3).
+**A frame is unstressed next to its stem.** The verb or noun after it carries the main stress. When a frame does carry stress, it falls on a fixed syllable, which the acute marks: *rímmase* "got myself". *rímmii* "got me", *énrp* "ended up" and *ounahé* "going ahead" are read the same way. **[Provisional — author statement 2026-12-30]** That syllable need not be in the word's final vowel run, where ordinary words are stressed (`phonology.md` §3.3).
 
 Open questions about the frame's grammar:
 
@@ -590,31 +590,31 @@ Whether the weak pronoun can be omitted when its referent is inferrable is **[Op
 
 **Right dislocation.** A topic can also be postposed after the clause, with definite coloring retained — but the two peripheries are asymmetrically marked. A left-dislocated topic carries a visibility particle; a right-dislocated topic strips it and is tagged instead with the strong-pronoun *on-X-end* phrase (`language_reference.md` §3.5). The visibility contrast is a left-periphery-only phenomenon. **[Provisional — wants worked conlang examples]** `[Placeholder: right-dislocation example pending — GA pattern: "they went ahead and splix, Mark, on their end"]` The full information-structure description is the language reference's responsibility (`language_reference.md`, nominal and discourse sections).
 
-### 5.5 Interrogative: intonation and *eá* **[Provisional]**
+### 5.5 Interrogative: intonation and *eaá* **[Provisional]**
 
 Interrogative constructions use the **same pronominal form as the indicative**, distinguished by intonation. **There is no do-inversion.**
 
-Yes/no questions add the particle *eá* (from GA *at all*) at the end of the clause:
+Yes/no questions add the particle *eaá* (from GA *at all*) at the end of the clause:
 
-> *e ohean... eá?*
+> *e ohean... eaá?*
 > 1SG go.ahead.LVC.VOL.HAB ... Q
 > "Am I going ahead and...?"
 
-*Eá* marks the proposition as presented for binary verification — *is it the case at all that X?* The "at all" source semantics are preserved: genuine yes/no verification, not rhetorical or presupposing framing.
+*Eaá* marks the proposition as presented for binary verification — *is it the case at all that X?* The "at all" source semantics are preserved: genuine yes/no verification, not rhetorical or presupposing framing.
 
-*Eá* also marks **conditionals** — "if/whether … at all." The conditional brackets the clause with a fronted *ebiį* — the inverted "am I," the same subject-auxiliary inversion that forms a question — and a clause-final *eá*:
+*Eaá* also marks **conditionals** — "if/whether … at all." The conditional brackets the clause with a fronted *ebiį* — the inverted "am I," the same subject-auxiliary inversion that forms a question — and a clause-final *eaá*:
 
 <!-- example: E018 -->
 <!-- preview E018 · auto-generated from examples.md · do not edit -->
-> *…ebiį ounohean meiknet eá.*  
+> *…ebiį ounohean meiknet eaá.*  
 > am.I going-ahead-and making-it at-all.  
 > be.1SG LVC.VOL.IPFV come-CONCORD Q  
 > "…whether (I) was coming."  
 <!-- /preview -->
 
-This is **formally identical to a yes/no question** (*ebiį ounohean meiknet eá* "am I going to make it at all?"), distinguished only by intonation — the interrogative carries the rising contour, the conditional does not. It applies to matrix-scaffolded clauses as to any other (§11). **[Provisional]**
+This is **formally identical to a yes/no question** (*ebiį ounohean meiknet eaá* "am I going to make it at all?"), distinguished only by intonation — the interrogative carries the rising contour, the conditional does not. It applies to matrix-scaffolded clauses as to any other (§11). **[Provisional]**
 
-**Clipped questions.** In the interrogative, recoverable material (the subject, the verb) may be dropped: *bǫöiió eá* "(want) coffee?" The same clipping is licensed inside quoted questions (§12.3).
+**Clipped questions.** In the interrogative, recoverable material (the subject, the verb) may be dropped: *bǫöiió eaá* "(want) coffee?" The same clipping is licensed inside quoted questions (§12.3).
 
 Content questions (who, what, where, when, why) are formed differently and are not yet systematized. **[Open]**
 
@@ -791,7 +791,7 @@ The terminology in this document is tracked in `terminology-registry.md`, which 
 
 ### 9.6 Which frame is unmarked? **[Open]**
 
-The compact paradigm makes the go-ahead frame one candidate: deliberateness is one value, so the go-ahead side does one thing. Translation practice points the other way, though not all the way. For an everyday clause where volition is beside the point (*I'm walking to the store*), the get-oneself frame jars least. Its colorings are several and mild (light self-benefit, some effort put in, an informal, folksy register). Because none dominates it reads loosely, but it still produces awkward moments: it is less marked, not unmarked. The go-ahead frame carries one strong coloring and asserts it every time, presenting the event as a decision: *Ounaheth X* "(I'm) going ahead with X" is what a customer says once a flavor is chosen (lesson pattern; E064). The end-up frame (§4.5) is marked wherever it appears. Three observations bear on the question:
+The compact paradigm makes the go-ahead frame one candidate: deliberateness is one value, so the go-ahead side does one thing. Translation practice points the other way, though not all the way. For an everyday clause where volition is beside the point (*I'm walking to the store*), the get-oneself frame jars least. Its colorings are several and mild (light self-benefit, some effort put in, an informal, folksy register). Because none dominates it reads loosely, but it still produces awkward moments: it is less marked, not unmarked. The go-ahead frame carries one strong coloring and asserts it every time, presenting the event as a decision: *Ounahéth X* "(I'm) going ahead with X" is what a customer says once a flavor is chosen (lesson pattern; E064). The end-up frame (§4.5) is marked wherever it appears. Three observations bear on the question:
 
 - **Paradigm shape cuts both ways.** A defective paradigm more often marks the marked member of a pair. The go-ahead frame lacks a perfect (§2.2) and agrees only for animacy (§2.4); the get-oneself frame agrees for full person and number (§3.7).
 - **Corpus frequency is not yet informative.** The two frames occur about equally often in `examples.md`, but the translation exercises were built to test the frames, so their frequency says little about everyday use.
@@ -930,7 +930,7 @@ The **summary particle** *nóus·shé* caps a clause as a summation — "in shor
 - **Aspect government.** The know-that particle leaves the scaffolded clause its own aspect: *No ei beąhen splix* "I know that they went ahead and left." (Contrast the end-up frame, which forces the imperfect on the frame inside it, §4.5.) The government of the guess and summary particles is not yet surveyed (§11.7). **[Open]**
 - **Person.** Unmarked throughout. Ambiguity is resolved, when needed, by a strong-pronoun *on-X-end* phrase (`language_reference.md` §3.5), with flexible placement.
 - **Stacking.** A matrix particle can scaffold a clause that opens with the end-up frame: *Resquo enniip ounohen splitm odheṙen* "I heard she ended up leaving," where the guess particle is merged with the quotation marker *quo* (see *Quotation*) and the strong pronoun *odheṙen* supplies the person. Two matrix particles over one clause are not yet attested; the expectation is that they would need a strong pronoun between them to be understood. **[Open]**
-- **Questions.** The polarity-question particle *eá* applies to a scaffolded clause as to any other (§5.5). `[Placeholder: example pending]`
+- **Questions.** The polarity-question particle *eaá* applies to a scaffolded clause as to any other (§5.5). `[Placeholder: example pending]`
 - **Negation.** Interaction with the negators of §10 is undecided; the reduced negator *nokw* and the merged *resquo* are the first data (§11.7). **[Open]**
 
 ### 11.4 Interactions
@@ -1035,7 +1035,7 @@ A **direct** quote is set off by a clause-initial *quo* plus the opener *o*, and
 
 <!-- example: E014 -->
 <!-- preview E014 · auto-generated from examples.md · do not edit -->
-> *Ei o, ohei meiknx eá.*  
+> *Ei o, ohei meiknx eaá.*  
 > They go, "Oh hey, (you're)-making-it at all?"  
 > 3SG QUOT, Q.DIR come-CONCORD Q  
 > "She went, 'Coming?'"  
@@ -1083,7 +1083,7 @@ The final lengthened vowel of *rímmasea* is the fused etymological article. `[P
 
 - **get-oneself + nominal, perfect frame aspect** → possession ("have"): *Rímmasea beikw*.
 - **get-oneself + nominal, imperfect frame aspect** → acquisition in progress ("getting"). `[Placeholder: example pending]`
-- **go-ahead (+ *with*) + nominal** → deliberate selection ("picking and choosing"): *Ounaheth benh* "going ahead with mint" (E064), where *with* has fused onto the frame as *-th*, as it does in *énrpth*. `[Placeholder: finite plain-noun example pending; the deverbal case is attested at §7.2]`
+- **go-ahead (+ *with*) + nominal** → deliberate selection ("picking and choosing"): *Ounahéth benh* "going ahead with mint" (E064), where *with* has fused onto the frame as *-th*, as it does in *énrpth*. `[Placeholder: finite plain-noun example pending; the deverbal case is attested at §7.2]`
 - **end-up (+ *with*) + nominal** → unsought possession: *Énrpth…* "ended up with…" (§4.5).
 - The frame choice carries the usual coloring. Get-oneself reads as benefit, *Rímmasea ṙink* "got myself a drink," and rejects what no one seeks: \**Rímmasea thlii* "got myself the flu." **[Provisional]**
 - **Lexical alternatives** modulate intentionality: *rib* "give" for explicit volition in transfer; *ǫiį* "own" for neutral mere-having. `[Lexicon: rib, ǫiį not yet entered]`
@@ -1205,6 +1205,10 @@ Negated clauses replace the bare pronoun with a not-quite fusion (§5.2.1); the 
 ---
 
 ## 17. Versioning notes
+
+### v2.32, December 2026 — *ounahéth*, *eaá*
+
+Author corrections, 2026-12-30. "Going ahead with" is *ounahéth* (was *ounaheth*). The other cells of the go-ahead frame (§2.4) are unchanged; whether they take a mark has not been asked. The question particle "at all" (§5.5) is *eaá* (was *eá*).
 
 ### v2.31, December 2026 — *ryuus* "juice"
 

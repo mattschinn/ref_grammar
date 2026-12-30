@@ -293,7 +293,7 @@ export default {
 
   /* --------------------------------------------------------------- soon */
   soon: {
-    slug: "nobex", en: "soon; in a short while", alt: "an hourglass with only a few grains of sand left at the top",
+    slug: "nobéx", en: "soon; in a short while", alt: "an hourglass with only a few grains of sand left at the top",
     idle: { frames: 3, fps: 4 },                      // the last grains trickle
     tap: { frames: 6, fps: 6 },                       // it gives a little eager shake
     draw(c, s) {

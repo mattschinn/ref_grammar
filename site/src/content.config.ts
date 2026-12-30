@@ -128,7 +128,7 @@ const pictureLessons = defineCollection({
 				lemma,
 			})
 		),
-		// one pattern per verb frame: the fixed words before the flavour, e.g. "Ounaheth". Sentences are built from these and
+		// one pattern per verb frame: the fixed words before the flavour, e.g. "Ounahéth". Sentences are built from these and
 		// the words (src/lib/lesson-sentences.ts). subject: the word said before it, by its id ("Baam rímmii …")
 		patterns: z
 			.partialRecord(frame, z.object({ form: z.string(), subject: z.string().optional(), gloss: z.string(), draft: z.string().optional(), lemma }))

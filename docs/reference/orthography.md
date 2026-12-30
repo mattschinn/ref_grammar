@@ -1,6 +1,6 @@
 # Orthography
 
-**Version:** v4.5 (December 2026)
+**Version:** v4.6 (December 2026)
 **Predecessor:** v4.0 and earlier — see §7 (Versioning Notes), whose v4.0 entry holds the old → new correspondence table.
 
 **Abstract.** The writing system is Latin script with load-bearing diacritics in the manner of Vietnamese: the marks are not decorative, and ignoring them collapses minimal pairs. The marks follow one plan. The tune of a word — its pitch accent and its stress — is written above the letter, with the acute. Nasality is written below it, with the ogonek. Voicelessness, the dental fricatives, the glottal stop, length and gemination are spelled with letters. Several conventions deliberately invert what a GA-literate reader expects, including `s` read as [z], `x` as a glottal stop, and doubled vowels that never mark length. This document is the canonical reference for the grapheme inventory, the diacritic placement rules, and the open spelling questions.
@@ -160,7 +160,7 @@ The linking *r* of suffixed forms (`phonology.md` §4.4.3) is non-onset by defin
 
 Note that bare `u` does **not** occur as a grapheme: it appears only as the second element of a length digraph (§3.2) and in `qu`. The one exception is `uu`, below. And `y`, despite the visual resemblance to an `i`-ish letter, is the consonant /j/ (§2.1), not a vowel.
 
-**`a` is always /ɐ/**, the short low vowel (`phonology.md` §2.2): *báiį* "money", *hiía* "see ya", *ounahe* "going ahead", *rékriiá* "chat". **[Provisional — author rulings 2026-12-29 and 2026-12-30]** The other low vowel, /ɑ/, is `aa` (§3.2).
+**`a` is always /ɐ/**, the short low vowel (`phonology.md` §2.2): *báiį* "money", *hiía* "see ya", *ounahé* "going ahead", *rékriiá* "chat". **[Provisional — author rulings 2026-12-29 and 2026-12-30]** The other low vowel, /ɑ/, is `aa` (§3.2).
 
 **`uu` is usually [ɨː]**, and can be [uː~ɯː]. The exclamation *Uu!* "ooh!" has [uː]. The vowel of *esquup* "scoop" and *ryuus* "juice" is /ɨː/. **[Provisional — author statement 2026-12-30]** `iu` also spells /ɨː/ (§3.2); whether one of the two spellings should give way is **[Open]** (§6).
 
@@ -235,7 +235,7 @@ This generalizes the long-vowel system: long vowels in the conlang are **bimorai
 
 By analogy, additional diphthongal long-vowel digraphs are predictable but currently unattested — `iio` /io/ would be the parallel form for an /i/-initial bimoraic nucleus with /o/-quality second mora. Whether such forms occur is **[Open]**, but the convention generalizes if they do.
 
-**The /e.a/ hiatus.** Historical /ɪ.a/ lowered to /e.a/ rather than surviving (`phonology.md`), so the spelling `ia` is unambiguously the diphthong. Since `ea` is the long vowel, a stressed /e.a/ hiatus is written with its acute: *eá* /ɛ.ˈɐ/ "at all", the polarity particle. *eáa* "no", from the same source, has /ɑ/ and writes `aa`; whether the two should match is **[Open]** (§6). A one-vowel final run never takes a stress mark (§3.7), so the acute alone shows that `e` and `a` are two vowels here. An unstressed /e.a/ hiatus is unattested; it would take the interpunct, `e·a` (§3.5). **[Provisional]**
+**The /e.a/ hiatus.** Historical /ɪ.a/ lowered to /e.a/ rather than surviving (`phonology.md`), so the spelling `ia` is unambiguously the diphthong. The letters `ea` spell the long vowel, so a word that has /ɛ/ and a low vowel in two syllables needs its acute to show the break: *eaá* /ɛ.ˈɑ/ "at all", the polarity particle, and *eáa* /ɛ.ˈɑ/ "no", from the same source. Both are *e* + `aa`. They differ in spelling only in which *a* has the acute. **[Provisional — author ruling 2026-12-30]** No word with /ɛ.ɐ/ is attested now that "at all" has `aa`. An unstressed /e.a/ hiatus is unattested; it would take the interpunct, `e·a` (§3.5). **[Provisional]**
 
 ### 3.4 The diphthongs: `ei` and `oö`
 
@@ -312,7 +312,9 @@ A word can have two prominent syllables (`phonology.md` §3.3–3.4):
 
 1. **Two acutes where pitch and stress part.** The first is the pitch, the second the stress: *bélló* in *ou bélló* "thank you very much", *Ŕlthsné* "Wolf's Neck", *éaskrií* "ice cream".
 2. **One acute where they fall together** on a vowel a reader couldn't predict: *tóem* "two", *hiía* "see ya", *báiį* "money", *rímmase* "got myself", *énrpth* "ended up with".
-3. **No acute where nothing needs saying:** the last vowel is both loud and high, as in *hoho* "chocolate" and *ouhe* "go ahead".
+3. **No acute where nothing needs saying:** the last vowel is both loud and high, as in *ohei* (the question marker) and *hoho* "why".
+
+**Some words mark stress on the last vowel all the same.** The author writes the acute there in *hohó* "chocolate", *nobéx* "soon" and *ounahé* "going ahead", where case 3 would leave it out. **[Provisional — author spellings 2026-12-30]** In *hohó* it separates the word from *hoho* "why". Whether other words follow, or these are special, is **[Open]**.
 
 **The verb frames** are unstressed next to their stem. Their acute shows where the stress falls when they carry one: *rímmase*, *rímmii*, *énrpth* (`verbal-system.md` §4.1). **[Provisional — author statement 2026-12-30]**
 
@@ -334,7 +336,7 @@ A word can have two prominent syllables (`phonology.md` §3.3–3.4):
 #### Placement on digraphs and syllabic consonants
 
 - **Length digraph:** a pitch accent lands on the first letter, stress on the second, parallel to the ogonek: *réąthẃ* "Jennifer" (pitch accent), *bąeą́* "banana" (stress).
-- **`aa`:** the acute goes on the first letter, also where it marks the stress: *eáa* "no", *thráaei* "strawberry". **[Provisional — both spellings are the author's or confirmed by the author]**
+- **`aa`:** the acute goes on the first letter, also where it marks the stress: *eáa* "no", *thráaweii* "strawberry". But *eaá* "at all" has it on the second. No difference of meaning or sound is claimed for the placement. **[Provisional — author spellings]**
 - **`ii` and `iiy`:** a pitch accent lands on the first `i`, stress on the second. The trailing `y` of `iiy` is never marked — it is a semivowel recording the lengthened realization, not a vowel. Both letters keep their dots: the acute replaces the dot of the `i` it sits on, and the other `i` is written normally (*béntsiíy* "later"; *thiíaii* "finally").
 - **`oö`:** every mark on the `o` (§3.4).
 - **Syllabic consonants:** the acute is borne by the consonant: `ẃ`, and `ŕ` for `ṙ` (§2.6).
@@ -391,7 +393,7 @@ The richest minimal-pair territories are:
 - `r` vs. `rh` vs. `ṙ` (/ɾ/ vs. /ɾ̥/ vs. /ɻ/)
 - `i` vs. `į`, `a` vs. `ą`, etc. (oral vs. nasal): *o* "to say" vs. *ǫ* "to own"
 - `a` vs. `aa`: /ɐ/ against /ɑ/
-- `ia` vs. `iia` vs. `eá` (diphthong vs. /i/-initial hiatus vs. stressed /e.a/ hiatus)
+- `ia` vs. `iia` vs. `eaá` (diphthong vs. /i/-initial hiatus vs. `e` + `aa`)
 - `ei` vs. `ea` (diphthong /ei/ vs. length /ɛː/)
 - `ii` vs. `iiy` (short tense /i/ vs. long /iː/)
 - Pitch-accent contrasts on otherwise homographic forms: *óhó* "hey" vs. *oho* "aha"
@@ -404,7 +406,7 @@ The richest minimal-pair territories are:
 - **Standardization of /kʷː/ spelling.** Both `cqu` and `kkw` are valid (see §2.4). Which becomes canonical is open.
 - **Whether the interpunct will eventually become obligatory** in any context, or remain a register feature. *nóus·she* already writes it in every register.
 - **`uu` beside `iu`** (§3.1). Both can spell /ɨː/. Whether `iu` words should be written with `uu` has not been ruled on; "juice" has moved, from *rius* to *ryuus*. Whether *riųs* "news" and the others follow, and with `ry` or plain `r`, is open. In *esquup* it is also unclear whether the letters divide as `qu` + `u` or `q` + `uu`.
-- **`aa` for /ɑ/** (§3.2) is new and may be adjusted. The polarity particle *eá* "at all" has the same source as *eáa* "no" but keeps `a`.
+- **`aa` for /ɑ/** (§3.2) is new and may be adjusted. "At all" is *eaá* and "no" is *eáa*; whether "no" should also be *eaá* is undecided.
 - **How the acute is used** (§3.7): the statement there is read off a few forms. It leaves open whether casual text may leave the stress out.
 - **The acute on `ń`** (§2.5) marks a syllabic consonant in *hóhońt* and a stressed one in `ẃ`. Either the reading rule of §3.7 gains a syllabicity case, or the spelling changes.
 - **Spellings for /ɾː/ and /tː/** if ever attested. `rr` and `tt` are now free for them (§2.4).
@@ -416,6 +418,10 @@ The richest minimal-pair territories are:
 ---
 
 ## 7. Versioning Notes
+
+### v4.6, December 2026 — a written stress on the last vowel; *eaá*
+
+Author corrections, 2026-12-30. §3.7 records that the author now writes a final stress in *hohó*, *nobéx* and *ounahé* **[Provisional]**, against its case 3. "At all" is *eaá* (was *eá*), so §3.3 no longer has an /e.a/ word with plain `a`; the acute of `aa` can sit on either letter (§3.7). Also respelt: *óuhe* (was *ouhe*), *thráaweii* (*thráaei*).
 
 ### v4.5, December 2026 — *ryuus*; a new minimal pair
 

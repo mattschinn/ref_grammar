@@ -1,6 +1,6 @@
 # Orthography Quick Reference
 
-*Extracted from `orthography.md` v4.5. Tables only — no prose. Rebuild via `skills/quickref-updater.md` after any §2–4 revision.*
+*Extracted from `orthography.md` v4.6. Tables only — no prose. Rebuild via `skills/quickref-updater.md` after any §2–4 revision.*
 
 ## 2. Consonants
 
@@ -115,7 +115,7 @@
 | `iie` | /iɛ/ | long diphthong, monosyllabic | 2 (single nucleus) |
 | `ea` | /ɛː/ | long vowel, monosyllabic (§3.2) | 2 (single nucleus) |
 
-- `ii` = /i/ and `aa` = /ɑ/ are one syllable. Two-syllable a + a = `a·a`. /i.i/ = `iyi`. Stressed /ɛ.ˈɐ/ = `eá`.
+- `ii` = /i/ and `aa` = /ɑ/ are one syllable. Two-syllable a + a = `a·a`. /i.i/ = `iyi`. /ɛ.ˈɑ/ = *eaá* "at all", *eáa* "no".
 
 ### 3.4 The diphthongs: `ei` and `oö`
 
@@ -157,7 +157,7 @@
 | no idea (*NO iDEa*) | stayed | `nóeiíe` | same | pitch accent and stress, both in the run |
 | yak, chat (*YAkitty-YAK*) | moved | `rékriiá` | same | pitch accent, then stress |
 
-- Working statement **[Provisional]**: two acutes where pitch and stress part (first pitch, second stress); one where they fall together and a reader couldn't predict the place; none otherwise.
+- Working statement **[Provisional]**: two acutes where pitch and stress part (first pitch, second stress); one where they fall together and a reader couldn't predict the place; none otherwise. The author also writes a final stress in *hohó*, *nobéx*, *ounahé*.
 - The wider dictionary is not respelt for this. A lone acute before the final vowel run may still mark pitch only.
 
 ## 4. Quick Reference Table

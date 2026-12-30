@@ -8,7 +8,7 @@
 // never blocks (same contract as src/lib/lessons.ts).
 //
 // Audio convention: public/audio/lessons/<lesson-id>/<word-id>.mp3, plus
-// pattern-<flavor-id>.mp3 for each "Ounaheth X" sentence: the author's own
+// pattern-<flavor-id>.mp3 for each "Ounahéth X" sentence: the author's own
 // voice. Beside either, an optional <key>.<castId>.mp3 (CAST_IDS, stage/cast.ts)
 // is the same line in that character's voice, made by tools/audio-voice.py. A
 // character's line plays their own file, else the plain one; a word with no

@@ -1,6 +1,6 @@
 # Language Reference: Working Sketch
 
-**Version:** v3.32 (December 2026)
+**Version:** v3.33 (December 2026)
 **Predecessor:** v2.7 and earlier — see §9 (Versioning Notes).
 
 A starting-point descriptive grammar for the conlang, an a priori language derived from General American English (GA) through a designed cascade of regular sound changes and grammaticalizations. Many features are still under analysis; this document captures current commitments and flags open questions. It is the top-level document of a set — see §8 for the full document hierarchy.
@@ -189,7 +189,7 @@ The numeral "one", *ei*, stands before the noun. "Two" and "three" follow it, an
 |---|---|---|
 | *ei esquup* | /ei/ | "one scoop" |
 | *esquup tóem* | /ˈto.ɛm/ | "two scoops" |
-| *esquup thriiem* | /ˈθɻiɛm/ | "three scoops" |
+| *esquup thríiem* | /ˈθɻiɛm/ | "three scoops" |
 
 <!-- example: E065 -->
 <!-- preview E065 · auto-generated from examples.md · do not edit -->
@@ -204,7 +204,7 @@ A number word that counts a noun, on either side of it, is a **counting numeral*
 
 - Numerals above three, and ordinals ("second"). **[Open]**
 - Whether other nouns behave like *esquup*, and what irregular plurals do before a numeral. **[Open]**
-- Whether *tóem* and *thriiem* can stand alone, in counting aloud or as answers. Their shared *-em* may continue GA *of them* (*two of 'em*), which would explain why they follow the noun. **[Open]**
+- Whether *tóem* and *thríiem* can stand alone, in counting aloud or as answers. Their shared *-em* may continue GA *of them* (*two of 'em*), which would explain why they follow the noun. **[Open]**
 
 ### 3.3 Adjectives and Descriptive Modification
 
@@ -991,6 +991,10 @@ This is more apparatus than current dictionary entries carry, and most of it can
 ---
 
 ## 9. Versioning Notes
+
+### v3.33, December 2026 — *thríiem*
+
+"Three" is *thríiem* (was *thriiem*; author, 2026-12-30), in §3.2.4.
 
 ### v3.32, December 2026 — *rímmase*
 

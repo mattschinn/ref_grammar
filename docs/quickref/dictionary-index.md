@@ -59,9 +59,9 @@
 | esquup | /ɛˈskʷɨːp/ | n. | a scoop (of ice cream) | e |
 | ęy | /ɛ̃j̃/ | aux. (VOL.NEG concord reinforcer; doubly restricted NPI). | *(aux., VOL.NEG concord reinforcer)* emphatic floor-of-the-scale particle, sitting with the action or object quantified over; licensed only by *skwkw* within the LVC | ę |
 | hitsn | /ˈhitsn̩/ | n. | kitchen | h |
-| hiía nobex | /ˈhi.ɐ noˈbɛʔ/ | interj. | bye; see you soon | h |
+| hiía nobéx | /ˈhi.ɐ noˈbɛʔ/ | interj. | bye; see you soon | h |
 | hoho | /hoˈho/ | interrogative particle. | why; how so; for what reason | h |
-| hoho (n.) | /hoˈho/ | n. | chocolate; cacao | h |
+| hohó | /hoˈho/ | n. | chocolate; cacao | h |
 | hóho | /ˈhoho/ | n. | cocoa; hot chocolate (the drink) | h |
 | hóhońt | /ˈhohon̩t/ | n. | coconut (the fruit, and coconut as a flavor) | h |
 | hóiiǫ | /ˈhoiõ/ | n. | salt (the seasoning; the mineral) | h |
@@ -73,7 +73,7 @@
 | kyii | /ˈkji/ | conj. | (conj.) clause linker | k |
 | meikx | /ˈmeikʔ/ | v. | (animate) to arrive; to make it | m |
 | meirei | /meiˈɾei/ | interj. | (interj.) come!; come here! | m |
-| nobex | /noˈbɛʔ/ | adv. | *(adv.)* soon; in a short while | n |
+| nobéx | /noˈbɛʔ/ | adv. | *(adv.)* soon; in a short while | n |
 | noblę | /noˈblɛ̃/ | n. | the unspoken situation; the implicit context | n |
 | nocquii | /noˈkʷːi/ | aux. (LVC.NVOL.NEG); also adv. (temporal proximative, substitutional apologetic); also deriv. prefix. | *(aux., LVC.NVOL.NEG)* the get-oneself negative cell of the frame (light verb complex); marks falling-short, typically with a frustrative reading (a trajectory toward V, often involuntary, that fails to reach V, with the not-reaching foregrounded and often regretful) | n |
 | nocquiiayo | [Open] | n. | *(n.)* decaffeinated coffee; decaf | n |
@@ -99,8 +99,8 @@
 | ossii | /oˈsːiː/ | n. | the outside; the outdoors | o |
 | ou bélló | /oː bɛˈlːo/ | interj. | thank you very much | o |
 | oudhea | /oːˈðɛː/ | adv. | (adv.) there; over there (distal) | o |
-| ouhe | /oːˈhɛ/ | interj. | go ahead; after you | o |
-| ounahe | /oːnɐˈhɛ/ | v. (frame) | going ahead | o |
+| óuhe | /ˈoːhɛ/ | interj. | go ahead; after you | o |
+| ounahé | /oːnɐˈhɛ/ | v. (frame) | going ahead | o |
 | ouss | /ˈoːsː/ | proper n. | August (the month) | o |
 | ǫ | /ˈõ/ | v. | to own; to have (neutral, non-constructional) | ǫ |
 | paayiis | /pɑˈjiz/ | v. | to apologize; to say sorry | p |
@@ -177,7 +177,7 @@
 | thokss | /ˈθoksː/ [Open] | v. | to focus; to concentrate on | th |
 | thoṙeiíǫ | /θoɻɛˈiõ/ | adv. | (adv.) for a long time; for ages | th |
 | thox | /ˈθoʔ/ | n. | a thought; an idea | th |
-| thráaei | /ˈθɻɑ.ei/ | n. | strawberry (the fruit and the flavor) | th |
-| thriiem | /ˈθɻiɛm/ | num. | three | th |
+| thráaweii | /ˈθɻɑwɛi/ | n. | strawberry (the fruit and the flavor) | th |
+| thríiem | /ˈθɻiɛm/ | num. | three | th |
 | uu | /uː/ | interj. | ooh! | u |
 | -wiis | /-wiz/ | suffix. | (suffix) -wise; concerning; with respect to; about | w |

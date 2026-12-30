@@ -1,6 +1,6 @@
 # Phonology Quick Reference
 
-*Extracted from `phonology.md` v4.21. Tables only — no prose. Rebuild via `skills/quickref-updater.md` after any §4 revision. §4.4 is a named-rule **registry** organized by family; legacy IDs (E1–E5, M1, C-Coal, R-Assim, S1–S3) are valid aliases. The present-day stress rule is in `phonology.md` §3.3.*
+*Extracted from `phonology.md` v4.22. Tables only — no prose. Rebuild via `skills/quickref-updater.md` after any §4 revision. §4.4 is a named-rule **registry** organized by family; legacy IDs (E1–E5, M1, C-Coal, R-Assim, S1–S3) are valid aliases. The present-day stress rule is in `phonology.md` §3.3.*
 
 ## 4.3 The cascade (CVCVC)
 

@@ -53,14 +53,14 @@ Author ruling, 2026-12-29 **[Provisional]**: /ɑ/ is spelled `aa`, no longer `au
 
 ## Not changed
 
-- Words written with plain `a`, whose vowel is /ɐ/ (author, 2026-12-30): *baenkw* (then *barnkw*), *barhep*, *bayarę*, *bąeą́*, *emmáwwé*, *rékriiá*, *ounahe*, *rímmase*, and the first vowel of *barhaamss* and *barhaass*.
+- Words written with plain `a`, whose vowel is /ɐ/ (author, 2026-12-30): *baenkw* (then *barnkw*), *barhep*, *bayarę*, *bąeą́*, *emmáwwé*, *rékriiá*, *ounahé*, *rímmase*, and the first vowel of *barhaamss* and *barhaass*.
 - *ba'ųií* "money" (E032, E033): the apostrophe separates `a` from `ų`, so no `au` is written.
 - Superseded spellings quoted as history (*berhaumss*, *bauṙauss*, *barhausxs*, *etyauklt*), and everything in the versioning notes and the dictionary changelog.
 - /au/ inside IPA and in GA sources.
 
 ## To undo
 
-1. Replace each New form with its Old form, whole words only, in the body of each file named in the table (not the versioning notes). Include capitals. *thráaei* and *eáa* are not in the table; they were ruled separately and keep `aa`.
+1. Replace each New form with its Old form, whole words only, in the body of each file named in the table (not the versioning notes). Include capitals. *thráaweii*, *eáa* and *eaá* are not in the table; they were ruled separately and keep `aa`.
 2. In `orthography.md`, restore `au` and `aų` in §1, §3.2, §3.3, §3.5, §3.6, §3.7, §4 and §5. In `dictionary.md`, restore the a-region line of §2 and the letters named in six derivations (*barhaamss*, *barhaass*, *baam*, *baarziį*, *baaṙits*, *paayiis*).
 3. In `spell2ipa.py`, swap `aa` and `aą` back in `MULTI`.
 4. Re-sort with `node tools/sort-dictionary.mjs` and rebuild the quickrefs.

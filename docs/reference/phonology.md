@@ -1,6 +1,6 @@
 # Phonology Reference
 
-**Version:** v4.21 (December 2026)
+**Version:** v4.22 (December 2026)
 **Predecessor:** v3 and earlier — see §7 (Versioning Notes).
 
 **Abstract.** The phonology derives from General American English through a designed cascade of regular sound changes, frozen at a synchronic stage. Its character: a small, reorganized consonant inventory; widespread vowel clusters and long vowels from intervocalic elision; permissive onsets against restricted codas; post-stress syllabic-consonant material housed in a prosodic appendix; and pitch dissociated from stress, analyzed as the residue of GA prominence where stress migrated into the word's final vowels. Suprasegmentals — pitch, length, nasalization, breathy voice — do as much expressive work as segments. This document is the canonical reference for the inventories, the syllable and metrical structure, the rule cascade with worked derivations, and the phonological open-questions backlog.
@@ -655,7 +655,7 @@ The canonical inventory of sound changes, organized by **family** — a named gr
 | short /ɛ/ | 5 | *benkwx*, *bęiínk*, *noblę*, *bewiipesso*, first vowel of *rékriiá* |
 | /ɐ/ | 4 | *bet bat*, *baeįyi*, *piiquóa*, last vowel of *rékriiá* |
 
-Outside the dictionary, *eá* "at all" and *ṙémstwé* "book" also have short /ɛ/.
+Outside the dictionary, *eaá* "at all" and *ṙémstwé* "book" also have short /ɛ/.
 
 **choice smoothing** · vocalic · Stratum 1 · **[Settled]**
 - **Statement:** /ɔɪ/ → /oe/.
@@ -674,7 +674,7 @@ Outside the dictionary, *eá* "at all" and *ṙémstwé* "book" also have short 
 - **Attestations:** *hoxnxnts* (< *countenance*, massive crush), /ˈbeɻn̩/ (< *baron*).
 
 **schwa strengthening** · schwa fate · legacy **E5** · Stratum 6 · **[Settled]** — two named subcases:
-- **the Emma landing:** final stranded /ə/ in an open syllable → /ɐ/. Attestations: /ɛmɐ/ (< *Emma*), *bąiía* (< *vanilla*) and *hiía* (< *see ya*, in *hiía nobex*), the two such words in the dictionary. The output was written /a/ until v4.17. **[Provisional — author ruling 2026-12-29]**
+- **the Emma landing:** final stranded /ə/ in an open syllable → /ɐ/. Attestations: /ɛmɐ/ (< *Emma*), *bąiía* (< *vanilla*) and *hiía* (< *see ya*, in *hiía nobéx*), the two such words in the dictionary. The output was written /a/ until v4.17. **[Provisional — author ruling 2026-12-29]**
 - **the apply onset:** initial unstressed /ə/ that survives to the final stage → /ɛ/. Attestation: *eplii* (< *to apply*).
 - **Ordering:** bled by smoothing — a swallowed schwa cannot strengthen.
 
@@ -931,7 +931,7 @@ The following shifts are attested in dictionary entries but lack sufficient data
 - **The price splinter (/ai/ reflex)** — at least four surface outcomes attested: /eː/, /i/, /ɛ/ (short), /i/ (short, possibly the same as the second but distinct from the first). Conditioning factors guessed at: stress position, preceding/following consonant, syllable count, lexical frequency. May include free variation. Candidate new attestation: predicative *hii* if the < *side* analysis holds (`language_reference.md` §3.3). **[Open — data gathering]**
 - **/v/ conditioning (soft-six membership)** — proposed split: /v/ → /ɾ/ (tap merger) before front vowels; /v/ → /b/ (labial onset) before back vowels. Multiple attestations in each direction, but boundary cases unresolved. May also include free variation. **[Open — data gathering]**
 - **/ɪ/→/ɛ/ lowering** — originally flagged as conditioned by following /b/; now attested without /b/ in context (*benskyi*, *béntsiíy*, *réquií*). May be a general unstressed-/ɪ/→/ɛ/ rule, or conditioned on syllable position. **[Open — data gathering]**
-- **Rounding to /o/ in nasal-adjacent and word-initial environments** — attested as /ə/→/o/ or /ɪ/→/o/ after /n/ (*nobex*, *noé*) and as /ɑ/→/o/ word-initially and after /n/ (*nocquii* < *not*). New attestation (v4.1): the merged article *o* — *a/the* fall together as schwa after though-elision and strengthen to /o/ in this function-word environment. The squeaky-prothesis vowel quality (/o/) may belong here too. Mechanism unclear (nasalization coloring? labial spreading? function-word strengthening?); the attestations may reflect one rule or several. **[Open — data gathering]**
+- **Rounding to /o/ in nasal-adjacent and word-initial environments** — attested as /ə/→/o/ or /ɪ/→/o/ after /n/ (*nobéx*, *noé*) and as /ɑ/→/o/ word-initially and after /n/ (*nocquii* < *not*). New attestation (v4.1): the merged article *o* — *a/the* fall together as schwa after though-elision and strengthen to /o/ in this function-word environment. The squeaky-prothesis vowel quality (/o/) may belong here too. Mechanism unclear (nasalization coloring? labial spreading? function-word strengthening?); the attestations may reflect one rule or several. **[Open — data gathering]**
 - **/j/ allocation** — /j/ is claimed by both the soft six (tapping in onset, hollowing intervocalically) and glide hardening (the reluctant yod, /j/→/ɻ/); which contexts route to which path is undetermined, and *yet*'s /j/ shifts by neither. **[Open — data gathering, surfaced v4]**
 - **Tensed-/æ/ environment** — the stand-out vowel is stated for pre-nasal tensed /æ/ → /ɛː/, but *beassou* (< *pass*) shows the same /ɛː/ before /sː/; the operative environment may be the broader GA tensing set (voiceless fricatives as well as nasals). **[Open — data gathering, surfaced v4]**
 - **Which /æ/ raises** — raised and unraised /æ/ do not yet sort by environment (counts in §4.4.8, the patter vowel). *baeįyi* (< *manager*) keeps a low vowel before a nasal, where *ṙiiysseannou* and *bąeą́* raise it. The short /ɛ/ of five words is a third outcome with no rule. **[Open — data gathering, surfaced v4.17]**
@@ -1064,6 +1064,10 @@ Technical vocabulary used throughout. Inline short definitions appear in earlier
 ---
 
 ## 7. Versioning notes
+
+### v4.22, December 2026 — *nobéx*, *eaá*
+
+*nobex* "soon" is written *nobéx* and *eá* "at all" *eaá* (author, 2026-12-30). No rule changed.
 
 ### v4.21, December 2026 — *ryuus* "juice"
 

@@ -1,6 +1,6 @@
 # Chapter 1 · Lesson 2: choosing a flavor ("going ahead with …").
 # Goal: name five flavors and order one.
-# *hoho* /hoˈho/ "cacao" contrasts with *hóho* /ˈhoho/ "cocoa, hot chocolate". The word keeps the id
+# *hohó* /hoˈho/ "cacao" contrasts with *hóho* /ˈhohó/ "cocoa, hot chocolate". The word keeps the id
 # `chocolate`: the art and the recording names go by it.
 # Outline: planning/chapter-1-outline.md. Forms: planning/lesson-forms.md, copied letter for letter;
 # one still to be confirmed gets `draft:` (why), and the build lists those.
@@ -14,16 +14,16 @@ cover: { set: counter, actors: [ { who: moose, at: 555, look: left }, { who: lop
 
 words:
   - { id: vanilla,    kind: flavor, form: "bąiía",   gloss: "vanilla" }
-  - { id: chocolate,  kind: flavor, form: "hoho",    gloss: "chocolate (cacao)" }
-  - { id: strawberry, kind: flavor, form: "thráaei", gloss: "strawberry" }
+  - { id: chocolate,  kind: flavor, form: "hohó",    gloss: "chocolate (cacao)" }
+  - { id: strawberry, kind: flavor, form: "thráaweii", gloss: "strawberry" }
   - { id: mint,       kind: flavor, form: "benh",    gloss: "mint" }
   - { id: coconut,    kind: flavor, form: "hóhońt",  gloss: "coconut" }
-  - { id: go-ahead,   form: "Ouhe!",  gloss: "go ahead!" }
+  - { id: go-ahead,   form: "Óuhe!",  gloss: "go ahead!" }
   - { id: thanks,     form: "O!",     gloss: "thanks!" }
 
 patterns:
   go-ahead:
-    form: "Ounaheth"
+    form: "Ounahéth"
     gloss: "(I'm) going ahead with …"
 
 moments:

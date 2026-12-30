@@ -14,13 +14,13 @@ cover: { set: counter, actors: [ { who: moose, at: 555, look: left, pose: offer,
 
 words:
   - { id: vanilla,    kind: flavor, form: "bąiía",   gloss: "vanilla" }
-  - { id: chocolate,  kind: flavor, form: "hoho",    gloss: "chocolate (cacao)" }
-  - { id: strawberry, kind: flavor, form: "thráaei", gloss: "strawberry" }
+  - { id: chocolate,  kind: flavor, form: "hohó",    gloss: "chocolate (cacao)" }
+  - { id: strawberry, kind: flavor, form: "thráaweii", gloss: "strawberry" }
   - { id: mint,       kind: flavor, form: "benh",    gloss: "mint" }
   - { id: coconut,    kind: flavor, form: "hóhońt",  gloss: "coconut" }
   - { id: one,   kind: count, form: "ei esquup",      gloss: "one scoop" }
   - { id: two,   kind: count, form: "esquup tóem",    gloss: "two scoops" }
-  - { id: three, kind: count, form: "esquup thriiem", gloss: "three scoops" }
+  - { id: three, kind: count, form: "esquup thríiem", gloss: "three scoops" }
   # "in a" is two words, enhhii + the article a; ei is the number one, not an article (author, 2026-12-29)
   - { id: in-cup,  kind: phrase, form: "enhhii a rhip", gloss: "in a cup" }
   - { id: in-cone, kind: phrase, form: "enhhii a hǫ",   gloss: "in a cone" }
@@ -34,7 +34,7 @@ words:
 
 patterns:
   go-ahead:
-    form: "Ounaheth"
+    form: "Ounahéth"
     gloss: "(I'm) going ahead with …"
   get-oneself:   # you wanted it, and now it is yours
     form: "Rímmase"

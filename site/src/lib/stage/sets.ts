@@ -333,7 +333,7 @@ const ROOM_W = SET_W + PAN;
 const COLW = CAB.w / TUB_ORDER.length;               // 160 units: ~38 CSS px on a 380 px phone stage
 const TUB = { w: 140, y: 664, h: 136 };              // one row of big tubs, heaped well up behind the glass
 const BOARD: Rect = { x: 740, y: 26, w: 800, h: 170 };   // hung high: its frame ends at y 212, above the moose's antlers (the stage letters it)
-const MENU_FONT = 50;                                // as large as the longest name (thráaei) allows in a third of the board
+const MENU_FONT = 50;                                // as large as the longest name (thráaweii) allows in a third of the board
 const CLOCK = { x: 616, y: 112, r: 46 };
 // two windows with different views: pines and a low sun over the cove by the queue, the open harbour by the way out
 const WINDOWS: { view: 'pines' | 'harbour'; r: Rect }[] = [

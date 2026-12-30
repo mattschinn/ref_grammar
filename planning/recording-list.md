@@ -4,7 +4,7 @@ Written 2026-12-30, from what the seven lessons play. Read from top to bottom. S
 
 The file name is for whoever cuts the recording. "Any child" is one plain take that all the children use.
 
-**Already good, so not here:** *Ounaheth …* and *Énrpth …* with a flavor (all five each), *Rímmase …* with a flavor, the flavors, *rhip*, *hǫ*, *esprinkws*.
+**Already good, so not here:** *Ounahéth …* and *Énrpth …* with a flavor (all five each), *Rímmase …* with a flavor, the flavors, *rhip*, *hǫ*, *esprinkws*.
 
 
 ## Whole sentences
@@ -12,15 +12,15 @@ The file name is for whoever cuts the recording. "Any child" is one plain take t
 | No. | Say | Means | Who | File |
 |---|---|---|---|---|
 | 1 | **Baam rímmii benh** | mom got me mint | any child | `mom-got-mint` |
-| 2 | **Baam rímmii hoho** | mom got me chocolate | any child | `mom-got-chocolate` |
+| 2 | **Baam rímmii hohó** | mom got me chocolate | any child | `mom-got-chocolate` |
 | 3 | **Baam rímmii bąiía** | mom got me vanilla | any child | `mom-got-vanilla` |
 | 4 | **Baam rímmii hóhońt** | mom got me coconut | any child | `mom-got-coconut` |
 | 5 | **Énrpth a rhip** | ended up with a cup | any child | `ended-cup` |
 | 6 | **Énrpth a hǫ** | ended up with a cone | any child | `ended-cone` |
 | 7 | **Énrpth ei esquup** | ended up with one scoop | any child | `ended-one-scoop` |
 | 8 | **Énrpth esquup tóem** | ended up with two scoops | any child | `ended-two-scoops` |
-| 9 | **Énrpth esquup thriiem** | ended up with three scoops | any child | `ended-three-scoops` |
-| 10 | **Baam rímmii thráaei** | mom got me strawberry | any child | `mom-got-strawberry` |
+| 9 | **Énrpth esquup thríiem** | ended up with three scoops | any child | `ended-three-scoops` |
+| 10 | **Baam rímmii thráaweii** | mom got me strawberry | any child | `mom-got-strawberry` |
 
 - The mark in *rímmii* is on the first syllable. A verb frame is normally unstressed beside the word after it; if it carries stress, that is where it falls (author).
 - Lines 7–9: the vowel after *qu* in *esquup* is long /ɨː/ (author).
@@ -34,7 +34,7 @@ The file name is for whoever cuts the recording. "Any child" is one plain take t
 | 13 | **ṙith esprinkws** | with sprinkles | any child | `with-sprinkles` |
 | 14 | **ei esquup** | one scoop | any child | `one` |
 | 15 | **esquup tóem** | two scoops | any child | `two` |
-| 16 | **esquup thriiem** | three scoops | any child | `three` |
+| 16 | **esquup thríiem** | three scoops | any child | `three` |
 
 ## Sentence starts, alone
 
@@ -42,7 +42,7 @@ Said as if something is about to follow.
 
 | No. | Say | Means | Who | File |
 |---|---|---|---|---|
-| 17 | **Ounaheth …** | going ahead with … | any child | `pattern` |
+| 17 | **Ounahéth …** | going ahead with … | any child | `pattern` |
 | 18 | **Énrpth …** | ended up with … | any child | `ended` |
 | 19 | **rímmii …** | got me … | any child | `got-me` |
 | 20 | **Rímmase …** | got myself … | any child | `got` |
@@ -54,8 +54,8 @@ Holding out an ice cream, asking: this one?
 
 | No. | Say | Means | Who | File |
 |---|---|---|---|---|
-| 21 | **hoho?** | chocolate? | the moose | `ask-chocolate.moose` |
-| 22 | **thráaei?** | strawberry? | the moose | `ask-strawberry.moose` |
+| 21 | **hohó?** | chocolate? | the moose | `ask-chocolate.moose` |
+| 22 | **thráaweii?** | strawberry? | the moose | `ask-strawberry.moose` |
 
 ## Mom
 
@@ -75,10 +75,10 @@ They were read from an older spelling, and the letters have changed, not only th
 | Now | Read then as | Files |
 |---|---|---|
 | **bąiía** | bąuiiä | `vanilla`, `pattern-vanilla`, `got-vanilla`, `ended-vanilla` |
-| **thráaei** | thráweii | `strawberry`, `pattern-strawberry`, `got-strawberry`, `ended-strawberry` |
+| **thráaweii** | thráweii | `strawberry`, `pattern-strawberry`, `got-strawberry`, `ended-strawberry` |
 | **Ṙelkmlkm!** | Relkmlkm! | `welcome.moose`, `youre-welcome.moose` |
 | **Ṙii!** | Rii! | `yes`, for each child |
 
 ## Only if you want everyone to have their own voice
 
-Where a child has no take of a short word, another child's take plays. Missing: *Ohii!* (lop-eared, Dutch), *Ou bélló!* (Dutch), *Ouhe!* (lop-eared, puffin), *O!* (Dutch, lop-eared, woolly), *Hiía Nobex!* (lop-eared), *Eáa!* (pink bunny).
+Where a child has no take of a short word, another child's take plays. Missing: *Ohii!* (lop-eared, Dutch), *Ou bélló!* (Dutch), *Óuhe!* (lop-eared, puffin), *O!* (Dutch, lop-eared, woolly), *Hiía Nobéx!* (lop-eared), *Eáa!* (pink bunny).

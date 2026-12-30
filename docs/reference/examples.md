@@ -1,6 +1,6 @@
 # Examples
 
-**Version:** v0.15 (December 2026)
+**Version:** v0.16 (December 2026)
 **Status:** Sibling reference document, parallel to `phonology.md`, `orthography.md`, `verbal-system.md`, and `dictionary.md`. Holds a single source of truth for glossed example sentences; other reference documents and dictionary entries cite by ID rather than reproducing glosses inline.
 
 A working corpus of glossed example sentences in the conlang. Each entry is a numbered, dated block with five gloss layers (Conlang, IPA, Etymological, Leipzig, Translation) plus metadata. The corpus is not a translation set or a teaching grammar — it is a record of material that surfaced something interesting about phonology, morphology, syntax, or pragmatics, retained so the observation is recoverable later.
@@ -76,7 +76,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - `#evidential` — evidential / hearsay / inference marking
 - `#possession` — the possession construction (`verbal-system.md` §13)
 - `#transfer` — the transfer extension of the possession construction
-- `#interrogative` — questions and the polarity particle *eá* (`verbal-system.md` §5.5)
+- `#interrogative` — questions and the polarity particle *eaá* (`verbal-system.md` §5.5)
 - `#conditional` — conditional clauses
 - `#existential` — existential / presentational clauses (`language_reference.md` §4)
 - `#speech` — talk / speak verbs and the register contrast (`verbal-system.md` §12.7)
@@ -271,7 +271,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E014 {#E014}
 
-- **Conlang:** Ei | o, | ohei | meiknx | eá.
+- **Conlang:** Ei | o, | ohei | meiknx | eaá.
 - **Etymological:** They | go, | "Oh hey, | (you're)-making-it | at all?"
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** 3SG QUOT, Q.DIR come-CONCORD Q
@@ -323,7 +323,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E018 {#E018}
 
-- **Conlang:** …ebiį | ounohean | meiknet | eá.
+- **Conlang:** …ebiį | ounohean | meiknet | eaá.
 - **Etymological:** am.I | going-ahead-and | making-it | at-all.
 - **IPA:** /—/ — pending phonology pass
 - **Leipzig:** be.1SG LVC.VOL.IPFV come-CONCORD Q
@@ -332,7 +332,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 - **Cited from:** `verbal-system.md` §5.5
 - **Added:** 2026-06-28
 - **Revised:** —
-- **Notes:** Ported from the inline glossed block in `verbal-system.md` §5.5 (transcluded via token). Etymological line deferred. The conditional brackets the clause with a fronted *ebiį* (the inverted "am I") and a clause-final *eá*; it is formally identical to a yes/no question, distinguished only by intonation. The leading `…` marks the embedded fragment. **[Provisional]**
+- **Notes:** Ported from the inline glossed block in `verbal-system.md` §5.5 (transcluded via token). Etymological line deferred. The conditional brackets the clause with a fronted *ebiį* (the inverted "am I") and a clause-final *eaá*; it is formally identical to a yes/no question, distinguished only by intonation. The leading `…` marks the embedded fragment. **[Provisional]**
 
 ### E019 {#E019}
 
@@ -655,7 +655,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E048 {#E048}
 
-- **Conlang:** ritmseto | ṙinnw, | ebiį | ounohean | meiknet | eá.
+- **Conlang:** ritmseto | ṙinnw, | ebiį | ounohean | meiknet | eaá.
 - **Translation:** "She asked if I was coming."
 - **Tags:** #interrogative #conditional #frame
 - **Cited from:** `drafts/translation_exercise_2/0615_transl_activity.converted.md` (§E.17.a)
@@ -830,12 +830,12 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E064 {#E064}
 
-- **Conlang:** Ounaheth | benh.
+- **Conlang:** Ounahéth | benh.
 - **Etymological:** going.ahead.with | mint.
 - **IPA:** /—/ — pending phonology pass
 - **Translation:** "I'm going ahead with mint."
 - **Tags:** #lesson #frame #possession
-- **Cited from:** `dictionary.md` (ounahe)
+- **Cited from:** `dictionary.md` (ounahé)
 - **Added:** 2026-12-29
 - **Revised:** —
 - **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 2 pattern: ordering a flavor. The go-ahead frame marks a deliberate choice.
@@ -854,12 +854,12 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E066 {#E066}
 
-- **Conlang:** Iip! | Énrpth | hoho.
+- **Conlang:** Iip! | Énrpth | hohó.
 - **Etymological:** [coined] | ended.up.with | cacao.
 - **IPA:** /—/ — pending phonology pass
 - **Translation:** "Yikes! I ended up with chocolate."
 - **Tags:** #lesson #frame #possession
-- **Cited from:** `dictionary.md` (énrp, iip, hoho (n.))
+- **Cited from:** `dictionary.md` (énrp, iip, hohó)
 - **Added:** 2026-12-29
 - **Revised:** —
 - **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 5: the customer asked for another flavor. The end-up frame marks what was not sought.
@@ -890,7 +890,7 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E069 {#E069}
 
-- **Conlang:** Rímmase | hoho | enhhii | a | rhip | ṙith | esprinkws.
+- **Conlang:** Rímmase | hohó | enhhii | a | rhip | ṙith | esprinkws.
 - **Etymological:** got.myself | cacao | inside | a | cup | with | sprinkles.
 - **IPA:** /—/ — pending phonology pass
 - **Translation:** "I got myself chocolate in a cup with sprinkles."
@@ -902,27 +902,27 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E070 {#E070}
 
-- **Conlang:** Rímmase | thráaei | enhhii | a | hǫ.
+- **Conlang:** Rímmase | thráaweii | enhhii | a | hǫ.
 - **Etymological:** got.myself | strawberry | inside | a | cone.
 - **IPA:** /—/ — pending phonology pass
 - **Translation:** "I got myself strawberry in a cone."
 - **Tags:** #lesson #frame #possession
-- **Cited from:** `dictionary.md` (thráaei, hǫ, rímmase, enhhii)
+- **Cited from:** `dictionary.md` (thráaweii, hǫ, rímmase, enhhii)
 - **Added:** 2026-12-29
 - **Revised:** —
 - **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 4 pattern.
 
 ### E071 {#E071}
 
-- **Conlang:** Rímmase | hóhońt, | esquup | thriiem.
+- **Conlang:** Rímmase | hóhońt, | esquup | thríiem.
 - **Etymological:** got.myself | coconut, | scoop | three.
 - **IPA:** /—/ — pending phonology pass
 - **Translation:** "I got myself coconut, three scoops."
 - **Tags:** #lesson #frame #possession #counting
-- **Cited from:** `dictionary.md` (thriiem, esquup, hóhońt)
+- **Cited from:** `dictionary.md` (thríiem, esquup, hóhońt)
 - **Added:** 2026-12-29
 - **Revised:** —
-- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 3 pattern. The etymological line gives *thriiem* by meaning; its source is not recorded.
+- **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 3 pattern. The etymological line gives *thríiem* by meaning; its source is not recorded.
 
 ### E072 {#E072}
 
@@ -938,12 +938,12 @@ Tags are open-class and added as needed. Maintain the flat list here when introd
 
 ### E073 {#E073}
 
-- **Conlang:** Uu! | Baam | rímmii | thráaei!
+- **Conlang:** Uu! | Baam | rímmii | thráaweii!
 - **Etymological:** ooooh! | mom | got.me | strawberry!
 - **IPA:** /—/ — pending phonology pass
 - **Translation:** "Ooh! Mom got me strawberry!"
 - **Tags:** #lesson #frame #transfer
-- **Cited from:** `dictionary.md` (uu, baam, rímmii, thráaei)
+- **Cited from:** `dictionary.md` (uu, baam, rímmii, thráaweii)
 - **Added:** 2026-12-29
 - **Revised:** —
 - **Notes:** **[Provisional — accepted for now, author 2026-12-30]** Lesson sentence, 2026-12-29 (Chapter 1; `planning/lesson-forms.md`). Lesson 6, after the swapped ice creams are put right.
@@ -1010,6 +1010,10 @@ An inline `§E001` *mention* (as opposed to the transclusion token) resolves to 
 ---
 
 ## Versioning notes
+
+### v0.16, December 2026 — corrected forms
+
+Author corrections, 2026-12-30: *hohó* "chocolate" (was *hoho*), *thráaweii* (*thráaei*), *ounahéth* (*ounaheth*), *thríiem* (*thriiem*), *eaá* "at all" (*eá*). No translation changed.
 
 ### v0.15, December 2026 — *rímmase*; lesson sentences accepted for now
 
