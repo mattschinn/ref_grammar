@@ -31,7 +31,7 @@ site/public/img/words/<file>.jpg       the pixels (900px square JPEG for stock)
 
 Three load-bearing facts:
 
-1. **The manifest key is the exact headword string, diacritics included** (`bąêų`,
+1. **The manifest key is the exact headword string, diacritics included** (`bąeą́`,
    not `baeu`). A typo in the key silently orphans the image — no build error.
 2. **The join is silent.** Renaming a headword in `dictionary.md` detaches its
    photo without complaint. Run Workflow C after any headword rename.
@@ -67,7 +67,7 @@ Related but separate keys: word audio joins on the entry's **slug**
 2. **Write the queries** in `tools/word-image-queries.json`:
 
    ```json
-   "bąêų": { "file": "banana", "q": "ripe yellow bananas bunch" }
+   "bąeą́": { "file": "banana", "q": "ripe yellow bananas bunch" }
    ```
 
    - Key = exact headword from `dictionary.md` (copy-paste it; don't retype

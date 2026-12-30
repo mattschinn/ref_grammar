@@ -317,7 +317,7 @@ From the author's Chapter 1 notes of 2026-12-27.
 - **Lesson 3:** yes and no, one to three scoops, *got myself …* **Lesson 4:** cup, cone, sprinkles, in, with, *Uu!*, *Iip!*, *ended up with …* **Lesson 5:** the scoop shop, a mini-game.
 - **Sentences from parts.** Lessons 3 to 5 have one `patterns:` entry per verb frame. Sentences are put together from a frame, a flavor and the count, vessel and topping words (`src/lib/lesson-sentences.ts`), and so are their recordings.
 - [x] **Draft forms settled** (author, 2026-12-27): *esquups touem* "two scoops", *esquups thriiem* "three scoops" and *Ennirpth* "ended up with" replace the stand-ins. *Eau!* "no", *Rimmase*, *eńhii rhip* and *eńhii hǫ* stand as drafted.
-- [ ] **Record lessons 1 to 5.** *Recorded 2026-12-27 by a child actor, in five voices:* the ten hellos and cries (lines 1–10 of the kids' script), picked by the author and live in the lessons. *Still to record:* the flavors, single words, orders and sentences (lines 11–52), the group shouts (53–57). *The moose, recorded 2026-12-28 by the author:* all twelve (seven lines, five noises), picked and live. His two *Relkmlkm!* are separate recordings: a line in a moment can name its own with `clip:` (`youre-welcome`). His noises and asides are `audio/lessons/keeper/<kind>-<n>.wav`, and play in any lesson at the counter: *Ouhe!* before the learner orders, "mm-hm" after an order, "hm?" when the spelling isn't a flavor, a chuckle at every other right order, *Uu…* at a wrong one; in the scoop shop also *Ohii!* to a new line, a grunt at the first scoop, and at the end a laugh, a hummed tune and *Hiia Nobex!*. Never while someone is speaking. Each voice plays two animals: Zippy = pink bunny, woolly rabbit; Dreamy = red hare, sooty-eared rabbit; Showy = spotted, white; Serious (files named `puffin`) = puffin, big sandy rabbit; Cheeky = lop-eared, Dutch. All takes and picks: `audio/lessons/takes-icecream-kids/takes.csv`. The happy *O!* is used for both thank-yous: the quick one sounded off after *Ouhe!* (author, 2026-12-28). Until the orders are, the game shows each one in writing for a moment, then hides it.
+- [ ] **Record lessons 1 to 5.** *Recorded 2026-12-27 by a child actor, in five voices:* the ten hellos and cries (lines 1–10 of the kids' script), picked by the author and live in the lessons. *Parts 2 and 3, recorded 2026-12-28 by the child actor:* the flavors, *rhip*, *hǫ*, *esprinkws* and the fifteen short sentences (lines 11–33), picked by the author and live. These are in one neutral voice for every character (plain `<key>` files, no character voices; author, 2026-12-28); takes and picks: `audio/lessons/takes-parts-2-3/takes.csv`. *Still to record:* the sentences with a stop, which supply the counts, *eńhiia rhip*, *eńhiia hǫ* and *ṙith esprinkws* (lines 34–52), and the group shouts (53–57). *The moose, recorded 2026-12-28 by the author:* all twelve (seven lines, five noises), picked and live. His two *Relkmlkm!* are separate recordings: a line in a moment can name its own with `clip:` (`youre-welcome`). His noises and asides are `audio/lessons/keeper/<kind>-<n>.wav`, and play in any lesson at the counter: *Ouhe!* before the learner orders, "mm-hm" after an order, "hm?" when the spelling isn't a flavor, a chuckle at every other right order, *Uu…* at a wrong one; in the scoop shop also *Ohii!* to a new line, a grunt at the first scoop, and at the end a laugh, a hummed tune and *Hiia Nobex!*. Never while someone is speaking. Each voice plays two animals: Zippy = pink bunny, woolly rabbit; Dreamy = red hare, sooty-eared rabbit; Showy = spotted, white; Serious (files named `puffin`) = puffin, big sandy rabbit; Cheeky = lop-eared, Dutch. All takes and picks: `audio/lessons/takes-icecream-kids/takes.csv`. The happy *O!* is used for both thank-yous: the quick one sounded off after *Ouhe!* (author, 2026-12-28). Until the orders are, the game shows each one in writing for a moment, then hides it.
 
 ### 14.5 Round 6 (2026-12-27): no English, one room, everyone present
 
@@ -335,6 +335,31 @@ From the author's play-through notes of 2026-12-27.
 - **Cast:** nine rabbits and the puffin, in a different mix for each lesson.
 - **The menu lettering** is Caveat Brush (free, self-hosted). It has no *Ṙ*, which no flavor needs.
 - [ ] **Retire or keep the frame-face rule?** §15 lets a frame's face appear only with its frame. A resting smile sits close to get-oneself's *content* face. The author's call.
+
+### 14.6 Lesson 5, "get them …" (2026-12-29)
+
+From the author's lesson plan of 2026-12-29. The new lesson follows *ended up with*; the scoop shop is now lesson 6 (`c1-l6`, its recordings and cover moved with it).
+
+- **What it teaches.** *Baum* "mom", and the get frame (`verbal-system.md` §4.6), which over a thing means *give*: *Retm benh* "get them a mint".
+- **The opening scene.** A mother and her children come in. The first child picks mint (*Ounahe ṙith benh*), mom hears vanilla, the child corrects her (*Eaa! benh*), she checks (*benh?* *Rii!*) and orders: *Retm benh*. The child says *O! Rimmase benh* and runs off with it.
+- **The practice.** The learner is mom. Each child's wish is shown as a picture and only the *Retm …* sentence is asked for: word tiles first, then spelling, with scoops, cups and sprinkles. *Rimmase* and *Ounahe ṙith* are among the wrong tiles.
+- **New in the player.** A `give` step; moment lines that are sentences (`say: [no, mint]`, `"frame:get"`) or questions (`ask: true`); `runs: true` on an exit; `grown: true` on a cast member who is never a customer.
+- **Mom** (`mama`) is a snowshoe hare, a wild hare found in Maine. The lab has none, so she is its Belgian hare recoloured.
+- [ ] **Confirm *Retm*.** It is the habitual/command form, read here as a request to the shopkeeper. If mom should instead be saying "I'm getting them …", the ongoing form is still open in `verbal-system.md` §4.6.
+- [ ] **Choose the get frame's face and gesture.** Stand-ins: an open smile, a hand held out, and a bubble icon of a face with a smaller one beside it. If *Retm* is a command, its subject is the shopkeeper, and the "whose face" rule of §15 would leave mom's face alone.
+- [ ] **Record:** *Baum* (hare, bun); *Retm* with each flavor, and the two questions *bąuiiä?* and *benh?* (all mom, who has no voice yet). Files: `mom`, `get-<flavor>`, `ask-vanilla`, `ask-mint`. Until then those lines are silent.
+
+### 14.7 Round 7 (2026-12-29): introduced before tested, seven lessons, a typewriter
+
+The author's notes and rulings are in `lessons-round-7-brief.md`; what each lesson teaches is in `chapter-1-outline.md`; settled spellings are in `lesson-forms.md`. In short:
+
+- **Every word and verb frame is met, matched and spelled alone before it is used** (author). The checker in `.claude/skills/lesson-builder/` looks for this.
+- **Seven lessons** (author): the old lesson 4 is split into cups, cones and sprinkles (4) and "ended up with" (5). Mom is 6 and the scoop shop 7. Numbers in §14.4 to §14.6 are the old ones.
+- **The mom lesson teaches "mom got me"** (*Baam rímmii*), not "get them" (§14.6), which would have needed a pronoun.
+- **Spelling is typed** on a typewriter with the Editor's layout, in place of the letter tiles. A missed mark passes but is noted.
+- **Words in bubbles open the dictionary**; a small icon plays the recording.
+- **Mouths follow the recordings**, from timed sounds (`tools/lipsync/README.md`).
+- **The shop is *Ŕlthsné Éaskrií***, after Wolf's Neck near Freeport, Maine.
 
 ## 15. Characters from the scratch lab: the link, the style, the frame faces (decided 2026-12-23)
 
@@ -408,7 +433,7 @@ The character art is moving to the author's procedural character lab, `C:\Users\
   - **Lesson poses → lab poses:** rest → `stand`, wave → `wave`, offer → `reach-out`, hold → `hold-close`, after-you → `sweep-aside` (its `forward` variant, toward the person let ahead), up → `arm-up`. Moods: see the interim above.
   - **Frames acted:** in both order drills the customer ponders (arms crossed, side-on, the pondering face) while the slot-machine reel spins; the line's bubble comes with the resolve (turn, hip-and-pump, resolute face, glint, colour ×1.35 eased in three steps), then eases back. In the customer drill the keeper serves once that beat is over (about 2.6 s). A framed moment line is acted the same way when its speaker is the subject; none exists yet. End-up (shrug) and get-oneself (jostle) are wired but unused.
   - **Quality fallback:** phones start Sharp, desktops Normal. After two warm-up drawings, the median of the next eight figure drawings (cache misses) is checked against 24 ms; over it, the stage steps down a level and remembers it (`localStorage` `pl-stage-q`). `?q=` pins a level.
-  - **Covers** are pre-rendered: `node scripts/stage-covers.mjs --port <dev port>` with a dev server running writes `public/lessons/covers/<id>.png` (from `/lessons/stage-cover/?id=`). The lesson index and each lesson's first frame use the PNG; rerun after changing a cover, the cast or a set.
+  - **Covers** are pre-rendered: `node scripts/stage-covers.mjs --port <dev port>` with a dev server running writes `site/covers/<id>.png` (not published; pages use a small WebP) (from `/lessons/stage-cover/?id=`). The lesson index and each lesson's first frame use the PNG; rerun after changing a cover, the cast or a set.
   - **Debug:** `?step=N` starts a lesson at step N; `?log=1` logs set paint times and the fallback, and exposes the stage as `window.plStage`.
   - *Checked headlessly (Edge, SwiftShader):* lesson 1's walk-ins, greetings, the hand-over, *Ouhe!*, exits; lesson 2's flavour cards, both order drills (wrong cone → slump and the keeper's lean-in; right cone → held, walked off). Headless figure drawings take about 13–21 ms (median). *Not yet:* the author's eye, a real phone, the family's phones, reduced motion.
   - *Open:* the lesson 1 menu board is blank (it lists only a lesson's flavours, and lesson 1 has none); the old `scene-art.ts` people, sets and `gait.ts` are now unused by the lessons (cones, flavours and the reel icons still use it) and can go once the author signs off on the new look; `stage-test` stays as the prototype bench; the set paint is slower at desktop size than the prototype's (≈0.5–1 s once per size, mostly pencil outlines around full-width bands).
@@ -416,6 +441,7 @@ The character art is moving to the author's procedural character lab, `C:\Users\
 ---
 
 *Changelog:*
+- *2026-12-29 — §14.6 added: lesson 5, mom orders for her children with* Retm *"get them"; the scoop shop becomes lesson 6.*
 - *2026-12-27 — Scoop shop: an order that names no count means one scoop, and one that names no sprinkles means none; an unnamed cup or cone stays free. A wrong order always says what was wrong. Start-over button added; a fourth scoop does nothing. Sprinkles sit on the top scoop only. The* accepting *face blinks once, then has open eyes under sad brows. Vanilla is a pale cream with black seeds, coconut plain white.*
 - *2026-12-27 — §14.5 added: round 6 (no English on screen, smiles by default, one continuous shop, everyone present from the start, blank listening, spelling changes to* Eaa!*,* ei esquup *and* eńhiia*).*
 - *2026-12-27 — §14.4 added: Chapter 1 hardened from the author's notes (shop turned round, a line of customers, clear praise) and lessons 3 to 5 built; §15: two reaction faces.*

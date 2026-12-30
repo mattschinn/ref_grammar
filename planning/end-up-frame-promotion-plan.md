@@ -1,6 +1,6 @@
 # Roadmap: Promoting the End-Up Particle to a Preverb Frame
 
-**Status:** proposed, not ratified · **Opened:** 2026-08-17 · **Owner:** author (Matt) + Claude
+**Status:** end-up promoted in canon 2026-12-29 as **[Provisional]** (`verbal-system.md` v2.24); see §9 · **Opened:** 2026-08-17 · **Owner:** author (Matt) + Claude
 
 A multi-session plan to unspool the verbal system's single volition axis into two, by promoting the end-up particle (*enp* / *enniip*, < GA *end up*) out of the matrix-particle class (`verbal-system.md` §11) and onto equal footing with the go-ahead and get-oneself frames (§2–§3).
 
@@ -23,7 +23,7 @@ A multi-session plan to unspool the verbal system's single volition axis into tw
 | **D5** | The go-ahead paradigm's surface forms | Open, slow work |
 | **D6** | Is get-oneself a frame, or a complement-selecting light verb? | **Deferred by author** to after M1 |
 
-**Nothing in this file has been applied to canon.** It records the author's proposal, the evidence already sitting in the corpus, the decisions that gate the work, and a staged rollout. Tasks are `- [ ]` (todo) / `- [x]` (done). Keep **Decisions locked** authoritative so later sessions don't relitigate. **Current focus** at the bottom says what's next.
+**Parts of this file are now canon; §9 says which.** The rest records the author's proposal, the evidence already sitting in the corpus, the decisions that gate the work, and a staged rollout. Tasks are `- [ ]` (todo) / `- [x]` (done). Keep **Decisions locked** authoritative so later sessions don't relitigate. **Current focus** at the bottom says what's next.
 
 ---
 
@@ -305,6 +305,45 @@ Carried, not blocking: the get-oneself modifier hunt (two routes proposed in the
 Not blocking: the two end-up questions (tense, matrix-particle membership) wait on M2 elicitation. The go-ahead paradigm's surface forms are slow work and explicitly must not block M1, which turns on prefix *choice*, not prefix *spelling*.
 
 Still unruled from the original set: **T-B** (hold as prediction), **T-C** (largely dissolved — the two-axis framing that created it is retired; confirm and close), **D2**, **D3**.
+
+## 9. The four-frame revision (2026-12-29)
+
+**Applied to canon, [Provisional].** Four frames: go-ahead, end-up, get-oneself, and get (the causative). End-up has left the matrix particles. Get-oneself has lost the modifier *non-volitional*.
+
+**Author judgments, 2026-12-29:**
+
+- *Ritm o ṙémstwé* means "(someone) got them a book"; with no context the omitted subject is "I." So an omitted subject does not make a passive.
+- *Rimmasea thlii* "got myself the flu" is starred; "ended up with" fits better. Bare "got the flu" is neither middle nor causative.
+
+**Changed from §1:** "Got me eating the vegetables," listed there as end-up's imperfect, now reads as the get frame with an unnamed cause.
+
+**Still to do:**
+
+- [x] The involuntary verbs (author, 2026-12-29): "drifted off" and "fell asleep" take end-up. "It slipped out" and "saw a bird" stay with get-oneself, which dilutes volition without denying it; end-up is possible there with a different, more explicit meaning. Applied in `verbal-system.md` v2.25 §3.
+- [x] How the meaning changes when end-up replaces get-oneself (author, 2026-12-29): volition drops further and the result leans bad. Applied in `verbal-system.md` v2.26.
+- [x] End-up directly before a verb (author, 2026-12-29): *ennirp beassnou* "ended up passing out." End-up was a clause-level marker and has shifted to a frame.
+- [ ] Settle *ennirp* against *enniip*, and the non-past before a verb. Get the form for "ended up drifting off."
+- [ ] Elicit end-up with an emotion, and end-up or go-ahead over get.
+- [ ] Run the topic test: can a topic stand between *enniip* and the verb?
+- [ ] Retag the glosses for all frames at once.
+- [ ] Re-plan `language_reference.md` Appendix B for four frames.
+
+**Modals: agreed in outline, deliberately not in the grammar yet.** *Can* and *should* pattern with the frames, because the frame picks the meaning. The author confirmed these readings of the four *can* sentences; the *should* readings are Claude's and were not separately confirmed.
+
+| | *can* | *should* |
+|---|---|---|
+| go-ahead | permission: "you can go ahead and eat" | advice: "you should go ahead and eat" |
+| end-up | risk: "you can end up lost" | expectation: "you should end up near the station" |
+| get-oneself | ability: "I can get myself to eat it" | self-directed advice: "you should get yourself to bed" |
+| get | power over others: "I can get them to laugh" | duty toward others: "you should get them home" |
+
+- **COULD instead of CAN (author's suggestion, 2026-12-29; Claude agrees, not decided).** It leans toward possibility, and the other readings survive. New reading: "I could go (ahead) with X" = I could choose X = I like X.
+  - *For:* the fused *could* series is already in `verbal-system.md` §5.2; "you could end up lost" is a better warning than "you can"; the choosing sense gives a way to say "like" from the possession row.
+  - *Against:* permission weakens to suggestion, and plain ability needs context.
+  - *Form:* as a free word, *could* would sound close to *quo* before go-ahead, so the pronoun-fused form (*ekw…*) suits it better than the free form proposed below for *can*. It then needs an overt pronoun.
+- **Form of *can* and *should* (tentative):** a free word before the frame, *kn* "can" and *shw* "should." Only 11 of 46 framed clauses in `examples.md` have an overt weak pronoun, so a pronoun-fused modal would usually have no host.
+- **Set aside:** *might* (same meaning in every frame; *meiyi* covers it), *gotta* (collides), *manage to* (*rimmaseto* covers it). *Let* would merge in sound with get, which could give one frame for "make" and "let."
+- **Loose end:** the fused *would* and *could* series of `verbal-system.md` §5.2 have no attested sentence.
 
 ---
 

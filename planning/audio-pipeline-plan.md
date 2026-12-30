@@ -4,7 +4,7 @@
 2026-08-17 slate/word correction; one surviving acoustic result; publication branch built
 through polish (25/25 verified clean, ready to encode)
 **Opened:** 2026-08-11
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-28
 
 ### Change log
 
@@ -15,6 +15,7 @@ through polish (25/25 verified clean, ready to encode)
 | 2026-08-16 | ffmpeg 9.0 installed via winget. Stage 4 take selection (`audio-select.py`, M9a) and stage 5 polish (`audio-polish.py`, M9b) built; loudness target calibrated to −24 LUFS. Delivery format revised Opus → MP3 (§6). A/B listening page (`audio-compare.py`). |
 | 2026-08-17 | **Slate/word one-position shift found and fixed.** All 120 prior tokens were measured on spoken English digits. `audio-split.py` corrected; content gate added (`audio-verify.py`, §6a). Stages 2–5 re-run on verified-clean segments; analysis redone (§7). Canon reconciled: `dictionary.md` changelog 2026-08-17, `orthography.md` v3.12, `phonology.md` v4.10. |
 | 2026-12-24 | Stage 5b added: character voices for the picture lessons (`audio-voice.py`, §6b). The site plays a character's own file when it exists. No lesson recordings exist yet. The converter (OpenVoice V2) and a library of voices live in the scratch lab. |
+| 2026-12-28 | Kids' script parts 2 and 3 cut, picked and published as plain files, one neutral voice for all characters. **Plain lesson takes are no longer trimmed by the polish step** (§6b): the trimmer keeps one unbroken stretch of sound, and had halved most sentences. |
 
 > **Reading this cold?** Jump to §2 (Current state) and §8 (Milestones). §1 and §3 are
 > the original design reasoning, retained because parts of it were tested and one
@@ -309,12 +310,14 @@ formants are moved on purpose and the rest is the model's rendering (see the for
 - **Recordings go in** `audio/lessons/<lesson-id>/<key>.wav` (gitignored; keep a backup).
   `<key>` is a word id, or `pattern-<flavor-id>` for an order sentence. An optional
   `<key>.<castId>.wav` is a take performed for that character and wins over the plain one.
+  **Cut plain takes to length first:** `audio-voice.py` filters and levels them but never trims
+  (`refine_bounds` would halve a sentence and drop the *t* of *hóhońt*).
 - **Casting** is `audio/lessons/casting.json` (**tracked**): `{"<castId>": "<voice id>"}`. The
   lab holds a library of voices that belong to no character; this file is the only link
   between the two. A character not listed uses the plain recording. Voices are adult only
   (author ruling 2026-12-24: adult-to-child conversion sounded squeaky and uncanny).
-  Since 2026-12-28 all ten children are `"own"`: a child actor recorded them, so only their
-  own takes are used. `"own"` is the take as recorded; `"own:plum:high"` re-voices it with a
+  Since 2026-12-28 all ten children are `"own"`: a child actor recorded them, so a
+  character file is made only from their own take; every other line plays the plain recording. `"own"` is the take as recorded; `"own:plum:high"` re-voices it with a
   voice made from the child's own timbre (`tools/audio-voice-options.py` says how) and a pitch.
   The profile and voices are git-ignored, in `audio/lessons/takes-icecream-kids/voices/`.
   `"own:slow-2:deep"` makes a take deeper (`tools/audio-voice-deep.py`, for the moose).
