@@ -81,7 +81,14 @@ for (const f of yamlFiles(path.join(src, 'content', 'picture-lessons'))) {
   const d = yaml.load(readFileSync(f, 'utf8'));
   const file = rel(f);
   const ids = new Set((d.words ?? []).map((w) => w.id));
-  const wid = (id, where) => add(ids.has(id), file, where, 'word id', id, ids.has(id) ? '' : 'not in this lesson\'s words[]');
+  // a line says one word, or a list: words, and "frame:<name>" for a sentence pattern
+  const wid = (ref, where) => {
+    for (const id of [].concat(ref)) {
+      const frame = String(id).match(/^frame:(.+)$/)?.[1];
+      const ok = frame ? Boolean(d.patterns?.[frame]) : ids.has(id);
+      add(ok, file, where, frame ? 'pattern' : 'word id', id, ok ? '' : `not in this lesson's ${frame ? 'patterns' : 'words[]'}`);
+    }
+  };
   for (const [mid, m] of Object.entries(d.moments ?? {})) (m.lines ?? []).forEach((l, i) => wid(l.say, `moment ${mid} line ${i}`));
   (d.steps ?? []).forEach((s, i) => {
     const where = `step ${i} (${s.type})`;

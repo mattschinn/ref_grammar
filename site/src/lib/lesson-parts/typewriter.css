@@ -1,0 +1,89 @@
+/* — the typewriter — everything is measured in --tw-key, the width of one key */
+.tw {
+  --tw-key: var(--tw-size, clamp(1.9rem, min(9vw, 5dvh), 2.9rem)); /* --tw-size: the lesson's say */
+  --tw-ink: #2E2A28;
+  --tw-red: #B3261E;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  color: var(--tw-ink);
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.tw *, .tw-body { margin: 0; box-sizing: border-box; }
+.tw .tw-paper, .tw .tw-roller, .tw .tw-body { border: 1px solid transparent; }
+
+/* the sheet: grows upward as lines are added */
+.tw-paper {
+  position: relative;
+  min-width: calc(var(--tw-key) * 7.6);
+  max-width: calc(var(--tw-key) * 10.4);
+  padding: 0.35em 0.9em 0.45em;
+  margin-bottom: calc(var(--tw-key) * -0.16) !important;
+  border-image: url('./art/sheet.png') 24 24 8 24 fill / 12px 12px 4px 12px / 2px stretch !important;
+  font-size: calc(var(--tw-key) * 0.62);
+}
+.tw-line { font: 400 1em/1.35 var(--cl-font-conlang, 'EB Garamond', serif); text-align: center; min-height: 1.35em; }
+.tw-word { display: inline-block; white-space: nowrap; }
+.tw-ch { position: relative; display: inline-block; line-height: 1.35; }
+.tw-ch.is-new { animation: tw-strike 0.13s ease-out; }
+@keyframes tw-strike { from { transform: translateY(-0.18em) scale(1.25); opacity: 0.4; } }
+.tw-caret { display: inline-block; width: 0.5em; height: 0.09em; margin-left: 0.05em !important; vertical-align: -0.14em; border-radius: 1px; background: currentColor; opacity: 0.55; animation: tw-caret 1.1s steps(2, jump-none) infinite; }
+@keyframes tw-caret { to { opacity: 0.1; } }
+/* a mark missed: red, bold, and a pencil squiggle under it */
+.tw-ch.is-missed { color: var(--tw-red); font-weight: 700; }
+.tw-ch.is-missed::after { content: ''; position: absolute; left: -0.08em; right: -0.08em; bottom: -0.06em; height: 0.24em; background: url('./art/wavy.png') 50% / 100% 100% no-repeat; }
+/* the finished line: the right letter, and above it, struck out, what was typed */
+.tw.has-missed .tw-line { line-height: 2.05; padding-top: 0.2em; }
+.tw-ch s { position: absolute; left: 50%; bottom: 2.15em; text-decoration: none; translate: -50% 0; font-size: 0.6em; line-height: 1; font-weight: 400; color: var(--tw-ink); opacity: 0.75; }
+.tw-ch s::after { content: ''; position: absolute; left: -15%; right: -15%; top: 56%; height: 1.5px; background: currentColor; rotate: -28deg; }
+.tw.is-done .is-missed { animation: tw-right 0.45s cubic-bezier(.3, 1.6, .6, 1); }
+@keyframes tw-right { from { transform: scale(0.5); } 55% { transform: scale(1.3); } }
+
+.tw-roller { position: relative; z-index: 1; width: calc(var(--tw-key) * 11); max-width: 100%; height: calc(var(--tw-key) * 0.56); border-image: url('./art/roller.png') 0 72 0 72 fill / 0 calc(var(--tw-key) * 0.6) stretch !important; }
+.tw-body {
+  position: relative;
+  padding: calc(var(--tw-key) * 0.26) calc(var(--tw-key) * 0.3) calc(var(--tw-key) * 0.22);
+  margin-top: calc(var(--tw-key) * -0.1) !important;
+  border-image: url('./art/body.png') 72 72 48 72 fill / 34px 34px 22px 34px / 2px stretch !important;
+}
+.tw-keys { display: grid; grid-template-columns: repeat(20, calc(var(--tw-key) / 2)); grid-auto-rows: calc(var(--tw-key) * 1.04); }
+
+.tw-body .tw-key { position: relative; padding: 0; border: 0; background: none; color: var(--tw-ink); cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; font: 600 calc(var(--tw-key) * 0.44)/1 var(--cl-font-conlang, 'EB Garamond', serif); }
+.tw-face { position: absolute; inset: 2%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: url('./art/key.png') 50% / 100% 100%; transition: translate 0.05s ease; }
+.tw-key.is-mark .tw-face { background-image: url('./art/key-mark.png'); }
+.tw-key small { font: 700 0.5em/1 var(--sl-font, sans-serif); opacity: 0.75; }
+.tw-key b { font-weight: 600; font-size: 1.05em; line-height: 0.95; }
+.tw-key b.is-two { font-size: 0.85em; }
+.tw-key:is(.is-space, .is-back, .is-return) .tw-face { inset: 6% 2%; background: none; border: 1px solid transparent; border-image: url('./art/bar.png') 40 44 40 44 fill / 45% calc(var(--tw-key) * 0.45) stretch; }
+.tw-key:is(.is-back, .is-return) .tw-face::before { content: ''; width: calc(var(--tw-key) * 0.5); height: calc(var(--tw-key) * 0.5); background: url('./art/back.png') 50% / contain no-repeat; }
+.tw-key.is-return .tw-face::before { background-image: url('./art/return.png'); }
+@media (hover: hover) { .tw-key:hover .tw-face { filter: brightness(1.04); } }
+
+/* the next one: it changes colour, grows and throws a ring */
+.tw-key.is-next { z-index: 1; }
+.tw-key.is-next .tw-face { background-image: url('./art/key-next.png'); animation: tw-next 0.95s ease-in-out infinite; }
+.tw-key.is-next:is(.is-space, .is-back, .is-return) .tw-face { background: none; border-image-source: url('./art/bar-next.png'); }
+.tw-key.is-next::after { content: ''; position: absolute; inset: 4%; border: 2.5px solid #C2542F; border-radius: 99px; pointer-events: none; animation: tw-ring 0.95s ease-out infinite; }
+@keyframes tw-next { 0%, 100% { scale: 1; filter: none; } 45% { scale: 1.13; filter: brightness(1.08) saturate(1.2); } }
+@keyframes tw-ring { 0% { transform: scale(0.95); opacity: 0.9; } 80%, 100% { transform: scale(1.35, 1.35); opacity: 0; } }
+.tw-key.is-next.is-space::after { animation-name: tw-ring-wide; }
+@keyframes tw-ring-wide { 0% { transform: none; opacity: 0.9; } 80%, 100% { transform: scale(1.04, 1.35); opacity: 0; } }
+/* the same key once more (a doubled letter): two quick beats, and two dots, the first done */
+.tw-key.is-again .tw-face { animation: tw-again 0.95s ease-in-out infinite; }
+@keyframes tw-again { 0%, 30%, 60%, 100% { scale: 1; } 15%, 45% { scale: 1.2; } }
+.tw-key.is-again::before { content: ''; position: absolute; z-index: 1; top: -8%; right: -10%; width: calc(var(--tw-key) * 0.56); height: calc(var(--tw-key) * 0.3); border-radius: 99px; border: 1.5px solid var(--tw-ink); background: radial-gradient(circle at 28% 50%, var(--tw-ink) 0 18%, transparent 20%), radial-gradient(circle at 72% 50%, #C2542F 0 18%, transparent 20%), #FFFDF6; background-size: 100% 100%; }
+
+.tw-key.is-down .tw-face { translate: 0 7%; filter: brightness(0.9); animation: none; }
+.tw-key.is-wrong .tw-face { animation: tw-no 0.3s ease; opacity: 0.6; }
+@keyframes tw-no { 25%, 75% { translate: -8% 0; } 50% { translate: 8% 0; } }
+.tw.is-done .tw-keys { opacity: 0.75; }
+.tw-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tw *, .tw *::after { animation: none !important; }
+  .tw-key.is-next .tw-face { scale: 1.08; }
+}

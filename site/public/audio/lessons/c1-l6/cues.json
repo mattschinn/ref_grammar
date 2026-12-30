@@ -1,0 +1,12 @@
+{"format": 1, "clips": {
+"iip.angora": {"audio":"f1f7898eaddf","key":"a9d6ed5cd78e","dur":0.71,"ipa":"ip","conf":0.57,"phones":[["i",0.035,0.39,0.74],["p",0.39,0.62,0.41]]},
+"iip.bun": {"audio":"980f6597d630","key":"1de3e37576af","dur":0.71,"ipa":"ip","conf":0.57,"source":"c1-l6/iip.angora","phones":[["i",0.035,0.39,0.74],["p",0.39,0.62,0.41]]},
+"iip.dutch": {"audio":"cf2da9171629","key":"e9ec22296c2a","dur":0.59,"ipa":"ip","conf":0.26,"source":"c1-l4/iip.lop","phones":[["i",0.025,0.405,0.41],["p",0.405,0.535,0.11]]},
+"iip.hare": {"audio":"421bc83f7800","key":"732c0c9e46bb","dur":0.74,"ipa":"ip","conf":0.57,"source":"c1-l4/iip.himalayan","phones":[["i",0.035,0.495,0.69],["p",0.495,0.675,0.45]]},
+"iip.spot": {"audio":"563848fb36f2","key":"7f58ce754540","dur":0.94,"ipa":"ip","conf":0.23,"source":"c1-l4/iip.hotot","phones":[["i",0.03,0.605,0.32],["p",0.605,0.81,0.14]]},
+"uu.angora": {"audio":"14aa54356a52","key":"53940338d51f","dur":1.09,"ipa":"u","conf":0.46,"phones":[["u",0.035,0.945,0.46]]},
+"uu.bun": {"audio":"af8edff86579","key":"2e8db9f4ba18","dur":1.09,"ipa":"u","conf":0.46,"source":"c1-l6/uu.angora","phones":[["u",0.035,0.945,0.46]]},
+"uu.dutch": {"audio":"8c15564653cc","key":"0d8b40be24c1","dur":0.76,"ipa":"u","conf":0.49,"source":"c1-l4/uu.lop","phones":[["u",0.175,0.595,0.49]]},
+"uu.hare": {"audio":"a644541e694b","key":"da5ddee9c817","dur":1.34,"ipa":"u","conf":0.6,"source":"c1-l4/uu.himalayan","phones":[["u",0.175,0.925,0.6]]},
+"uu.spot": {"audio":"3c3870ab2c70","key":"a4f37a238591","dur":1.47,"ipa":"u","conf":0.52,"source":"c1-l4/uu.hotot","phones":[["u",0.19,1.325,0.52]]}
+}}

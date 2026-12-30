@@ -15,8 +15,9 @@ export async function getStaticPaths() {
 
 const { words, label } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-// photos first — the grid should open on pictures
-const sorted = [...words].sort((a, b) => Number(!!b.img) - Number(!!a.img));
+// pictures first (drawings, then photos): the grid should open on pictures
+const rank = (w: any) => (w.art ? 2 : w.img ? 1 : 0);
+const sorted = [...words].sort((a, b) => rank(b) - rank(a));
 ---
 
 <StarlightPage frontmatter={{ title: label, template: 'splash', tableOfContents: false, pagefind: false }}>
@@ -27,8 +28,9 @@ const sorted = [...words].sort((a, b) => Number(!!b.img) - Number(!!a.img));
     </p>
     <div class="xp-grid">
       {sorted.map((w) => (
-        <a class={`xp-cell ${w.img ? 'has-img' : 'no-img'}`} href={`${base}explore/#${encodeURIComponent(w.head)}`}>
-          {w.img && <img src={w.img} alt={w.def} loading="lazy" />}
+        <a class={`xp-cell ${w.art ? 'has-art' : w.img ? 'has-img' : 'no-img'}`} href={`${base}explore/#${encodeURIComponent(w.head)}`}>
+          {w.art && <span class="xp-cell-art" data-art={w.art[0].id} />}
+          {!w.art && w.img && <img src={w.img} alt={w.def} loading="lazy" />}
           <span class="xp-cell-word">{w.head}</span>
           <span class="xp-cell-gloss">{w.def}</span>
         </a>
@@ -36,3 +38,13 @@ const sorted = [...words].sort((a, b) => Number(!!b.img) - Number(!!a.img));
     </div>
   </section>
 </StarlightPage>
+
+<script>
+  // Drawn thumbnails: frame 0 held still until hovered or focused (the cell is a link, so no tap action here).
+  import { ART } from '../../word-art/index.js';
+  import { mountArt, useRegistry } from '../../word-art/runtime.js';
+  useRegistry(ART);
+  document.querySelectorAll<HTMLElement>('.xp-cell-art[data-art]').forEach((host) => {
+    mountArt(host, host.dataset.art!, { still: true, interactive: false, quality: 1.25 });
+  });
+</script>

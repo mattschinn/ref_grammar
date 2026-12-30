@@ -37,3 +37,31 @@ h1[id='_top'] { font-size: calc(var(--sl-text-h1) * var(--cl-heading-scale)); }
   margin-top: var(--cl-heading-space-above);
   margin-bottom: var(--cl-heading-space-below);
 }
+
+/* The sidebar folds away on wide screens (components/SiteTitle.astro). Folded, the
+   page takes the room: Starlight lays everything out from these variables. */
+.ry-nav-btn { display: none; }
+@media (min-width: 50rem) {
+  .ry-nav-btn {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-inline-end: 0.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--sl-color-gray-2);
+    cursor: pointer;
+  }
+  .ry-nav-btn:hover { background: var(--cl-highlight-bg); color: var(--sl-color-white); }
+  .ry-nav-btn:focus-visible { outline: 2px solid var(--cl-accent-high); outline-offset: -2px; }
+  .title-wrapper { align-items: center; }
+  html[data-has-sidebar][data-nav='closed'] {
+    --sl-content-inline-start: 0rem;
+    --sl-content-width: 52rem;
+  }
+  html[data-nav='closed'] nav.sidebar { display: none; }
+}

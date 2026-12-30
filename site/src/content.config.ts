@@ -59,7 +59,7 @@ const lessons = defineCollection({
 // (Everything here is checked again, ids and all, by src/lib/picture-lessons.ts.)
 const pose = z.enum(['rest', 'wave', 'up', 'offer', 'hold', 'after-you', 'point', 'hop', 'nod', 'shake']);
 const mood = z.enum(['happy', 'joy', 'sad', 'puzzled', 'think', 'calm', 'glee']);
-const face = z.enum(['smile', 'big-smile', 'accepting', 'surprised', 'glum', 'pondering']);
+const face = z.enum(['smile', 'big-smile', 'accepting', 'surprised', 'glum', 'pondering', 'shy']);
 const look = z.enum(['left', 'right', 'up', 'down', 'center', 'up-left', 'up-right']);
 // an ice cream (src/lib/stage/treat.ts): "cone:mint", "cup:mint+mint" (two scoops), "cone:chocolate*" (sprinkles), "cup:" (empty)
 const treat = z.string().regex(/^(cone|cup):([a-z]+(\+[a-z]+){0,2})?\*?$/);
@@ -86,18 +86,27 @@ const momentActor = actor.extend({
 	exit: z.enum(['left', 'right']).optional(),
 	thinks: z.boolean().optional(), // still making up their mind, for as long as the moment lasts (or until a `decide`)
 });
-// what happens before a line: an ice cream handed over, someone lost in thought, a mind made up
+// what happens before a line: an ice cream served (wrong: not the one they asked for), someone lost in thought, a mind
+// made up; someone walks to another place and stays there; hands over what they hold; two change ice creams
 const beat = z.discriminatedUnion('do', [
-	z.object({ do: z.literal('serve'), who: z.string(), holds: treat }),
+	z.object({ do: z.literal('serve'), who: z.string(), holds: treat, wrong: z.boolean().optional() }),
 	z.object({ do: z.literal('ponder'), who: z.string() }),
 	z.object({ do: z.literal('decide'), who: z.string() }),
+	z.object({ do: z.literal('go'), who: z.string(), to: z.number(), look: look.default('right') }),
+	z.object({ do: z.literal('hand'), who: z.string(), to: z.string(), wrong: z.boolean().optional() }), // 90 to 140 apart
+	z.object({ do: z.literal('swap'), who: z.string(), with: z.string(), by: z.string().optional() }), // by: who sees to it
 ]);
-// drag: word tiles into the bubble; type: spell it with letter tiles (accent marks don't count)
+// drag: word tiles into the bubble; type: on the typewriter, marks and all (a missed mark is noted, and passes)
 const mode = z.enum(['drag', 'type']);
 const icon = z.enum(ICON_NAMES as [IconName, ...IconName[]]); // a section's picture in the menu: src/lib/lesson-icons.ts
 // a verb frame: its bubble icon and (when the speaker is its subject) the speaker's face.
 // The frame → face mapping is src/lib/frame-faces.ts (planning/lessons-plan.md §15).
-const frame = z.enum(['go-ahead', 'get-oneself', 'end-up']);
+// the dictionary entry a word opens: its slug, or one for each word of a phrase. Default: the "Dictionary slug"
+// column of planning/lesson-forms.md, by the word's id (picture-lessons.ts), else the entry of its spelling
+const lemma = z.union([z.string(), z.array(z.string()).min(1)]).optional();
+const frame = z.enum(['go-ahead', 'get-oneself', 'end-up', 'get', 'got-me']);
+// what a sentence or a phrase opens with: a verb frame ("frame:end-up") or words ([in, a])
+const start = z.union([z.string().startsWith('frame:'), z.array(z.string()).min(1)]);
 const pictureLessons = defineCollection({
 	loader: glob({ pattern: '**/*.yaml', base: './src/content/picture-lessons' }),
 	schema: z.object({
@@ -116,18 +125,13 @@ const pictureLessons = defineCollection({
 				draft: z.string().optional(), // a form the author hasn't given or confirmed: why (listed at build)
 				gloss: z.string(), // never on screen: for screen readers and the author
 				frame: frame.optional(), // every line that says this word uses the frame
+				lemma,
 			})
 		),
-		pattern: z
-			.object({
-				form: z.string(), // the fixed words before the flavour, e.g. "Ounahe ṙith"
-				gloss: z.string(),
-				frame: frame.optional(), // every sentence built on the pattern uses the frame
-			})
-			.optional(),
-		// lessons 3+: one pattern per verb frame; sentences are built from these and the words (src/lib/lesson-sentences.ts)
+		// one pattern per verb frame: the fixed words before the flavour, e.g. "Ounaheth". Sentences are built from these and
+		// the words (src/lib/lesson-sentences.ts). subject: the word said before it, by its id ("Baam rímmii …")
 		patterns: z
-			.partialRecord(frame, z.object({ form: z.string(), gloss: z.string(), draft: z.string().optional() }))
+			.partialRecord(frame, z.object({ form: z.string(), subject: z.string().optional(), gloss: z.string(), draft: z.string().optional(), lemma }))
 			.default({}),
 		moments: z
 			.record(
@@ -138,7 +142,10 @@ const pictureLessons = defineCollection({
 					lines: z.array(
 						z.object({
 							who: z.string(),
-							say: z.string(),
+							// a word, or a sentence put together: word ids in order, "frame:<frame>" for a frame's words
+							say: z.union([z.string(), z.array(z.string()).min(1)]),
+							// asked back: a "?" after it. Its recording is ask-<word>, never the word said flat
+							ask: z.boolean().optional(),
 							// a recording made for this line; without one, the word's usual recording plays
 							clip: z.string().optional(),
 							pose: pose.optional(),
@@ -146,6 +153,7 @@ const pictureLessons = defineCollection({
 							look: look.optional(),
 							face: face.optional(),
 							holds: treat.optional(),
+							wants: treat.optional(), // in a thought bubble while they say the line
 							before: z.array(beat).optional(),
 							// overrides the frame of the word said; 'none' drops it
 							frame: z.union([frame, z.literal('none')]).optional(),
@@ -169,6 +177,17 @@ const pictureLessons = defineCollection({
 					mode,
 					options: z.array(z.string()).optional(), // word ids; first = correct (shuffled in play)
 				}),
+				// a moment played through, the learner saying some of its lines. A word: options (drag; the first is the
+				// answer). A sentence: a tile for each of its words, and distractors (as in tell)
+				z.object({
+					type: z.literal('scene'),
+					moment: z.string(),
+					asks: z.array(z.object({ line: z.number(), mode, options: z.array(z.string()).optional(), distractors: z.array(z.string()).optional() })).min(1),
+				}),
+				// a start with two different ends, then alone. by: who got it for them (got-me)
+				z.object({ type: z.literal('start-meet'), start, who: z.string(), by: z.string().optional(), pics: z.array(treat).length(2), wants: treat.optional() }),
+				// the start asked for, its end already written. options: wrong tiles only
+				z.object({ type: z.literal('start-name'), start, who: z.string(), by: z.string().optional(), pic: treat, wants: treat.optional(), mode, options: z.array(z.string()).optional() }),
 				// cast: the children eating it (the middle one says the word)
 				z.object({ type: z.literal('flavor-meet'), flavor: z.string(), cast: z.array(z.string()).min(1).max(4) }),
 				z.object({
@@ -194,20 +213,22 @@ const pictureLessons = defineCollection({
 				// a word and its picture: `pic` is a treat, held by `who` (a count drops its last scoop on), or "sprinkles": a heap of them
 				z.object({ type: z.literal('word-meet'), word: z.string(), pic: z.string(), who: z.string() }),
 				z.object({ type: z.literal('word-name'), word: z.string(), pic: z.string(), who: z.string(), mode, options: z.array(z.string()).optional() }),
-				// two or three people, a tile for each
+				// two or three people, a tile for each. say: a word, or a start ("frame:end-up") that turns into its whole sentence;
+				// wants: in a thought bubble; by: the grown-up beside them, for "mom got me"
 				z.object({
 					type: z.literal('match'),
 					set: z.enum(['boardwalk', 'plain']).default('boardwalk'),
-					items: z.array(z.object({ who: z.string(), say: z.string(), pose: pose.optional(), mood: mood.optional(), holds: treat.optional() })).min(2).max(3),
+					items: z.array(z.object({ who: z.string(), say: z.string(), pose: pose.optional(), mood: mood.optional(), holds: treat.optional(), wants: treat.optional(), by: z.string().optional() })).min(2).max(3),
 				}),
 				// a customer holding `has` says they got `says`: yes or no? (wanted: what they had asked for)
 				z.object({ type: z.literal('judge'), customer: z.string(), has: treat, says: treat, wanted: treat.optional(), parts }),
-				// how it went: "got myself …", or "ended up with …" when `wanted` is something else
+				// how it went: "got myself …", or "ended up with …" when `wanted` is something else, or "mom got me …" (by: mom)
 				z.object({
 					type: z.literal('tell'),
 					customer: z.string(),
 					has: treat,
 					wanted: treat.optional(),
+					by: z.string().optional(),
 					parts,
 					mode: z.enum(['listen', 'drag', 'type']),
 					distractors: z.array(z.string()).optional(), // word ids, or "frame:<frame>" for another frame's words

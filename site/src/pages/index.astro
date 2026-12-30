@@ -1,0 +1,129 @@
+---
+// The front page. The name stands in letters, with three ways on under it: words, lessons,
+// grammar. Click the letters and a coconut knocks them down; click the coconut and a monkey
+// drops, and everything it knocked loose after it, falling past while the page rules itself
+// into three columns: lessons, words, grammar. The story's order and cast: src/lib/tumble/plan.js.
+// An address with #word on it (a permalink, or coming back) goes straight to the words.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { buildExploreWords, DOMAIN_LABELS } from '../lib/explore';
+import { ART } from '../word-art/index.js';
+import '../styles/tumble.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const words = buildExploreWords(base);
+const coconut = words.find((w) => w.slug === (ART as any).coconut.slug);
+const ipa = coconut?.ipa?.match(/^\/[^/]+\//)?.[0];
+const lessons = `${base}lessons/`, grammar = `${base}reference/language_reference/`;
+---
+
+<StarlightPage frontmatter={{ title: 'Rickety Yak', description: 'A little language, made at home: wander its words, learn it in lessons, or read the grammar.', template: 'splash', tableOfContents: false, pagefind: false, prev: false, next: false }}>
+  <div class="tb not-content" data-base={base}>
+    <script type="application/json" id="tb-words" set:html={JSON.stringify({ words, labels: DOMAIN_LABELS }).replace(/</g, '\\u003c')} />
+    <canvas class="tb-paper" aria-hidden="true"></canvas>
+    <div class="tb-wash" aria-hidden="true"></div>
+    <div class="tb-side is-left" aria-hidden="true"></div>
+    <div class="tb-side is-right" aria-hidden="true"></div>
+    <a class="tb-again" href="./" data-again aria-label="play the opening again" title="play it again" hidden><canvas data-icon="again" data-size="44" aria-hidden="true"></canvas></a>
+
+    <div class="tb-scene" role="group" aria-label="Riarekt">
+      <canvas class="tb-stage" aria-hidden="true"></canvas>
+      <button type="button" data-tap="name" aria-label="Riarekt: knock the letters down"></button>
+      <button type="button" data-tap="coconut" aria-label={(ART as any).coconut.alt} hidden></button>
+      <nav class="tb-ways" aria-label="Ways in">
+        <a href="#" data-words><canvas data-icon="net" data-size="92" aria-hidden="true"></canvas>words</a>
+        <a href={lessons}><canvas data-icon="notepad" data-size="92" aria-hidden="true"></canvas>lessons</a>
+        <a href={grammar}><canvas data-icon="book" data-size="92" aria-hidden="true"></canvas>grammar</a>
+      </nav>
+      {coconut && (
+        <a class="tb-card" href={`${base}dictionary/dictionary/#${coconut.slug}`} data-audio={coconut.audio} hidden>
+          <span class="tb-word">{coconut.head}</span>
+          <span class="tb-en">coconut</span>
+          {ipa && <span class="tb-ipa">{ipa}</span>}
+          {!coconut.audio && <span class="tb-soon">recording coming</span>}
+        </a>
+      )}
+      <p class="tb-live" aria-live="polite"></p>
+    </div>
+
+    <div class="tb-feed">
+      <section class="xp"><div class="xp-feed"></div><div class="xp-sentinel" aria-hidden="true"></div></section>
+    </div>
+
+    <div class="tb-hosts" hidden>
+      <div class="tb-host" data-host="lessons" hidden>
+        <canvas aria-hidden="true"></canvas>
+        <a class="tb-say" href={lessons}><span class="tb-ask">Want to say something with these?</span><canvas data-icon="notepad" data-size="92" aria-hidden="true"></canvas><b>Take lessons</b></a>
+      </div>
+      <div class="tb-host" data-host="read" hidden>
+        <canvas aria-hidden="true"></canvas>
+        <a class="tb-say" href={grammar}><span class="tb-ask">Or see how it all works?</span><canvas data-icon="book" data-size="92" aria-hidden="true"></canvas><b>Read about it</b></a>
+      </div>
+    </div>
+  </div>
+</StarlightPage>
+
+<script>
+  import { mountTumble } from '../lib/tumble/tumble.js';
+  import { mountFeed } from '../lib/tumble/feed.js';
+  import { mountHosts } from '../lib/tumble/hosts.js';
+  import { paintIcons } from '../lib/tumble/icons.js';
+  import { Pencil } from '../vendor/characters/lib/pencil.js';
+
+  const root = document.querySelector<HTMLElement>('.tb')!;
+  const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
+  const scene = $('.tb-scene'), live = $('.tb-live'), card = root.querySelector<HTMLElement>('.tb-card');
+  const data = JSON.parse(document.getElementById('tb-words')!.textContent!);
+
+  // the sheet of paper everything lies on
+  const paper = $('.tb-paper') as HTMLCanvasElement;
+  const spread = () => {
+    const w = paper.clientWidth, h = paper.clientHeight;
+    if (!w || !h) return;
+    paper.width = w; paper.height = h;
+    const pen: any = new Pencil({ dpr: 1 }); pen.begin(w, h); pen.background(paper.getContext('2d'));
+  };
+  spread(); let paperTimer = 0;
+  addEventListener('resize', () => { clearTimeout(paperTimer); paperTimer = window.setTimeout(spread, 200); });
+
+  paintIcons(root);
+
+  const feed = mountFeed($('.xp'), { ...data, base: root.dataset.base });
+  let asked = '';
+  try { asked = decodeURIComponent(location.hash.slice(1)); } catch {}
+  if (!feed.has(asked)) asked = '';
+  let prepared = false, inside = false;                // inside: the keyboard was in the scene
+
+  const side = $('.tb-side'), wide = matchMedia('(min-width: 1100px)');
+  const story = mountTumble(scene, {
+    bounds() { const w = wide.matches ? side.offsetWidth : 0; return [w, scene.clientWidth - w]; },
+    progress(p: number) { root.style.setProperty('--p', p.toFixed(4)); },
+    landed() { live.textContent = 'A coconut fell on the name.'; },
+    coconut() {
+      root.classList.add('is-named');                  // the ways on make room for its card
+      if (card) card.hidden = false;
+      live.textContent = card ? [...card.children].slice(0, 2).map((n) => n.textContent).join(': ') : '';
+      const src = card?.dataset.audio;
+      if (src) new Audio(src).play().catch(() => {});
+    },
+    monkeyDown() { live.textContent = 'A monkey fell down.'; },
+    deluge() { inside = scene.contains(document.activeElement); root.classList.add('is-falling'); if (card) card.hidden = true; },
+    prepare() { if (!prepared) { prepared = true; feed.open(asked); } },
+    feed() {
+      inside ||= scene.contains(document.activeElement);
+      root.classList.add('is-feed'); $('[data-again]').hidden = false;
+      live.textContent = 'The words are here: scroll to wander.';
+      mountHosts($('.tb-hosts')).enter();
+      const settle = () => {
+        root.classList.add('is-settled'); feed.run();
+        // whoever came by keyboard goes on from the first word
+        const first = $('.xp-pane'); if (inside && first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
+      };
+      const drop = $('.tb-feed').getAnimations()[0];
+      drop ? drop.finished.then(settle, settle) : settle();
+    },
+    gone() { scene.hidden = true; },
+  });
+  $('[data-words]').addEventListener('click', (e) => { e.preventDefault(); story.finish(); });
+  $('[data-again]').setAttribute('href', location.pathname);
+  if (asked) story.finish();
+</script>

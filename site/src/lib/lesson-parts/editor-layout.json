@@ -1,0 +1,47 @@
+{
+  "from": "tools/notepad/index.html, by sync-editor-layout.mjs: do not edit",
+  "rows": [
+    "qwertyuiop",
+    "asdfghjkl",
+    "zxcvbnm."
+  ],
+  "start": [
+    1,
+    2,
+    4
+  ],
+  "interpunct": "·",
+  "keys": {
+    "f": {
+      "mark": "́",
+      "side": "above",
+      "on": "aeiouwynr",
+      "face": "é",
+      "names": [
+        "acute"
+      ]
+    },
+    "j": {
+      "mark": "̨",
+      "side": "below",
+      "on": "aeiouwy",
+      "face": "ǫ",
+      "names": [
+        "ogonek"
+      ]
+    },
+    "v": {
+      "mark": {
+        "o": "̈",
+        "r": "̇"
+      },
+      "side": "above",
+      "on": "or",
+      "face": "öṙ",
+      "names": [
+        "diaeresis (umlaut; IPA centralized)",
+        "dot above"
+      ]
+    }
+  }
+}

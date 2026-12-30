@@ -1,7 +1,7 @@
 // Live diacritic conversion for the Starlight (Pagefind) search box. The site's
 // search index stores the conlang's diacritic forms, but those marks are hard to
 // type, so we let the reader type the same postfix ASCII triggers the typer uses
-// (e.g. `cancio1n`, `a:`) and convert the query in place before Pagefind reads it.
+// (e.g. o` for ó, a: for ä) and convert the query in place before Pagefind reads it.
 //
 // Mechanism: a capture-phase `input` listener on the document runs BEFORE
 // Pagefind's own (bubble-phase) handler. We rewrite the input's value to the

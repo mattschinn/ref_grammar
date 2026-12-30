@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Typewriter pieces</title>
+<body style="background:#cfe3ea"><script type="module">
+  import { ART } from '../art/art.ts';
+  import { paintFrame } from '../../icon-art/render.ts';
+  const out = {};
+  for (const [n, f] of Object.entries(ART)) { const cv = paintFrame(f); out[n] = cv.toDataURL(); document.body.append(cv); }
+  window.PNGS = out;
+</script></body>

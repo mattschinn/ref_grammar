@@ -1,9 +1,10 @@
 # Chapter 1 · Lesson 3: yes and no, how many scoops, and "got myself …".
-# It picks up where Lesson 2 ended, a few steps further on: past the end of the counter,
-# where the people who have their ice cream go.
-# CANON STATUS: every form is the author's, given or confirmed 2026-12-27, or carried over from
-# c1-l1 and c1-l2. A form still to be confirmed gets `draft:` (why); the build lists those.
-# Sentences are built from `patterns:` and the words (src/lib/lesson-sentences.ts).
+# Goal: say what you got, and how many scoops.
+# The numbers are met as whole phrases, one growing cone: *ei*, *tóem*, *thriiem* and *esquup* have no
+# panels of their own on purpose, since the three pictures side by side show which part is which.
+# Outline: planning/chapter-1-outline.md. Forms: planning/lesson-forms.md, copied letter for letter;
+# one still to be confirmed gets `draft:` (why), and the build lists those.
+# Sentences are built from `patterns:` and the words (src/lib/lesson-sentences.ts, lesson-parts/sentence-match.ts).
 chapter: 1
 lesson: 3
 chapterTitle: "At the ice cream shop"
@@ -12,27 +13,27 @@ blurb: "Yes, no, one, two, three, and what everybody got."
 cover: { set: aisle, actors: [ { who: puffin, at: 330, look: right, pose: hold, holds: "cone:mint" }, { who: spot, at: 560, look: right, pose: hold, holds: "cone:strawberry+strawberry+strawberry", mood: glee } ] }
 
 words:
-  - { id: yes, form: "Rii!", gloss: "yes!" }
-  - { id: no,  form: "Eaa!", gloss: "no!" }
-  - { id: one,   kind: count, form: "ei esquup",       gloss: "one scoop" }
-  - { id: two,   kind: count, form: "esquups touem",   gloss: "two scoops" }
-  - { id: three, kind: count, form: "esquups thriiem", gloss: "three scoops" }
-  - { id: vanilla,    kind: flavor, form: "bąuiiä",     gloss: "vanilla" }
-  - { id: chocolate,  kind: flavor, form: "hoho",       gloss: "chocolate (cacao)" }
-  - { id: strawberry, kind: flavor, form: "thráweii",   gloss: "strawberry" }
-  - { id: mint,       kind: flavor, form: "benh",       gloss: "mint" }
-  - { id: coconut,    kind: flavor, form: "hóhońt",     gloss: "coconut" }
+  - { id: "yes", form: "Ṙii!", gloss: "yes!" }
+  - { id: "no",  form: "Eáa!", gloss: "no!" }
+  - { id: one,   kind: count, form: "ei esquup",      gloss: "one scoop" }
+  - { id: two,   kind: count, form: "esquup tóem",    gloss: "two scoops" }
+  - { id: three, kind: count, form: "esquup thriiem", gloss: "three scoops" }
+  - { id: vanilla,    kind: flavor, form: "bąiía",   gloss: "vanilla" }
+  - { id: chocolate,  kind: flavor, form: "hoho",    gloss: "chocolate (cacao)" }
+  - { id: strawberry, kind: flavor, form: "thráaei", gloss: "strawberry" }
+  - { id: mint,       kind: flavor, form: "benh",    gloss: "mint" }
+  - { id: coconut,    kind: flavor, form: "hóhońt",  gloss: "coconut" }
 
 patterns:
   go-ahead:
-    form: "Ounahe ṙith"
+    form: "Ounaheth"
     gloss: "(I'm) going ahead with …"
-  get-oneself:   # you wanted it, and now it's yours
-    form: "Rimmase"
+  get-oneself:   # you wanted it, and now it is yours
+    form: "Rímmase"
     gloss: "(I) got myself …"
 
-# yes and no: one big smiling face on plain paper
 moments:
+  # yes and no: one big smiling face on plain paper
   say-yes:
     set: plain
     actors:
@@ -44,16 +45,27 @@ moments:
     actors:
       - { who: angora, at: 400, look: center, size: 1.55 }
     lines:
-      - { who: angora, say: "no", pose: shake, face: big-smile }
+      - { who: angora, say: "no", pose: shake }
+
+  # before and after: the order, then the ice cream in hand
+  gets-mint:
+    set: counter
+    actors:
+      - { who: moose, look: left }
+      - { who: hotot, look: right, exit: right }
+    lines:
+      - { who: hotot, say: ["frame:go-ahead", mint], wants: "cone:mint", before: [ { do: decide, who: hotot } ] }
+      - { who: hotot, say: ["frame:get-oneself", mint], mood: glee, before: [ { do: serve, who: hotot, holds: "cone:mint" } ] }
 
 # A phase starts a section: a marker for the menu, never a slide. Its people come in together, so
-# nobody has two turns in one section. New words go on tiles first, then on the spelling board.
+# nobody has two turns in one section.
 steps:
   - { type: phase, icon: look, label: "Yes and no" }
   - { type: present, moment: say-yes }
   - { type: present, moment: say-no }
   - { type: match, items: [ { who: spot, say: "yes", pose: nod }, { who: puffin, say: "no", pose: shake } ] }
-  - { type: match, items: [ { who: hare, say: "no", pose: shake }, { who: dutch, say: "yes", pose: nod } ] }
+
+  - { type: phase, icon: letters, label: "Spell yes and no" }
   - { type: bubble, moment: say-yes, blank: 0, mode: type }
   - { type: bubble, moment: say-no,  blank: 0, mode: type }
 
@@ -62,35 +74,29 @@ steps:
   - { type: word-meet, who: spot, word: two,   pic: "cone:strawberry+strawberry" }
   - { type: word-meet, who: spot, word: three, pic: "cone:strawberry+strawberry+strawberry" }
   - { type: match, items: [ { who: puffin, say: two, holds: "cone:mint+mint" }, { who: dutch, say: one, holds: "cone:mint" }, { who: angora, say: three, holds: "cone:mint+mint+mint" } ] }
-  - { type: word-name, who: hare,   word: three, pic: "cone:vanilla+vanilla+vanilla", mode: drag, options: [three, one, two] }
-  - { type: word-name, who: puffin, word: two,   pic: "cone:chocolate+chocolate",     mode: drag, options: [two, three, one] }
-  - { type: word-name, who: angora, word: one,   pic: "cone:coconut",      mode: type }
-  - { type: word-name, who: dutch,  word: two,   pic: "cone:mint+mint",    mode: type }
+  - { type: word-name, who: hare,  word: three, pic: "cone:vanilla+vanilla+vanilla", mode: type }
+  - { type: word-name, who: lop,   word: one,   pic: "cone:coconut",                 mode: type }
+  - { type: word-name, who: giant, word: two,   pic: "cone:chocolate+chocolate",     mode: type }
 
-  - { type: phase, icon: customer, label: "What did they get?" }
-  - { type: tell, customer: spot,   has: "cone:strawberry", mode: listen }
-  - { type: tell, customer: puffin, has: "cone:mint",       mode: listen }
+  - { type: phase, icon: customer, label: "Got myself" }
+  - { type: present, moment: gets-mint }
+  - { type: start-meet, start: "frame:get-oneself", who: himalayan, pics: ["cone:vanilla", "cone:chocolate"] }
+  - { type: match, items: [ { who: puffin, say: "frame:get-oneself", holds: "cone:mint" }, { who: bun, say: "frame:go-ahead", wants: "cone:mint" } ] }
+  - { type: start-name, start: "frame:get-oneself", who: lop, pic: "cone:strawberry", mode: type }
 
   - { type: phase, icon: ear, label: "Is that right? Yes or no" }
-  - { type: judge, customer: hare,   has: "cone:chocolate",  says: "cone:chocolate" }
-  - { type: judge, customer: angora, has: "cone:mint",       says: "cone:vanilla" }
-  - { type: judge, customer: dutch,  has: "cone:coconut",    says: "cone:strawberry" }
-  - { type: judge, customer: spot,   has: "cone:vanilla",    says: "cone:vanilla" }
-
-  - { type: phase, icon: ear, label: "Is that right? The scoops too" }
-  - { type: judge, customer: puffin, has: "cone:mint+mint", says: "cone:mint+mint", parts: [count] }
-  - { type: judge, customer: hare,   has: "cone:strawberry", says: "cone:strawberry+strawberry+strawberry", parts: [count] }
-  - { type: judge, customer: dutch,  has: "cone:chocolate+chocolate+chocolate", says: "cone:chocolate+chocolate+chocolate", parts: [count] }
-  - { type: judge, customer: angora, has: "cone:vanilla+vanilla", says: "cone:strawberry+strawberry", parts: [count] }
+  - { type: judge, customer: hare,   has: "cone:chocolate", says: "cone:chocolate" }
+  - { type: judge, customer: angora, has: "cone:mint",      says: "cone:vanilla" }
+  - { type: judge, customer: dutch,  has: "cone:strawberry", says: "cone:strawberry+strawberry+strawberry", parts: [count] }
+  - { type: judge, customer: spot,   has: "cone:coconut+coconut", says: "cone:coconut+coconut", parts: [count] }
 
   - { type: phase, icon: customer, label: "You say it: what did you get?" }
-  - { type: tell, customer: spot,   has: "cone:mint",       mode: drag, distractors: [chocolate, vanilla] }
-  - { type: tell, customer: dutch,  has: "cone:coconut+coconut", parts: [count], mode: drag, distractors: [strawberry, three] }
-  - { type: tell, customer: angora, has: "cone:chocolate+chocolate+chocolate", parts: [count], mode: drag, distractors: [mint, one, two] }
-  - { type: tell, customer: puffin, has: "cone:vanilla",    mode: type }
-  - { type: tell, customer: hare,   has: "cone:mint+mint+mint", parts: [count], mode: type }
+  - { type: tell, customer: giant,  has: "cone:mint", mode: drag, distractors: ["frame:go-ahead", vanilla] }
+  - { type: tell, customer: bun,    has: "cone:coconut+coconut", parts: [count], mode: drag, distractors: [strawberry, three] }
+  - { type: tell, customer: puffin, has: "cone:strawberry", parts: [count], mode: type }
+  - { type: tell, customer: himalayan, has: "cone:vanilla+vanilla+vanilla", parts: [count], mode: type }
 
   - { type: phase, icon: party, label: "The whole visit" }
-  - { type: chain, customer: puffin, order: "cone:mint",       mode: drag, distractors: [strawberry] }
-  - { type: chain, customer: spot,   order: "cone:chocolate+chocolate", parts: [count], mode: drag, distractors: [vanilla, three] }
-  - { type: chain, customer: dutch,  order: "cone:strawberry", mode: type }
+  - { type: chain, customer: hotot, order: "cone:mint",       mode: drag, distractors: [strawberry] }
+  - { type: chain, customer: spot,  order: "cone:chocolate+chocolate", parts: [count], mode: drag, distractors: [vanilla, three] }
+  - { type: chain, customer: dutch, order: "cone:strawberry", mode: type }

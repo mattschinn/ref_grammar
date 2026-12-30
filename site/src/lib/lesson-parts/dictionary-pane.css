@@ -1,0 +1,81 @@
+/* — the dictionary pane — */
+.lp-pane {
+  --lp-ink: #2E2A28;
+  --lp-line: #CDBF9F;
+  /* the entry's own styles read the site's colours: on this paper they are the light ones */
+  --sl-color-text: var(--lp-ink); --sl-color-white: var(--lp-ink); --sl-color-text-accent: #2F6396; --cl-accent: #2F6396; --cl-accent-high: #1F4870; --cl-ui-text: var(--lp-ink); --cl-ui-muted: #6A6058; --sl-color-gray-5: var(--lp-line); --cl-card-title: var(--lp-ink); --cl-card-body: var(--lp-ink);
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  color: var(--lp-ink);
+  background: #FBF7EE;
+  border: 1.5px solid #6E655C;
+  box-shadow: 0 6px 22px rgba(40, 30, 20, 0.22);
+  font-size: 1rem;
+  line-height: 1.5;
+  outline: none;
+  transition: translate 0.24s ease, visibility 0.24s;
+}
+.lp-pane[hidden] { display: none; }
+.lp-pane *, .lp-body > * { box-sizing: border-box; margin: 0; }
+.lp-pane[data-side='right'], .lp-pane[data-side='left'] { top: calc(var(--sl-nav-height, 3rem) + 0.8rem); bottom: 0.8rem; width: var(--lp-w, 23rem); }
+.lp-pane[data-side='right'] { right: 0; border-right: 0; border-radius: 14px 5px 7px 11px / 10px 6px 5px 13px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.lp-pane[data-side='left'] { left: 0; border-left: 0; border-radius: 0 13px 10px 0; }
+.lp-pane[data-side='bottom'] { left: 0; right: 0; bottom: 0; max-height: 52dvh; border-width: 1.5px 0 0; border-radius: 16px 13px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+.lp-pane.is-away { visibility: hidden; }
+.lp-pane.is-away[data-side='right'] { translate: 105% 0; }
+.lp-pane.is-away[data-side='left'] { translate: -105% 0; }
+.lp-pane.is-away[data-side='bottom'] { translate: 0 105%; }
+
+.lp-head { display: flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.5rem; border-bottom: 1.5px solid var(--lp-line); }
+.lp-pane button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.lp-fold { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; text-align: start; --ry-icon: 2.1rem; }
+.lp-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 1.35rem/1.2 var(--cl-font-conlang, 'EB Garamond', serif); }
+.lp-fold::after { content: ''; flex: none; width: 0.6rem; height: 0.6rem; margin: 0 0.5rem; border: solid currentColor; border-width: 2.5px 2.5px 0 0; border-radius: 2px; rotate: 45deg; }
+[data-side='left'] .lp-fold::after { rotate: 225deg; }
+[data-side='bottom'] .lp-fold::after { rotate: 135deg; }
+.lp-close { flex: none; position: relative; width: 2.75rem; height: 2.75rem; }
+.lp-close::before, .lp-close::after { content: ''; position: absolute; left: 25%; top: calc(50% - 1.25px); width: 50%; height: 2.5px; border-radius: 2px; background: currentColor; rotate: 45deg; }
+.lp-close::after { rotate: -45deg; }
+.lp-pane button:hover { background: rgba(240, 183, 60, 0.25); border-radius: 0.5rem; }
+.lp-pane :is(button, a, .lp-body):focus-visible { outline: 2px solid #4E86C4; outline-offset: -2px; border-radius: 0.5rem; }
+
+/* folded: a tab at the edge, or only the sheet's top */
+.lp-pane.is-folded .lp-body { display: none; }
+.lp-pane.is-folded .lp-head { border-bottom: 0; }
+.lp-pane.is-folded:not([data-side='bottom']) { width: auto; bottom: auto; }
+.lp-pane.is-folded:not([data-side='bottom']) .lp-head { flex-direction: column-reverse; padding: 0.25rem; }
+.lp-pane.is-folded:not([data-side='bottom']) .lp-fold { flex-direction: column; justify-content: center; }
+.lp-pane.is-folded:not([data-side='bottom']) .lp-title { writing-mode: vertical-rl; max-height: 9rem; flex: none; font-size: 1.15rem; }
+.lp-pane.is-folded .lp-fold::after { margin-block: 0.5rem; }
+.lp-pane.is-folded[data-side='right'] .lp-fold::after { rotate: 225deg; }
+.lp-pane.is-folded[data-side='left'] .lp-fold::after { rotate: 45deg; }
+.lp-pane.is-folded[data-side='bottom'] .lp-fold::after { rotate: -45deg; }
+
+.lp-body { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 0.8rem 1rem 1.2rem; overflow-wrap: anywhere; }
+.lp-body > * + * { margin-top: 0.45rem; }
+.lp-cl { font-family: var(--cl-font-conlang, 'EB Garamond', serif); }
+.lp-here { padding-bottom: 0.45rem; border-bottom: 1px dashed var(--lp-line); }
+.lp-here .lp-cl { font-size: 1.35rem; font-weight: 600; margin-right: 0.35rem; }
+.lp-word-line { display: flex; align-items: center; gap: 0.3rem; }
+.lp-headword { font-size: 1.9rem; line-height: 1.15; }
+.lp-say { --ry-icon: 1.8rem; min-width: 2.75rem; min-height: 2.75rem; }
+.lp-meta { color: #6A6058; }
+.lp-gloss { font-weight: 600; }
+.lp-entry { font-size: 0.95rem; }
+.lp-entry > * + * { margin-top: 0.6rem; }
+.lp-entry :is(h1, h2, h3, h4, h5, h6) { font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--lp-ink); }
+.lp-entry a { color: #2F6396; }
+.lp-entry :is(ul, ol) { padding-inline-start: 1.3rem; }
+.lp-entry :is(img, table) { max-width: 100%; }
+
+/* — the words in a speech bubble, and its speaker — */
+.lp-line { display: inline-block; }
+.pl-lesson .lp-word, .lp-word { font: inherit; color: inherit; background: none; border: 0; padding: 0.1em 0.04em; margin: -0.1em 0; cursor: pointer; border-radius: 0.2em; text-decoration: underline dotted 0.05em rgba(46, 42, 40, 0.42); text-underline-offset: 0.2em; }
+.lp-word:hover { background: rgba(240, 183, 60, 0.35); text-decoration-style: solid; }
+.pl-lesson .lp-play, .lp-play { --ry-icon: 1.15em; position: relative; flex: none; font: inherit; line-height: 1; background: none; border: 0; padding: 0.1em; margin: -0.2em -0.4em -0.2em 0; cursor: pointer; }
+.lp-play::after { content: ''; position: absolute; inset: -0.35em -0.3em; } /* a finger's worth */
+.lp-play:hover img { scale: 1.12; }
+.lp-play:active img { scale: 0.94; }
+@media (prefers-reduced-motion: reduce) { .lp-pane { transition: none; } }

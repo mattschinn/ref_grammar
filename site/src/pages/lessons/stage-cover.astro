@@ -4,7 +4,7 @@
 // sidebar or the lesson index: /lessons/stage-cover/?id=c1-l1
 // To check any still scene by eye, add &scene=<JSON> (the same shape as a lesson's cover:).
 // To see things move, add &show= one of the ready-made shows below (the picture stays live):
-//   cast   everybody, five at a time (&n=0|1|2)      faces  one animal's six faces (&who=, &n=0|1)
+//   cast   everybody, five at a time (&n=0..2)       faces  one animal's faces (&who=, &n=0|1|2)
 //   smear  big bunnies with each flavour on them     plop   one, two, three scoops (&treat=cone:mint)
 //   cheer  a row of hops, and the moose's smile      walk   a line walking in, then off
 //   follow from the counter to the aisle             icons  the thought-bubble ice creams
@@ -56,7 +56,7 @@ const covers = Object.fromEntries(
           stage.show({ set: Q.get('set') ?? 'plain', actors: who.map((w, i) => ({ who: w, at: 100 + i * 150, look: i % 2 ? 'left' : 'right' })) });
         },
         async faces(stage) {
-          const faces = [['smile', 'big-smile', 'accepting'], ['surprised', 'glum', 'pondering']][Number(Q.get('n') ?? 0)];
+          const faces = [['smile', 'big-smile', 'accepting'], ['surprised', 'glum', 'pondering'], ['shy', 'shy', 'shy']][Number(Q.get('n') ?? 0)];
           const who = (Q.get('who') ?? 'bun,hare,puffin').split(',');
           stage.show({ set: 'plain', actors: faces.map((face, i) => ({ who: who[i % who.length], at: 150 + i * 250, look: 'right', size: 1.5, face })) });
         },
@@ -99,7 +99,7 @@ const covers = Object.fromEntries(
       (async () => {
         try {
           // (a bench picture needs no lesson, just some names for the menu)
-          const c = covers[id] ?? (Q.get('id') ? null : { cover: { set: 'counter' }, menu: ['bąuiiä', 'hoho', 'thráweii', 'benh', 'hóhońt'] });
+          const c = covers[id] ?? (Q.get('id') ? null : { cover: { set: 'counter' }, menu: ['bąiía', 'hoho', 'thraaei', 'benh', 'hóhońt'] });
           if (!c) throw new Error(`no lesson "${id}"`);
           const stage = createStage(document.querySelector<HTMLElement>('.pl-svg')!, { menu: c.menu });
           const scene = Q.get('scene'), show = SHOWS[Q.get('show') ?? ''], todo = Q.get('do');

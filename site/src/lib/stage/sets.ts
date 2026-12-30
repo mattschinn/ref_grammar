@@ -1,11 +1,11 @@
 // Stage sets for the picture lessons (planning/lessons-plan.md §14.1, §15): the
-// Tenpenny Creamery on a Maine wharf, 1964, redrawn for the pencil-outline +
+// Ŕlthsné Éaskrií, an ice cream shop on a Maine wharf, 1964, redrawn for the pencil-outline +
 // watercolour stage.
 //
 // Each set is plain Canvas 2D drawing (paths, rects, ellipses, curves; fill and
 // stroke; save/restore/translate/rotate/scale), so the lab's pencil Recorder
 // (src/vendor/characters/lib/pencil.js) can trace it. No text, gradients, clips
-// or dashes: lettering is HTML over the canvas (GEOM.labels, GEOM.menu). How the
+// or dashes: the stage letters the painting itself, once it is dry (GEOM.labels, GEOM.menu). How the
 // Recorder reads the calls:
 // - an opaque fill is a SHAPE: its colour goes to the wash (pinned by `c.part`),
 //   it erases the pencil lines under it, and its outline is traced in graphite.
@@ -45,8 +45,9 @@ export interface SetGeom {
   tubs?: { flavor: string; rect: Rect }[];   // counter: one region per tub (TUB_ORDER), in set units
   gapFor?: (n: number) => number;      // counter: how far apart n people queue, so they fit (from 5 on the last may trail off the left edge), in set units
   spotsFor?: (n: number) => number[];  // aisle: standing places (x, set units) for n people, all at once; [0] is the head of the line, farthest right
-  menu?: { board: Rect; rows: Rect[]; font: number };   // counter, aisle: the felt menu board (aisle: mostly off the left edge); HTML text goes in the rows (up to 5), centred, `font` set units tall
-  labels?: { rect: Rect; text: string; role: 'sign' }[]; // painted lettering done as HTML over the canvas
+  menu?: { board: Rect; rows: Rect[]; font: number };   // counter, aisle: the felt menu board (aisle: mostly off the left edge); the names go in the rows (up to 5), centred, `font` set units tall
+  labels?: { rect: Rect; text: string; role: 'sign' }[]; // painted lettering
+  door?: { opening: Rect; sill: number };   // street: the shop door's opening, and the ground line in it
   tag?: { x: number; y: number };      // card: where an HTML name tag's tail points (below the cone)
 }
 
@@ -319,6 +320,7 @@ export function drawIngredient(c: Ctx, flavor: string, x: number, y: number, k =
 // street: the shack (scene-art ×2)
 const SH = { L: 496, R: 1104, top: 400, floor: 796, apex: 196 };
 const SIGN: Rect = { x: 596, y: 428, w: 408, h: 92 };
+const DOOR: Rect = { x: 744, y: 548, w: 112, h: 240 };
 
 // the shop: the dipping cabinet (front layer) and the felt menu board (back). Customers come in from the
 // left, are served at the cabinet's left end, and leave past it to the right, where the aisle set picks them up.
@@ -330,8 +332,8 @@ export const PAN = 1240;
 const ROOM_W = SET_W + PAN;
 const COLW = CAB.w / TUB_ORDER.length;               // 160 units: ~38 CSS px on a 380 px phone stage
 const TUB = { w: 140, y: 664, h: 136 };              // one row of big tubs, heaped well up behind the glass
-const BOARD: Rect = { x: 740, y: 26, w: 800, h: 170 };   // hung high: its frame ends at y 212, above the moose's antlers (the lettering is HTML, drawn over the canvas)
-const MENU_FONT = 50;                                // as large as the longest name (thráweii) allows in a third of the board
+const BOARD: Rect = { x: 740, y: 26, w: 800, h: 170 };   // hung high: its frame ends at y 212, above the moose's antlers (the stage letters it)
+const MENU_FONT = 50;                                // as large as the longest name (thráaei) allows in a third of the board
 const CLOCK = { x: 616, y: 112, r: 46 };
 // two windows with different views: pines and a low sun over the cove by the queue, the open harbour by the way out
 const WINDOWS: { view: 'pines' | 'harbour'; r: Rect }[] = [
@@ -359,7 +361,8 @@ export const GEOM: Record<SetName, SetGeom> = {
   street: {
     floor: 870,
     spots: { left: 490, right: 1110 },
-    labels: [{ rect: { x: SIGN.x + 10, y: SIGN.y + 10, w: SIGN.w - 20, h: SIGN.h - 20 }, text: 'Tenpenny Creamery', role: 'sign' }],
+    labels: [{ rect: { x: SIGN.x + 10, y: SIGN.y + 10, w: SIGN.w - 20, h: SIGN.h - 20 }, text: 'Ŕlthsné Éaskrií', role: 'sign' }],
+    door: { opening: DOOR, sill: 790 },
   },
   counter: {
     floor: 862,
@@ -489,7 +492,7 @@ function streetBack(c: Ctx) {
   // the oversized fibreglass cone on the peak (strawberry, vanilla, mint)
   box(c, 'pole', 794, 150, 12, 26, '#B4B4AE', 2);
   drawCone(c, 800, 132, 0.85, ['strawberry', 'vanilla', 'mint']);
-  // the emblem in the gable; the navy sign (its lettering is HTML: GEOM.street.labels)
+  // the emblem in the gable; the navy sign (lettered by the stage: GEOM.street.labels)
   puffin(c, 800, 318, 50);
   box(c, 'sign', SIGN.x, SIGN.y, SIGN.w, SIGN.h, PAL.navy, 6);
   // painted lobster buoys, in matching pairs on both walls
@@ -519,6 +522,18 @@ function streetBack(c: Ctx) {
   for (const y of [580, 620, 704, 744]) pline(c, 752, y, 848, y, 0.3, 1.4);
   box(c, 'handle', 822, 660, 22, 8, PAL.silver, 4);
   box(c, 'step', 728, 784, 144, 14, PAL.salmonLt, 3);
+}
+
+/** the screen door standing open: lamplight and the counter's end inside, the door itself swung out to the left. Drawn over the painted, shut one. */
+export function drawOpenDoor(c: Ctx): void {
+  const { x, y, w, h } = DOOR;
+  box(c, 'inside', x, y, w, h, '#FBE7B4');
+  box(c, 'insideFloor', x, y + h - 34, w, 34, PAL.honey);
+  box(c, 'insideCab', x + w * 0.62, y + h - 92, w * 0.38, 62, '#DCE8E6'); box(c, 'insideBase', x + w * 0.62, y + h - 42, w * 0.38, 18, PAL.salmon);
+  poly(c, 'leaf', [x - 4, y - 8, x - 62, y + 10, x - 62, y + h + 22, x - 4, y + h + 6], PAL.salmon);
+  poly(c, 'leafScreen', [x - 14, y + 8, x - 52, y + 22, x - 52, y + 112, x - 14, y + 104], '#7F8C88');
+  poly(c, 'leafScreen', [x - 14, y + 122, x - 52, y + 130, x - 52, y + h, x - 14, y + h - 10], '#7F8C88');
+  c.part = 'body'; c.globalAlpha = 1; c.tag = null;
 }
 
 /* ------------------------------------------------------------- counter */
@@ -585,7 +600,7 @@ function shopBack(c: Ctx) {
   for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6, s = Math.sin(a), k = -Math.cos(a); pline(c, cx + s * (r - 15), cy + k * (r - 15), cx + s * (r - 11), cy + k * (r - 11), 0.85, 2.4); }
   pline(c, cx, cy, cx, cy - (r - 17), 1, 4); pline(c, cx, cy, cx + (r - 23), cy + 6, 1, 3.4);
   oval(c, 'clockPin', cx, cy, 4, 4, PAL.lobster);
-  // the black felt menu board in a honey frame (the flavour names are HTML: GEOM.counter.menu)
+  // the black felt menu board in a honey frame (the stage writes the flavour names: GEOM.counter.menu)
   const B = BOARD;
   box(c, 'menuFrame', B.x - 16, B.y - 16, B.w + 32, B.h + 32, PAL.honeyDk, 6);
   box(c, 'felt', B.x, B.y, B.w, B.h, '#55535C', 2);
@@ -666,9 +681,21 @@ function cardBack(c: Ctx, flavor?: string) {
 
 /* -------------------------------------------------- plain and boardwalk */
 
-/** paper with a soft cool wash behind whoever stands there: no line anywhere, cool so that white and yellow ice cream both show */
-function plainBack(c: Ctx) {
-  const W = SET_W, H = SET_H;
+/** a flavour's own backdrop: [the wash, the ground]. Each goes with its ice cream but stays clear of its colour, so the scoop still shows. */
+export const TINTS: Record<string, [string, string]> = {
+  vanilla: ['#F5DA8C', '#E6C58A'], chocolate: ['#EBC6A6', '#D9AF8C'], strawberry: ['#F7C9CC', '#E9B7A9'], mint: ['#BFE3CB', '#A9CFAE'], coconut: ['#A9DBE0', '#EBD9AE'],
+};
+/** paper with a soft wash behind whoever stands there: no line anywhere. Cool, so that white and yellow ice cream both show; with a flavour, in its colours and wider. */
+function plainBack(c: Ctx, flavor?: string) {
+  const W = SET_W, H = SET_H, tint = TINTS[flavor ?? ''];
+  if (tint) {
+    glow(c, 'wash', tint[0], 0.8, () => {
+      c.moveTo(34, 470); c.bezierCurveTo(10, 120, 400, 22, 800, 34); c.bezierCurveTo(1280, 14, 1590, 140, 1566, 480);
+      c.bezierCurveTo(1580, 760, 1330, 838, 800, 846); c.bezierCurveTo(280, 846, 20, 770, 34, 470); c.closePath();
+    });
+    glow(c, 'ground', tint[1], 0.75, () => c.ellipse(W / 2, H - 46, 760, 78, 0, 0, TAU));
+    return;
+  }
   glow(c, 'wash', '#D5E4EA', 0.62, () => {
     c.moveTo(120, 470); c.bezierCurveTo(90, 190, 420, 70, 800, 84); c.bezierCurveTo(1230, 66, 1520, 210, 1490, 480);
     c.bezierCurveTo(1500, 700, 1300, 800, 800, 806); c.bezierCurveTo(330, 806, 110, 720, 120, 470); c.closePath();
@@ -701,7 +728,7 @@ function boardwalkBack(c: Ctx) {
 export function drawBack(c: Ctx, set: SetName, o: { flavor?: string } = {}): void {
   if (set === 'street') streetBack(c);
   else if (WORLD[set].paint === 'counter') shopBack(c);
-  else if (set === 'plain') plainBack(c);
+  else if (set === 'plain') plainBack(c, o.flavor);
   else if (set === 'boardwalk') boardwalkBack(c);
   else cardBack(c, o.flavor);
   c.part = 'body'; c.globalAlpha = 1; c.tag = null;

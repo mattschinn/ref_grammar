@@ -1,0 +1,21 @@
+/* The play button beside a dictionary entry's IPA (written by scripts/build-content.mjs). */
+.cl-hear {
+	display: inline-grid;
+	place-items: center;
+	width: 1.9em;
+	height: 1.9em;
+	margin: 0 0.35em;
+	padding: 0;
+	vertical-align: middle;
+	border: 1px solid var(--cl-card-border);
+	border-radius: 50%;
+	background: var(--cl-card-bg);
+	color: var(--cl-accent);
+	font-size: 0.8em;
+	line-height: 1;
+	cursor: pointer;
+}
+.cl-hear:hover,
+.cl-hear:focus-visible {
+	border-color: var(--cl-accent);
+}

@@ -3,7 +3,7 @@
 // not a lesson, not linked from the sidebar or the lesson index.
 //
 // Follows the scene recipe in the lab's lib/README.md and §15's performance rules:
-// - the set (Tenpenny Creamery counter, simplified from scene-art.ts) is recorded
+// - the set (ice cream shop's counter, simplified from scene-art.ts) is recorded
 //   through a Recorder and painted once through Pencil + wash into two cached
 //   bitmaps: the back (wall, floor, menu board, clock) and the cabinet front,
 //   so the keeper stands between them with his legs hidden;
@@ -252,7 +252,7 @@ export function mountStageTest(root: HTMLElement) {
     b.className = 'pl-bubble st-bubble'; b.hidden = true; b.title = title; b.innerHTML = html;
     overlay.append(b); return b;
   };
-  const sayB = bubble(`<span class="pl-frame" data-frame="go-ahead" aria-hidden="true">${frameIconSVG('go-ahead')}</span><span class="pl-cl">Ounahe eth benh</span>`, '“I’m going ahead with mint”');
+  const sayB = bubble(`<span class="pl-frame" data-frame="go-ahead" aria-hidden="true">${frameIconSVG('go-ahead')}</span><span class="pl-cl">Ounaheth benh</span>`, '“I’m going ahead with mint”');
   const replyB = bubble('<span class="pl-cl">O!</span>', '“thanks!”');
   const anchor = { say: { x: 0, y: 0 }, reply: { x: 0, y: 0 } };
 

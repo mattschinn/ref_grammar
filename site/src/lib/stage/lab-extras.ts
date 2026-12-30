@@ -1,5 +1,5 @@
-// The site's own additions to the lab's tables: faces, walks, and two things that sit
-// on a head (closed eyes, smeared ice cream). Importing this file adds them, the way
+// The site's own additions to the lab's tables: faces, walks, and a few things that sit
+// on a head (closed eyes, sad brows, smeared ice cream, the shopkeeper's bow tie). Importing this file adds them, the way
 // the lab's lib/reactions.js adds its poses; nothing in vendor/ is edited.
 //
 // - FACES: what each lesson face (`Face`) looks like. Only `surprised` has the lab's
@@ -23,16 +23,17 @@ import { FLAVORS } from '../scene-art';
 /* ------------------------------------------------------------------ faces */
 
 /** What a lesson can ask an actor's face to be. `smile` is everybody's resting face, the moose's too. */
-export type Face = 'smile' | 'big-smile' | 'accepting' | 'surprised' | 'glum' | 'pondering';
+export type Face = 'smile' | 'big-smile' | 'accepting' | 'surprised' | 'glum' | 'pondering' | 'shy';
 
 const X = EXPRESSIONS as Record<string, any>;
 X['site-smile'] = { label: 'Gentle smile', eyes: 'dot', brows: null, mouth: { kind: 'curve', w: 0.78, curve: 0.1 } };
 X['site-big'] = { label: 'Big smile', eyes: 'dot', brows: null, mouth: { kind: 'cup', w: 0.98, d: 0.29 } };
 X['site-accepting'] = { label: 'Mild smile under sad brows', eyes: 'dot', brows: null, mouth: { kind: 'curve', w: 0.72, curve: 0.085 } };
+X['site-shy'] = { label: 'Shy smile under drooped brows', eyes: 'dot', brows: null, mouth: { kind: 'curve', w: 0.58, curve: 0.105 } };
 X['site-surprised'] = { label: 'Surprised', eyes: 'ring', brows: null, mouth: { kind: 'curve', w: 0.3, curve: 0 } };
 
-/** face → the lab expression; `lids`: curved closed eyes instead of dots, bowed up (a laugh) or down (at peace); `brows`: sad ones; `blink`: the eyes close once as the face appears, then open; `say`: a speaking mouth (lib/face.js SPEECH_MOUTHS) */
-export interface FaceLook { expr: string; lids?: 1 | -1; brows?: boolean; blink?: boolean; say?: string }
+/** face → the lab expression; `lids`: curved closed eyes instead of dots, bowed up (a laugh) or down (at peace); `brows`: sad ones; `flush`: rosier cheeks; `blink`: the eyes close once as the face appears, then open; `say`: a speaking mouth (lib/face.js SPEECH_MOUTHS) */
+export interface FaceLook { expr: string; lids?: 1 | -1; brows?: boolean; flush?: boolean; blink?: boolean; say?: string }
 export const FACES: Record<Face, FaceLook> = {
   smile: { expr: 'site-smile' },
   'big-smile': { expr: 'site-big', lids: 1 },
@@ -40,6 +41,8 @@ export const FACES: Record<Face, FaceLook> = {
   surprised: { expr: 'site-surprised', say: 'tight' },
   glum: { expr: 'glum' },
   pondering: { expr: 'pondering' },
+  // saying no (author, 2026-12-29): a little apologetic, and still smiling
+  shy: { expr: 'site-shy', brows: true, flush: true },
 };
 
 /* ------------------------------------------------------------------ walks */
@@ -111,6 +114,17 @@ P.siteBrows = {
   },
 };
 
+P.siteBow = {
+  layer: 'back',
+  // p: { y }. A black bow tie at the throat, just under the chin: it turns with the head, which hides its top
+  draw(c: any, g: any, p: any) {
+    const a = azimuth(0, g.psi, g.hRx * 0.5, 0.55, 0.6), w = 0.4 * g.hR * a.fore, h = 0.17 * g.hR, y = p.y * g.hR, k = 0.075 * g.hR;
+    c.part = 'bow'; c.fillStyle = INK;
+    for (const sg of [-1, 1]) { c.beginPath(); c.moveTo(a.x, y - k * 0.6); c.quadraticCurveTo(a.x + sg * w * 0.7, y - h * 1.35, a.x + sg * w, y - h * 0.8); c.quadraticCurveTo(a.x + sg * w * 1.1, y, a.x + sg * w, y + h * 0.9); c.quadraticCurveTo(a.x + sg * w * 0.7, y + h * 1.25, a.x, y + k * 0.6); c.closePath(); c.fill(); }
+    c.beginPath(); c.ellipse(a.x, y, k, k * 1.15, 0, 0, Math.PI * 2); c.fill();
+  },
+};
+
 /** a lumpy closed outline round (cx, cy) on the head: [degrees round the head, y]; rot tips it */
 function blob(cx: number, cy: number, rx: number, ry: number, amp: number, rot = 0, n = 24): [number, number][] {
   const out: [number, number][] = [], co = Math.cos(rot * D2R), si = Math.sin(rot * D2R);
@@ -155,11 +169,11 @@ P.siteSmear = {
 
 /** a head wearing a face's closed eyes, its sad brows and a smear, as a lab head of its own (one object per head and outfit, since the lab memoises by head) */
 const DRESSED = new WeakMap<object, Map<string, any>>();
-export function dressed(head: any, lids: 1 | -1 | undefined, brows: boolean | undefined, smear: string) {
-  if (!lids && !brows && !smear) return head;
+export function dressed(head: any, lids: 1 | -1 | undefined, brows: boolean | undefined, smear: string, flush?: boolean) {
+  if (!lids && !brows && !smear && !flush) return head;
   let m = DRESSED.get(head);
   if (!m) DRESSED.set(head, (m = new Map()));
-  const key = `${lids ?? 0}|${brows ? 1 : 0}|${smear}`;
+  const key = `${lids ?? 0}|${brows ? 1 : 0}|${flush ? 1 : 0}|${smear}`;
   let h = m.get(key);
   if (h) return h;
   const eyeY = head.eyeY ?? -0.175, parts = [...(head.parts ?? [])];
@@ -167,6 +181,7 @@ export function dressed(head: any, lids: 1 | -1 | undefined, brows: boolean | un
   if (lids) parts.push({ kind: 'siteEyes', bow: lids, space: head.eyeSpace, y: eyeY, r: head.pupil * head.eyeScale });
   if (brows) parts.push({ kind: 'siteBrows', space: head.eyeSpace, y: eyeY, r: head.pupil * head.eyeScale });
   h = { ...head, parts };
+  if (flush && h.blush) h.blush *= 1.45;
   if (lids) h.pupil = 0;   // the dots themselves are gone
   m.set(key, h);
   return h;

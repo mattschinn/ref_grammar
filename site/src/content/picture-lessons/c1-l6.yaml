@@ -1,0 +1,151 @@
+# Chapter 1 · Lesson 6: mom, and "mom got me …".
+# Goal: say what mom got you.
+# Two families: mama with hare, hare2 and hare3; mama2 with dutch and dutch2.
+# In the shop the children wait at 100 (and 310), mom stands at 205 beside them and goes up to 408, the
+# cabinet, and back: hands meet at about 105 apart.
+# Outline: planning/chapter-1-outline.md. Forms: planning/lesson-forms.md, copied letter for letter;
+# one still to be confirmed gets `draft:` (why), and the build lists those.
+# Sentences are built from `patterns:` and the words (src/lib/lesson-sentences.ts, lesson-parts/sentence-match.ts).
+chapter: 1
+lesson: 6
+chapterTitle: "At the ice cream shop"
+title: "Mom got me a mint"
+blurb: "Mom goes up to the counter, and comes back with ice cream."
+cover: { set: counter, actors: [ { who: moose, at: 555, look: left }, { who: mama, at: 318, look: left, face: big-smile }, { who: hare, at: 201, look: right, pose: hold, holds: "cone:mint", mood: glee }, { who: hare2, at: 92, look: right } ] }
+
+words:
+  - { id: mom,    form: "Baam",  gloss: "mom" }
+  - { id: hello,  form: "Ohii!", gloss: "hello!" }
+  - { id: thanks, form: "O!",    gloss: "thanks!" }
+  - { id: "yes", form: "Ṙii!", gloss: "yes!" }
+  - { id: uu,  form: "Uu!",  gloss: "yay! / wow! / oh dear!" }
+  - { id: iip, form: "Iip!", gloss: "yikes!" }
+  - { id: two,   kind: count, form: "esquup tóem",    gloss: "two scoops" }
+  - { id: three, kind: count, form: "esquup thriiem", gloss: "three scoops" }
+  # "in a" is two words, enhhii + the article a; ei is the number one, not an article (author, 2026-12-29)
+  - { id: in-cup,  kind: phrase, form: "enhhii a rhip", gloss: "in a cup" }
+  - { id: with-sprinkles, kind: phrase, form: "ṙith esprinkws", gloss: "with sprinkles" }
+  - { id: vanilla,    kind: flavor, form: "bąiía",   gloss: "vanilla" }
+  - { id: chocolate,  kind: flavor, form: "hoho",    gloss: "chocolate (cacao)" }
+  - { id: strawberry, kind: flavor, form: "thráaei", gloss: "strawberry" }
+  - { id: mint,       kind: flavor, form: "benh",    gloss: "mint" }
+  - { id: coconut,    kind: flavor, form: "hóhońt",  gloss: "coconut" }
+
+patterns:
+  go-ahead:
+    form: "Ounaheth"
+    gloss: "(I'm) going ahead with …"
+  get-oneself:   # you wanted it, and now it is yours
+    form: "Rímmase"
+    gloss: "(I) got myself …"
+  end-up:        # not what you had in mind; only what went wrong is named
+    form: "Énrpth"
+    gloss: "(I) ended up with …"
+  got-me:        # someone else went and got it. subject: the word before it, so the sentence opens "Baam rímmii …"
+    form: "rímmii"
+    subject: mom
+    gloss: "got me …"
+
+moments:
+  family:
+    set: boardwalk
+    actors:
+      - { who: mama,  at: 400, look: right, enter: left }
+      - { who: hare,  at: 545, look: left,  enter: left }
+      - { who: hare3, at: 665, look: left,  enter: left }
+      - { who: hare2, at: 255, look: right, enter: left }
+    lines:
+      - { who: hare,  say: mom, pose: up, mood: glee }
+      - { who: mama,  say: hello, pose: wave, look: center, face: big-smile }
+      - { who: hare2, say: mom, pose: up, mood: glee }
+
+  # the child asks mom; mom asks the keeper, comes back and hands it over
+  fetches-mint:
+    set: counter
+    actors:
+      - { who: moose, look: left }
+      - { who: hare, at: 100, look: right, exit: right }
+      - { who: mama, at: 205, look: left }
+    lines:
+      - { who: hare, say: ["frame:go-ahead", mint], wants: "cone:mint", before: [ { do: decide, who: hare } ] }
+      - { who: mama, say: "yes", pose: nod, face: big-smile }
+      - { who: mama, say: ["frame:go-ahead", mint], before: [ { do: go, who: mama, to: 408, look: right } ] }
+      - { who: hare, say: [mom, "frame:got-me", mint], mood: glee, before: [ { do: serve, who: mama, holds: "cone:mint" }, { do: go, who: mama, to: 205, look: left }, { do: hand, who: mama, to: hare } ] }
+  fetches-strawberry:
+    set: counter
+    actors:
+      - { who: moose, look: left }
+      - { who: hare2, at: 100, look: right, exit: right }
+      - { who: mama, at: 205, look: left, exit: right }
+    lines:
+      - { who: hare2, say: ["frame:go-ahead", strawberry], wants: "cone:strawberry", before: [ { do: decide, who: hare2 } ] }
+      - { who: mama, say: "yes", pose: nod, face: big-smile }
+      - { who: mama, say: ["frame:go-ahead", strawberry], before: [ { do: go, who: mama, to: 408, look: right } ] }
+      - { who: hare2, say: [mom, "frame:got-me", strawberry], mood: glee, before: [ { do: serve, who: mama, holds: "cone:strawberry" }, { do: go, who: mama, to: 205, look: left }, { do: hand, who: mama, to: hare2 } ] }
+
+  # THE MIX-UP, in three scenes: two orders and two trips; the wrong hands; put right
+  mix-orders:
+    set: counter
+    actors:
+      - { who: moose, look: left }
+      - { who: dutch,  at: 100, look: right }
+      - { who: mama2,  at: 205, look: left }
+      - { who: dutch2, at: 310, look: left }
+    lines:
+      - { who: dutch,  say: ["frame:go-ahead", mint], wants: "cone:mint" }
+      - { who: dutch2, say: ["frame:go-ahead", chocolate], wants: "cone:chocolate" }
+      - { who: mama2,  say: "yes", pose: nod, face: big-smile }
+      - { who: mama2,  say: ["frame:go-ahead", mint], before: [ { do: go, who: mama2, to: 408, look: right } ] }
+      - { who: mama2,  say: ["frame:go-ahead", chocolate], before: [ { do: serve, who: mama2, holds: "cone:mint" }, { do: go, who: mama2, to: 205, look: right }, { do: hand, who: mama2, to: dutch2 }, { do: go, who: mama2, to: 408, look: right } ] }
+  mix-wrong:
+    set: counter
+    actors:
+      - { who: moose, look: left }
+      - { who: dutch,  at: 100, look: right }
+      - { who: mama2,  at: 408, look: right }
+      - { who: dutch2, at: 310, look: right, pose: hold, holds: "cone:mint" }
+    lines:
+      - { who: dutch,  say: [iip, "frame:end-up", chocolate], wants: "cone:mint", face: accepting, before: [ { do: serve, who: mama2, holds: "cone:chocolate" }, { do: go, who: mama2, to: 205, look: left }, { do: hand, who: mama2, to: dutch, wrong: true } ] }
+      - { who: dutch2, say: [iip, "frame:end-up", mint], wants: "cone:chocolate", face: accepting, look: left }
+  mix-right:
+    set: counter
+    actors:
+      - { who: moose, look: left }
+      - { who: dutch,  at: 100, look: right, pose: hold, holds: "cone:chocolate", exit: right }
+      - { who: mama2,  at: 205, look: left, exit: right }
+      - { who: dutch2, at: 310, look: left, pose: hold, holds: "cone:mint", exit: right }
+    lines:
+      - { who: dutch,  say: [uu, mom, "frame:got-me", mint], mood: glee, before: [ { do: swap, who: dutch, with: dutch2, by: mama2 } ] }
+      - { who: dutch2, say: [uu, mom, "frame:got-me", chocolate], mood: glee }
+
+# A phase starts a section: a marker for the menu, never a slide. Its people come in together, so
+# nobody has two turns in one section.
+steps:
+  - { type: phase, icon: look, label: "Mom" }
+  - { type: present, moment: family }
+
+  - { type: phase, icon: drag, label: "Who is that?" }
+  - { type: bubble, moment: family, blank: 0, mode: drag, options: [mom, thanks, hello] }
+  - { type: bubble, moment: family, blank: 2, mode: type }
+
+  - { type: phase, icon: customer, label: "Mom got me" }
+  - { type: present, moment: fetches-mint }
+  - { type: present, moment: fetches-strawberry }
+  - { type: start-meet, start: "frame:got-me", who: hare3, by: mama, pics: ["cone:vanilla", "cone:coconut"] }
+  # the same ice cream: one child bought it, the other's mom did
+  - { type: match, items: [ { who: spot, say: "frame:get-oneself", holds: "cone:chocolate" }, { who: dutch2, say: "frame:got-me", holds: "cone:chocolate", by: mama2 } ] }
+  - { type: start-name, start: "frame:got-me", who: dutch, by: mama2, pic: "cone:mint", mode: type }
+
+  - { type: phase, icon: drag, label: "What did mom get you?" }
+  - { type: tell, customer: hare,  by: mama, has: "cone:coconut", mode: drag, distractors: ["frame:get-oneself", vanilla] }
+  - { type: tell, customer: hare2, by: mama, has: "cone:strawberry+strawberry", parts: [count], mode: drag, distractors: ["frame:get-oneself", three] }
+  - { type: tell, customer: hare3, by: mama, has: "cup:vanilla*", parts: [vessel, topping], mode: drag, distractors: ["frame:go-ahead", chocolate] }
+
+  - { type: phase, icon: letters, label: "What did mom get you? Spell it" }
+  - { type: tell, customer: dutch,  by: mama2, has: "cone:chocolate", mode: type }
+  - { type: tell, customer: dutch2, by: mama2, has: "cone:mint+mint+mint", parts: [count], mode: type }
+
+  - { type: phase, icon: party, label: "The mix-up" }
+  - { type: scene, moment: mix-orders, asks: [ { line: 0, mode: drag, distractors: [chocolate, "frame:got-me"] } ] }
+  - { type: scene, moment: mix-wrong,  asks: [ { line: 0, mode: drag, distractors: [mint, uu] }, { line: 1, mode: drag, distractors: [chocolate, "frame:got-me"] } ] }
+  - { type: scene, moment: mix-right,  asks: [ { line: 0, mode: drag, distractors: [iip, "frame:end-up"] }, { line: 1, mode: type } ] }

@@ -1,0 +1,48 @@
+# Chapter 1 · Lesson 7: the mini-game. You keep the shop: a line of eight customers, each order
+# spoken, never written (until it is recorded it shows as a picture for a moment, then hides).
+# When something is wrong the customer names only that; with only the sprinkles wrong they just say *Iip!*
+# Outline: planning/chapter-1-outline.md. Forms: planning/lesson-forms.md, copied letter for letter;
+# one still to be confirmed gets `draft:` (why), and the build lists those.
+# Sentences are built from `patterns:` and the words (src/lib/lesson-sentences.ts, lesson-parts/sentence-match.ts).
+chapter: 1
+lesson: 7
+chapterTitle: "At the ice cream shop"
+title: "Scoop shop"
+blurb: "A mini-game. Listen, scoop, ring the bell."
+# also the chapter's own picture on the lessons page
+cover: { set: counter, actors: [ { who: moose, at: 555, look: left, pose: offer, holds: "cone:mint+mint+mint*" }, { who: dutch, at: 305, look: right, mood: glee }, { who: angora, at: 207, look: right }, { who: puffin, at: 109, look: right } ] }
+
+words:
+  - { id: vanilla,    kind: flavor, form: "bąiía",   gloss: "vanilla" }
+  - { id: chocolate,  kind: flavor, form: "hoho",    gloss: "chocolate (cacao)" }
+  - { id: strawberry, kind: flavor, form: "thráaei", gloss: "strawberry" }
+  - { id: mint,       kind: flavor, form: "benh",    gloss: "mint" }
+  - { id: coconut,    kind: flavor, form: "hóhońt",  gloss: "coconut" }
+  - { id: one,   kind: count, form: "ei esquup",      gloss: "one scoop" }
+  - { id: two,   kind: count, form: "esquup tóem",    gloss: "two scoops" }
+  - { id: three, kind: count, form: "esquup thriiem", gloss: "three scoops" }
+  # "in a" is two words, enhhii + the article a; ei is the number one, not an article (author, 2026-12-29)
+  - { id: in-cup,  kind: phrase, form: "enhhii a rhip", gloss: "in a cup" }
+  - { id: in-cone, kind: phrase, form: "enhhii a hǫ",   gloss: "in a cone" }
+  - { id: with-sprinkles, kind: phrase, form: "ṙith esprinkws", gloss: "with sprinkles" }
+  # for "ended up with a cup", "… a cone"
+  - { id: a,    form: "a",    gloss: "a (the article)" }
+  - { id: cup,  form: "rhip", gloss: "cup" }
+  - { id: cone, form: "hǫ",   gloss: "cone" }
+  - { id: uu,  form: "Uu!",  gloss: "yay! / wow! / oh dear!" }
+  - { id: iip, form: "Iip!", gloss: "yikes!" }
+
+patterns:
+  go-ahead:
+    form: "Ounaheth"
+    gloss: "(I'm) going ahead with …"
+  get-oneself:   # you wanted it, and now it is yours
+    form: "Rímmase"
+    gloss: "(I) got myself …"
+  end-up:        # not what you had in mind; only what went wrong is named
+    form: "Énrpth"
+    gloss: "(I) ended up with …"
+
+steps:
+  - { type: phase, icon: bell, label: "Listen, scoop, and ring the bell" }
+  - { type: serve }

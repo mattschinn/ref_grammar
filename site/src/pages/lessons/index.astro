@@ -17,7 +17,7 @@ const lessons = (await getCollection('pictureLessons'))
   .filter((l) => preparePictureLesson(l.id, l.data, base))
   .sort((a, b) => a.data.chapter - b.data.chapter || a.data.lesson - b.data.lesson);
 /** the lesson whose cover stands for its chapter (else the chapter's last) */
-const FACE: Record<number, string> = { 1: 'c1-l5' };
+const FACE: Record<number, string> = { 1: 'c1-l7' };
 const chapters = [...new Set(lessons.map((l) => l.data.chapter))].map((n) => {
   const own = lessons.filter((l) => l.data.chapter === n);
   return { n, title: own[0].data.chapterTitle, ids: own.map((l) => l.id), cover: coverURL(FACE[n] ?? '', base) ?? coverURL(own.at(-1)!.id, base) };

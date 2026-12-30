@@ -1,20 +1,10 @@
-# Chapter 1 · Lesson 2: choosing a flavor ("going ahead with…").
-# All five flavor names first (word tiles, then some spelled with letter tiles); then the first
-# sentence pattern, met as the shopkeeper (listen, then pick the flavor's name) and used as the
-# customer (say it).
-# Author's sketch: drafts/chapter-1-ice-cream-sketch.md. Art: the canvas stage, src/lib/stage/ (cast in stage/cast.ts).
-#
-# FIVE FLAVORS (author, 2026-12-26): vanilla, chocolate, strawberry, mint, coconut.
-# Pistachio, Oreo, mango and hazelnut were dropped: too many for one lesson.
-#
-# CANON STATUS: as in c1-l1. Flavor forms are from the author's sketch, respelt
-# into Dimples on 2026-11-22: the author's own forms for coconut and vanilla,
-# marks-only for the rest (see planning/lessons-plan.md §14.2). Three differ from
-# existing dictionary entries (vanilla, mint, coconut; §14).
-# Chocolate is *hoho* /hoˈho/ "cacao" (author, 2026-12-26; tentative), replacing the
-# sketch's *etyauklt*. It contrasts with *hóho* /ˈhoho/ "cocoa, hot chocolate". The word
-# keeps the id `chocolate`: the art and the recording names go by it.
-# *Ounahe ṙith* is not yet a corpus sentence. "with" is *ṙith* (author, 2026-12-27; it was *eth*).
+# Chapter 1 · Lesson 2: choosing a flavor ("going ahead with …").
+# Goal: name five flavors and order one.
+# *hoho* /hoˈho/ "cacao" contrasts with *hóho* /ˈhoho/ "cocoa, hot chocolate". The word keeps the id
+# `chocolate`: the art and the recording names go by it.
+# Outline: planning/chapter-1-outline.md. Forms: planning/lesson-forms.md, copied letter for letter;
+# one still to be confirmed gets `draft:` (why), and the build lists those.
+# Sentences are built from `patterns:` and the words (src/lib/lesson-sentences.ts, lesson-parts/sentence-match.ts).
 chapter: 1
 lesson: 2
 chapterTitle: "At the ice cream shop"
@@ -23,24 +13,32 @@ blurb: "Five flavors, one big decision, and your first sentence."
 cover: { set: counter, actors: [ { who: moose, at: 555, look: left }, { who: lop, at: 305, look: up-right, mood: think }, { who: himalayan, at: 207, look: right }, { who: giant, at: 109, look: right } ] }
 
 words:
-  - { id: vanilla,    kind: flavor, form: "bąuiiä",     gloss: "vanilla" }
-  - { id: chocolate,  kind: flavor, form: "hoho",       gloss: "chocolate (cacao)" }
-  - { id: strawberry, kind: flavor, form: "thráweii",   gloss: "strawberry" }
-  - { id: mint,       kind: flavor, form: "benh",       gloss: "mint" }
-  - { id: coconut,    kind: flavor, form: "hóhońt",     gloss: "coconut" }
+  - { id: vanilla,    kind: flavor, form: "bąiía",   gloss: "vanilla" }
+  - { id: chocolate,  kind: flavor, form: "hoho",    gloss: "chocolate (cacao)" }
+  - { id: strawberry, kind: flavor, form: "thráaei", gloss: "strawberry" }
+  - { id: mint,       kind: flavor, form: "benh",    gloss: "mint" }
+  - { id: coconut,    kind: flavor, form: "hóhońt",  gloss: "coconut" }
   - { id: go-ahead,   form: "Ouhe!",  gloss: "go ahead!" }
   - { id: thanks,     form: "O!",     gloss: "thanks!" }
 
-# The sentence pattern: form + flavor. On the letter board, learners spell the whole thing.
-# frame: the verb frame (planning/lessons-plan.md §15). Every order sentence shows its
-# bubble icon; a line in a moment can override a word's frame with frame: (or none).
-pattern:
-  form: "Ounahe ṙith"
-  frame: go-ahead
-  gloss: "(I'm) going ahead with …"
+patterns:
+  go-ahead:
+    form: "Ounaheth"
+    gloss: "(I'm) going ahead with …"
+
+moments:
+  # thinks, decides, says it, gets it
+  makes-up-mind:
+    set: counter
+    actors:
+      - { who: moose, look: left }
+      - { who: angora, look: right, exit: right }
+    lines:
+      - { who: angora, say: ["frame:go-ahead", chocolate], wants: "cone:chocolate", before: [ { do: decide, who: angora } ] }
+      - { who: angora, say: thanks, mood: glee, before: [ { do: serve, who: angora, holds: "cone:chocolate" } ] }
 
 # A phase starts a section: a marker for the menu, never a slide. Its people come in together, so
-# nobody has two turns in one section. New words go on tiles first, then on the spelling board.
+# nobody has two turns in one section.
 steps:
   - { type: phase, icon: cone, label: "Flavors" }
   - { type: flavor-meet, flavor: vanilla,    cast: [himalayan, lop, hotot] }
@@ -50,27 +48,35 @@ steps:
   - { type: flavor-meet, flavor: coconut,    cast: [giant, hotot, bun] }
 
   - { type: phase, icon: drag, label: "Which flavor?" }
-  - { type: flavor-name, flavor: strawberry, cast: [giant, hotot, lop],       mode: drag, options: [strawberry, chocolate, vanilla] }
-  - { type: flavor-name, flavor: chocolate,  cast: [himalayan, bun, hotot],   mode: drag, options: [chocolate, mint, strawberry] }
-  - { type: flavor-name, flavor: coconut,    cast: [bun, lop, giant],         mode: drag, options: [coconut, chocolate, mint] }
-  - { type: flavor-name, flavor: vanilla,    cast: [hotot, giant, himalayan], mode: drag, options: [vanilla, coconut, strawberry] }
-  - { type: flavor-name, flavor: mint,       cast: [lop, himalayan, bun],     mode: drag, options: [mint, coconut, vanilla] }
+  - { type: match, items: [ { who: puffin, say: mint, holds: "cone:mint" }, { who: dutch, say: vanilla, holds: "cone:vanilla" }, { who: spot, say: strawberry, holds: "cone:strawberry" } ] }
+  - { type: match, items: [ { who: hare, say: chocolate, holds: "cone:chocolate" }, { who: angora, say: strawberry, holds: "cone:strawberry" }, { who: bun, say: coconut, holds: "cone:coconut" } ] }
 
-  # strawberry and vanilla are spelled later, in the orders
   - { type: phase, icon: letters, label: "Spelling" }
   - { type: flavor-name, flavor: mint,       cast: [himalayan, hotot, giant], mode: type }
   - { type: flavor-name, flavor: chocolate,  cast: [lop, giant, bun],         mode: type }
-  - { type: flavor-name, flavor: coconut,    cast: [hotot, lop, himalayan],   mode: type }
+  - { type: flavor-name, flavor: vanilla,    cast: [hotot, bun, himalayan],   mode: type }
+  - { type: flavor-name, flavor: coconut,    cast: [giant, lop, hotot],       mode: type }
+  - { type: flavor-name, flavor: strawberry, cast: [bun, himalayan, lop],     mode: type }
+
+  # the sentence start: seen in the shop, then with two ends, then picked, then spelled
+  - { type: phase, icon: thought, label: "Going ahead with" }
+  - { type: present, moment: makes-up-mind }
+  - { type: start-meet, start: "frame:go-ahead", who: dutch, pics: ["cone:mint", "cone:strawberry"] }
+  - { type: match, items: [ { who: puffin, say: go-ahead, pose: after-you }, { who: hare, say: "frame:go-ahead", wants: "cone:vanilla" }, { who: spot, say: thanks, holds: "cone:vanilla" } ] }
+  - { type: start-name, start: "frame:go-ahead", who: bun, pic: "cone:coconut", mode: type }
 
   # the choice of names grows; no options: all five
   - { type: phase, icon: keeper, label: "You are the shopkeeper: what did they ask for?" }
   - { type: order-listen, customer: lop,       flavor: strawberry, options: [strawberry, mint, vanilla] }
   - { type: order-listen, customer: himalayan, flavor: mint,       options: [mint, vanilla, chocolate, strawberry] }
   - { type: order-listen, customer: giant,     flavor: coconut }
-  - { type: order-listen, customer: hotot,     flavor: chocolate }
 
   - { type: phase, icon: customer, label: "You are the customer: say what you want" }
-  - { type: order-say, customer: bun,       flavor: mint,       mode: drag, distractors: [go-ahead, strawberry] }
+  - { type: order-say, customer: angora,    flavor: chocolate,  mode: drag, distractors: [go-ahead, strawberry] }
   - { type: order-say, customer: hotot,     flavor: coconut,    mode: drag, distractors: [thanks, chocolate, vanilla] }
-  - { type: order-say, customer: lop,       flavor: vanilla,    mode: type }
-  - { type: order-say, customer: giant,     flavor: strawberry, mode: type }
+
+  # three in a row, thinking, asking and getting it
+  - { type: phase, icon: party, label: "Three customers" }
+  - { type: order-say, customer: puffin,    flavor: mint,       mode: type }
+  - { type: order-say, customer: spot,      flavor: vanilla,    mode: type }
+  - { type: order-say, customer: dutch,     flavor: strawberry, mode: type }

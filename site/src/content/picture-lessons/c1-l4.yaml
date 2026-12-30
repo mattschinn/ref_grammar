@@ -1,109 +1,74 @@
-# Chapter 1 · Lesson 4: cups, cones and sprinkles, two cries, and "ended up with …".
-# The new words first, then with the old ones; then someone gets the wrong ice cream.
-# CANON STATUS: every form is the author's, given or confirmed 2026-12-27, or carried over from
-# c1-l1 and c1-l2. A form still to be confirmed gets `draft:` (why); the build lists those.
-# Sentences are built from `patterns:` and the words (src/lib/lesson-sentences.ts).
+# Chapter 1 · Lesson 4: cups, cones and sprinkles.
+# Goal: say what your ice cream comes in, and what is on it.
+# *ṙith* has no panel of its own: the learner knows no other "with" phrase to tell it from.
+# Outline: planning/chapter-1-outline.md. Forms: planning/lesson-forms.md, copied letter for letter;
+# one still to be confirmed gets `draft:` (why), and the build lists those.
+# Sentences are built from `patterns:` and the words (src/lib/lesson-sentences.ts, lesson-parts/sentence-match.ts).
 chapter: 1
 lesson: 4
 chapterTitle: "At the ice cream shop"
-title: "Ended up with chocolate"
-blurb: "Cups, cones, sprinkles, and the wrong ice cream."
-cover: { set: aisle, actors: [ { who: hotot, at: 330, look: right, pose: hold, holds: "cup:vanilla+vanilla*", mood: glee }, { who: himalayan, at: 560, look: down, pose: hold, holds: "cone:chocolate", mood: sad } ] }
+title: "In a cup, with sprinkles"
+blurb: "Cups, cones, sprinkles, and how to ask for them."
+cover: { set: aisle, actors: [ { who: spot, at: 330, look: right, pose: hold, holds: "cone:mint*" }, { who: giant, at: 560, look: right, pose: hold, holds: "cup:strawberry+strawberry*", mood: glee } ] }
 
 words:
   - { id: cup,       form: "rhip",      gloss: "cup" }
   - { id: cone,      form: "hǫ",        gloss: "cone" }
   - { id: sprinkles, form: "esprinkws", gloss: "sprinkles" }
-  # eńhiia: "inside" is *eńhii*, and the final a is the article, "inside a" (author, 2026-12-27)
-  - { id: in-cup,  kind: phrase, form: "eńhiia rhip", gloss: "in a cup" }
-  - { id: in-cone, kind: phrase, form: "eńhiia hǫ",   gloss: "in a cone" }
+  - { id: in, form: "enhhii", gloss: "in" }
+  - { id: a,  form: "a",      gloss: "a (the article)" }
+  # "in a" is two words, enhhii + the article a; ei is the number one, not an article (author, 2026-12-29)
+  - { id: in-cup,  kind: phrase, form: "enhhii a rhip", gloss: "in a cup" }
+  - { id: in-cone, kind: phrase, form: "enhhii a hǫ",   gloss: "in a cone" }
   - { id: with-sprinkles, kind: phrase, form: "ṙith esprinkws", gloss: "with sprinkles" }
-  - { id: uu,  form: "Uu!",  gloss: "yay! / wow! / oh dear!" }
-  - { id: iip, form: "Iip!", gloss: "yikes!" }
-  - { id: yes, form: "Rii!", gloss: "yes!" }
-  - { id: no,  form: "Eaa!", gloss: "no!" }
-  - { id: one,   kind: count, form: "ei esquup",       gloss: "one scoop" }
-  - { id: two,   kind: count, form: "esquups touem",   gloss: "two scoops" }
-  - { id: three, kind: count, form: "esquups thriiem", gloss: "three scoops" }
-  - { id: vanilla,    kind: flavor, form: "bąuiiä",     gloss: "vanilla" }
-  - { id: chocolate,  kind: flavor, form: "hoho",       gloss: "chocolate (cacao)" }
-  - { id: strawberry, kind: flavor, form: "thráweii",   gloss: "strawberry" }
-  - { id: mint,       kind: flavor, form: "benh",       gloss: "mint" }
-  - { id: coconut,    kind: flavor, form: "hóhońt",     gloss: "coconut" }
+  - { id: two,   kind: count, form: "esquup tóem",    gloss: "two scoops" }
+  - { id: vanilla,    kind: flavor, form: "bąiía",   gloss: "vanilla" }
+  - { id: chocolate,  kind: flavor, form: "hoho",    gloss: "chocolate (cacao)" }
+  - { id: strawberry, kind: flavor, form: "thráaei", gloss: "strawberry" }
+  - { id: mint,       kind: flavor, form: "benh",    gloss: "mint" }
+  - { id: coconut,    kind: flavor, form: "hóhońt",  gloss: "coconut" }
 
 patterns:
   go-ahead:
-    form: "Ounahe ṙith"
+    form: "Ounaheth"
     gloss: "(I'm) going ahead with …"
-  get-oneself:   # you wanted it, and now it's yours
-    form: "Rimmase"
+  get-oneself:   # you wanted it, and now it is yours
+    form: "Rímmase"
     gloss: "(I) got myself …"
-  end-up:        # not what you had in mind, but here you are
-    form: "Ennirpth"
-    gloss: "(I) ended up with …"
-
-moments:
-  yay:
-    set: plain
-    actors:
-      - { who: lop, at: 400, look: center, size: 1.45, pose: hold, holds: "cup:strawberry+strawberry+strawberry*" }
-    lines:
-      - { who: lop, say: uu, pose: hop, mood: glee }
-  yikes:
-    set: plain
-    actors:
-      - { who: puffin, at: 400, look: center, size: 1.45, pose: hold, holds: "cone:" }
-    lines:
-      - { who: puffin, say: iip, face: surprised }
 
 # A phase starts a section: a marker for the menu, never a slide. Its people come in together, so
-# nobody has two turns in one section. New words go on tiles first, then on the spelling board.
+# nobody has two turns in one section.
 steps:
   - { type: phase, icon: cone, label: "Cups, cones and sprinkles" }
-  - { type: word-meet, who: hotot, word: cup,       pic: "cup:" }
-  - { type: word-meet, who: giant, word: cone,      pic: "cone:" }
+  - { type: word-meet, who: hotot,     word: cup,       pic: "cup:" }
+  - { type: word-meet, who: giant,     word: cone,      pic: "cone:" }
   - { type: word-meet, who: himalayan, word: sprinkles, pic: sprinkles }
-  - { type: word-name, who: lop, word: cone,  pic: "cone:",    mode: drag, options: [cone, sprinkles, cup] }
-  - { type: word-name, who: giant, word: sprinkles, pic: sprinkles,  mode: drag, options: [sprinkles, cup, cone] }
-  - { type: word-name, who: puffin, word: cup,      pic: "cup:",     mode: drag, options: [cup, cone, sprinkles] }
-  - { type: word-name, who: himalayan, word: cup,   pic: "cup:",     mode: type }
-  - { type: word-name, who: hotot, word: cone,      pic: "cone:",    mode: type }
-  - { type: word-name, who: puffin, word: sprinkles, pic: sprinkles,  mode: type }
+  - { type: match, items: [ { who: lop, say: cone, holds: "cone:" }, { who: puffin, say: cup, holds: "cup:" } ] }
+  - { type: word-name, who: bun,    word: sprinkles, pic: sprinkles, mode: drag, options: [sprinkles, cup, cone] }
+  - { type: word-name, who: spot,   word: cup,       pic: "cup:",    mode: type }
+  - { type: word-name, who: hare,   word: cone,      pic: "cone:",   mode: type }
+  - { type: word-name, who: angora, word: sprinkles, pic: sprinkles, mode: type }
 
-  - { type: phase, icon: drag, label: "In a cup, in a cone, with sprinkles" }
-  - { type: word-meet, who: giant, word: in-cup,         pic: "cup:mint" }
-  - { type: word-meet, who: giant, word: in-cone,        pic: "cone:mint" }
-  - { type: word-meet, who: giant, word: with-sprinkles, pic: "cone:mint*" }
-  - { type: match, items: [ { who: lop, say: in-cone, holds: "cone:vanilla" }, { who: hotot, say: in-cup, holds: "cup:vanilla" } ] }
-  - { type: build, who: himalayan, pic: "cone:chocolate*",     parts: [topping],         mode: drag, distractors: [mint, cup] }
-  - { type: build, who: puffin,    pic: "cup:mint+mint",       parts: [count, vessel],   mode: drag, distractors: [three, cone] }
-  - { type: build, who: lop,       pic: "cone:coconut",        parts: [vessel],          mode: type }
-  - { type: build, who: giant,     pic: "cone:strawberry*",    parts: [topping],         mode: type }
+  # the same scoop drops into a cup, then onto a cone
+  - { type: phase, icon: drag, label: "In a cup, in a cone" }
+  - { type: start-meet, start: [in, a], who: giant, pics: ["cup:mint", "cone:mint"] }
+  - { type: match, items: [ { who: dutch, say: in-cone, holds: "cone:vanilla" }, { who: hotot, say: in-cup, holds: "cup:vanilla" } ] }
+  - { type: start-name, start: [in, a], who: lop, pic: "cone:strawberry", mode: drag, options: [cup, sprinkles] }
+  - { type: word-name, who: puffin,    word: in-cup,  pic: "cup:coconut",    mode: type }
+  - { type: word-name, who: himalayan, word: in-cone, pic: "cone:chocolate", mode: type }
 
-  - { type: phase, icon: look, label: "Yay! and yikes!" }
-  - { type: present, moment: yay }
-  - { type: present, moment: yikes }
-  - { type: match, items: [ { who: himalayan, say: iip, holds: "cone:", mood: sad }, { who: giant, say: uu, holds: "cone:chocolate+chocolate*", mood: glee } ] }
-  - { type: bubble, moment: yay,   blank: 0, mode: type }
-  - { type: bubble, moment: yikes, blank: 0, mode: type }
+  - { type: phase, icon: drag, label: "With sprinkles" }
+  - { type: word-meet, who: spot,   word: with-sprinkles, pic: "cone:mint*" }
+  - { type: word-name, who: bun,    word: with-sprinkles, pic: "cone:chocolate*", mode: drag, options: [with-sprinkles, in-cup] }
+  - { type: word-name, who: angora, word: with-sprinkles, pic: "cup:vanilla*",    mode: type }
 
-  - { type: phase, icon: thought, label: "Not what they wanted" }
-  - { type: tell, customer: himalayan, wanted: "cone:mint",    has: "cone:chocolate",  mode: listen }
-  - { type: tell, customer: puffin, wanted: "cone:vanilla", has: "cone:strawberry", mode: listen }
-  - { type: judge, customer: lop,   wanted: "cone:coconut",    has: "cone:mint",    says: "cone:mint" }
-  - { type: judge, customer: giant, wanted: "cone:strawberry", has: "cone:vanilla", says: "cone:strawberry" }
+  - { type: phase, icon: ear, label: "What is it?" }
+  # either order is right: "in a cup with sprinkles", "with sprinkles in a cup"
+  - { type: build, who: hare,  pic: "cup:mint*",               parts: [vessel, topping], mode: drag, distractors: [cone] }
+  - { type: build, who: dutch, pic: "cone:coconut+coconut",    parts: [count, vessel],   mode: type }
 
-  - { type: phase, icon: customer, label: "You say it: what did you end up with?" }
-  - { type: tell, customer: hotot,  wanted: "cone:chocolate", has: "cone:coconut", mode: drag, distractors: [chocolate, mint] }
-  - { type: tell, customer: himalayan, wanted: "cone:mint",    has: "cone:strawberry", mode: type }
-
-  - { type: phase, icon: thought, label: "Got it, or ended up with it?" }
-  - { type: tell, customer: lop,    wanted: "cone:chocolate", has: "cone:chocolate", mode: drag, distractors: ["frame:end-up", mint] }
-  - { type: tell, customer: puffin, wanted: "cone:chocolate", has: "cone:mint",      mode: drag, distractors: ["frame:get-oneself", chocolate] }
-  - { type: tell, customer: giant,  wanted: "cone:coconut+coconut", has: "cone:coconut", parts: [count], mode: drag, distractors: ["frame:get-oneself", two] }
-  - { type: tell, customer: hotot,  wanted: "cup:vanilla*", has: "cup:vanilla*", parts: [vessel, topping], mode: drag, distractors: ["frame:end-up", cone] }
-
+  # they ask for it and get just that. "Ended up with" comes in lesson 5
   - { type: phase, icon: party, label: "The whole visit" }
-  - { type: chain, customer: himalayan, order: "cone:mint", gets: "cone:chocolate", mode: drag }
-  - { type: chain, customer: lop,    order: "cup:strawberry+strawberry", parts: [count, vessel], mode: drag, distractors: [cone] }
-  - { type: chain, customer: puffin, order: "cone:vanilla", gets: "cone:coconut", mode: type }
+  - { type: chain, customer: lop,    order: "cup:strawberry", parts: [vessel], mode: drag, distractors: [cone] }
+  - { type: chain, customer: puffin, order: "cup:vanilla*", parts: [vessel, topping], mode: drag, distractors: [cone] }
+  - { type: chain, customer: giant,  order: "cone:mint*", parts: [topping], mode: type }

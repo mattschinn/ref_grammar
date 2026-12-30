@@ -1,43 +1,107 @@
-# Chapter 1 · Lesson 5: the mini-game. You keep the shop: a line of eight customers, each order
-# spoken, never written (until it is recorded it shows as a picture for a moment, then hides).
-# CANON STATUS: every form is the author's, given or confirmed 2026-12-27, or carried over from
-# c1-l1 and c1-l2. A form still to be confirmed gets `draft:` (why); the build lists those.
-# Sentences are built from `patterns:` and the words (src/lib/lesson-sentences.ts).
+# Chapter 1 · Lesson 5: two cries, and "ended up with …".
+# Goal: say what went wrong, and only that.
+# Outline: planning/chapter-1-outline.md. Forms: planning/lesson-forms.md, copied letter for letter;
+# one still to be confirmed gets `draft:` (why), and the build lists those.
+# Sentences are built from `patterns:` and the words (src/lib/lesson-sentences.ts, lesson-parts/sentence-match.ts).
 chapter: 1
 lesson: 5
 chapterTitle: "At the ice cream shop"
-title: "Scoop shop"
-blurb: "A mini-game. Listen, scoop, ring the bell."
-# also the chapter's own picture on the lessons page
-cover: { set: counter, actors: [ { who: moose, at: 555, look: left, pose: offer, holds: "cone:mint+mint+mint*" }, { who: dutch, at: 305, look: right, mood: glee }, { who: angora, at: 207, look: right }, { who: puffin, at: 109, look: right } ] }
+title: "Ended up with chocolate"
+blurb: "Yay, yikes, and the wrong ice cream."
+cover: { set: aisle, actors: [ { who: hotot, at: 330, look: right, pose: hold, holds: "cup:vanilla+vanilla*", mood: glee }, { who: himalayan, at: 560, look: down, pose: hold, holds: "cone:chocolate", mood: sad } ] }
 
 words:
-  - { id: vanilla,    kind: flavor, form: "bąuiiä",     gloss: "vanilla" }
-  - { id: chocolate,  kind: flavor, form: "hoho",       gloss: "chocolate (cacao)" }
-  - { id: strawberry, kind: flavor, form: "thráweii",   gloss: "strawberry" }
-  - { id: mint,       kind: flavor, form: "benh",       gloss: "mint" }
-  - { id: coconut,    kind: flavor, form: "hóhońt",     gloss: "coconut" }
-  - { id: one,   kind: count, form: "ei esquup",       gloss: "one scoop" }
-  - { id: two,   kind: count, form: "esquups touem",   gloss: "two scoops" }
-  - { id: three, kind: count, form: "esquups thriiem", gloss: "three scoops" }
-  # eńhiia: "inside" is *eńhii*, and the final a is the article, "inside a" (author, 2026-12-27)
-  - { id: in-cup,  kind: phrase, form: "eńhiia rhip", gloss: "in a cup" }
-  - { id: in-cone, kind: phrase, form: "eńhiia hǫ",   gloss: "in a cone" }
-  - { id: with-sprinkles, kind: phrase, form: "ṙith esprinkws", gloss: "with sprinkles" }
+  - { id: cup,       form: "rhip",      gloss: "cup" }
+  - { id: cone,      form: "hǫ",        gloss: "cone" }
+  - { id: in, form: "enhhii", gloss: "in" }
+  - { id: a,  form: "a",      gloss: "a (the article)" }
+  # "in a" is two words, enhhii + the article a; ei is the number one, not an article (author, 2026-12-29)
+  - { id: in-cup,  kind: phrase, form: "enhhii a rhip", gloss: "in a cup" }
+  - { id: in-cone, kind: phrase, form: "enhhii a hǫ",   gloss: "in a cone" }
   - { id: uu,  form: "Uu!",  gloss: "yay! / wow! / oh dear!" }
   - { id: iip, form: "Iip!", gloss: "yikes!" }
+  - { id: "no", form: "Eáa!", gloss: "no!" }
+  - { id: one,   kind: count, form: "ei esquup",      gloss: "one scoop" }
+  - { id: two,   kind: count, form: "esquup tóem",    gloss: "two scoops" }
+  - { id: vanilla,    kind: flavor, form: "bąiía",   gloss: "vanilla" }
+  - { id: chocolate,  kind: flavor, form: "hoho",    gloss: "chocolate (cacao)" }
+  - { id: strawberry, kind: flavor, form: "thráaei", gloss: "strawberry" }
+  - { id: mint,       kind: flavor, form: "benh",    gloss: "mint" }
+  - { id: coconut,    kind: flavor, form: "hóhońt",  gloss: "coconut" }
 
 patterns:
   go-ahead:
-    form: "Ounahe ṙith"
+    form: "Ounaheth"
     gloss: "(I'm) going ahead with …"
-  get-oneself:   # you wanted it, and now it's yours
-    form: "Rimmase"
+  get-oneself:   # you wanted it, and now it is yours
+    form: "Rímmase"
     gloss: "(I) got myself …"
-  end-up:        # not what you had in mind, but here you are
-    form: "Ennirpth"
+  end-up:        # not what you had in mind; only what went wrong is named
+    form: "Énrpth"
     gloss: "(I) ended up with …"
 
+moments:
+  yay:
+    set: plain
+    actors:
+      - { who: lop, at: 400, look: center, size: 1.45, pose: hold, holds: "cup:strawberry+strawberry+strawberry*" }
+    lines:
+      - { who: lop, say: uu, pose: hop, mood: glee }
+  yikes:
+    set: plain
+    actors:
+      - { who: puffin, at: 400, look: center, size: 1.45, pose: hold, holds: "cone:" }
+    lines:
+      - { who: puffin, say: iip, face: surprised }
+
+  # the keeper holds out one flavour, the child wants another, and gets the first one anyway
+  not-mint:
+    set: counter
+    actors:
+      - { who: moose, look: left }
+      - { who: giant, look: right, exit: right }
+    lines:
+      - { who: moose, say: chocolate, ask: true, pose: offer, holds: "cone:chocolate" }
+      - { who: giant, say: ["no", mint], wants: "cone:mint" }
+      - { who: giant, say: [iip, "frame:end-up", chocolate], face: accepting, before: [ { do: serve, who: giant, holds: "cone:chocolate", wrong: true } ] }
+  not-coconut:
+    set: counter
+    actors:
+      - { who: moose, look: left }
+      - { who: bun, look: right, exit: right }
+    lines:
+      - { who: moose, say: strawberry, ask: true, pose: offer, holds: "cone:strawberry" }
+      - { who: bun, say: ["no", coconut], wants: "cone:coconut" }
+      - { who: bun, say: [iip, "frame:end-up", strawberry], face: accepting, before: [ { do: serve, who: bun, holds: "cone:strawberry", wrong: true } ] }
+
+# A phase starts a section: a marker for the menu, never a slide. Its people come in together, so
+# nobody has two turns in one section.
 steps:
-  - { type: phase, icon: bell, label: "Listen, scoop, and ring the bell" }
-  - { type: serve }
+  - { type: phase, icon: look, label: "Yay! and yikes!" }
+  - { type: present, moment: yay }
+  - { type: present, moment: yikes }
+  - { type: match, items: [ { who: himalayan, say: iip, holds: "cone:", mood: sad }, { who: giant, say: uu, holds: "cone:chocolate+chocolate*", mood: glee } ] }
+
+  - { type: phase, icon: letters, label: "Spell yay and yikes" }
+  - { type: bubble, moment: yay,   blank: 0, mode: type }
+  - { type: bubble, moment: yikes, blank: 0, mode: type }
+
+  - { type: phase, icon: thought, label: "Ended up with" }
+  - { type: present, moment: not-mint }
+  - { type: present, moment: not-coconut }
+  - { type: start-meet, start: "frame:end-up", who: hotot, pics: ["cone:vanilla", "cone:mint"], wants: "cone:chocolate" }
+  - { type: match, items: [ { who: spot, say: "frame:end-up", wants: "cone:mint", holds: "cone:chocolate" }, { who: angora, say: "frame:get-oneself", wants: "cone:chocolate", holds: "cone:chocolate" } ] }
+  - { type: start-name, start: "frame:end-up", who: hare, pic: "cone:coconut", wants: "cone:strawberry", mode: type }
+
+  # one thing goes wrong each time, and only that is said
+  - { type: phase, icon: customer, label: "What did you end up with?" }
+  - { type: tell, customer: himalayan, wanted: "cone:mint", has: "cone:strawberry", mode: drag, distractors: ["frame:get-oneself", mint] }
+  - { type: tell, customer: puffin, wanted: "cone:coconut+coconut", has: "cone:coconut", parts: [count], mode: drag, distractors: ["frame:get-oneself", two] }
+  - { type: tell, customer: lop, wanted: "cone:mint", has: "cup:mint", parts: [vessel], mode: drag, distractors: [cone, in] }
+  - { type: tell, customer: dutch, wanted: "cone:vanilla", has: "cone:chocolate", mode: type }
+
+  # wrong, right, wrong: which sentence it will be can't be guessed
+  - { type: phase, icon: party, label: "The whole visit" }
+  - { type: chain, customer: angora, order: "cone:mint", gets: "cone:chocolate", mode: drag }
+  - { type: chain, customer: hotot,  order: "cup:strawberry", parts: [vessel], mode: drag, distractors: [cone] }
+  - { type: chain, customer: giant,  order: "cup:vanilla", gets: "cone:vanilla", parts: [vessel], mode: type }

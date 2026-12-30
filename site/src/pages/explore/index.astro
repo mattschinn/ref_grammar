@@ -23,13 +23,16 @@ const words = buildExploreWords(base);
 </StarlightPage>
 
 <script>
+  import { ART } from '../../word-art/index.js';
+  import { mountArt, useRegistry } from '../../word-art/runtime.js';
+  useRegistry(ART);
   const root = document.querySelector('.xp') as HTMLElement;
   if (root) {
     const base = root.dataset.base!;
     const words = JSON.parse(document.getElementById('xp-words')!.textContent || '[]');
     const byHead: Record<string, any> = {};
     for (const w of words) byHead[w.head] = w;
-    const withImg = words.filter((w: any) => w.img);
+    const withImg = words.filter((w: any) => w.art || w.img); // picturable: drawn or photographed
     const feed = root.querySelector('.xp-feed') as HTMLElement;
     const sentinel = root.querySelector('.xp-sentinel') as HTMLElement;
 
@@ -77,7 +80,7 @@ const words = buildExploreWords(base);
         const j = Math.floor(Math.random() * (i + 1));
         [mates[i], mates[j]] = [mates[j], mates[i]];
       }
-      mates.sort((a: any, b: any) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
+      mates.sort((a: any, b: any) => (b.art || b.img ? 1 : 0) - (a.art || a.img ? 1 : 0));
       queue.push(...mates.slice(0, 4));
     }
 
@@ -95,11 +98,47 @@ const words = buildExploreWords(base);
 
     let flip = false; // alternate photo side pane-to-pane (imaged panes only)
 
+    // A hand-drawn picture (src/word-art): graphite + watercolour, idling;
+    // a tap plays its action. Several senses get small tabs to switch.
+    function buildArt(w: any): HTMLElement {
+      const media = el('figure', 'xp-media xp-art');
+      const stage = el('div', 'xp-art-stage');
+      media.appendChild(stage);
+      let mounted: any = null;
+      const hint = el('figcaption', 'xp-art-hint');
+      const show = (i: number) => {
+        mounted?.destroy();
+        stage.replaceChildren();
+        mounted = mountArt(stage, w.art[i].id);
+        hint.textContent = w.art[i].tap ? 'tap the picture' : '';
+        tabs?.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      };
+      let tabs: HTMLElement | null = null;
+      if (w.art.length > 1) {
+        tabs = el('div', 'xp-art-senses');
+        w.art.forEach((a: any, i: number) => {
+          const b = el('button', 'xp-art-sense', a.en || 'sense ' + (i + 1)) as HTMLButtonElement;
+          b.type = 'button';
+          b.addEventListener('click', () => show(i));
+          tabs!.appendChild(b);
+        });
+        media.appendChild(tabs);
+      }
+      media.appendChild(hint);
+      // mount once the pane is in the document, so the stage has a size
+      requestAnimationFrame(() => show(0));
+      return media;
+    }
+
     function buildPane(w: any): HTMLElement {
       const pane = el('article', 'xp-pane');
       pane.dataset.head = w.head;
 
-      if (w.img) {
+      if (w.art) {
+        if (flip) pane.classList.add('xp-flip');
+        flip = !flip;
+        pane.appendChild(buildArt(w));
+      } else if (w.img) {
         if (flip) pane.classList.add('xp-flip');
         flip = !flip;
         const media = el('figure', 'xp-media');

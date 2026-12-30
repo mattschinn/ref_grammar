@@ -16,7 +16,10 @@ import {
 } from './parse.mjs';
 import { stripExamples } from './examples-render.mjs';
 import { syncPreviews } from './sync-previews.mjs';
-import { contentIssue } from '../src/lib/content-issues.mjs';
+import { attachAudio } from './entry-audio.mjs';
+import { buildEntryCards } from './entry-cards.mjs';
+import { checkWordArt } from './word-art-check.mjs';
+import { contentIssue, isStrictContent } from '../src/lib/content-issues.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const siteRoot = path.resolve(__dirname, '..');
@@ -132,6 +135,27 @@ function assembleParent(parentBase, parentMd, rawByBase) {
   return { body: out.join('\n'), headingStream };
 }
 
+// Put a play button after the IPA of every dictionary entry that has a recording.
+// The h3s under "## 4. Entries" are the entries, in the order parseDictionary found them.
+function addHearButtons(body, entries) {
+  let i = -1;
+  let inEntries = false;
+  let button = '';
+  return body.split(/\r?\n/).map((line) => {
+    if (/^## /.test(line)) inEntries = /^## 4\.?\s+Entries/i.test(line);
+    if (inEntries && /^### /.test(line)) {
+      const e = entries[++i];
+      button = e?.audio
+        ? `<button type="button" class="cl-hear" data-hear="${BASE}/${e.audio[0]}" aria-label="hear ${e.headword}" data-pagefind-ignore><svg viewBox="0 0 10 10" width="0.85em" height="0.85em" aria-hidden="true"><path d="M2.5 1v8l6-4z" fill="currentColor"/></svg></button>`
+        : '';
+    }
+    if (!button || !/\*\*Part of speech:\*\*/.test(line)) return line;
+    const out = line.replace(/\*\*IPA:\*\*\s*.+?(?=\s*(?:\*\*|$))|$/, (m) => `${m} ${button}`);
+    button = '';
+    return out;
+  }).join('\n');
+}
+
 function buildFrontmatter(relPath, title) {
   const lines = ['---', `title: ${yamlStr(title)}`];
   const order = ORDER[relPath];
@@ -161,8 +185,13 @@ async function listMarkdown(dirAbs, relPrefix) {
   return out;
 }
 
+// A page that hasn't changed is left alone, and one that has is never missing for a moment:
+// a running dev server watches these files, and answers 404 for one that was deleted.
+async function writeIfChanged(file, text) {
+  if ((await readFile(file, 'utf8').catch(() => null)) !== text) await writeFile(file, text, 'utf8');
+}
+
 async function run() {
-  for (const s of SECTIONS) await rm(path.join(outRoot, s), { recursive: true, force: true });
   await mkdir(genRoot, { recursive: true });
 
   // Refresh on-disk example previews from examples.md BEFORE reading the docs, so
@@ -206,9 +235,13 @@ async function run() {
     }
   }
 
+  const entries = parseDictionary(rawByBase['dictionary.md']);
+  attachAudio(entries);
+
   // Pass 2: transform + write. The parent is assembled (siblings inlined); other
   // docs are stripped as-is; inlined siblings are skipped.
   let pages = 0;
+  const written = new Set();
   for (const { rel, base, md, title } of files) {
     if (inlined.has(base) || SKIP_PAGE.has(base)) continue;
 
@@ -238,21 +271,29 @@ async function run() {
       contentIssue(`docs/${base}`, `transcluded example ${eid} ${why} — left out of the page`)
     );
 
+    if (base === 'dictionary.md') body = addHearButtons(body, entries);
+
     const out = buildFrontmatter(rel, title) + body;
     const destAbs = path.join(outRoot, rel);
     await mkdir(path.dirname(destAbs), { recursive: true });
-    await writeFile(destAbs, out, 'utf8');
+    await writeIfChanged(destAbs, out);
+    written.add(rel.replace(/\\/g, '/'));
     pages++;
+  }
+  // pages whose doc is gone (or is inlined now)
+  for (const s of SECTIONS) {
+    for (const rel of await listMarkdown(path.join(outRoot, s), s)) {
+      if (!written.has(rel)) await rm(path.join(outRoot, rel));
+    }
   }
 
   const read = (rel) => readFile(path.join(docsRoot, rel), 'utf8');
-  const entries = parseDictionary(await read('dictionary/dictionary.md'));
   const glosses = parseGlosses(await read('reference/terminology-registry.md'));
   const examples = examplesMap;
 
   // entries-by-headword for O(1) lookup in the plugin.
   const entryMap = {};
-  for (const e of entries) entryMap[e.headword] = e;
+  for (const { definition, ...e } of entries) entryMap[e.headword] = e; // definition: entry-cards.json only
 
   // Fill in exampleIds for entries without an explicit <!-- example: --> token by
   // exact chunk match: an example cites an entry if one of its conlang chunks,
@@ -283,13 +324,24 @@ async function run() {
     headwords: Object.keys(entryMap),
   };
   for (const [name, data] of Object.entries(artifacts)) {
-    await writeFile(path.join(genRoot, `${name}.json`), JSON.stringify(data, null, 2) + '\n', 'utf8');
+    await writeIfChanged(path.join(genRoot, `${name}.json`), JSON.stringify(data, null, 2) + '\n');
   }
+
+  const cards = await buildEntryCards(entries, examples, BASE);
+  await writeIfChanged(path.join(genRoot, 'entry-cards.json'), JSON.stringify(cards, null, 2) + '\n');
 
   console.log(
     `[build-content] ${pages} pages | ${entries.length} entries | ` +
       `${Object.keys(glosses).length} gloss tags | ${Object.keys(examples).length} examples`
   );
+
+  // A respelled headword takes its picture away without a trace on the page, so say it here,
+  // last and in a box, on every dev start and build (and stop a strict one).
+  const lost = checkWordArt(entries).errs;
+  if (lost.length) {
+    console.error(`\n${'='.repeat(72)}\nPICTURES LOST: these drawings match no dictionary entry and are not shown.\n  ${lost.join('\n  ')}\nFix the slug in src/word-art/words/, then rerun.\n${'='.repeat(72)}\n`);
+    if (isStrictContent()) process.exitCode = 1;
+  }
 }
 
 // Run only when invoked directly (so the module can be imported for unit tests).

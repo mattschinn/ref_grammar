@@ -9,7 +9,8 @@
 import type { Face } from './lab-extras';
 
 /** The lesson cast. Ids are what lesson files use in `who:`. */
-export type CastId = 'moose' | 'bun' | 'dutch' | 'lop' | 'angora' | 'puffin' | 'hare' | 'hotot' | 'spot' | 'giant' | 'himalayan';
+export type CastId = 'moose' | 'bun' | 'dutch' | 'lop' | 'angora' | 'puffin' | 'hare' | 'hotot' | 'spot' | 'giant' | 'himalayan'
+  | 'mama' | 'hare2' | 'hare3' | 'mama2' | 'dutch2';
 
 /** Changes laid over a lab character (customise.ts merges them; README.md explains). All parts are optional. */
 export interface Layer {
@@ -46,6 +47,12 @@ export interface CastMember {
   lift: number;
   /** the shopkeeper stands behind the counter's cabinet */
   keeper?: boolean;
+  /** a grown-up who comes along with the children: never a customer in a drill or the mini-game */
+  grown?: boolean;
+  /** a brother or sister who only comes with the family: never one of the mini-game's customers or a plain customer (KID_IDS), but a child all the same (CHILD_IDS) */
+  sibling?: boolean;
+  /** whose recordings they speak with, when they have no voice of their own */
+  voice?: CastId;
   /** how much lower than the keeper's floor they stand, in set units (hidden by the cabinet; a tall keeper has to fit under the menu board) */
   sink?: number;
 }
@@ -61,6 +68,30 @@ export const PRESETS = layers({
 const KID = 350;
 const shirt = (colour: string): Layer => ({ head: { shirt: colour } });
 
+const around = (n: number, f: (cos: number, sin: number) => number[][]) => Array.from({ length: n }, (_, i) => f(Math.cos((i / n) * Math.PI * 2), Math.sin((i / n) * Math.PI * 2)));
+/**
+ * A mother's clothes: a flowered sundress and a shoulder bag. The lab has no skirts or bags,
+ * but a figure's tail can carry extra pieces (lib/figure.js, `tail.extra`): capsules at
+ * [back, up, sideways] from the hips, in the lab's body units, turned and stacked with the
+ * rest of the body. So the skirt is a ring of them, and the bag hangs from its strap.
+ */
+function sundress(dress: string, flowers: string, bag: string): Record<string, any> {
+  const dots = ['dots', 7, 0.42, flowers, 0.1, 0];
+  return {
+    shirt: dress,
+    patterns: { torso: dots, plume0: dots },
+    // (the first four are the lab's own rabbit tail)
+    tail: {
+      len: 5, w: 12, up: 0.6, colour: '#FBF6EA',
+      extra: [
+        { colour: dress, w: 17, paths: around(8, (c, s) => [[c * 7, 5, s * 8], [c * 17, -21, s * 18]]) },
+        { colour: bag, w: 3.4, paths: [[[2, 40, -10], [13, 24, 2], [12, 4, 20]], [[0, 41, -9], [-19, 27, 1], [-13, 4, 20]]] },
+        { colour: bag, w: 16, paths: [[[7, -9, 27], [-7, -9, 27]]] },
+      ],
+    },
+  };
+}
+
 /**
  * Who plays whom (author, 2026-12-26). The moose keeps the shop; the customers are
  * children: nine breeds of rabbit and one puffin (five more rabbits 2026-12-27, so
@@ -68,7 +99,12 @@ const shirt = (colour: string): Layer => ({ head: { shirt: colour } });
  * green; heights differ a little, by breed.
  */
 export const CAST: Record<CastId, CastMember> = {
-  moose: { name: 'the moose', character: 'deer-moose', gait: 'Normal', tall: 492.2, lift: 1.3, keeper: true, sink: 90 },
+  // dressed for work: a green vest over a white button-up, sleeves to the wrist, and a black bow tie.
+  // (the bell under his chin is left off: it hung over the tie)
+  moose: {
+    name: 'the moose', character: 'deer-moose', gait: 'Normal', tall: 492.2, lift: 1.3, keeper: true, sink: 90,
+    tweaks: { head: { shirt: 'hsl(140 34% 47%)', beard: null, build: { arm: '#FBF8F1' }, extraParts: [{ kind: 'siteBow', y: 1.2 }] } },
+  },
   bun: {
     name: 'the pink bunny', character: 'rabbits-bun', presets: ['kid'], gait: 'site-bouncy', tall: KID, lift: 1.75,
     // a softer pink than the lab's, with rosy ears and cheeks (they are mint there)
@@ -114,8 +150,36 @@ export const CAST: Record<CastId, CastMember> = {
     // the soot stays on the nose, clear of the mouth, so the smile shows
     tweaks: { head: { shirt: 'hsl(250 46% 68%)', parts: [{ kind: 'mOval', colour: '#8A828D', x: 0, y: -0.07, rx: 0.19, ry: 0.15, soft: 0.25 }] } },
   },
+  // Two families (author, 2026-12-29). A mother has the coat of her children, a head taller, in
+  // grown-up proportions (no `kid`), with a flowered sundress and a shoulder bag. Her children differ
+  // from each other by shirt and height. The first child of each family is also a plain customer.
+  //   red hares: mama, hare (the eldest), hare2, hare3        Dutch rabbits: mama2, dutch, dutch2
+  mama: {
+    name: 'the mother rabbit', character: 'rabbits-belgian-hare', gait: 'Normal', tall: 488, lift: 1.85, grown: true,
+    tweaks: { head: sundress('hsl(46 84% 68%)', '#FFFDF4', '#4E9A93') },
+  },
+  hare2: {
+    name: 'the middle hare', character: 'rabbits-belgian-hare', presets: ['kid'], gait: 'site-skipping', tall: 322, lift: 1.75, sibling: true, voice: 'hare',
+    tweaks: { head: { shirt: 'hsl(334 58% 68%)' }, times: { head: { earLen: 0.88 } } },
+  },
+  hare3: {
+    name: 'the littlest hare', character: 'rabbits-belgian-hare', presets: ['kid'], gait: 'site-pattering', tall: 284, lift: 1.65, sibling: true, voice: 'hare',
+    tweaks: { head: { shirt: 'hsl(214 62% 66%)' }, times: { params: { headR: 1.06 }, head: { earLen: 0.76 } } },
+  },
+  mama2: {
+    name: 'the Dutch mother', character: 'rabbits-dutch', gait: 'Normal', tall: 484, lift: 1.75, grown: true,
+    tweaks: { head: sundress('hsl(196 50% 62%)', '#FFFDF4', '#E07A62') },
+  },
+  dutch2: {
+    name: 'the little Dutch rabbit', character: 'rabbits-dutch', presets: ['kid'], gait: 'site-skipping', tall: 300, lift: 1.7, sibling: true, voice: 'dutch',
+    tweaks: { head: { shirt: 'hsl(46 78% 64%)' }, times: { params: { headR: 1.04 } } },
+  },
 };
 export const CAST_IDS = Object.keys(CAST) as CastId[];
+/** every child: whoever can eat an ice cream in a lesson file */
+export const CHILD_IDS = CAST_IDS.filter((id) => !CAST[id].keeper && !CAST[id].grown);
+/** the children who come on their own: the mini-game's customers (tools/audio-voice.py CUSTOMERS lists the same ones) */
+export const KID_IDS = CHILD_IDS.filter((id) => !CAST[id].sibling);
 export const KEEPER_ID: CastId = 'moose';
 
 /**
@@ -171,6 +235,8 @@ export const MOOD_POSE: Record<string, string> = {
 
 /**
  * A mood's face, when a state gives no `face:` of its own. Every other mood, and no
- * mood at all, is the gentle smile everybody wears at rest (author, 2026-12-27).
+ * mood at all, is the gentle smile everybody wears at rest (author, 2026-12-27). `think` too: the lab's
+ * pondering face, lids down and mouth askew, reads as cross (author, 2026-12-29), so
+ * someone choosing looks up, with the dots over their head, and smiles.
  */
-export const MOOD_FACE: Record<string, Face> = { sad: 'glum', glee: 'big-smile', joy: 'big-smile', think: 'pondering', puzzled: 'pondering' };
+export const MOOD_FACE: Record<string, Face> = { sad: 'glum', glee: 'big-smile', joy: 'big-smile', puzzled: 'pondering' };

@@ -19,3 +19,6 @@ const candidates = [
 /** Absolute path of site/public/, with a trailing separator. */
 export const publicDir =
   (candidates.find((p) => existsSync(path.join(p, 'favicon.svg'))) ?? candidates[0]).replace(/[\\/]?$/, path.sep);
+
+/** Absolute path of site/covers/: the lessons' cover pictures at full size, not published. */
+export const coversDir = path.join(path.dirname(publicDir.replace(/[\\/]$/, '')), 'covers') + path.sep;

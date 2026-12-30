@@ -8,8 +8,8 @@
 // For each lesson in src/content/picture-lessons/, headless Edge (or Chrome)
 // with SwiftShader WebGL opens /lessons/stage-cover/?id=<id>, which draws the
 // lesson's `cover:` and prints the picture as a data URL; this script writes it
-// to public/lessons/covers/<id>.png. The lesson page and the lesson index use the
-// PNG when it exists (picture-lessons.ts coverURL). Rerun after changing a
+// to site/covers/<id>.png, which is not published: the lesson page and the lesson index
+// use a small WebP made from it (src/pages/lessons/cover/[id].webp.ts). Rerun after changing a
 // cover, the cast or a set.
 
 import { readdir, mkdir, writeFile, mkdtemp, rm } from 'node:fs/promises';
@@ -50,7 +50,7 @@ function dumpDom(url) {
 
 const dir = path.join(site, 'src', 'content', 'picture-lessons');
 const ids = (await readdir(dir)).filter((f) => f.endsWith('.yaml')).map((f) => f.replace(/\.yaml$/, '')).filter((id) => !only || id === only);
-const outDir = path.join(site, 'public', 'lessons', 'covers');
+const outDir = path.join(site, 'covers');
 await mkdir(outDir, { recursive: true });
 let failed = 0;
 for (const id of ids) {

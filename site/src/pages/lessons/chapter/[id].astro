@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import { preparePictureLesson, coverURL } from '../../../lib/picture-lessons';
 import { iconHTML } from '../../../lib/lesson-icons';
 import '../../../styles/lesson-icons.css';
+import '../../../lib/lesson-parts/lesson-parts.css'; // the typewriter, the dictionary pane, the words in a bubble
 
 export async function getStaticPaths() {
   // A lesson whose ids don't resolve gets no page (reported by preparePictureLesson);
@@ -28,11 +29,11 @@ const data = preparePictureLesson(entry.id, d, base, next)!; // non-null: getSta
 const title = `Chapter ${d.chapter} · Lesson ${d.lesson}: ${d.title}`;
 // static first frame (the pre-rendered cover), shown until the canvas stage takes over
 const cover = coverURL(entry.id, base);
-// the menu's chalk face, fetched with the page so it doesn't swap in after the first picture
-const chalk = { tag: 'link' as const, attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `${base}fonts/picture-lessons/caveatbrush-chalk.woff2`, crossorigin: true } };
+// the menu's chalk face and the shop sign's, fetched with the page so they are there for the first picture
+const fonts = ['caveatbrush-chalk', 'besley-sign'].map((f) => ({ tag: 'link' as const, attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `${base}fonts/picture-lessons/${f}.woff2`, crossorigin: true } }));
 ---
 
-<StarlightPage frontmatter={{ title, tableOfContents: false, pagefind: false, prev: false, next: false, head: [chalk] }}>
+<StarlightPage frontmatter={{ title, tableOfContents: false, pagefind: false, prev: false, next: false, head: fonts }}>
   <div class="pl-lesson not-content">
     <div class="pl-top">
       <button class="pl-back" aria-label="Back a step" title="Back a step"><Fragment set:html={iconHTML('back', base)} /></button>
@@ -43,7 +44,7 @@ const chalk = { tag: 'link' as const, attrs: { rel: 'preload', as: 'font', type:
       <div class="pl-menu" hidden></div>
     </div>
     <div class="pl-stage">
-      <div class="pl-svg">{cover && <img class="pl-cover" src={cover} alt={d.blurb} width="800" height="450" />}</div>
+      <div class="pl-svg">{cover && <img class="pl-cover" src={cover} alt={d.blurb} width="800" height="450" fetchpriority="high" />}</div>
       <div class="pl-overlay" aria-live="polite"></div>
     </div>
     <div class="pl-below"><noscript>This lesson needs JavaScript.</noscript></div>

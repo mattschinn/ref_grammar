@@ -1,0 +1,117 @@
+---
+// /kitchen/ — PROTOTYPE of an immersive front page (not linked from anywhere).
+// You land in a kitchen: tap a thing, it moves and its word card is set out in front
+// of it. After three words the moose offers a lesson. The grammar and dictionary are
+// books on the shelf. The room and what stands in it: src/lib/kitchen/set.js.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { buildExploreWords } from '../lib/explore';
+import { ART } from '../word-art/index.js';
+import { THINGS, BOOKS, WINDOW, SET_W, SET_H } from '../lib/kitchen/set.js';
+import '../styles/kitchen.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const bySlug = new Map(buildExploreWords(base).map((w) => [w.slug, w]));
+const things = THINGS.flatMap((t: any) => {
+  const def = (ART as any)[t.art];
+  const w = def && bySlug.get([].concat(def.slug)[0]);
+  if (!w) { console.warn(`[kitchen] "${t.art}": no drawing or no dictionary entry; left out`); return []; }
+  // only a settled transcription: the slashed part, or nothing
+  return [{ ...t, w, en: def.en.replace(/^an? /, ''), alt: def.alt, ipa: w.ipa?.match(/^\/[^/]+\//)?.[0] ?? '' }];
+});
+const X = (n: number) => `${(n / SET_W) * 100}%`, Y = (n: number) => `${(n / SET_H) * 100}%`;
+const rect = (x: number, y: number, w: number, h: number) => `left:${X(x)};top:${Y(y)};width:${X(w)};height:${Y(h)}`;
+const hit = (t: any) => rect(t.x + t.hit[0] * t.k, t.y + t.hit[1] * t.k, (t.hit[2] - t.hit[0]) * t.k, (t.hit[3] - t.hit[1]) * t.k);
+const canvasBox = (t: any) => t.outside ? rect(WINDOW.x, WINDOW.y, WINDOW.w, WINDOW.h) : rect(t.x - 24 * t.k, t.y - 24 * t.k, 448 * t.k, 448 * t.k);
+const lessons = `${base}lessons/`, grammar = `${base}reference/language_reference/`, dictionary = `${base}dictionary/dictionary/`;
+---
+
+<StarlightPage frontmatter={{ title: 'Rickety Yak', template: 'splash', tableOfContents: false, pagefind: false, prev: false, next: false }}>
+  <div class="kt not-content">
+    <header class="kt-intro">
+      <p class="kt-title">Rickety Yak</p>
+      <p class="kt-sub">a little language, made at home</p>
+      <p class="kt-ways">
+        <a class="kt-learn" href={lessons}>Take lessons</a>
+        <a class="kt-read" href={grammar}>or just read about it</a>
+      </p>
+    </header>
+
+    <div class="kt-pan">
+      <div class="kt-room">
+        <canvas class="kt-layer kt-back" aria-hidden="true"></canvas>
+        {things.filter((t) => t.outside).map((t) => <canvas class="kt-thing" data-canvas={t.art} style={canvasBox(t)} aria-hidden="true"></canvas>)}
+        <canvas class="kt-layer kt-host" aria-hidden="true"></canvas>
+        <canvas class="kt-layer kt-front" aria-hidden="true"></canvas>
+        {things.filter((t) => !t.outside).map((t) => <canvas class="kt-thing" data-canvas={t.art} style={canvasBox(t)} aria-hidden="true"></canvas>)}
+
+        <a class="kt-book" href={grammar} style={rect(...BOOKS.grammar as [number, number, number, number])}><span>the grammar</span></a>
+        <a class="kt-book is-small" href={dictionary} style={rect(...BOOKS.dictionary as [number, number, number, number])}><span>dictionary</span></a>
+
+        {things.map((t) => (
+          <Fragment>
+            <button type="button" class="kt-hit" data-art={t.art} data-audio={t.w.audio} style={hit(t)} aria-label={t.alt}></button>
+            <a class="kt-card" data-card={t.art} href={`${base}explore/#${encodeURIComponent(t.w.head)}`} style={`left:${X(t.label[0])};top:${Y(t.label[1])}`} hidden>
+              <span class="kt-word">{t.w.head}</span>
+              <span class="kt-en">{t.en}</span>
+              {t.ipa && <span class="kt-ipa">{t.ipa}</span>}
+              {!t.w.audio && <span class="kt-soon">recording coming</span>}
+            </a>
+          </Fragment>
+        ))}
+
+        <div class="kt-say" style={`right:${X(SET_W - 1575)};bottom:${Y(SET_H - 268)}`} aria-live="polite">
+          <p data-say>Come on in. Tap anything.</p>
+          <a class="kt-learn" href={lessons} data-offer hidden>Take a lesson</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="kt-more"><a href={`${base}explore/`}>Keep wandering, one word at a time ↓</a></p>
+    <noscript><p>The kitchen needs JavaScript. The links above work without it.</p></noscript>
+  </div>
+</StarlightPage>
+
+<script>
+  import { mountKitchen } from '../lib/kitchen/kitchen';
+
+  const room = document.querySelector<HTMLElement>('.kt-room')!;
+  const pan = document.querySelector<HTMLElement>('.kt-pan')!;
+  const say = room.querySelector<HTMLElement>('[data-say]')!;
+  const offer = room.querySelector<HTMLElement>('[data-offer]')!;
+  // the moose stands off to the right on a narrow screen, so there its words go above the room
+  const narrow = matchMedia('(max-width: 60rem)'), bubble = room.querySelector<HTMLElement>('.kt-say')!;
+  const placeBubble = () => { if (narrow.matches) pan.before(bubble); else room.append(bubble); };
+  placeBubble(); narrow.addEventListener('change', placeBubble);
+
+  const found = new Set<string>();
+  const total = room.querySelectorAll('.kt-hit').length;
+  let player: HTMLAudioElement | null = null;
+
+  function setOut(art: string) {
+    room.querySelectorAll('.kt-card.is-now').forEach((c) => c.classList.remove('is-now'));
+    const card = room.querySelector<HTMLElement>(`[data-card="${art}"]`)!;
+    card.hidden = false;
+    card.classList.add('is-now');
+  }
+  const kitchen = mountKitchen(room, (art) => {
+    touched = true;
+    setOut(art);
+    const src = room.querySelector<HTMLElement>(`[data-art="${art}"]`)!.dataset.audio;
+    player?.pause();
+    if (src) { player = new Audio(src); player.play().catch(() => {}); }
+    const before = found.size;
+    found.add(art);
+    if (found.size === before) return;
+    if (found.size === 3) {
+      say.textContent = 'That’s three words already. Want to say something with them?';
+      offer.hidden = false;
+      kitchen.smile();
+    } else if (found.size === total) say.textContent = 'That’s everything in the kitchen! Ready to use it?';
+  });
+
+  // a narrow screen shows part of the room: start at the coffee
+  let touched = false;
+  requestAnimationFrame(() => { pan.scrollLeft = room.clientWidth * 0.404 - pan.clientWidth / 2; });
+  // one thing goes first, so it's clear that things can be tapped
+  setTimeout(() => { if (!touched) { kitchen.play('coffee'); setOut('coffee'); } }, 1500);
+</script>

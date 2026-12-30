@@ -5,18 +5,32 @@
 //
 // Two ways to answer:
 // - Word tiles (drag): drag a tile to where it belongs, or tap it.
-// - The spelling board (type): letter tiles on a rack, spelled out on a board
-//   (BOARD_LOOK 'tiles'; the round-2 felt letter board is kept as 'felt'). The
-//   rack holds the letters the answer needs and a few strays. Drag or tap them
-//   into the board's squares; a physical keyboard works too. Wrong letters pop
-//   back out. Spelling ignores accent marks: tiles are bare letters, and answers
-//   are compared bare. When the word is right, its tiles turn into the proper
-//   spelling, marks and all.
+// - The typewriter (type): lesson-parts/typewriter.ts. The next key blinks, a wrong letter
+//   doesn't go in, a missed mark does but is noted. The scene draws back while it is up,
+//   so that nobody in it is hidden (fit()).
 // Either way the empty bubble shows one blank per word (.pl-slots), so a whole
-// sentence looks like one before it is there.
+// sentence looks like one before it is there. Where two orders of a sentence are right
+// ("in a cup with sprinkles"), both ways take both (lesson-parts/sentence-match.ts).
+//
+// Bubbles: fill() writes every one. Each word is a button that opens its dictionary entry in
+// a pane at the side (lesson-parts/dictionary-pane.ts), and the small speaker, or a click on
+// the bubble's paper, plays the recording again. Neither ever answers an exercise.
+//
+// Mouths follow the recordings (lipsync.ts): one follower for each audio player.
+//
+// ?log=1 (used by scripts/play-lessons.mjs): window.plStage is the stage, plAsk the answer the
+// step is waiting for, plSpeaker() where the one who speaks is on the page.
+//
 //
 // Drops are forgiving (draggable): anywhere on the picture counts, and the
 // nearest open target wins, a speaker counting as much as their bubble.
+//
+// The start: the first picture is the cover, alive, with nobody moving on or off. A click
+// anywhere starts it (and lets the sound through); begin().
+//
+// Scenes: when the next step is somewhere else (sceneOf()), the picture goes white and the
+// next one comes up out of the white. It starts to go while the last walkers are still
+// moving (parting()), so nothing is seen to stop. Bubbles and voices wait for seen().
 //
 // Orders: a customer making up their mind shows three pulsing dots, then a "!".
 // What they decided is shown only when the learner is that customer (order-say,
@@ -33,9 +47,9 @@
 // When the speaker is the frame's subject, the stage also acts it: the frame's
 // face, colour and body language (planning/lessons-plan.md §15).
 //
-// A lesson with `patterns:` (lessons 3-5) builds its sentences from parts: a frame,
+// A lesson with `patterns:` (lessons 3-7) builds its sentences from parts: a frame,
 // a flavour, and whichever of the count, the cup or cone and the sprinkles a step
-// asks for (lesson-sentences.ts). Its steps: match, judge, tell, chain, build and serve.
+// asks for (lesson-sentences.ts). Its steps: match, judge, tell, chain, build and serve; how a sentence starts: start-meet and start-name; and scene, a moment the learner speaks in.
 //
 // Sections: a `phase` step is a marker, never a slide. It names a section for the
 // menu, and it decides who is in the shop: everyone a section needs comes in
@@ -54,30 +68,45 @@
 // await or listen except through the Run.
 
 import { treatIcon } from './scene-art';
+import { ingredientPicture } from './stage/treat-art';
 import { iconHTML, type IconName } from './lesson-icons';
 import { createStage, W, H, type ActorState, type Anchors, type Mover, type SceneSpec } from './stage/stage';
 import { GEOM, SET_W, type SetName } from './stage/sets';
-import { CAST_IDS, KEEPER_ID } from './stage/cast';
+import { CAST_IDS, CHILD_IDS, KEEPER_ID, KID_IDS } from './stage/cast';
 import { parseTreat, treatText, type Treat } from './stage/treat';
-import { clipsFor, lead, sentenceTokens, sentenceText, type Pattern, type Part, type Token } from './lesson-sentences';
+import { START_CLIP, lead, startFrame, startWithEnd, startWords, type Pattern, type Part, type Start } from './lesson-sentences';
+import { acceptedOrders, clipsToPlay, endedUpWith, fitsSomeOrder, ordersSoFar, texts, whatWentWrong, type Order } from './lesson-parts/sentence-match';
+import { createTypewriter, typewriterSounds } from './lesson-parts/typewriter';
+import { bubbleContent, createDictionaryPane } from './lesson-parts/dictionary-pane';
+import { createLipsync, preloadCues } from './lipsync';
 import type { Frame, Subject } from './frame-faces';
 
 type Word = { id: string; kind: 'word' | 'flavor' | 'count' | 'phrase'; form: string; gloss: string; frame?: Frame };
-/** Something that happens before a line is said: an ice cream handed over, someone lost in thought, a mind made up. */
-type Beat = { do: 'serve'; who: string; holds: string } | { do: 'ponder' | 'decide'; who: string };
+/** Something that happens before a line is said: an ice cream served, someone lost in thought, a mind made up, a walk to another place, an ice cream handed on, two changed. */
+type Beat =
+  | { do: 'serve'; who: string; holds: string; wrong?: boolean }
+  | { do: 'ponder' | 'decide'; who: string }
+  | { do: 'go'; who: string; to: number; look: ActorState['look'] }
+  | { do: 'hand'; who: string; to: string; wrong?: boolean }
+  | { do: 'swap'; who: string; with: string; by?: string };
 /** frame is resolved at build time (the line's override, else its word's); subject is who the frame is about. */
-type Line = { who: string; say: string; clip?: string; frame: Frame | null; subject: Subject; before?: Beat[] } & Partial<ActorState>;
+/** text, clips: a sentence put together, or a question (picture-lessons.ts); say is then only its ids. wants: the ice cream in the speaker's thoughts. */
+type Line = { who: string; say: string | string[]; wants?: string; text?: string; clips?: string[]; clip?: string; frame: Frame | null; subject: Subject; before?: Beat[] } & Partial<ActorState>;
 type Side = 'left' | 'right';
-/** at: left out in the shop, it's the next place in line. thinks: still making up their mind, for as long as the moment lasts. */
+/** at: left out in the shop, it's the next place in line. thinks: letting the others go first: they wait with a smile, whatever they were wondering about. */
 type MActor = Omit<ActorState, 'at'> & { at?: number; enter?: Side; exit?: Side; thinks?: boolean };
 type Moment = { set: SetName; actors: MActor[]; lines: Line[] };
 interface Data {
   id: string;
   words: Record<string, Word>;
-  pattern: { form: string; gloss: string; frame?: Frame } | null;
   patterns: Partial<Record<Frame, Pattern>>;
   moments: Record<string, Moment>;
   steps: any[];
+  cover: SceneSpec;
+  /** a word's gloss and dictionary entry, by its bare spelling */
+  lookup: Record<string, { gloss?: string; lemma?: string }>;
+  /** the shopkeeper's asides, written */
+  asides: Record<string, string>;
   /** the chalkboard, for a lesson without the flavours */
   menu?: string[];
   /** recordings that exist: <key> is the plain one, <key>.<castId> the same line in a character's voice */
@@ -152,27 +181,8 @@ const quiet = (p: Promise<unknown>) => { p.catch((e) => { if (!(e instanceof Ski
 /* ---------------------------------------------------------- letters */
 
 const PUNCT = /[!?.,;:"“”‘’'¡¿…·\-]/;
-/** The board's letters are capitals. */
-const cap = (s: string) => s.normalize('NFC').toUpperCase();
 /** Whole letters: a mark without a precomposed form stays with its letter. */
 const split = (s: string) => s.normalize('NFC').match(/\P{M}\p{M}*/gu) ?? [];
-/** Letters whose stroke or shape isn't a combining mark, so NFD leaves them alone. */
-const STROKED: Record<string, string> = { Đ: 'D', Ð: 'D', Ø: 'O', Ł: 'L', Ħ: 'H', Ŧ: 'T', Ɨ: 'I', Ʉ: 'U', Ƀ: 'B', Ǥ: 'G' };
-/** Capitals without their marks: what tiles show and answers are compared by. */
-const bare = (s: string) => [...s.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()].map((c) => STROKED[c] ?? c).join('');
-const bareLetters = (s: string) => [...bare(s)].filter((c) => /\p{L}/u.test(c));
-
-/** The spelling board's look: 'tiles' (letter tiles, round 3) or 'felt' (the felt letter board, round 2). */
-const BOARD_LOOK: 'tiles' | 'felt' = 'tiles';
-const LT_CLASS = BOARD_LOOK === 'tiles' ? 'is-tile' : 'is-felt';
-/** A tile set down by hand never lands square: a small random tilt and nudge. */
-function tilt(t: HTMLElement, deg: number, px: number) {
-  if (BOARD_LOOK !== 'tiles') return;
-  const r = (n: number) => ((Math.random() * 2 - 1) * n).toFixed(2);
-  t.style.setProperty('--tilt', `${r(deg)}deg`);
-  t.style.setProperty('--nx', `${r(px)}px`);
-  t.style.setProperty('--ny', `${r(px)}px`);
-}
 
 const shuffle = <T,>(a: T[]) => a.map((v) => [Math.random(), v] as const).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -192,14 +202,11 @@ export function mount(root: HTMLElement) {
   const flavorWords = Object.values(data.words).filter((w) => w.kind === 'flavor');
   const art = createStage(host, { menu: data.menu ?? flavorWords.map((w) => w.form) });
   stage.classList.add('is-canvas');
-  if (new URLSearchParams(location.search).get('log') === '1') (window as any).plStage = art; // for poking at the stage from the console
+  const log = new URLSearchParams(location.search).get('log') === '1' ? (window as any) : null;
+  if (log) log.plStage = art; // for poking at the stage from the console
+  /** For scripts/play-lessons.mjs (?log=1): the tile the step waits for and one that is wrong, or the order to scoop. */
+  const ask = (a: { tile?: string; wrong?: string; order?: Treat } | null) => { if (log) log.plAsk = a; };
   const icon = (name: IconName) => iconHTML(name, data.base);
-  /** Every bare letter the lesson's words use: the pool for stray letters in the tray. */
-  const LESSON_TEXT = bareLetters([...Object.values(data.words), data.pattern, ...Object.values(data.patterns)].map((w) => w?.form ?? '').join(''));
-  const ALPHABET = [...new Set(LESSON_TEXT)];
-  /** A tile's point value: the rarer the letter in this lesson's words, the more it's worth (1–5). */
-  const LETTER_COUNT = LESSON_TEXT.reduce((m, c) => m.set(c, (m.get(c) ?? 0) + 1), new Map<string, number>());
-  const points = (c: string) => { const n = LETTER_COUNT.get(c) ?? 0; return n >= 9 ? 1 : n >= 5 ? 2 : n >= 3 ? 3 : n >= 2 ? 4 : 5; };
 
   /* ----------------------------------------------------------- sound */
   let muted = localStorage.getItem('pl-mute') === '1';
@@ -208,10 +215,11 @@ export function mount(root: HTMLElement) {
     muteBtn.setAttribute('aria-label', muted ? 'Sound off' : 'Sound on');
   };
   syncMute();
-  muteBtn.addEventListener('click', () => {
+  muteBtn.addEventListener('click', (e) => {
+    letGo(e);
     muted = !muted;
     localStorage.setItem('pl-mute', muted ? '1' : '0');
-    if (muted) { player.pause(); noise.pause(); }
+    if (muted) hush();
     syncMute();
   });
   let actx: AudioContext | null = null;
@@ -235,6 +243,8 @@ export function mount(root: HTMLElement) {
   const ding = () => tone([660, 990]);
   const bonk = () => tone([196, 165], 0.13, 'triangle', 0.08);
   const click = () => tone([1800], 0.018, 'square', 0.025); // a letter set down
+  /** Another child's recording, for a single word a child has none of their own for (*O!*): better than silence. */
+  const lent = (key: string, who: string) => ((CHILD_IDS as string[]).includes(who) ? CHILD_IDS.map((c) => data.audio[`${key}.${c}`]).find(Boolean) : undefined);
   /** A character's line: their own voice, else the plain recording. No speaker: the plain one, else any character's. */
   const audioFor = (key: string, who?: string): string | undefined =>
     who
@@ -242,16 +252,32 @@ export function mount(root: HTMLElement) {
       : data.audio[key] ?? CAST_IDS.map((c) => data.audio[`${key}.${c}`]).find(Boolean);
   /** The one player for every recording (leaving a step stops it). One, since a phone only lets a player sound that a tap has started once. */
   const player = new Audio();
+  /** Whoever speaks moves their mouth. One follower for each player, since they can sound at once. */
+  const follower = () => createLipsync({ onMouth: (who, m) => art.mouth(who, m) });
+  const lips = follower(), lips2 = follower(), lips3 = follower();
   const SILENCE = 'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
   const play = (key: string, who?: string) => speak([key], who);
   /** Clips one after another, as one sentence. False when one is missing or the sound is off: nothing plays then. */
   function speak(keys: string[], who?: string) {
-    return speakUrls(keys.map((k) => audioFor(k, who)));
+    return speakUrls(urlsFor(keys, who), who);
   }
-  function speakUrls(urls: (string | undefined)[]) {
+  const urlsFor = (keys: string[], who?: string) => keys.map((k) => audioFor(k, who) ?? (who && keys.length === 1 ? lent(k, who) : undefined));
+  /** Two people saying the same thing at once: the second has a player of their own. */
+  const second = new Audio();
+  function duet(key: string, a: string, b: string) {
+    speak([key], a);
+    const url = urlsFor([key], b)[0];
+    if (!url || muted) return;
+    second.src = url;
+    lips2.start(second, url, b);
+    run.end(() => second.pause());
+    run.later(() => second.play().catch(() => {}), 70);
+  }
+  /** who: whose mouth moves, if anyone's. */
+  function speakUrls(urls: (string | undefined)[], who?: string) {
     if (muted || !urls.length || urls.some((u) => !u)) return false;
     let i = 0;
-    const one = () => { player.src = urls[i++]!; player.play().catch(() => {}); };
+    const one = () => { const url = urls[i++]!; player.src = url; lips.start(player, url, who); player.play().catch(() => {}); };
     player.onended = () => { if (i < urls.length) one(); };
     one();
     return true;
@@ -267,8 +293,13 @@ export function mount(root: HTMLElement) {
 
   /** The shopkeeper's noises have a player of their own, under the voices. */
   const noise = new Audio();
-  type Noise = 'mm-hm' | 'hm' | 'chuckle' | 'laugh' | 'grunt' | 'hum' | 'oh-dear';
-  const VOLUME: Record<Noise, number> = { 'mm-hm': 0.8, hm: 0.9, chuckle: 0.6, laugh: 0.7, grunt: 0.5, hum: 0.4, 'oh-dear': 0.8 };
+  /** Everything quiet, mouths too: the step is left, or the sound turned off. */
+  function hush() {
+    for (const p of [player, second, noise]) p.pause();
+    for (const l of [lips, lips2, lips3]) l.stop();
+  }
+  type Noise = 'mm-hm' | 'chuckle' | 'laugh' | 'grunt' | 'hum' | 'oh-dear';
+  const VOLUME: Record<Noise, number> = { 'mm-hm': 0.8, chuckle: 0.6, laugh: 0.7, grunt: 0.5, hum: 0.4, 'oh-dear': 0.8 };
   const turns: Record<string, number> = {};
   /** The next recording of its kind, so the same one never comes twice running. */
   const nextOf = (kind: string): string | undefined => {
@@ -284,18 +315,17 @@ export function mount(root: HTMLElement) {
     noise.onended = then ?? null;
     noise.src = url;
     noise.volume = VOLUME[kind];
+    lips3.start(noise, url, KEEPER_ID);
     noise.play().catch(() => {});
     return true;
   }
   /** What the shopkeeper says in passing. Only once it is recorded: it isn't part of any exercise. */
-  const ASIDES = { 'hello-all': 'Ohii!', 'your-turn': 'Ouhe!', 'bye-all': 'Hiia Nobex!' };
-  async function aside(kind: keyof typeof ASIDES) {
+  async function aside(kind: 'hello-all' | 'your-turn' | 'bye-all') {
     const url = nextOf(kind);
-    if (!url || !anchors[KEEPER_ID]) return;
-    const b = speech(KEEPER_ID, `<span class="pl-cl">${ASIDES[kind]}</span>`);
-    clickable(b, () => { pop(b); speakUrls([url]); });
+    if (!url || !anchors[KEEPER_ID] || !data.asides[kind]) return;
+    const b = fill(speech(KEEPER_ID, ''), { text: data.asides[kind], play: () => speakUrls([url], KEEPER_ID) });
     pop(b);
-    speakUrls([url]);
+    speakUrls([url], KEEPER_ID);
     await run.until(Promise.all([voiceDone(), run.read(1300)]));
     b.remove();
   }
@@ -308,43 +338,63 @@ export function mount(root: HTMLElement) {
   // the first tap or key anywhere lets the sound through from then on
   const unlock = () => {
     void actx?.resume();
-    for (const p of [player, noise]) if (p.paused) {
+    for (const p of [player, second, noise]) if (p.paused) {
       p.onended = null;
       p.src = SILENCE;
       p.play().catch(() => {});
     }
   };
   for (const type of ['click', 'keydown']) document.addEventListener(type, unlock, { once: true, capture: true });
-  /** Does the browser keep the page silent until it is tapped? (It does when the lesson is opened directly or reloaded.) */
-  async function silenced() {
-    if (muted || !Object.keys(data.audio).length) return false;
-    player.src = SILENCE;
-    const no = player.play().then(() => false, (e) => e?.name === 'NotAllowedError');
-    return Promise.race([no, new Promise<boolean>((r) => setTimeout(() => r(false), 1500))]);
-  }
 
-  /** What a bubble says when it is clicked. */
+  /** What a bubble says when its paper is clicked. */
   const lines = new WeakMap<HTMLElement, () => void>();
   function clickable(b: HTMLElement, say: (() => void) | null) {
     b.classList.toggle('is-say', !!say);
-    if (say) { lines.set(b, say); b.tabIndex = 0; b.setAttribute('role', 'button'); }
-    else { lines.delete(b); b.removeAttribute('tabindex'); b.removeAttribute('role'); }
+    if (say) lines.set(b, say); else lines.delete(b);
   }
-  /** Clicking this bubble plays its line again (when all of it is recorded). */
-  function saying(b: HTMLElement, keys: string[], who?: string) {
-    const ok = keys.length > 0 && keys.every((k) => audioFor(k, who));
-    clickable(b, ok ? () => { pop(b); speak(keys, who); } : null);
+  /** The dictionary at the side, over the page and outside the lesson. It keeps clear of the speaker. */
+  const dict = createDictionaryPane({ base: data.base, speaker: () => clear(), play: (url) => { speakUrls([url]); } });
+  interface Said {
+    text: string;
+    /** a word before the sentence: a cry, or yes or no */
+    cry?: string;
+    /** a picture before the words (HTML) */
+    lead?: string;
+    /** its recordings, in `who`'s voice; or play, for anything else. Without either there is no speaker icon */
+    keys?: string[];
+    who?: string;
+    play?: () => void;
+  }
+  /** Write a bubble: the picture, the words (each opens its dictionary entry), and the speaker, when all of it is recorded. */
+  function fill(b: HTMLElement, s: Said) {
+    const say = s.play ?? (s.keys?.length && urlsFor(s.keys, s.who).every(Boolean) ? () => { speak(s.keys!, s.who); } : null);
+    const again = say && (() => { pop(b); say(); });
+    const part = (text: string, lead?: string, play?: (() => void) | null) => bubbleContent({
+      base: data.base, text, lead, play,
+      word: (w) => data.lookup[w.normalize('NFC').toLowerCase()],
+      open: (ref, o) => { void dict.openEntry(ref, o); },
+    });
+    b.replaceChildren();
+    if (s.cry) { b.append(part(s.cry, undefined, s.text ? null : again)); b.lastElementChild?.classList.add('pl-cry'); }
+    if (s.text) b.append(part(s.text, s.lead, again));
+    clickable(b, again);
+    layout();
     return b;
   }
+  /** Where the one who speaks is on the page, with what they say, and the typewriter: the dictionary stays off them. */
+  function clear() {
+    const b = [...overlay.querySelectorAll<HTMLElement>('.pl-bubble:not(.is-dim, .is-away)')].pop(), rs = [b, tw?.el].flatMap((x) => (x ? [x.getBoundingClientRect()] : []));
+    if (b?.dataset.who && anchors[b.dataset.who]) rs.push(bodyOf(b.dataset.who));
+    if (!rs.length) return null;
+    const l = Math.min(...rs.map((r) => r.left)), t = Math.min(...rs.map((r) => r.top));
+    return new DOMRect(l, t, Math.max(...rs.map((r) => r.right)) - l, Math.max(...rs.map((r) => r.bottom)) - t);
+  }
+  if (log) log.plSpeaker = () => { const b = [...overlay.querySelectorAll<HTMLElement>('.pl-bubble')].pop(); return b?.dataset.who && anchors[b.dataset.who] ? bodyOf(b.dataset.who).toJSON() : null; };
   const bubbleAt = (e: Event) => {
     const t = e.target as HTMLElement;
     return t.closest('button') ? null : t.closest<HTMLElement>('.is-say'); // a button in a bubble is its own
   };
   root.addEventListener('click', (e) => { const b = bubbleAt(e); if (b) lines.get(b)?.(); });
-  root.addEventListener('keydown', (e) => {
-    const b = e.key === 'Enter' || e.key === ' ' ? bubbleAt(e) : null;
-    if (b) { e.preventDefault(); lines.get(b)?.(); }
-  });
 
   /* ----------------------------------------------------------- stage */
   let anchors: Anchors['anchors'] = {};
@@ -360,7 +410,7 @@ export function mount(root: HTMLElement) {
 
   /** The people a step brings to the counter, first in line first. */
   function counterPeople(s: any): string[] {
-    if (s.type === 'present' || s.type === 'bubble') {
+    if (s.moment) {
       const m = data.moments[s.moment];
       return m.set === 'counter' ? m.actors.filter((a) => a.who !== KEEPER_ID).map((a) => a.who) : [];
     }
@@ -371,6 +421,9 @@ export function mount(root: HTMLElement) {
   /** A shop scene's people, with the line behind them. */
   function crowd(set: string, actors: ActorState[]): ActorState[] {
     if (set !== 'counter') return actors;
+    // a moment that says where everybody stands (a family in the shop) has no line behind it
+    const m = data.steps[at]?.moment && data.moments[data.steps[at].moment];
+    if (m && m.actors.every((a: MActor) => a.who === KEEPER_ID || a.at !== undefined)) return actors;
     const line: string[] = [], here = actors.map((a) => a.who), gap = lineGap();
     const add = (who: string) => { if (!here.includes(who) && !line.includes(who)) line.push(who); };
     (ownLine ?? data.steps.slice(at + 1, sectionEnd(at)).flatMap(counterPeople)).forEach(add);
@@ -379,10 +432,76 @@ export function mount(root: HTMLElement) {
     return [...actors, ...line.map((who, i): ActorState => ({ who, at: rear - gap * (i + 1), look: 'right' })).filter((a) => a.at > OFF.left)];
   }
   function paint(spec: SceneSpec, title = '') {
+    lift();
     const actors = crowd(spec.set, spec.actors ?? []);
     const r = art.show({ ...spec, actors }, title);
     note(spec.set, actors);
     anchors = r.anchors;
+    uncover();
+  }
+
+  /* ------------------------------------------------ from scene to scene */
+  // a layer of white over the picture and its bubbles
+  const veil = document.createElement('div');
+  veil.className = 'pl-veil';
+  stage.append(veil);
+  let white = false, rising: Promise<void> = Promise.resolve();
+  /** The picture goes white. Whatever is shown next (paint, walk) comes up out of it by itself. */
+  async function whiteOut(ms = 300) {
+    if (REDUCE) return;
+    white = true;
+    veil.style.transitionDuration = `${ms}ms`;
+    veil.classList.add('is-on');
+    await run.read(ms + 40);
+  }
+  /** Out of the white, once the new picture has been drawn. */
+  function lift() {
+    if (!white) return;
+    white = false;
+    rising = new Promise<void>((res) => requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!white) { veil.style.transitionDuration = '260ms'; veil.classList.remove('is-on'); }
+      setTimeout(res, 190);
+    })));
+  }
+  /** Settles when the scene can be seen: bubbles and voices wait for this. */
+  const seen = () => run.until(rising);
+
+  /** (A new step type needs its case here.) Where a step is, and with whom, as a key: two steps with the same key are one scene. At the counter and in the aisle people walk in and out, so it is one scene whoever is there. */
+  function sceneOf(i: number): { set: SetName; key: string } {
+    const s = data.steps[i], as = (set: SetName, ...with_: unknown[]) => ({ set, key: [set, ...(['counter', 'aisle'].includes(set) ? [] : with_)].join(' ') });
+    if (!s) return as('boardwalk', 'end');
+    switch (s.type) {
+      case 'phase': return sceneOf(i + 1);
+      case 'present': case 'bubble': case 'scene': { const m = data.moments[s.moment]; return as(m.set, ...m.actors.map((a) => a.who)); }
+      case 'flavor-meet': case 'flavor-name': return as('plain', s.flavor, ...s.cast);
+      case 'word-meet': case 'word-name': case 'build': return as('plain', s.pic, s.who);
+      case 'start-meet': case 'start-name': return as(startFrame(s.start) ? 'boardwalk' : 'plain', JSON.stringify([s.start, s.who, s.pics ?? s.pic]));
+      case 'match': return as(s.set ?? 'boardwalk', JSON.stringify(s.items));
+      case 'tell': case 'judge': return as('aisle');
+      default: return as('counter');
+    }
+  }
+  /** The scene that is up. */
+  let scene = 'cover';
+  const moves = (to: number) => sceneOf(to).key !== scene || (floor.set !== '' && floor.set !== sceneOf(to).set);
+  /** Have the sets of the coming steps painted before they are needed. */
+  const treatFlavor = (t: string) => parseTreat(t)?.flavors[0] ?? (t === 'sprinkles' ? 'vanilla' : undefined);
+  function paintAhead() {
+    const all = new Map<string, { set: SetName; flavor?: string }>();
+    for (let i = at; i <= total && all.size < 4; i++) {
+      const { set } = sceneOf(i), s = data.steps[i], flavor = set === 'plain' ? s.flavor ?? (s.pic ?? s.pics ? treatFlavor(s.pic ?? s.pics[0]) : undefined) : undefined;
+      all.set(`${set} ${flavor}`, { set, flavor });
+    }
+    art.preload([...all.values()]);
+  }
+
+  /** The cover picture lies over the canvas until the first picture is on it. */
+  let cover = host.querySelector<HTMLElement>('.pl-cover');
+  function uncover() {
+    const c = cover;
+    if (!c) return;
+    cover = null;
+    void art.ready().then(() => requestAnimationFrame(() => requestAnimationFrame(() => { c.classList.add('is-gone'); setTimeout(() => c.remove(), 300); })));
   }
   /** Pleased: a hop, but the moose only ever smiles. */
   const cheer = (who: string, how: 'hop' | 'smile' = 'hop') => art.cheer(who, who === KEEPER_ID ? 'smile' : how);
@@ -390,7 +509,6 @@ export function mount(root: HTMLElement) {
   /** A framed line's bubble icon, for the bubble's leading edge ('' if the line has no frame). */
   const frameIcon = (f: Frame | null | undefined) =>
     f && data.frameIcons[f] ? `<span class="pl-frame" data-frame="${f}" aria-hidden="true">${data.frameIcons[f]}</span>` : '';
-  const patternIcon = () => frameIcon(data.pattern?.frame);
 
   /**
    * Absolutely place an overlay element so its tail tip sits on (ax, ay). data-side puts it
@@ -429,25 +547,67 @@ export function mount(root: HTMLElement) {
   function layout() {
     const bs = [...overlay.querySelectorAll<HTMLElement>('[data-ax]:not(.is-away)')];
     bs.forEach((b) => { b.style.marginBottom = ''; place(b); });
+    // (offsets: where they are once they have popped up, whatever size the scene is drawn at)
+    const box = (b: HTMLElement) => ({ l: b.offsetLeft, r: b.offsetLeft + b.offsetWidth, t: b.offsetTop, b: b.offsetTop + b.offsetHeight });
     for (let i = bs.length - 1; i > 0; i--) {
-      const later = bs[i].getBoundingClientRect();
+      const later = box(bs[i]);
       for (let j = 0; j < i; j++) {
-        const r = bs[j].getBoundingClientRect();
-        const overlapX = r.left < later.right && later.left < r.right;
-        const overlapY = r.top < later.bottom && later.top < r.bottom;
-        if (overlapX && overlapY) bs[j].style.marginBottom = `calc(0.9em + ${later.bottom - r.top + 6}px)`;
+        const r = box(bs[j]);
+        if (r.l >= later.r || later.l >= r.r || r.t >= later.b || later.t >= r.b) continue;
+        // up out of its way, but never off the top: in a small picture they may touch
+        const own = parseFloat(getComputedStyle(bs[j]).marginBottom);
+        bs[j].style.marginBottom = `${own + Math.min(r.b - later.t + 6, Math.max(0, r.t - 2))}px`;
       }
     }
     const trail = () => overlay.querySelectorAll<HTMLElement>('.pl-thought').forEach(puffs);
     trail();
-    setTimeout(trail, 260); // a lifted bubble glides there
   }
   new ResizeObserver(() => layout()).observe(stage);
+
+  /* ---------------------------------------------- the typewriter's room */
+  /** The machine that is up, and the size it has (until there has been one: about what the styles make it). */
+  let tw: ReturnType<typeof createTypewriter> | null = null;
+  let room: { w: number; h: number } | null = null;
+  /**
+   * While a step is typed, the scene draws back so that the machine covers nobody: smaller above
+   * it, or beside it in a low window. On a tall screen it is under the scene anyway. Only a transform:
+   * another size would have the stage paint its sets again.
+   */
+  function fit() {
+    const on = root.dataset.mode === 'type' && matchMedia('(min-aspect-ratio: 11/10)').matches;
+    let to = '', shift = '';
+    if (on) {
+      const key = Math.min(46.4, Math.max(30.4, Math.min(innerWidth * 0.09, innerHeight * 0.05)));
+      const { w, h } = room ?? { w: key * 10.9, h: key * 6 };
+      const sw = stage.offsetWidth, sh = stage.offsetHeight, across = root.parentElement!.clientWidth, down = root.clientHeight - stage.offsetTop;
+      const over = Math.min(1, (down - h - 8) / sh), beside = Math.min(1, down / sh, (across - w - 40) / sw);
+      if (beside > over * 1.15) {
+        const left = (across - (sw * beside + 16 + w)) / 2;      // the two, centred as one
+        to = `translateX(${left - (across - sw) / 2}px) scale(${beside})`;
+        shift = `${left + sw * beside + 16 + w / 2 - across / 2}px`;
+      } else to = `translateX(${(sw * (1 - over)) / 2}px) scale(${over})`;
+    }
+    stage.style.transform = to;
+    below.style.translate = shift;
+  }
+  addEventListener('resize', () => { room = tw && { w: tw.el.offsetWidth, h: tw.el.offsetHeight }; fit(); });
+  /** The answer typed on the machine, any of `answers`. Resolves with which one it was; the machine stays, finished, until the dock is cleared. */
+  function type(answers: string[], onWords: (words: string[]) => void) {
+    return run.promise<number>((res) => {
+      const m = createTypewriter(below, { answers, sounds: typewriterSounds(tone), signal: run.signal, onWords, onDone: (r) => res(r.index) });
+      tw = m;
+      run.end(() => { if (tw === m) tw = null; });
+      room = { w: m.el.offsetWidth, h: m.el.offsetHeight };
+      fit();
+      grabFocus(m.el);
+    });
+  }
 
   function speech(who: string, html: string, cls = '', at: { side?: Side; gap?: number } = {}) {
     const a = anchors[who];
     const b = document.createElement('div');
     b.className = `pl-bubble ${cls}`;
+    b.dataset.who = who;
     b.dataset.ax = String(a.x);
     b.dataset.ay = String(a.y);
     if (at.side) { b.dataset.side = at.side; b.dataset.gap = String(at.gap ?? 0); }
@@ -484,7 +644,7 @@ export function mount(root: HTMLElement) {
     el.append(b);
     // a bubble at the edge of the picture: pull the thumb back inside it (offsets, since both are still popping up)
     const past = el.offsetLeft + el.clientLeft + b.offsetLeft + b.offsetWidth - overlay.clientWidth + 2;
-    if (past > 0) { b.style.marginRight = past + 'px'; b.style.marginTop = '-0.4em'; } // and up, off the words
+    if (past > 0) { b.style.marginRight = past + 'px'; b.style.marginTop = '-1.4em'; } // and up, off the words
     tone([784, 988, 1319], 0.085, 'triangle', 0.08);
   }
   const shake = (el: Element) => {
@@ -505,12 +665,21 @@ export function mount(root: HTMLElement) {
    */
   async function walk(set: SetName, others: ActorState[], movers: Mover[], title = '') {
     if (REDUCE || !movers.length) { paint({ set, actors: others }, title); return; }
+    lift();
+    uncover();
     note(set, [...others, ...movers.filter((m) => m.to > 0 && m.to < W).map((m) => ({ ...m.actor, at: m.to }))]);
     await run.until(art.walk(set, others, movers, title));
     await run.wait(120);
   }
-  /** For people on their way out: give it a head start, but nobody waits for the last of them to be gone. */
-  const parting = (p: Promise<void>, ms = 1700) => { quiet(p); return Promise.race([p, run.wait(ms)]); };
+  /** For people on their way out: give it a head start, but nobody waits for the last of them to be gone. Before a change of scene, it's over while they are still moving. */
+  async function parting(p: Promise<void>, ms = 1700) {
+    quiet(p);
+    let over = false;
+    p.then(() => { over = true; }, () => { over = true; });
+    const fades = !REDUCE && moves(next), end = performance.now() + (REDUCE ? Math.min(ms, 350) : ms);
+    await run.read(60);
+    while (!over && performance.now() < end && !(fades && art.left() < 0.45)) await run.read(40);
+  }
   const customers = (list: Iterable<ActorState>) => [...list].filter((a) => a.who !== KEEPER_ID).sort((a, b) => b.at - a.at);
   /** Someone on their way out, wearing how it went. */
   const going = (a: ActorState): Mover => ({ actor: { ...a, mood: a.face === 'accepting' || a.mood === 'sad' ? undefined : 'joy' }, from: a.at, to: OFF.right });
@@ -523,7 +692,7 @@ export function mount(root: HTMLElement) {
   async function flow(actors: ActorState[], title = '') {
     const all = crowd('counter', actors), here = floor.set === 'counter' && customers(floor.who.values()).length > 0;
     clearOverlay();
-    if (jumped || data.steps[at - 1]?.type === 'chain') { jumped = false; paint({ set: 'counter', actors }, title); await run.wait(150); return; } // (the picture is drawn a tick later than the bubbles)
+    if (jumped || data.steps[at - 1]?.type === 'chain') { jumped = false; paint({ set: 'counter', actors }, title); await seen(); return; }
     const still: ActorState[] = [], movers: Mover[] = [];
     for (const a of all) {
       const was = here ? floor.who.get(a.who) : undefined;
@@ -549,10 +718,13 @@ export function mount(root: HTMLElement) {
   /** The aisle with everybody in their place; `now` is the one speaking, as they are at the moment. */
   function aisleScene(now?: ActorState): ActorState[] {
     if (data.steps[at].type === 'chain') return [AISLE_KEEPER, { ...now!, at: SOLO_AT }]; // the customer we followed here
-    const all = aisleSteps(), xs = GEOM.aisle.spotsFor!(all.length).map(N).sort((a, b) => b - a);
-    return [AISLE_KEEPER, ...all.map(({ s, i }, k): ActorState => i === at && now
+    const all = aisleSteps(), by = all.find(({ s }) => s.by)?.s.by as string | undefined;
+    const xs = GEOM.aisle.spotsFor!(all.length + (by ? 1 : 0)).map(N).sort((a, b) => b - a);
+    // whoever got it for them stands at the head of the line, looking back at the children
+    const mom: ActorState[] = by ? [{ who: by, at: xs.shift()!, look: 'left', face: 'big-smile' }] : [];
+    return [AISLE_KEEPER, ...mom, ...all.map(({ s, i }, k): ActorState => i === at && now
       ? { ...now, at: xs[k] }
-      : { who: s.customer, at: xs[k], look: 'right', pose: 'hold', holds: s.has, face: i < at && outcome(s.has, s.wanted) === 'end-up' ? 'accepting' : undefined })];
+      : { who: s.customer, at: xs[k], look: 'right', pose: 'hold', holds: s.has, face: i < at && wentWrong(s) ? 'accepting' : undefined })];
   }
   const SOLO_AT = N(GEOM.aisle.spotsFor!(1)[0]);
   /** Everyone comes from the counter in single file, the one who speaks first in front, and each stops at their place. */
@@ -771,309 +943,46 @@ export function mount(root: HTMLElement) {
 
   /* ----------------------------------------------- blanks in a bubble */
 
-  /** An empty bubble's blanks, one for each of `labels`, as wide as its word; the next to fill is active. */
-  function blanks(el: HTMLElement, labels: string[], again?: HTMLElement) {
+  /** An empty bubble's blanks, one for each of `labels`, as wide as its word; the next to fill is active. given: blanks (by number) that are written already. */
+  function blanks(el: HTMLElement, labels: string[], again?: HTMLElement, given: number[] = []) {
     el.innerHTML = `<span class="pl-slots">${labels.map((l) => `<span class="pl-slot" style="--n:${split(l).filter((c) => !PUNCT.test(c)).length}"></span>`).join('')}</span>`;
     if (again) el.append(again);
-    const els = [...el.querySelectorAll<HTMLElement>('.pl-slot')], full = labels.map(() => false);
+    const els = [...el.querySelectorAll<HTMLElement>('.pl-slot')], full = labels.map(() => false), mine = labels.flatMap((_, i) => (given.includes(i) ? [] : [i]));
+    const write = (i: number, text: string) => { full[i] = true; els[i].classList.add('is-filled'); els[i].innerHTML = `<span class="pl-cl">${esc(text)}</span>`; };
+    given.forEach((i) => write(i, labels[i]));
     const aim = () => { els.forEach((s, i) => s.classList.toggle('is-active', i === full.indexOf(false))); layout(); };
     aim();
     return {
       els,
       /** The blanks still open, in order. */
       open: () => labels.flatMap((_, i) => (full[i] ? [] : [i])),
-      fill(i: number, text: string) {
-        full[i] = true;
-        els[i].classList.add('is-filled');
-        els[i].innerHTML = `<span class="pl-cl">${esc(text)}</span>`;
+      /** The words so far, from the first: what is being typed. */
+      show(words: string[]) {
+        mine.forEach((i, k) => { if (k < words.length) return write(i, words[k]); full[i] = false; els[i].classList.remove('is-filled'); els[i].innerHTML = ''; });
         aim();
       },
+      fill(i: number, text: string) { write(i, text); aim(); },
     };
   }
-  /** Fill a bubble's blanks with word tiles. fits: may this tile go there? Resolves with the tiles' keys, in order. */
-  function fillByTiles(el: HTMLElement, b: ReturnType<typeof blanks>, items: { key: string; label: string }[], fits: (key: string, i: number) => boolean) {
+  /** Fill a bubble's blanks with word tiles. fits: may this tile go there, with those already `got`? Resolves with the tiles' keys, in order. */
+  function fillByTiles(el: HTMLElement, b: ReturnType<typeof blanks>, items: { key: string; label: string }[], fits: (key: string, i: number, got: string[]) => boolean) {
     return run.promise<string[]>((res) => {
       const got: string[] = [];
+      const waits = () => {
+        const left = items.filter((x) => !got.includes(x.key)), i = b.open()[0];
+        ask({ tile: left.find((x) => fits(x.key, i, got))?.key, wrong: left.find((x) => !b.open().some((j) => fits(x.key, j, got)))?.key });
+      };
       const bank = tileBank(shuffle(items), () => b.open().map((i) => ({ el: b.els[i] })), (key, on) => {
         // the blank it was dropped on, else the next one
-        const i = [b.els.indexOf(on as HTMLElement), b.open()[0]].find((j) => j >= 0 && fits(key, j));
+        const i = [b.els.indexOf(on as HTMLElement), b.open()[0]].find((j) => j >= 0 && fits(key, j, got));
         if (i === undefined) { shake(el); return false; }
         got[i] = key;
         b.fill(i, items.find((x) => x.key === key)!.label);
         click();
-        if (!b.open().length) { bank.el.remove(); res(got); }
+        if (!b.open().length) { ask(null); bank.el.remove(); res(got); } else waits();
         return true;
       });
-    });
-  }
-
-  /* ---------------------------------------------------- letter board */
-
-  /**
-   * The tray's letters, bare and sorted like a letter box: enough to spell `base`
-   * plus any one of `words` (so a wrong order can really be spelled), and a few strays.
-   */
-  function supplyFor(words: string[], base = '') {
-    const most = new Map<string, number>();
-    for (const w of words) {
-      const n = new Map<string, number>();
-      for (const c of bareLetters(w)) n.set(c, (n.get(c) ?? 0) + 1);
-      for (const [c, k] of n) most.set(c, Math.max(most.get(c) ?? 0, k));
-    }
-    const bag = bareLetters(base);
-    for (const [c, k] of most) for (let i = 0; i < k; i++) bag.push(c);
-    const strays = shuffle(ALPHABET.filter((c) => !bag.includes(c)));
-    bag.push(...strays.slice(0, Math.max(3, Math.round(bag.length * 0.3))));
-    return bag.sort((a, b) => a.localeCompare(b));
-  }
-
-  /** want: the bare letter a square takes; proper: the same letter in the word's own spelling */
-  type Slot = { el: HTMLElement; want: string | null; proper: string; tile: HTMLButtonElement | null; locked: boolean; free: boolean; word: number };
-  interface BoardSpec {
-    /** Fixed rows spell a known answer (one slot per letter). A free row takes up to `free` letters, any word. */
-    rows: ({ text: string } | { free: number })[];
-    supply: string[];
-    /** A word of the fixed rows is right (counted from 0 across them): the bubble above can show it. */
-    onWord?: (i: number) => void;
-    /**
-     * Free boards are submitted with the bell, as bare letters. Return the word's proper spelling
-     * when the board is done, or null to leave it up; hint() ghosts a word into the free row.
-     */
-    onSubmit?: (freeText: string, hint: (word: string) => void) => Promise<string | null>;
-  }
-  /** The spelling board and its tray of letters. Resolves when the answer is up. */
-  function letterBoard(spec: BoardSpec) {
-    return run.promise<void>((resolve) => {
-      const wrap = document.createElement('div');
-      wrap.className = `pl-boardwrap ${BOARD_LOOK === 'tiles' ? 'is-tiles' : 'is-felt'}`;
-      const board = document.createElement('div');
-      board.className = 'pl-board';
-      board.setAttribute('role', 'group');
-      board.setAttribute('aria-label', 'Letter board');
-      const felt = document.createElement('div');
-      felt.className = 'pl-felt';
-      board.append(felt);
-      const slots: Slot[] = [];
-      let words = 0;
-      const told = new Set<number>();
-      const hasFree = spec.rows.some((r) => 'free' in r);
-      for (const row of spec.rows) {
-        const r = document.createElement('div');
-        r.className = 'pl-groove';
-        if ('free' in row) {
-          r.classList.add('is-free');
-          for (let i = 0; i < row.free; i++) {
-            const s = document.createElement('span');
-            s.className = 'pl-slot';
-            r.append(s);
-            slots.push({ el: s, want: null, proper: '', tile: null, locked: false, free: true, word: -1 });
-          }
-        } else {
-          for (const word of row.text.split(/\s+/)) {
-            const wd = document.createElement('span');
-            wd.className = 'pl-word';
-            for (const ch of split(word)) {
-              const s = document.createElement('span');
-              if (PUNCT.test(ch)) {
-                s.className = 'pl-slot is-fixed';
-                s.innerHTML = `<span class="pl-lt ${BOARD_LOOK === 'tiles' ? 'is-punct' : LT_CLASS} is-placed is-locked">${esc(ch)}</span>`;
-              } else {
-                s.className = 'pl-slot';
-                slots.push({ el: s, want: bare(ch), proper: cap(ch), tile: null, locked: false, free: false, word: words });
-              }
-              wd.append(s);
-            }
-            r.append(wd);
-            words++;
-          }
-        }
-        felt.append(r);
-      }
-      const tray = document.createElement('div');
-      tray.className = 'pl-tray';
-      tray.setAttribute('aria-label', 'Letters');
-      wrap.append(board, tray);
-      let bell: HTMLButtonElement | null = null;
-      if (hasFree) {
-        bell = document.createElement('button');
-        bell.className = 'pl-bell';
-        bell.innerHTML = icon('bell');
-        bell.setAttribute('aria-label', 'Ring the bell');
-        wrap.append(bell);
-      }
-      below.append(wrap);
-
-      let busy = false, misses = 0;
-      const home = new Map<HTMLButtonElement, HTMLElement>();
-      const fixed = slots.filter((s) => !s.free), free = slots.filter((s) => s.free);
-      const slotOf = (el: Element) => slots.find((s) => s.el === el);
-      const nextEmpty = () => fixed.find((s) => !s.tile) ?? free.find((s) => !s.tile);
-
-      const toTray = (t: HTMLButtonElement) => {
-        const s = slots.find((x) => x.tile === t);
-        if (s) s.tile = null;
-        t.classList.remove('is-placed', 'is-wrong');
-        tilt(t, 1.5, 0);
-        home.get(t)!.append(t);
-        packFree();
-      };
-      const toSlot = (t: HTMLButtonElement, s: Slot) => {
-        if (s.locked) return;
-        if (s.tile && s.tile !== t) toTray(s.tile);
-        const prev = slots.find((x) => x.tile === t);
-        if (prev) prev.tile = null;
-        s.tile = t;
-        s.el.append(t);
-        t.classList.add('is-placed');
-        tilt(t, 5, 2);
-        click();
-        packFree();
-        changed();
-      };
-      // a free row has no gaps: letters slide left
-      function packFree() {
-        const tiles = free.map((s) => s.tile).filter(Boolean) as HTMLButtonElement[];
-        free.forEach((s, i) => { s.tile = tiles[i] ?? null; if (s.tile) s.el.append(s.tile); });
-      }
-      function changed() {
-        if (!hasFree && fixed.every((s) => s.tile)) {
-          busy = true;
-          run.later(() => quiet(check()), 320);
-        }
-      }
-      function ghosts(all: boolean) {
-        for (const s of fixed) {
-          if (s.locked) continue;
-          s.el.dataset.ghost = s.want!;
-          if (!all) break;
-        }
-      }
-      /** The finished word's tile, in its proper spelling. */
-      function settle(s: Slot) {
-        const t = s.tile!;
-        if (s.proper !== t.dataset.ch) {
-          t.firstChild!.textContent = s.proper;
-          t.classList.add('is-marked');
-        }
-        pop(t);
-      }
-      const hint = (word: string) => split(bare(word)).forEach((c, i) => { if (free[i]) free[i].el.dataset.ghost = c; });
-      async function check() {
-        let wrong = 0;
-        for (const s of fixed) {
-          if (!s.tile) { wrong++; continue; }
-          if (s.tile.dataset.ch === s.want) {
-            s.locked = true;
-            s.tile.classList.add('is-locked');
-            s.el.classList.add('is-locked');
-            delete s.el.dataset.ghost;
-          } else {
-            wrong++;
-            s.tile.classList.add('is-wrong');
-          }
-        }
-        for (let i = 0; i < words; i++) if (!told.has(i) && fixed.every((s) => s.word !== i || s.locked)) { told.add(i); spec.onWord?.(i); }
-        if (wrong) {
-          bonk();
-          shake(board);
-          misses++;
-          await run.wait(450);
-          for (const s of fixed) if (s.tile && !s.locked) toTray(s.tile);
-          if (misses >= 2) ghosts(misses >= 3);
-          busy = false;
-          return;
-        }
-        if (hasFree) {
-          const text = free.map((s) => s.tile?.dataset.ch ?? '').join('');
-          if (!text) { shake(board); busy = false; return; }
-          const word = await spec.onSubmit!(text, hint);
-          if (word === null) { busy = false; return; }
-          split(cap(word)).forEach((c, i) => (free[i].proper = c));
-        }
-        // done: in reading order, every letter gives a little press and takes on the marks of the proper spelling
-        keys.stop();
-        const marked = slots.some((s) => s.tile && s.proper !== s.tile.dataset.ch);
-        slots.forEach((s, i) => s.tile && run.later(() => settle(s), i * 60));
-        await run.read(slots.length * 60 + (marked ? 1300 : 500));
-        wrap.remove();
-        resolve();
-      }
-
-      // the tray: one compartment per letter, so an empty compartment shows where a letter lives
-      // (a drop anywhere on the board, or a square and a half from it, goes to the nearest open square)
-      const reach = Math.max(40, (slots[0]?.el.offsetWidth ?? 40) * 1.5);
-      for (const ch of spec.supply) {
-        const cell = document.createElement('span');
-        cell.className = 'pl-cell';
-        const t = document.createElement('button');
-        t.className = `pl-lt ${LT_CLASS}`;
-        t.dataset.ch = ch;
-        t.textContent = ch;
-        if (BOARD_LOOK === 'tiles') {
-          t.insertAdjacentHTML('beforeend', `<span class="pl-pts" aria-hidden="true">${points(ch)}</span>`);
-          tilt(t, 1.5, 0);
-        }
-        t.setAttribute('aria-label', ch);
-        cell.append(t);
-        tray.append(cell);
-        home.set(t, cell);
-        const tap = () => {
-          if (busy) return;
-          const s = slots.find((x) => x.tile === t);
-          if (s) { if (!s.locked) { toTray(t); click(); } return; }
-          const e = nextEmpty();
-          if (e) toSlot(t, e);
-        };
-        draggable(t, {
-          targets: () => slots.filter((s) => !s.locked).map((s) => ({ el: s.el })),
-          field: () => board,
-          reach,
-          can: () => !busy && !slots.find((x) => x.tile === t)?.locked,
-          tap,
-          drop: (target, ghost) => {
-            ghost.remove();
-            const s = slotOf(target);
-            if (busy || !s || s.locked) return;
-            if (s.free && !s.tile) toSlot(t, free.find((x) => !x.tile) ?? s);
-            else toSlot(t, s);
-          },
-          // a placed tile dragged off the board goes back to the rack
-          miss: (ghost) => {
-            if (slots.some((x) => x.tile === t)) { ghost.remove(); toTray(t); click(); }
-            else quiet(flyBack(ghost, t));
-          },
-        });
-      }
-
-      // a physical keyboard types too: a key, accented or not, picks its bare letter from the tray
-      const keys = new Run(run);
-      const onKey = (e: KeyboardEvent) => {
-        if (busy || e.ctrlKey || e.metaKey || e.altKey) return;
-        if ((e.target as HTMLElement)?.closest?.('input, textarea')) return;
-        if (e.key === 'Backspace') {
-          const last = [...slots].reverse().find((s) => s.tile && !s.locked);
-          if (last) { e.preventDefault(); toTray(last.tile!); click(); }
-          return;
-        }
-        // on one of the lesson's other buttons, Enter presses that button
-        if (e.key === 'Enter' && (e.target as HTMLElement)?.closest?.('.pl-top, .pl-see, .is-say')) return;
-        if (e.key === 'Enter' && bell) { e.preventDefault(); bell.click(); return; }
-        if (e.key.length !== 1 || !/\p{L}/u.test(e.key)) return;
-        const k = bare(e.key);
-        const t = [...tray.querySelectorAll<HTMLButtonElement>('.pl-lt')].find((x) => x.dataset.ch === k);
-        const s = nextEmpty();
-        if (t && s) { e.preventDefault(); toSlot(t, s); }
-      };
-      keys.on(document, 'keydown', onKey);
-      bell?.addEventListener('click', () => {
-        if (busy) return;
-        busy = true;
-        tone([1320, 1980], 0.09, 'sine', 0.05);
-        quiet(check());
-      });
-
-      layout();
-      grabFocus(tray.querySelector<HTMLElement>('.pl-lt'));
+      waits();
     });
   }
 
@@ -1088,33 +997,48 @@ export function mount(root: HTMLElement) {
     let place = 0;
     const st: ActorState[] = m.actors.map(({ enter, exit, thinks, at: x, ...a }) => ({
       ...a,
-      ...(thinks ? { mood: 'think', look: a.look ?? 'up-right' } : {}),
+      // (author, 2026-12-29: whoever let someone go first waits with a plain smile, and no thought bubble)
+      ...(thinks ? { mood: undefined, look: a.look ?? 'right' } : {}),
       at: x ?? (a.who === KEEPER_ID ? KEEPER.at : CUSTOMER_AT - lineGap() * place++),
     }));
     for (let k = 0; k <= i; k++) {
-      const { who, say, frame, subject, before = [], ...over } = m.lines[k];
+      const { who, say, frame, subject, wants, before = [], ...over } = m.lines[k];
       const part = k === i && upTo !== undefined;
       for (const b of part ? before.slice(0, upTo) : before) {
         const a = st.find((x) => x.who === b.who)!;
-        if (b.do === 'serve') Object.assign(a, { holds: b.holds, pose: 'hold', mood: 'glee', look: 'right' });
+        if (b.do === 'serve') {
+          Object.assign(a, { holds: b.holds, pose: 'hold', look: 'right' }, b.wrong ? TAKEN_ABACK : { mood: 'glee' });
+          // (he may have been holding it out since an earlier line)
+          const keeper = st.find((x) => x.who === KEEPER_ID);
+          if (keeper) Object.assign(keeper, { holds: undefined, pose: undefined });
+        }
         if (b.do === 'decide') Object.assign(a, { mood: undefined, look: 'right' });
+        if (b.do === 'go') Object.assign(a, { at: b.to, look: b.look, mood: undefined, face: undefined, pose: a.holds ? 'hold' : undefined });
+        if (b.do === 'hand' || b.do === 'swap') {
+          const o = st.find((x) => x.who === (b.do === 'hand' ? b.to : b.with))!, [mine, theirs] = [a.holds, o.holds];
+          const after = (x: ActorState, holds: string | undefined, other: ActorState) => Object.assign(x, { holds, pose: holds ? 'hold' : undefined, look: other.at > x.at ? 'right' : 'left', mood: undefined, face: undefined });
+          after(a, theirs, o);
+          after(o, mine, a);
+          if (b.do === 'hand' && b.wrong) Object.assign(o, TAKEN_ABACK);
+        }
       }
-      if (!part) Object.assign(st.find((x) => x.who === who)!, over);
+      if (!part) Object.assign(st.find((x) => x.who === who)!, over, saysNo(say) && !frame ? SHY : {});
     }
     return st;
   }
+  /** Not what they had asked for. */
+  const TAKEN_ABACK: Partial<ActorState> = { mood: undefined, face: 'surprised' };
+  /** No is said a little apologetically, and still with a smile (author, 2026-12-29). */
+  const SHY: Partial<ActorState> = { mood: undefined, face: 'shy' };
+  const saysNo = (say: string | string[]) => [say].flat()[0] === 'no';
   const ALT: Record<SetName, string> = {
-    street: 'Outside the Tenpenny Creamery, on the wharf', counter: 'Inside the creamery, at the dipping cabinet', aisle: 'Inside the creamery, just past the counter',
+    street: 'Outside the ice cream shop, Ŕlthsné Éaskrií, on the wharf', counter: 'Inside the shop, at the dipping cabinet', aisle: 'Inside the shop, just past the counter',
     boardwalk: 'On the boardwalk, by the sea', plain: 'On plain paper', card: 'A picture',
   };
   const altFor = (m: Moment) => ALT[m.set];
   /** What they already have in hand from the moment before stays there. */
   const keepCones = (set: SetName, list: ActorState[]) =>
     list.map((a) => { const had = floor.set === set ? floor.who.get(a.who)?.holds : undefined; return had && !a.holds && a.who !== KEEPER_ID ? { ...a, holds: had, pose: a.pose ?? 'hold' } : a; });
-  /** Whoever is still making up their mind in this moment, with their dots. */
-  function ponderers(m: Moment, i: number) {
-    for (const a of m.actors) if (a.thinks && !m.lines.slice(0, i + 1).some((l) => l.before?.some((b) => b.do === 'decide' && b.who === a.who))) thought(a.who, DOTS, '', 'left', -30);
-  }
   /** Play a beat. Handing something over that they already hold (a drill on the same moment) is skipped. */
   async function beat(m: Moment, i: number, k: number) {
     const b = m.lines[i].before![k];
@@ -1123,11 +1047,19 @@ export function mount(root: HTMLElement) {
     clearOverlay();
     if (b.do === 'serve') {
       paint({ set: m.set, actors: now.map((a) => (a.who === KEEPER_ID ? { ...a, pose: 'offer', holds: b.holds } : a.who === b.who ? { ...a, look: 'right', pose: undefined } : a)) }, title);
-      ponderers(m, i - 1);
       await run.wait(1100);
       paint({ set: m.set, actors: keepCones(m.set, actorsAt(m, i, k + 1)) }, title);
-      ding();
+      if (b.wrong) bonk(); else ding();
       await run.wait(900);
+    } else if (b.do === 'go' || b.do === 'hand' || b.do === 'swap') {
+      paint({ set: m.set, actors: now }, title);
+      await seen();
+      await run.until(b.do === 'go' ? art.stroll(b.who, b.to, b.look) : b.do === 'hand' ? art.handOver(b.who, b.to) : art.swap(b.who, b.with, b.by));
+      note(m.set, art.states()); // before anything asks who holds what
+      paint({ set: m.set, actors: keepCones(m.set, actorsAt(m, i, k + 1)) }, title);
+      if (b.do === 'go') return;
+      if (b.do === 'hand' && b.wrong) bonk(); else ding();
+      await run.wait(b.do === 'swap' ? 700 : 500);
     } else {
       paint({ set: m.set, actors: now.map((a) => (a.who === b.who ? { ...a, mood: 'think', look: 'up-right' } : a)) }, title);
       if (b.do === 'ponder') art.ponder(b.who);
@@ -1149,16 +1081,31 @@ export function mount(root: HTMLElement) {
     if (m.set === 'counter') await flow(keepCones(m.set, actorsAt(m, -1)), altFor(m));
     else jumped = false;
   }
-  const bubbleText = (w: Word) => `<span class="pl-cl">${esc(w.form)}</span>`;
+  /** A word in a bubble; a flavour has a small picture of what it is made of beside it. */
+  const wordSaid = (w: Word, who: string, keys = [w.id]): Said => ({ text: w.form, lead: w.kind === 'flavor' ? ingredientPicture(w.id) : '', keys, who });
+  /** Someone says one word. */
+  const sayWord = (who: string, w: Word, cls = '') => fill(speech(who, '', cls), wordSaid(w, who));
   /** A moment line's bubble: the frame icon (if any), then the words. */
-  const lineText = (l: Line) => frameIcon(l.frame) + bubbleText(W_(l.say));
-  /** A moment line's bubble, said again when clicked. */
-  const lineBubble = (l: Line, cls = '') => saying(speech(l.who, lineText(l), cls), [clipOf(l)], l.who);
-  /** A line's own recording (`clip`) if there is one, else the word's. */
-  const clipOf = (l: Line) => (l.clip && audioFor(l.clip, l.who) ? l.clip : l.say);
+  const lineSaid = (l: Line): Said => {
+    const w = l.text ? null : wordSaid(W_(l.say as string), l.who);
+    return { text: l.text ?? w!.text, lead: frameIcon(l.frame) + (w?.lead ?? ''), keys: clipsOf(l), who: l.who };
+  };
+  const lineBubble = (l: Line, cls = '') => fill(speech(l.who, '', cls, cls === 'is-dim' ? {} : beside(l.who, l.wants)), lineSaid(l));
+  /** The line before goes if it would lie over the face of the one who speaks now. */
+  function offFace(who: string) {
+    const d = overlay.querySelector<HTMLElement>('.pl-bubble.is-dim'), a = anchors[who], k = stage.clientWidth / W;
+    if (!d || !a) return;
+    const x = a.head.x * k, y = a.head.y * k, r = a.headHalf * k * 0.8;
+    if (d.offsetLeft < x + r && d.offsetLeft + d.offsetWidth > x - r && d.offsetTop < y + r && d.offsetTop + d.offsetHeight > y - r) d.remove();
+  }
+  /** A line's recordings: its own (`clip`) if there is one, else the word's; a sentence has several. */
+  const clipsOf = (l: Line) => l.clips ?? [l.clip && audioFor(l.clip, l.who) ? l.clip : (l.say as string)];
 
+  /** A moment played through. asks (a scene): the lines the learner says. */
   async function present(s: any) {
-    const m = data.moments[s.moment], cut = jumped;
+    const asks: any[] = s.asks ?? [];
+    const m = data.moments[s.moment], hello = greeting, cut = jumped || hello;
+    greeting = false;
     await gather(m);
     // people with somewhere to come from walk on first
     const enter = m.actors.filter((a) => a.enter);
@@ -1167,46 +1114,81 @@ export function mount(root: HTMLElement) {
       const start = actorsAt(m, -1), comes = start.filter((a) => enter.some((e) => e.who === a.who));
       await walk(m.set, start.filter((a) => !comes.includes(a)), comes.map((a) => ({ actor: a, from: OFF[enter.find((e) => e.who === a.who)!.enter!], to: a.at })), altFor(m));
     }
-    for (let i = 0; i < m.lines.length; i++) {
+    // two people who say the same thing say it together
+    const [one, two] = m.lines, both = !asks.length && m.lines.length === 2 && one.say === two.say && !one.before?.length && !two.before?.length;
+    if (both) {
+      paint({ set: m.set, actors: keepCones(m.set, actorsAt(m, 1)) }, altFor(m));
+      await seen();
+      clearOverlay();
+      const bs = [lineBubble(one), lineBubble(two)];
+      bs.forEach(pop);
+      duet(clipsOf(one)[0], one.who, two.who);
+      void acts(one);
+    }
+    for (let i = 0; i < (both ? 0 : m.lines.length); i++) {
       for (let k = 0; k < (m.lines[i].before?.length ?? 0); k++) await beat(m, i, k);
       paint({ set: m.set, actors: keepCones(m.set, actorsAt(m, i)) }, altFor(m));
+      await seen();
       clearOverlay();
-      ponderers(m, i);
       if (i > 0) lineBubble(m.lines[i - 1], 'is-dim');
+      if (m.lines[i].wants) { wish(m.lines[i].who, m.lines[i].wants!); await run.read(700); }
+      const mine = asks.find((a) => a.line === i);
+      if (mine) { await askLine(m, i, mine); continue; }
       const b = lineBubble(m.lines[i]);
+      offFace(m.lines[i].who);
       pop(b);
-      play(clipOf(m.lines[i]), m.lines[i].who);
+      speak(clipsOf(m.lines[i]), m.lines[i].who);
       void acts(m.lines[i]);
-      if (i < m.lines.length - 1) await run.wait(1900);
+      if (i < m.lines.length - 1) { await run.wait(m.lines[i].text ? 2700 : 1900); if (m.lines[i].text) await run.until(voiceDone()); }
     }
-    await nextButton();
-    // the arrow sends off whoever leaves at the end of the scene
+    // the click that began the lesson carries on by itself
+    if (hello) { await run.until(voiceDone()); await run.read(900); }
+    else await nextButton();
+    // whoever leaves at the end of the scene goes now
     const exit = m.actors.filter((a) => a.exit);
     if (exit.length) {
       clearOverlay();
       const end = [...floor.who.values()], goes = end.filter((a) => exit.some((e) => e.who === a.who));
+      // from the street into the shop: through its door
+      if (m.set === 'street' && sceneOf(next).set === 'counter') { await parting(run.until(art.enter(goes.map((a) => a.who), altFor(m))), 6000); return; }
       await parting(walk(m.set, end.filter((a) => !goes.includes(a)), goes.map((a) => ({ actor: { ...a, pose: a.holds ? 'hold' : undefined }, from: a.at, to: OFF[exit.find((e) => e.who === a.who)!.exit!] })), altFor(m)), 2600);
     }
   }
 
-  /**
-   * Have the learner fill a blank bubble with one word (or set phrase): a single tile, or
-   * spelled on the board, word by word.
-   */
+  /** A line of a scene, said by the learner: one word, or a sentence from its words. Then the scene goes on by itself. */
+  async function askLine(m: Moment, i: number, q: { mode: 'drag' | 'type'; options?: string[]; distractors?: string[] }) {
+    const line = m.lines[i], layOut = (mode: string) => { root.dataset.mode = mode; fit(); layout(); };
+    layOut(q.mode);
+    const b = speech(line.who, '', 'is-blank is-you', beside(line.who, line.wants));
+    offFace(line.who);
+    if (!line.text) await askWord(b, W_(line.say as string), q.mode, q.options ?? []);
+    else if (q.mode === 'type') await spell(b, [line.text]);
+    else {
+      const labels = line.text.split(/\s+/), items = [...labels, ...strays(q.distractors ?? [])].map((label, k) => ({ key: `${k}:${label}`, label }));
+      await fillByTiles(b, blanks(b, labels), items, (k, j) => labelOf(k) === labels[j]);
+    }
+    speak(clipsOf(line), line.who);
+    await answered(b, lineSaid(line), () => gladly(m, line, i));
+    await run.until(voiceDone());
+    below.innerHTML = '';
+    layOut('look');
+    if (i < m.lines.length - 1) await run.read(500);
+  }
+
+  /** Have the learner fill a blank bubble with one word (or set phrase): a single tile, or typed. */
   async function askWord(el: HTMLElement, w: Word, mode: 'drag' | 'type', opts: string[]) {
-    if (mode === 'type') await spell(el, w.form.split(/\s+/), w.form);
+    if (mode === 'type') await spell(el, [w.form]);
     else await fillByTiles(el, blanks(el, [w.form]), opts.map((k) => ({ key: k, label: W_(k).form })), (k) => k === w.id);
   }
-  /** Spell out a line on the board; each word shows in the bubble as it comes right. */
-  async function spell(el: HTMLElement, words: string[], text: string, again?: HTMLElement) {
-    const b = blanks(el, words, again);
-    await letterBoard({ rows: [{ text }], supply: supplyFor([text]), onWord: (i) => b.fill(i, words[i]) });
+  /** Type a line, any of `answers`; each word shows in the bubble as it is finished. Resolves with which answer it was. */
+  async function spell(el: HTMLElement, answers: string[], again?: HTMLElement) {
+    const b = blanks(el, answers[0].split(/\s+/), again);
+    return type(answers, (words) => b.show(words));
   }
   /** What was filled in, said: the words, the praise, and whatever the scene does about it. */
-  async function answered(el: HTMLElement, html: string, after: () => void | Promise<unknown>) {
+  async function answered(el: HTMLElement, said: Said, after: () => void | Promise<unknown>) {
     el.classList.remove('is-blank');
-    el.innerHTML = html;
-    layout();
+    fill(el, said);
     pop(el);
     praise(el);
     await run.until(Promise.all([after(), run.read(1500)]));
@@ -1221,20 +1203,21 @@ export function mount(root: HTMLElement) {
   }
 
   async function bubbleDrill(s: any) {
-    const m = data.moments[s.moment], line = m.lines[s.blank], answer = W_(line.say);
+    const m = data.moments[s.moment], line = m.lines[s.blank], answer = W_(line.say as string);
     await gather(m);
     // whoever has an ice cream by now is seen to be handed it
     for (let i = 0; i <= s.blank; i++) for (let k = 0; k < (m.lines[i].before?.length ?? 0); k++) if (m.lines[i].before![k].do === 'serve') await beat(m, i, k);
     paint({ set: m.set, actors: keepCones(m.set, actorsAt(m, s.blank)) }, altFor(m));
+    await seen();
     clearOverlay();
-    ponderers(m, s.blank);
-    if (s.blank > 0) lineBubble(m.lines[s.blank - 1], 'is-dim');
+    // the line before it is heard as well as read
+    const prev = m.lines[s.blank - 1];
+    if (prev) { lineBubble(prev, 'is-dim'); speak(clipsOf(prev), prev.who); }
     const b = speech(line.who, '', 'is-blank');
     // the icon comes with the words: a blank bubble doesn't give the frame away
     await askWord(b, answer, s.mode, s.options ?? others(answer));
-    play(clipOf(line), line.who);
-    saying(b, [clipOf(line)], line.who);
-    await answered(b, lineText(line), () => gladly(m, line, s.blank));
+    speak(clipsOf(line), line.who);
+    await answered(b, lineSaid(line), () => gladly(m, line, s.blank));
   }
   /** The answer and two more of its kind. */
   const others = (w: Word) => [w.id, ...shuffle(Object.values(data.words).filter((x) => x.id !== w.id && x.kind === w.kind)).slice(0, 2).map((x) => x.id)];
@@ -1252,9 +1235,10 @@ export function mount(root: HTMLElement) {
 
   async function flavorMeet(s: any) {
     const w = W_(s.flavor), who = lead(s.cast as string[]);
-    paint({ set: 'plain', actors: tasters(s) }, `Eating ice cream: ${w.gloss}`);
+    paint({ set: 'plain', flavor: s.flavor, actors: tasters(s) }, `Eating ice cream: ${w.gloss}`);
+    await seen();
     clearOverlay();
-    pop(saying(speech(who, bubbleText(w)), [w.id], who));
+    pop(sayWord(who, w));
     play(w.id, who);
     void cheer(who, 'smile');
     await nextButton();
@@ -1263,57 +1247,150 @@ export function mount(root: HTMLElement) {
   /** What is it called? When it's right they all jump and shout it. */
   async function flavorName(s: any) {
     const w = W_(s.flavor), who = lead(s.cast as string[]);
-    paint({ set: 'plain', actors: tasters(s) }, 'Eating ice cream. What is it called?');
+    paint({ set: 'plain', flavor: s.flavor, actors: tasters(s) }, 'Eating ice cream. What is it called?');
+    await seen();
     clearOverlay();
     const b = speech(who, '', 'is-blank');
     await askWord(b, w, s.mode, s.options ?? others(w));
     play(w.id, who);
-    await answered(saying(b, [w.id], who), bubbleText(w), async () => {
+    await answered(b, wordSaid(w, who), async () => {
       for (const x of s.cast) if (x !== who) {
-        const c = saying(speech(x, bubbleText(w), 'is-shout'), [w.id], x);
-        c.style.fontSize = 'clamp(12px, 2.4cqw, 22px)';
+        const c = sayWord(x, w, 'is-shout');
         pop(c);
       }
       await run.until(art.cheerAll(s.cast));
     });
   }
 
-  /** One big bunny with an ice cream (or a cup, or a cone) in the middle of the picture; or, for `pic: sprinkles`, with a heap of them. */
-  function show(s: any, holds = s.pic as string, title = '') {
+  const big = (who: string, holds: string): ActorState[] => [{ who, at: W / 2, look: 'center', pose: 'hold', holds, size: HUGE, centre: 'cone' }];
+  /** One big bunny with an ice cream (or a cup, or a cone) in the middle of the picture; or, for `pic: sprinkles`, with a vanilla cone and sprinkles raining down. */
+  async function show(s: any, holds = s.pic as string, title = '') {
     const loose = holds === 'sprinkles';
-    paint({ set: 'plain', actors: [loose ? { who: s.who, at: W / 2 + 90, look: 'center', size: HUGE } : { who: s.who, at: W / 2, look: 'center', pose: 'hold', holds, size: HUGE, centre: 'cone' }] }, title);
+    paint({ set: 'plain', flavor: treatFlavor(holds), actors: big(s.who, loose ? 'cone:vanilla' : holds) }, title);
+    if (loose) art.rain(true); // (it stops when the scene changes)
+    await seen();
     clearOverlay();
-    if (!loose) return;
-    const p = document.createElement('img');
-    p.className = 'pl-heap';
-    p.src = `${data.base}lessons/icons/frames/sprinkles.png`;
-    p.alt = '';
-    p.draggable = false;
-    p.style.cssText = 'position:absolute;left:24%;top:44%;width:21%;margin:0;pointer-events:none';
-    overlay.append(p);
   }
 
   async function wordMeet(s: any) {
     const w = W_(s.word), t = parseTreat(s.pic);
     // a count: the last scoop drops on as we watch
     if (t && w.kind === 'count') {
-      show(s, treatText({ ...t, flavors: t.flavors.slice(1) }), 'A cone, and another scoop on its way');
+      await show(s, treatText({ ...t, flavors: t.flavors.slice(1) }), 'A cone, and another scoop on its way');
       await run.wait(700);
       await run.until(art.plop(s.who, s.pic));
       click();
-    } else show(s, s.pic, w.gloss);
-    pop(saying(speech(s.who, bubbleText(w)), [w.id], s.who));
+    } else await show(s, s.pic, w.gloss);
+    pop(sayWord(s.who, w));
     play(w.id, s.who);
     await nextButton();
   }
 
   async function wordName(s: any) {
     const w = W_(s.word);
-    show(s, s.pic, 'What is it called?');
+    await show(s, s.pic, 'What is it called?');
     const b = speech(s.who, '', 'is-blank');
     await askWord(b, w, s.mode, s.options ?? others(w));
     play(w.id, s.who);
-    await answered(saying(b, [w.id], s.who), bubbleText(w), () => cheer(s.who, 'smile'));
+    await answered(b, wordSaid(w, s.who), () => cheer(s.who, 'smile'));
+  }
+
+  /* ------------------------------------------- how sentences start */
+
+  /** A start said with one ice cream: its words, and its recordings. */
+  const startOf = (start: Start, pic: string) => startWithEnd(start, parseTreat(pic)!, data.patterns, form);
+  /**
+   * The picture of a start, the same wherever it is taught, so that it becomes familiar. Going ahead
+   * with: empty hands, and the ice cream in their thoughts (thinksOf). Got myself: in hand. Ended up
+   * with: one in hand, another in their thoughts. Got me: in hand, and mom beside them.
+   */
+  function startActors(s: { start?: Start; say?: string; who: string; by?: string }, pic: string, x: number, size: number): ActorState[] {
+    const frame = startFrame(s.start ?? s.say!), holds = frame === 'go-ahead' ? undefined : pic;
+    const me: ActorState = { who: s.who, at: x, look: s.by ? 'right' : 'center', size, holds, pose: holds ? 'hold' : undefined, face: frame === 'end-up' ? 'accepting' : frame === 'go-ahead' ? undefined : 'big-smile' };
+    return [me, ...(s.by ? [{ who: s.by, at: x + MOM_GAP * size, look: 'left', size, face: 'big-smile' } as ActorState] : [])];
+  }
+  const MOM_GAP = 118;
+  /** Where its bubble goes: clear of the ice cream they think of, and of mom's face. */
+  const besideStart = (s: { who: string; by?: string }, wants?: string) => (s.by ? { side: 'left' as Side, gap: -46 } : beside(s.who, wants));
+  const thinksOf = (start: Start, pic: string, wants?: string) => wants ?? (startFrame(start) === 'go-ahead' ? pic : undefined);
+  const startX = (s: any) => (s.by ? W / 2 - 60 : W / 2);
+  const paintStart = (s: any, pic: string, title: string) => paint({ set: 'boardwalk', actors: startActors(s, pic, startX(s), 1.25) }, title);
+
+  /** The same start with two different ends, then alone. The start never moves: only the end and the picture change. */
+  async function startMeet(s: any) {
+    const both = (s.pics as string[]).map((p) => startOf(s.start, p)), { frame } = both[0], who: string = s.who, alt = 'The same words, with two different ice creams';
+    const said = (k: number): Said => ({ text: both[k].text, lead: frameIcon(frame), keys: both[k].clips, who });
+    let b!: HTMLElement;
+    /** The end goes (and with all, whatever stands before the start too). */
+    const fade = (k: number, all: boolean) => [...b.querySelectorAll('.lp-line > span')].forEach((w, i) => {
+      if (i >= both[k].before.length + both[k].words.length || (all && i < both[k].before.length)) w.classList.add('is-ending');
+    });
+    for (const k of [0, 1]) {
+      const pic = s.pics[k] as string, t = parseTreat(pic)!;
+      if (k) fade(0, false);
+      if (frame) {
+        paintStart(s, pic, alt);
+        if (!k) { await seen(); clearOverlay(); }
+        overlay.querySelector('.pl-thought')?.remove();
+        const wants = thinksOf(s.start, pic, s.wants);
+        if (wants) wish(who, wants);
+        await run.read(wants ? 1100 : 700);
+      } else {
+        // the scoop drops into a cup, then onto a cone
+        paint({ set: 'plain', flavor: treatFlavor(s.pics[0]), actors: big(who, `${t.vessel}:`) }, alt);
+        if (!k) { await seen(); clearOverlay(); }
+        await run.read(900);
+        await run.until(art.plop(who, pic));
+        click();
+      }
+      if (!k) {
+        // as wide as the longer of the two, so that the start stays where it is
+        b = speech(who, '', 'is-start', besideStart(s, thinksOf(s.start, pic, s.wants)));
+        const wide = both.map((_, j) => fill(b, said(j)).offsetWidth);
+        b.style.minWidth = `${Math.max(...wide) + 1}px`;
+      }
+      fill(b, said(k));
+      if (k) [...b.querySelectorAll('.lp-line > span')].slice(-both[k].end.length).forEach(pop); else pop(b);
+      const heard = speak(both[k].clips, who);
+      if (frame) quiet(run.until(art.act(who, frame)));
+      await run.read(1500);
+      await run.until(voiceDone());
+      await run.read(heard ? 900 : 1300);
+    }
+    // the end fades away, and what stays is the start
+    fade(1, true);
+    await run.wait(450);
+    b.classList.add('is-alone');
+    const alone = frame ? [START_CLIP[frame]] : [];
+    fill(b, { text: startWords(s.start, data.patterns, form).join(' '), lead: frameIcon(frame), keys: alone, who });
+    b.querySelector('.lp-line')!.insertAdjacentHTML('beforeend', ' <i class="pl-end-line"></i>');
+    layout();
+    pop(b);
+    speak(alone, who);
+    await nextButton();
+  }
+
+  /** The start asked for, with its end written already. */
+  async function startName(s: any) {
+    const st = startOf(s.start, s.pic), { frame } = st, who: string = s.who, wants = thinksOf(s.start, s.pic, s.wants);
+    if (frame) {
+      paintStart(s, s.pic, 'How does it begin?');
+      await seen();
+      clearOverlay();
+      if (wants) { wish(who, wants); await run.read(900); }
+    } else await show(s, s.pic, 'How does it begin?');
+    const b = speech(who, '', 'is-blank', besideStart(s, wants));
+    const labels = [...st.before, ...st.words, ...st.end], from = st.before.length, given = labels.flatMap((_, i) => (i >= from && i < from + st.words.length ? [] : [i]));
+    const empty = blanks(b, labels, undefined, given);
+    if (s.mode === 'type') await type([st.words.join(' ')], (words) => empty.show(words));
+    else await fillByTiles(b, empty, [...st.words, ...strays(s.options ?? [])].map((label, i) => ({ key: `${i}:${label}`, label })), (k, i) => labelOf(k) === labels[i]);
+    speak(st.clips, who);
+    await answered(b, { text: st.text, lead: frameIcon(frame), keys: st.clips, who }, async () => {
+      if (frame) await run.until(art.act(who, frame));
+      if (frame === 'end-up') paintStart(s, s.pic, 'How does it begin?');
+      else await run.until(cheer(who, 'smile'));
+    });
+    await run.until(voiceDone());
   }
 
   /* ----------------------------------------------------------- orders */
@@ -1321,7 +1398,9 @@ export function mount(root: HTMLElement) {
   /** A customer at the cabinet: making up their mind, and with it made up. */
   const thinking = (who: string): ActorState => ({ who, at: CUSTOMER_AT, look: 'up-right', mood: 'think' });
   const decided = (who: string): ActorState => ({ who, at: CUSTOMER_AT, look: 'right', mood: 'happy' });
-  const sentence = (flavorId: string) => `${data.pattern!.form} ${W_(flavorId).form}`;
+  /** "Going ahead with" a flavour: lesson 2's sentence. */
+  const orderSaid = (flavorId: string, who: string): Said => ({ text: sentence(flavorId), lead: frameIcon('go-ahead'), keys: ['pattern-' + flavorId], who });
+  const sentence = (flavorId: string) => `${data.patterns['go-ahead']!.form} ${W_(flavorId).form}`;
 
   const chosen = (treat: string) => `<span class="pl-chosen" data-treat="${treat}">${treatIcon(parseTreat(treat)!, 96).replace("<img ", "<img style=\"width:100%;height:100%;object-fit:contain\" ")}</span>`;
   /**
@@ -1331,8 +1410,9 @@ export function mount(root: HTMLElement) {
    */
   async function decide(r: Run, who: string, reveal?: string, made = false) {
     paint({ set: 'counter', actors: [KEEPER, made ? decided(who) : thinking(who)] }, reveal ? 'You are the customer, deciding' : 'A customer at the cabinet, thinking');
+    await r.until(rising);
     // the go-ahead line is pondered before it's said: arms crossed while the dots go by
-    if (!made && (data.pattern?.frame ?? 'go-ahead') === 'go-ahead') art.ponder(who);
+    if (!made) art.ponder(who);
     const th = thought(who, made ? '' : DOTS);
     r.end(() => { th.remove(); paint({ set: 'counter', actors: [KEEPER, decided(who)] }); layout(); });
     if (!made) await r.read(2200);
@@ -1353,11 +1433,11 @@ export function mount(root: HTMLElement) {
   });
 
   /** The shopkeeper hands over a treat; the customer beams and hops, or is taken aback and droops. */
-  async function serve(customer: ActorState, treat: string, happy: boolean) {
-    paint({ set: 'counter', actors: [{ ...KEEPER, pose: 'offer', holds: treat }, customer] });
+  async function serve(customer: ActorState, treat: string, happy: boolean, beside: ActorState[] = []) {
+    paint({ set: 'counter', actors: [{ ...KEEPER, pose: 'offer', holds: treat }, customer, ...beside] });
     await run.wait(800);
     const got: ActorState = { ...customer, pose: 'hold', holds: treat };
-    paint({ set: 'counter', actors: [{ ...KEEPER, face: happy ? 'big-smile' : undefined }, happy ? { ...got, mood: 'glee' } : { ...got, face: 'surprised' }] });
+    paint({ set: 'counter', actors: [{ ...KEEPER, face: happy ? 'big-smile' : undefined }, happy ? { ...got, mood: 'glee' } : { ...got, face: 'surprised' }, ...beside] });
     if (happy) {
       ding();
       if (++pleased % 2) run.later(() => noises('chuckle'), 350); // every other time, so it stays a treat
@@ -1385,23 +1465,24 @@ export function mount(root: HTMLElement) {
     const say = async () => {
       pop(b);
       play(key, s.customer);
-      await art.act(s.customer, data.pattern?.frame ?? 'go-ahead');
+      await art.act(s.customer, 'go-ahead');
     };
     const again = seeButton('Hear it again', say);
     blankLine(b, again.el);
     quiet(run.until(say()).then(() => nod(() => b.classList.contains('is-blank') && !again.el.disabled)));
     let picked: (f: string) => void = () => {};
     const opts: string[] = s.options ?? flavorWords.map((w) => w.id);
+    const asks = () => ask({ tile: s.flavor, wrong: opts.find((f) => f !== s.flavor) });
+    asks();
     const bank = tileBank(shuffle(opts).map((k) => ({ key: k, label: W_(k).form })), () => [{ el: b, near: () => bodyOf(s.customer) }], (k) => { picked(k); return true; });
     for (;;) {
       const f = await run.promise<string>((res) => (picked = res)), right = f === s.flavor;
+      ask(null);
       again.lock(true);
       bank.lock(true);
       if (right) {
         b.classList.remove('is-blank');
-        b.innerHTML = `${patternIcon()}<span class="pl-cl">${esc(sentence(f))}</span>`;
-        saying(b, [key], s.customer);
-        layout();
+        fill(b, orderSaid(f, s.customer));
         pop(b);
         praise(b);
       } else shake(b);
@@ -1410,6 +1491,7 @@ export function mount(root: HTMLElement) {
       paint({ set: 'counter', actors: [KEEPER, calm] }, 'A customer waiting for the flavor they asked for');
       bank.restore();
       bank.lock(false);
+      asks();
       again.lock(false, true);
     }
     below.innerHTML = '';
@@ -1418,26 +1500,26 @@ export function mount(root: HTMLElement) {
 
   /** The learner is the customer: they see what they decided on, then ask for it. */
   async function orderSay(s: any) {
-    const calm = decided(s.customer), frameWords = data.pattern!.form.split(/\s+/);
+    const calm = decided(s.customer), frameWords = data.patterns['go-ahead']!.form.split(/\s+/);
     await arrive(s.customer);
     await aside('your-turn');
     await run.part((r) => decide(r, s.customer, `cone:${s.flavor}`)).done;
 
     let b!: HTMLElement;
-    const bubble = (html: string, cls = '') => { clearOverlay(); b = speech(s.customer, html, `is-you ${cls}`); };
+    const bubble = (cls = '') => { clearOverlay(); b = speech(s.customer, '', `is-you ${cls}`); };
     const again = rethink(s.customer, `cone:${s.flavor}`, () => b);
     const labels = [...frameWords, W_(s.flavor).form];
     /** An empty bubble again: the sentence's blanks and the arrow. */
-    const blank = () => { bubble('', 'is-blank'); return blanks(b, labels, again.el); };
+    const blank = () => { bubble('is-blank'); return blanks(b, labels, again.el); };
     /** The order, said (whichever flavour it names) and served. Is it the one they wanted? */
     const place = async (flavor: string) => {
-      bubble(`${patternIcon()}<span class="pl-cl">${esc(sentence(flavor))}</span>`);
-      pop(saying(b, ['pattern-' + flavor], s.customer));
+      bubble();
+      pop(fill(b, orderSaid(flavor, s.customer)));
       play('pattern-' + flavor, s.customer);
       const right = flavor === s.flavor;
       if (right) praise(b);
       // the customer acts the line's frame, and the keeper serves once the beat is over
-      await run.until(Promise.all([acts({ who: s.customer, frame: data.pattern?.frame }), run.wait(700)]));
+      await run.until(Promise.all([acts({ who: s.customer, frame: 'go-ahead' }), run.wait(700)]));
       await nod();
       await serve(calm, `cone:${flavor}`, right);
       if (!right) paint({ set: 'counter', actors: [KEEPER, calm] }, 'Your turn to order');
@@ -1458,34 +1540,10 @@ export function mount(root: HTMLElement) {
         again.lock(false, true);
       }
     } else {
-      // the letter board: the frame on the top row, the flavour in a free row below, then ring the bell
-      let up = blank(), misses = 0;
-      const forms = flavorWords.map((w) => w.form), done: number[] = [];
-      await letterBoard({
-        rows: [{ text: data.pattern!.form }, { free: Math.max(...forms.map((f) => bareLetters(f).length)) }],
-        supply: supplyFor(forms, data.pattern!.form),
-        onWord: (i) => { done.push(i); up.fill(i, frameWords[i]); },
-        onSubmit: async (text, hint) => {
-          const f = flavorWords.find((w) => bare(w.form) === text);
-          again.lock(true);
-          if (f) {
-            if (await place(f.id)) return f.form;
-          } else {
-            // the shopkeeper didn't catch that
-            paint({ set: 'counter', actors: [{ ...KEEPER, mood: 'puzzled' }, calm] });
-            bubble(`${patternIcon()}<span class="pl-cl">${esc(data.pattern!.form)} ${esc(text.toLowerCase())}?</span>`, 'is-dim');
-            if (!noises('hm')) bonk();
-            await run.read(1500);
-            paint({ set: 'counter', actors: [KEEPER, calm] }, 'Your turn to order');
-          }
-          // the board is still up: fix the flavour and ring again
-          if (++misses >= 2) hint(W_(s.flavor).form);
-          up = blank();
-          done.forEach((i) => up.fill(i, frameWords[i]));
-          again.lock(false, true);
-          return null;
-        },
-      });
+      bubble('is-blank');
+      await spell(b, [sentence(s.flavor)], again.el);
+      again.stop();
+      await place(s.flavor);
     }
     below.innerHTML = '';
     await leave(s.customer);
@@ -1494,95 +1552,147 @@ export function mount(root: HTMLElement) {
   /* ------------------------------------------- sentences from parts */
 
   const form = (id: string) => W_(id).form;
-  const tokensOf = (frame: Frame | null, t: Treat, parts: Part[]) => sentenceTokens(frame ? data.patterns[frame]! : null, t, parts, form);
-  const written = (ts: Token[]) => ts.map((t) => `<span class="pl-cl">${esc(t.label)}${t.comma ? ',' : ''}</span>`).join(' ');
-  /** Which frame tells how it went: got what they wanted (or nobody asked), or something else. */
-  const outcome = (has: string, wanted?: string): Frame => (!wanted || wanted === has ? 'get-oneself' : 'end-up');
+  /** The right ways to say it: a sentence's accepted orders, the usual one first. */
+  const orders = (frame: Frame | null, t: Treat, parts: Part[]) => acceptedOrders(frame, frame ? data.patterns[frame]! : null, t, parts, form);
+  /**
+   * How it went: "got myself …" for what they wanted (or when nobody asked), else "ended up with …",
+   * naming only what went wrong. No orders: there is no sentence for it (sprinkles alone), only a cry.
+   */
+  function went(has: Treat, wanted: Treat | null | undefined, parts: Part[]): { frame: Frame; ways: Order[] } {
+    if (!wanted || !whatWentWrong(has, wanted, parts).length) return { frame: 'get-oneself', ways: orders('get-oneself', has, parts) };
+    const known = (k: string) => W_(k)?.form ?? (lacking = true, k);
+    let lacking = false;
+    const ways = endedUpWith(data.patterns['end-up']!, has, wanted, parts, known);
+    return { frame: 'end-up', ways: lacking ? [] : ways };
+  }
+  const wentWrong = (s: any) => !!s.wanted && whatWentWrong(parseTreat(s.has)!, parseTreat(s.wanted)!, s.parts ?? []).length > 0;
+  const clipsOfOrder = (o: Order, who: string) => clipsToPlay(o, (k) => !!audioFor(k, who));
+  const orderText = (frame: Frame | null, o: Order, who: string): Said => ({ text: o.text, lead: frameIcon(frame), keys: clipsOfOrder(o, who), who });
   /** What they had wanted, kept in view on one side of their head, their words on the other. */
   const wishSide = (who: string): Side => (anchors[who].x < W * 0.4 ? 'left' : 'right');
-  const wish = (who: string, treat: string) => pop(thought(who, chosen(treat), 'is-wish', wishSide(who), 40));
+  /** small: when there are more of them, or the picture is full */
+  function wish(who: string, treat: string, small = false) {
+    const th = thought(who, chosen(treat), `is-wish ${small ? 'is-small' : ''}`, wishSide(who), 40), k = stage.clientWidth / W;
+    // somebody tall beside them: over that head, not in front of the face
+    for (const [other, a] of Object.entries(anchors)) {
+      if (other === who || a.head.y > anchors[who].head.y - 15) continue;
+      const x = a.head.x * k, r = a.headHalf * k;
+      if (th.offsetLeft < x + r && th.offsetLeft + th.offsetWidth > x - r) { th.dataset.ay = String(Math.min(Number(th.dataset.ay), a.y + 14)); layout(); }
+    }
+    pop(th);
+  }
   /** A bubble that leaves room for the wish. */
   const beside = (who: string, wanted?: string) => (wanted ? { side: (wishSide(who) === 'left' ? 'right' : 'left') as Side, gap: -26 } : {});
-  const sayIt = (frame: Frame | null, t: Treat, parts: Part[], who?: string) => speak(clipsFor(frame, t, parts), who);
+  const sayIt = (o: Order, who: string) => speak(clipsOfOrder(o, who), who);
 
-  /** Fill an empty bubble with a sentence, tile by tile or spelled on the board. */
-  async function assemble(el: HTMLElement, frame: Frame | null, t: Treat, parts: Part[], mode: 'drag' | 'type', extra: string[], again?: HTMLElement) {
-    const tokens = tokensOf(frame, t, parts);
-    if (mode === 'type') {
-      const text = sentenceText(tokens);
-      await spell(el, text.split(/\s+/), text, again);
-    } else {
-      // a stray is a word, or "frame:end-up" for another frame's words
-      const strays = extra.flatMap((k) => (k.startsWith('frame:') ? data.patterns[k.slice(6) as Frame]!.form.split(/\s+/) : [form(k)]));
-      const items = [...tokens.map((k) => k.label), ...strays].map((label, i) => ({ key: `${i}:${label}`, label }));
-      await fillByTiles(el, blanks(el, tokens.map((k) => k.label), again), items, (k, i) => k.slice(k.indexOf(':') + 1) === tokens[i].label);
+  /** Wrong tiles: a word's, or, for "frame:end-up", the words of another frame. */
+  const strays = (ids: string[]) => ids.flatMap((k) => (k.startsWith('frame:') ? data.patterns[k.slice(6) as Frame]!.form.split(/\s+/) : [form(k)]));
+  /** The word on a tile whose key is "<number>:<word>". */
+  const labelOf = (k: string | undefined) => k?.slice(k.indexOf(':') + 1);
+  /** Fill an empty bubble with a sentence, tile by tile or typed, in any of its right orders. Resolves with the one they made. */
+  async function assemble(el: HTMLElement, who: string, frame: Frame | null, ways: Order[], mode: 'drag' | 'type', extra: string[], again?: HTMLElement): Promise<Order> {
+    let o = ways[0];
+    if (mode === 'type') o = ways[await spell(el, texts(ways), again)] ?? o;
+    else {
+      const labels = o.tokens.map((k) => k.label), items = [...labels, ...strays(extra)].map((label, i) => ({ key: `${i}:${label}`, label }));
+      const got = await fillByTiles(el, blanks(el, labels, again), items, (k, i, down) => fitsSomeOrder(ways, labels.map((_, j) => labelOf(down[j])), i, labelOf(k)!));
+      o = ordersSoFar(ways, got.map(labelOf))[0] ?? o;
     }
     el.classList.remove('is-blank');
-    el.innerHTML = frameIcon(frame) + written(tokens);
-    layout();
+    fill(el, orderText(frame, o, who));
     pop(el);
     praise(el);
+    return o;
   }
 
-  /** Two or three people, each with an empty bubble: every tile to the right one. */
+  /** Two or three people, each with an empty bubble: every tile to the right one. A sentence start turns into its whole sentence there. */
   async function match(s: any) {
-    const n = s.items.length, xs = n > 2 ? [165, 400, 635] : [250, 550], set: SetName = s.set ?? 'boardwalk';
-    const states: ActorState[] = s.items.map((it: any, i: number) => ({ who: it.who, at: xs[i], look: 'center', holds: it.holds, pose: it.pose ?? (it.holds ? 'hold' : undefined), mood: it.mood, size: 1.25 }));
+    const items: any[] = s.items, set: SetName = s.set ?? 'boardwalk', framed = items.some((it) => it.say.startsWith('frame:'));
+    // whoever has mom beside them takes the room of two
+    const rooms = items.reduce((n, it) => n + (it.by ? 2 : 1), 0), all = rooms > 2 ? [165, 400, 635] : [250, 550], size = rooms > items.length ? 1.05 : 1.25;
+    let room = 0;
+    const picOf = (it: any): string => it.holds ?? it.wants;
+    const states: ActorState[] = items.flatMap((it): ActorState[] => {
+      const x = all[room];
+      room += it.by ? 2 : 1;
+      if (it.say.startsWith('frame:')) return startActors(it, picOf(it), it.by ? x + 40 : x, size);
+      return [{ who: it.who, at: x, look: 'center', holds: it.holds, pose: it.pose ?? (it.holds ? 'hold' : undefined), mood: it.mood, size, ...(saysNo(it.say) ? SHY : {}) }];
+    });
     paint({ set, actors: states }, 'Who says what?');
+    await seen();
     clearOverlay();
-    const bubbles: HTMLElement[] = s.items.map((it: any) => speech(it.who, '', 'is-blank'));
+    const wants = (it: any): string | undefined => (it.say.startsWith('frame:') ? thinksOf(it.say, picOf(it), it.wants) : undefined);
+    const label = (say: string) => (say.startsWith('frame:') ? startWords(say, data.patterns, form).join(' ') : form(say));
+    /** what is said once the tile is there */
+    const saidBy = (it: any): Said => {
+      if (!it.say.startsWith('frame:')) return wordSaid(W_(it.say), it.who);
+      const st = startOf(it.say, picOf(it));
+      return { text: st.text, lead: frameIcon(st.frame), keys: st.clips, who: it.who };
+    };
+    if (framed) for (const it of items) if (wants(it)) wish(it.who, wants(it)!, true);
+    if (framed) await run.read(1100);
+    const bubbles: HTMLElement[] = items.map((it) => speech(it.who, '', 'is-blank', it.by ? besideStart(it) : {}));
     // every blank is as wide as the longest answer: its size mustn't give it away
-    const long = form((s.items as any[]).map((it) => it.say).sort((a, b) => form(b).length - form(a).length)[0]);
+    const long = items.map((it) => label(it.say)).sort((a, b) => b.length - a.length)[0];
     bubbles.forEach((b) => blanks(b, [long]));
     const open = () => bubbles.filter((b) => b.classList.contains('is-blank'));
+    const sayOf = (b: HTMLElement) => items[bubbles.indexOf(b)].say as string;
     // the one a tapped tile goes to pulses; tapping another bubble moves it there
-    const aim = (b?: HTMLElement) => bubbles.forEach((x) => { x.classList.toggle('is-aim', x === b); x.querySelector('.pl-slot')?.classList.toggle('is-active', x === b); });
+    const aim = (b?: HTMLElement) => { bubbles.forEach((x) => { x.classList.toggle('is-aim', x === b); x.querySelector('.pl-slot')?.classList.toggle('is-active', x === b); if (x === b) ask({ tile: sayOf(b), wrong: open().map(sayOf).find((k) => k !== sayOf(b)) }); }); layout(); }; // (the open blank is wider)
     bubbles.forEach((b) => run.on(b, 'click', () => { if (b.classList.contains('is-blank')) aim(b); }));
     aim(bubbles[0]);
     await run.promise<void>((res) => {
-      tileBank(shuffle(s.items as any[]).map((it) => ({ key: it.say, label: form(it.say) })), () => open().map((b) => ({ el: b, near: () => bodyOf(s.items[bubbles.indexOf(b)].who) })), (key, on) => {
-        const b = (on as HTMLElement | null) ?? bubbles.find((x) => x.classList.contains('is-aim'))!, it = s.items[bubbles.indexOf(b)];
+      tileBank(shuffle(items).map((it) => ({ key: it.say, label: label(it.say) })), () => open().map((b) => ({ el: b, near: () => bodyOf(items[bubbles.indexOf(b)].who) })), (key, on) => {
+        const b = (on as HTMLElement | null) ?? bubbles.find((x) => x.classList.contains('is-aim'))!, it = items[bubbles.indexOf(b)];
         if (it.say !== key) { shake(b); return false; }
         b.classList.remove('is-blank', 'is-aim');
-        b.innerHTML = bubbleText(W_(key));
-        saying(b, [key], it.who);
-        layout();
+        const said = saidBy(it);
+        fill(b, said);
         pop(b);
         praise(b);
-        play(key, it.who);
-        if (it.mood !== 'sad' && !['nod', 'shake'].includes(it.pose)) quiet(run.until(cheer(it.who)));
+        speak(said.keys!, it.who);
+        if (it.say === 'frame:end-up') { /* it isn't what they wanted: no hop */ }
+        else if (it.mood !== 'sad' && !['nod', 'shake'].includes(it.pose)) quiet(run.until(cheer(it.who)));
         run.later(layout, 450); // measured again at full size, so neighbours stack clear of each other
         const left = open();
         aim(left[0]);
-        if (!left.length) res();
+        if (!left.length) { ask(null); res(); }
         return true;
       });
     });
     await run.read(1700);
+    await run.until(voiceDone());
   }
 
   /** A customer with an ice cream says something about it, heard only: is it so? Yes or no, and then it's written, and put right. */
   async function judge(s: any) {
-    const has = parseTreat(s.has)!, says = parseTreat(s.says)!, parts: Part[] = s.parts ?? [], frame = outcome(s.has, s.wanted), meh = frame === 'end-up';
+    const has = parseTreat(s.has)!, says = parseTreat(s.says)!, parts: Part[] = s.parts ?? [], wanted = s.wanted ? parseTreat(s.wanted) : null;
+    // what they claim, and how it really went
+    const claim = went(says, wanted, parts), real = went(has, wanted, parts), said = claim.ways[0], so = real.ways[0], meh = real.frame === 'end-up';
     const me: ActorState = { who: s.customer, at: 0, look: 'right', pose: 'hold', holds: s.has, face: meh ? 'glum' : undefined };
     await intoAisle('Customers with their ice creams');
     paint({ set: 'aisle', actors: aisleScene(me) }, 'A customer talks about their ice cream. Is it so?');
+    await seen();
     if (s.wanted) { wish(s.customer, s.wanted); await run.read(1200); }
     const b = speech(s.customer, '', 'is-blank', beside(s.customer, s.wanted));
     const say = async () => {
       pop(b);
-      sayIt(frame, says, parts, s.customer);
-      await art.act(s.customer, frame);
+      sayIt(said, s.customer);
+      await art.act(s.customer, claim.frame);
       paint({ set: 'aisle', actors: aisleScene(me) });
     };
     const again = seeButton('Hear it again', say);
-    blankLine(b, again.el);
+    // a claim that isn't recorded yet can't be heard: then it is there to read
+    if (clipsOfOrder(said, s.customer).every((k) => audioFor(k, s.customer))) blankLine(b, again.el);
+    else fill(b, orderText(claim.frame, said, s.customer));
     quiet(run.until(say()));
-    const truth = treatText(has) === treatText(says), answer = truth ? 'yes' : 'no';
+    const truth = said.text === so.text, answer = truth ? 'yes' : 'no';
+    ask({ tile: answer, wrong: truth ? 'no' : 'yes' });
     await run.promise<void>((res) => {
       const bank = tileBank(['yes', 'no'].map((k) => ({ key: k, label: form(k) })), () => [{ el: b, near: () => bodyOf(s.customer) }], (k) => {
         if (k !== answer) { shake(b); return false; }
         bank.lock(true);
+        ask(null);
         res();
         return true;
       });
@@ -1590,37 +1700,32 @@ export function mount(root: HTMLElement) {
     again.stop();
     b.classList.remove('is-blank');
     // what they had said…
-    b.innerHTML = frameIcon(frame) + written(tokensOf(frame, says, parts));
-    saying(b, clipsFor(frame, says, parts), s.customer);
-    layout();
+    fill(b, orderText(claim.frame, said, s.customer));
     pop(b);
     praise(b);
     await run.read(truth ? 900 : 1700);
     // …and how it really is
-    b.innerHTML = `<span class="pl-cl pl-cry">${esc(form(answer))}</span>${frameIcon(frame)}${written(tokensOf(frame, has, parts))}`;
-    layout();
+    const keys = [answer, ...clipsOfOrder(so, s.customer)];
+    fill(b, { ...orderText(real.frame, so, s.customer), cry: form(answer), keys });
     pop(b);
-    saying(b, [answer, ...clipsFor(frame, has, parts)], s.customer);
-    speak([answer, ...clipsFor(frame, has, parts)], s.customer);
-    paint({ set: 'aisle', actors: aisleScene({ ...me, face: meh ? 'accepting' : 'big-smile' }) });
+    speak(keys, s.customer);
+    paint({ set: 'aisle', actors: aisleScene({ ...me, face: meh ? 'accepting' : truth ? 'big-smile' : 'shy' }) });
     await run.until(Promise.all([meh ? null : cheer(s.customer), run.read(2200)]));
     await outOfAisle();
   }
 
   /** In the aisle: how it went, said by the customer (listen) or by the learner for them. */
-  async function tellOutcome(customer: string, hasText: string, wanted: string | undefined, parts: Part[], mode: 'listen' | 'drag' | 'type', extra: string[]) {
-    const has = parseTreat(hasText)!, frame = outcome(hasText, wanted), meh = frame === 'end-up';
-    const me: ActorState = { who: customer, at: 0, look: meh ? 'down' : 'right', pose: 'hold', holds: hasText, mood: meh ? 'sad' : undefined };
+  async function tellOutcome(customer: string, hasText: string, wanted: string | undefined, parts: Part[], mode: 'listen' | 'drag' | 'type', extra: string[], by?: string) {
+    const { frame, ways } = by ? { frame: 'got-me' as Frame, ways: orders('got-me', parseTreat(hasText)!, parts) } : went(parseTreat(hasText)!, wanted ? parseTreat(wanted) : null, parts), meh = frame === 'end-up';
+    let said = ways[0];
+    const me: ActorState = { who: customer, at: 0, look: meh ? 'down' : 'right', pose: 'hold', holds: hasText, mood: meh ? 'sad' : undefined, face: by ? 'big-smile' : undefined };
     paint({ set: 'aisle', actors: aisleScene(me) }, 'A customer with an ice cream');
+    await seen();
     if (wanted) { wish(customer, wanted); await run.read(mode === 'listen' ? 1900 : 900); }
     const b = speech(customer, '', mode === 'listen' ? '' : 'is-blank is-you', beside(customer, wanted));
-    if (mode === 'listen') {
-      b.innerHTML = frameIcon(frame) + written(tokensOf(frame, has, parts));
-      layout();
-      pop(b);
-    } else await assemble(b, frame, has, parts, mode, extra);
-    saying(b, clipsFor(frame, has, parts), customer);
-    sayIt(frame, has, parts, customer);
+    if (mode === 'listen') pop(fill(b, orderText(frame, said, customer)));
+    else said = await assemble(b, customer, frame, ways, mode, extra);
+    sayIt(said, customer);
     await run.until(art.act(customer, frame));
     paint({ set: 'aisle', actors: aisleScene({ ...me, look: 'right', mood: undefined, face: meh ? 'accepting' : 'big-smile' }) });
     if (!meh && mode !== 'listen') await run.until(cheer(customer));
@@ -1629,23 +1734,22 @@ export function mount(root: HTMLElement) {
   }
   async function tell(s: any) {
     await intoAisle('Customers with their ice creams');
-    await tellOutcome(s.customer, s.has, s.wanted, s.parts ?? [], s.mode, s.distractors ?? []);
+    await tellOutcome(s.customer, s.has, s.wanted, s.parts ?? [], s.mode, s.distractors ?? [], s.by);
     await outOfAisle();
   }
 
   /** The whole visit: ask for it at the counter, get it (or something else), and say how it went. */
   async function chain(s: any) {
-    const order = parseTreat(s.order)!, gets: string = s.gets ?? s.order, parts: Part[] = s.parts ?? [], right = gets === s.order;
+    const order = parseTreat(s.order)!, gets: string = s.gets ?? s.order, parts: Part[] = s.parts ?? [], right = !whatWentWrong(parseTreat(gets)!, order, parts).length;
     const calm = decided(s.customer), extra: string[] = s.distractors ?? [];
     await arrive(s.customer);
     await aside('your-turn');
     await run.part((r) => decide(r, s.customer, s.order)).done;
     const b = speech(s.customer, '', 'is-blank is-you');
     const again = rethink(s.customer, s.order, () => b);
-    await assemble(b, 'go-ahead', order, parts, s.mode, extra, again.el);
+    const said = await assemble(b, s.customer, 'go-ahead', orders('go-ahead', order, parts), s.mode, extra, again.el);
     again.stop();
-    saying(b, clipsFor('go-ahead', order, parts), s.customer);
-    sayIt('go-ahead', order, parts, s.customer);
+    sayIt(said, s.customer);
     await run.until(art.act(s.customer, 'go-ahead'));
     await nod();
     await serve(calm, gets, right);
@@ -1666,11 +1770,9 @@ export function mount(root: HTMLElement) {
   /** An ice cream described without a verb frame, by whoever is holding it: "chocolate with sprinkles". */
   async function build(s: any) {
     const t = parseTreat(s.pic)!, parts: Part[] = s.parts ?? [];
-    show(s, s.pic, 'An ice cream. What is it?');
+    await show(s, s.pic, 'An ice cream. What is it?');
     const b = speech(s.who, '', 'is-blank');
-    await assemble(b, null, t, parts, s.mode, s.distractors ?? []);
-    saying(b, clipsFor(null, t, parts), s.who);
-    sayIt(null, t, parts, s.who);
+    sayIt(await assemble(b, s.who, null, orders(null, t, parts), s.mode, s.distractors ?? []), s.who);
     await run.until(Promise.all([cheer(s.who, 'smile'), run.read(1600)]));
   }
 
@@ -1685,7 +1787,7 @@ export function mount(root: HTMLElement) {
    */
   async function shopkeeping() {
     const flavors = flavorWords.map((w) => w.id);
-    let people = shuffle(CAST_IDS.filter((c) => c !== KEEPER_ID) as string[]);
+    let people = shuffle([...KID_IDS] as string[]);
     let served = 0, streak = 0, last = '', vessel = Math.random() < 0.5, shift = 0;
     const score = document.createElement('div');
     score.className = 'pl-score';
@@ -1703,17 +1805,6 @@ export function mount(root: HTMLElement) {
       if (parts.includes('vessel')) vessel = !vessel; // cups and cones take turns
       return { t: { vessel: parts.includes('vessel') && vessel ? 'cup' : 'cone', flavors: Array(parts.includes('count') ? 1 + Math.floor(Math.random() * 3) : 1).fill(flavor), sprinkles: parts.includes('topping') }, parts };
     };
-    /**
-     * How what was made differs from the order. What an order leaves unsaid still means something: one
-     * scoop, and no sprinkles. Only a cup or a cone nobody mentioned is the shopkeeper's to choose.
-     */
-    const misses = (made: Treat, o: Order): (Part | 'flavor')[] => [
-      ...(made.flavors[0] !== o.t.flavors[0] ? ['flavor' as const] : []),
-      ...(made.flavors.length !== o.t.flavors.length ? ['count' as const] : []),
-      ...(o.parts.includes('vessel') && made.vessel !== o.t.vessel ? ['vessel' as const] : []),
-      ...(made.sprinkles !== o.t.sprinkles ? ['topping' as const] : []),
-    ];
-
     async function customer(who: string, order: Order, first: boolean) {
       const calm = decided(who);
       below.innerHTML = '';
@@ -1723,7 +1814,7 @@ export function mount(root: HTMLElement) {
       overlay.append(score);
       const b = speech(who, '', 'is-blank');
       const say = async (r: Run) => {
-        const heard = sayIt('go-ahead', order.t, order.parts, who);
+        const heard = sayIt(orders('go-ahead', order.t, order.parts)[0], who);
         quiet(run.until(art.act(who, 'go-ahead')));
         if (heard) return;
         // no recording yet: the picture, for a moment
@@ -1774,28 +1865,30 @@ export function mount(root: HTMLElement) {
       cones[0].classList.add('is-on');
       bell.disabled = true;
       below.append(desk);
+      ask({ order: order.t });
       const order1 = run.part(say);
       quiet(order1.done.then(() => nod(() => b.isConnected && !desk.inert && !made.flavors.length)));
       await run.promise<void>((res) => bell.addEventListener('click', () => { if (made.flavors.length) res(); }));
+      ask(null);
       tone([1320, 1980], 0.09, 'sine', 0.05);
       order1.stop();
       again.lock(true);
       desk.inert = true;
 
       // what they got, in their own words
-      const wrong = misses(made, order), right = !wrong.length, got = treatText(made), frame: Frame = right ? 'get-oneself' : 'end-up';
-      // (what went wrong is always said, even if the order hadn't mentioned it: two scoops, sprinkles)
-      const parts = (['count', 'vessel', 'topping'] as Part[]).filter((p) => order.parts.includes(p) || wrong.includes(p)), cry = right ? 'uu' : 'iip';
+      // What an order leaves unsaid still means something: one scoop, and no sprinkles. Only a cup or a cone
+      // nobody mentioned is the shopkeeper's to choose. When only the sprinkles are wrong there is no sentence: just the cry.
+      const got = treatText(made), { frame, ways } = went(made, order.t, order.parts), right = frame === 'get-oneself', said = ways[0] as Order | undefined;
+      const cry = right ? 'uu' : 'iip', keys = [cry, ...(said ? clipsOfOrder(said, who) : [])];
       if (right) { served++; streak++; } else streak = 0;
       b.remove();
       await serve(calm, got, right);
       tally();
       if (right) pop(score);
-      const r = speech(who, `<span class="pl-cl pl-cry">${esc(form(cry))}</span>${frameIcon(frame)}${written(tokensOf(frame, made, parts))}`);
+      const r = fill(speech(who, ''), { text: '', ...(said && orderText(frame, said, who)), cry: form(cry), keys, who });
       pop(r);
       if (right) praise(r);
-      saying(r, [cry, ...clipsFor(frame, made, parts)], who);
-      speak([cry, ...clipsFor(frame, made, parts)], who);
+      speak(keys, who);
       await run.until(Promise.all([art.act(who, frame), run.read(2400)]));
       paint({ set: 'counter', actors: [KEEPER, { ...calm, pose: 'hold', holds: got, face: right ? 'big-smile' : 'accepting' }] });
     }
@@ -1855,7 +1948,7 @@ export function mount(root: HTMLElement) {
     // whoever was in the lesson, smiling
     const cast = [...new Set(data.steps.flatMap((s) => [s.customer, s.who, ...(s.cast ?? []), ...(s.items ?? []).map((i: any) => i.who), ...(s.moment ? data.moments[s.moment].actors.map((a) => a.who) : [])]))]
       .filter((c): c is string => !!c && c !== KEEPER_ID).slice(0, 4);
-    if (!cast.length) cast.push(...shuffle(CAST_IDS.filter((c) => c !== KEEPER_ID)).slice(0, 4));
+    if (!cast.length) cast.push(...shuffle([...KID_IDS]).slice(0, 4));
     paint({ set: 'boardwalk', actors: cast.map((who, i): ActorState => ({ who, at: W / 2 + (i - (cast.length - 1) / 2) * 175, look: 'center', face: 'big-smile' })) }, 'The end of the lesson');
     if (done) {
       const p = document.createElement('div');
@@ -1872,9 +1965,9 @@ export function mount(root: HTMLElement) {
   const RUN: Record<string, (s: any) => Promise<void>> = {
     phase: async () => {}, // a marker, not a slide
     present, bubble: bubbleDrill, 'flavor-meet': flavorMeet, 'flavor-name': flavorName, 'word-meet': wordMeet, 'word-name': wordName,
-    'order-listen': orderListen, 'order-say': orderSay, match, judge, tell, chain, build, serve: shopkeeping,
+    'order-listen': orderListen, 'order-say': orderSay, 'start-meet': startMeet, 'start-name': startName, scene: present, match, judge, tell, chain, build, serve: shopkeeping,
   };
-  /** How the page is laid out for a step (.pl-lesson[data-mode]): only a picture, word tiles, the spelling board, or the scooping station. */
+  /** How the page is laid out for a step (.pl-lesson[data-mode]): only a picture, word tiles, the typewriter, or the scooping station. */
   const modeOf = (s: any) =>
     s?.type === 'serve' ? 'desk' : s?.mode === 'drag' || s?.mode === 'type' ? s.mode : ['order-listen', 'match', 'judge'].includes(s?.type) ? 'drag' : 'look';
 
@@ -1891,12 +1984,13 @@ export function mount(root: HTMLElement) {
 
   /** Leave the step that's running, whatever it's in the middle of, for step `to` (`total`: the end). */
   function goTo(to: number) {
+    waiting = false;
     next = Math.max(0, Math.min(total, to));
     run.stop();
-    noise.pause();
+    hush();
+    greeting = false;
     jumped = true;
     art.settle(); // a walk left unfinished would otherwise take its walker off in the next step
-    player.pause();
   }
 
   // the top bar: back, skip, and the list of sections (each phase marker starts one), as pictures only
@@ -1948,8 +2042,11 @@ export function mount(root: HTMLElement) {
     below.innerHTML = '';
     ownLine = null;
     clearOverlay();
+    root.classList.toggle('is-waiting', waiting);
     root.dataset.step = at < total ? String(at) : 'finish';
     root.dataset.mode = modeOf(data.steps[at]);
+    ask(null);
+    fit();
     const pc = Math.round((at / total) * 100);
     $('.pl-bar-fill').style.width = `${pc}%`;
     $('.pl-bar').setAttribute('aria-valuenow', String(pc));
@@ -1960,34 +2057,58 @@ export function mount(root: HTMLElement) {
     menu.querySelectorAll<HTMLElement>('[data-to]').forEach((b) => (b.dataset.to === here ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
   }
 
-  /** One tap to begin, over the first picture, when the browser would keep the voices silent without it. */
+  /** Not started yet. */
+  let waiting = at === 0;
+  /** The first moment follows straight on from the cover: its people are there already, and say hello. */
+  let greeting = false;
+  /**
+   * The start. The first picture is the cover's own scene, so the canvas takes over from the cover
+   * unseen. Then a click on anything (or a key, or the arrow) starts the lesson; the same click
+   * lets the sound through. Skip, Back and the menu do what they always do.
+   */
   async function begin() {
-    if (!(await run.until(silenced()))) return;
-    // the place it starts in, with nobody there yet
-    const first = data.steps.slice(at).find((s) => s.type !== 'phase');
-    art.show({ set: data.moments[first?.moment]?.set ?? 'boardwalk', actors: [] }, 'Tap the arrow to start');
+    art.show(data.cover, 'The start of the lesson. Click anywhere to begin.');
+    uncover();
+    paintAhead();
+    const tap = new Run(run);
     await run.promise<void>((res) => {
-      const b = document.createElement('button');
-      b.className = 'pl-start';
-      b.innerHTML = icon('next');
-      b.setAttribute('aria-label', 'Start');
-      b.addEventListener('click', () => { b.remove(); res(); }, { once: true });
-      overlay.append(b);
-      grabFocus(b);
+      const start = (e: Event) => { if (!(e.target as Element).closest?.('.pl-top, a, header, nav, dialog, input')) { e.preventDefault(); res(); } };
+      tap.on(document, 'click', start);
+      tap.on(document, 'keydown', (e: KeyboardEvent) => { if (['Enter', ' ', 'ArrowRight'].includes(e.key)) start(e); });
+      quiet(nextButton().then(res));
     });
+    tap.stop();
+    waiting = false;
+    root.classList.remove('is-waiting');
+    below.innerHTML = '';
+    const first = data.steps.find((s) => s.type !== 'phase'), m = first?.type === 'present' ? data.moments[first.moment] : null;
+    const same = (a: { who: string; at?: number }[]) => a.map((x) => `${x.who} ${x.at}`).sort().join();
+    greeting = !!m && m.set === data.cover.set && same(m.actors) === same(data.cover.actors ?? []);
+    if (greeting) scene = sceneOf(0).key;
   }
-  let begun = false;
 
+  preloadCues([...Object.values(data.audio), ...Object.values(data.keeper).flat()]);
   (async () => {
     for (;;) {
       run = new Run();
       next = at + 1;
       reset();
       try {
-        if (!begun) { begun = true; await begin(); }
+        if (waiting) await begin();
         const s = data.steps[at];
+        // (at the end of a step the picture has gone white already; after Skip or Back it does so quickly now)
+        if (s?.type !== 'phase' && moves(at)) {
+          if (!white && !cover) await whiteOut(130);
+          art.rain(false);
+          scene = sceneOf(at).key;
+        }
+        paintAhead();
         await (s ? RUN[s.type](s) : finish());
-        if (s.type !== 'phase') { played.add(at); jumped = false; }
+        if (s.type !== 'phase') {
+          played.add(at);
+          jumped = false;
+          if (moves(next)) await whiteOut();
+        }
       } catch (e) {
         // a step that breaks is reported and passed over; the end has nowhere to pass to
         if (!(e instanceof Skipped)) { console.error(e); if (at === total) return; }

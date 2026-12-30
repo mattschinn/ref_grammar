@@ -52,8 +52,8 @@ whisper:
 
 vocab:
   - { word: "óhó", gloss: "hey! / hi!" }
-  - { word: "baurziį", gloss: "come on in!" }
-  - { word: "pauyiis", gloss: "my apologies!" }
+  - { word: "baarziį", gloss: "come on in!" }
+  - { word: "paayiis", gloss: "my apologies!" }
   - { word: "noé", gloss: "no way! / don't be silly!" }
   - { word: "meirei", gloss: "come here!" }
   - { word: "oho", gloss: "ahh, I see!" }

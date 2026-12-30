@@ -1,13 +1,8 @@
 # Chapter 1 · Lesson 1: hellos and thank-yous at the ice cream shop.
-# A picture lesson (Rosetta-style): scenes + speech bubbles, word tiles first, then spelled with letter
-# tiles (accent marks don't count there; the finished word shows them). No English on screen: gloss and
-# label are for screen readers and the author.
-# Author's sketch: drafts/chapter-1-ice-cream-sketch.md. Art: the canvas stage, src/lib/stage/ (cast in stage/cast.ts).
-#
-# CANON STATUS: these forms come from the author's lesson sketch and are not yet
-# dictionary/corpus entries. Several differ from the current dictionary (e.g. the
-# dictionary has *belkmlkm* for "welcome!"). Reconcile before recording audio;
-# see planning/lessons-plan.md §14.
+# Goal: greet, thank, let someone go first, say goodbye.
+# No English on screen: gloss and label are for screen readers and the author.
+# Outline: planning/chapter-1-outline.md. Forms: planning/lesson-forms.md, copied letter for letter.
+# Step types: src/content.config.ts. Art: src/lib/stage/ (cast in stage/cast.ts).
 chapter: 1
 lesson: 1
 chapterTitle: "At the ice cream shop"
@@ -16,16 +11,16 @@ blurb: "Hellos, thank-yous and see-you-laters on a summer afternoon."
 cover: { set: street, actors: [ { who: bun, at: 245, pose: wave, look: right }, { who: hare, at: 555, pose: wave, look: left, mood: joy } ] }
 
 # on the chalkboard; the flavours are lesson 2's words
-menu: ["bąuiiä", "hoho", "thráweii", "benh", "hóhońt"]
+menu: ["bąiía", "hoho", "thráaei", "benh", "hóhońt"]
 
 words:
   - { id: hello,       form: "Ohii!",       gloss: "hello!" }
   - { id: thanks,      form: "O!",          gloss: "thanks!" }
-  - { id: thanks-lots, form: "Ou bello!",   gloss: "thank you very much!" }
-  - { id: welcome,     form: "Relkmlkm!",   gloss: "welcome! / you're welcome!" }
+  - { id: thanks-lots, form: "Ou bélló!",   gloss: "thank you very much!" }
+  - { id: welcome,     form: "Ṙelkmlkm!",   gloss: "welcome! / you're welcome!" }
   # No frame: on purpose. *Ouhe!* is a fixed courtesy formula, not a use of the go-ahead frame (author, 2026-12-23).
   - { id: go-ahead,    form: "Ouhe!",       gloss: "go ahead! / after you!" }
-  - { id: bye,         form: "Hiia Nobex!", gloss: "bye! see you!" }
+  - { id: bye,         form: "Hiía Nobex!", gloss: "bye! see you!" }
 
 # Each moment is a little scene. Actors set the starting picture; each line can
 # change its speaker's pose/mood/look/holds, and those changes accumulate.
@@ -34,11 +29,11 @@ words:
 # At the counter, leave `at` out: people stand in line in the order given, with the people of
 # the section's coming moments behind them, and whoever isn't needed any more walks off to the right.
 # before: what happens before a line. { do: serve } hands an ice cream over; { do: ponder } is lost in
-# thought for a moment; { do: decide } makes up their mind. thinks: true: still pondering all through.
+# thought for a moment; { do: decide } makes up their mind. thinks: true: waits behind while another goes first.
 #
-# THE STORY: two friends meet and go in. Everyone is in one line. The first is welcomed, served, and
-# says thanks. The second can't decide and lets the third go ahead, who is served and leaves while the
-# second is still thinking; then it's the second's turn, then the last one's. Everyone leaves with an ice cream.
+# THE STORY: two friends meet and go in. The first is welcomed, served, and says thanks. The second
+# can't decide and lets the third go ahead, who is served; then it's the second's turn, then the
+# last one's. Everyone leaves with an ice cream. The learner then plays one more visit themselves.
 moments:
   street-hi:
     set: street
@@ -49,7 +44,7 @@ moments:
       - { who: bun, say: hello, pose: wave }
       - { who: hare, say: hello, pose: wave, mood: joy }
 
-  door-welcome:
+  first-in:
     set: counter
     actors:
       - { who: moose, look: left }
@@ -57,13 +52,6 @@ moments:
     lines:
       - { who: moose, say: welcome, pose: wave, mood: happy }
       - { who: bun, say: hello, pose: wave }
-
-  big-thanks:
-    set: counter
-    actors:
-      - { who: moose, look: left }
-      - { who: bun, look: right }
-    lines:
       - { who: bun, say: thanks-lots, mood: glee, before: [ { do: serve, who: bun, holds: "cone:strawberry+mint+vanilla" } ] }
       - { who: moose, say: welcome, clip: youre-welcome, mood: happy }
 
@@ -104,42 +92,78 @@ moments:
       - { who: puffin, say: bye, pose: wave, before: [ { do: serve, who: puffin, holds: "cone:coconut" } ] }
       - { who: moose, say: bye, pose: wave, mood: happy }
 
-  street-bye:
+  # the learner's own visit, with two new people
+  visit-street:
     set: street
     actors:
-      - { who: bun, at: 245, look: right, pose: hold, holds: "cone:strawberry+mint+vanilla", exit: left }
-      - { who: hare, at: 555, look: left, pose: hold, holds: "cone:mint", exit: right }
+      - { who: lop, at: 245, look: right, enter: left, exit: right }
+      - { who: dutch, at: 555, look: left, enter: right, exit: right }
     lines:
-      - { who: hare, say: bye, pose: wave }
-      - { who: bun, say: bye, pose: wave, mood: joy }
+      - { who: lop, say: hello, pose: wave, mood: joy }
+      - { who: dutch, say: hello, pose: wave }
+
+  visit-in:
+    set: counter
+    actors:
+      - { who: moose, look: left }
+      - { who: lop, look: right }
+      - { who: dutch, look: right }
+    lines:
+      - { who: moose, say: welcome, pose: wave, mood: happy }
+      - { who: lop, say: hello, pose: wave }
+      - { who: lop, say: go-ahead, pose: after-you, look: left, face: big-smile, before: [ { do: ponder, who: lop } ] }
+      - { who: dutch, say: thanks, mood: happy }
+
+  visit-dutch:
+    set: counter
+    actors:
+      - { who: moose, look: left }
+      - { who: lop, thinks: true }
+      - { who: dutch, at: 408, look: right }
+    lines:
+      - { who: dutch, say: thanks-lots, mood: glee, before: [ { do: serve, who: dutch, holds: "cone:strawberry" } ] }
+      - { who: moose, say: welcome, clip: youre-welcome, mood: happy }
+
+  visit-bye:
+    set: counter
+    actors:
+      - { who: moose, look: left }
+      - { who: lop, look: right, exit: right }
+    lines:
+      - { who: lop, say: thanks, before: [ { do: decide, who: lop }, { do: serve, who: lop, holds: "cone:vanilla+mint" } ] }
+      - { who: lop, say: bye, pose: wave, mood: joy }
+      - { who: moose, say: bye, pose: wave, mood: happy }
 
 # A phase starts a section: a marker for the menu, never a slide. Its people come in together, so
-# nobody has two turns in one section. New words go on tiles first, then on the spelling board.
+# nobody has two turns in one section.
 steps:
   - { type: phase, icon: look, label: "Look and listen" }
   - { type: present, moment: street-hi }
-  - { type: present, moment: door-welcome }
-  - { type: present, moment: big-thanks }
+  - { type: present, moment: first-in }
   - { type: present, moment: go-ahead }
   - { type: present, moment: steps-up }
   - { type: present, moment: her-turn }
   - { type: present, moment: keeper-bye }
-  - { type: present, moment: street-bye }
 
   - { type: phase, icon: drag, label: "Word tiles" }
-  - { type: bubble, moment: street-hi,    blank: 0, mode: drag, options: [hello, bye, welcome] }
-  - { type: bubble, moment: door-welcome, blank: 0, mode: drag, options: [welcome, hello, go-ahead] }
-  - { type: bubble, moment: door-welcome, blank: 1, mode: drag, options: [hello, thanks, bye] }
-  - { type: bubble, moment: big-thanks,   blank: 0, mode: drag, options: [thanks-lots, welcome, go-ahead] }
-  - { type: bubble, moment: big-thanks,   blank: 1, mode: drag, options: [welcome, hello, thanks] }
-  - { type: bubble, moment: go-ahead,     blank: 0, mode: drag, options: [go-ahead, bye, thanks-lots] }
-  - { type: bubble, moment: go-ahead,     blank: 1, mode: drag, options: [thanks, welcome, hello] }
-  - { type: bubble, moment: street-bye,   blank: 0, mode: drag, options: [bye, hello, go-ahead] }
+  - { type: bubble, moment: street-hi,  blank: 0, mode: drag, options: [hello, bye, welcome] }
+  - { type: bubble, moment: first-in,   blank: 0, mode: drag, options: [welcome, go-ahead, bye] }
+  - { type: bubble, moment: first-in,   blank: 2, mode: drag, options: [thanks-lots, welcome, go-ahead] }
+  - { type: bubble, moment: go-ahead,   blank: 0, mode: drag, options: [go-ahead, bye, thanks-lots] }
+  - { type: bubble, moment: go-ahead,   blank: 1, mode: drag, options: [thanks, welcome, hello] }
+  - { type: bubble, moment: keeper-bye, blank: 0, mode: drag, options: [bye, hello, go-ahead] }
 
   - { type: phase, icon: letters, label: "Spelling" }
-  - { type: bubble, moment: street-hi,    blank: 1, mode: type }
-  - { type: bubble, moment: door-welcome, blank: 0, mode: type }
-  - { type: bubble, moment: big-thanks,   blank: 0, mode: type }
-  - { type: bubble, moment: go-ahead,     blank: 0, mode: type }
-  - { type: bubble, moment: go-ahead,     blank: 1, mode: type }
-  - { type: bubble, moment: street-bye,   blank: 1, mode: type }
+  - { type: bubble, moment: street-hi,  blank: 0, mode: type }
+  - { type: bubble, moment: first-in,   blank: 0, mode: type }
+  - { type: bubble, moment: first-in,   blank: 2, mode: type }
+  - { type: bubble, moment: go-ahead,   blank: 0, mode: type }
+  - { type: bubble, moment: go-ahead,   blank: 1, mode: type }
+  - { type: bubble, moment: keeper-bye, blank: 0, mode: type }
+
+  # from the street to goodbye: the learner says nearly everything
+  - { type: phase, icon: party, label: "The whole visit" }
+  - { type: scene, moment: visit-street, asks: [ { line: 0, mode: drag, options: [hello, bye, thanks] } ] }
+  - { type: scene, moment: visit-in,     asks: [ { line: 0, mode: drag, options: [welcome, bye, thanks-lots] }, { line: 2, mode: drag, options: [go-ahead, thanks, welcome] }, { line: 3, mode: drag, options: [thanks, bye, hello] } ] }
+  - { type: scene, moment: visit-dutch,  asks: [ { line: 0, mode: drag, options: [thanks-lots, go-ahead, hello] }, { line: 1, mode: drag, options: [welcome, bye, go-ahead] } ] }
+  - { type: scene, moment: visit-bye,    asks: [ { line: 1, mode: type } ] }

@@ -83,6 +83,111 @@
   "source_sha256": "7ec95ee91ba26e2653b2a4e9e845338b67df8d84064213551293903fad52b19b",
   "voice": "own:slow-2:deep"
  },
+ "c1-l2/chocolate": {
+  "output_sha256": "5eadf23d0910cdca9a19568cdf401655cbd6456551b28b1efa26a369767211f4",
+  "recipe_sha256": null,
+  "source": "chocolate.wav",
+  "source_sha256": "62294b94b9dd31b3262be612ca7295f1831e3d08846f59c3e3f5c3cf8d24f3fb",
+  "voice": null
+ },
+ "c1-l2/coconut": {
+  "output_sha256": "3e2295d0035c07435eb3f2a65ca9be81ca9c0897eccd63eb0c3d869e9ff02682",
+  "recipe_sha256": null,
+  "source": "coconut.wav",
+  "source_sha256": "a03cd9bd8142bc25b65d94678b102809be0b9d5c204a52f3f789446dd741834f",
+  "voice": null
+ },
+ "c1-l2/mint": {
+  "output_sha256": "f3ccc36bc8edba14b5db766bf3c25b04bba9735ebb0302bdbbb52b0d50a8ce9b",
+  "recipe_sha256": null,
+  "source": "mint.wav",
+  "source_sha256": "e7de26b671cb714230e6a98ba25b2bc5630523b6cd9877b783c628284fd57834",
+  "voice": null
+ },
+ "c1-l2/pattern-chocolate": {
+  "output_sha256": "a34dedb129f1cc7c79cd68dfa7ffcf083f233052c58401c31f7baaaaa6ee3e74",
+  "recipe_sha256": null,
+  "source": "pattern-chocolate.wav",
+  "source_sha256": "5839437430f0fdadabe284ce16622b26a176dbcce29a54f3bdb20afe65ed3928",
+  "voice": null
+ },
+ "c1-l2/pattern-coconut": {
+  "output_sha256": "6b252b8151736a9a18ffb94282694bec5056038079ce032c9df44b371ead0804",
+  "recipe_sha256": null,
+  "source": "pattern-coconut.wav",
+  "source_sha256": "c3e9bb16c8dd0bb6905247810b1c1712083d58cf155d4c53d30fe2d9c7a76094",
+  "voice": null
+ },
+ "c1-l2/pattern-mint": {
+  "output_sha256": "585c73782a05cfd1db03af9fd7e4fb875ddc74650234ac317182fc07406d26d0",
+  "recipe_sha256": null,
+  "source": "pattern-mint.wav",
+  "source_sha256": "b5748ec69b2db97976ad11d0b58aa7078a01599be2736c83226ac04838d404d9",
+  "voice": null
+ },
+ "c1-l2/pattern-strawberry": {
+  "output_sha256": "6b09476925c6e40b0c1ffe046bac7fc2b2f06f211077f8d655f7ce12710be073",
+  "recipe_sha256": null,
+  "source": "pattern-strawberry.wav",
+  "source_sha256": "21a024afa35a4c8e06caa3705f77a2d640361b4bf499e456c04d0fddc184615d",
+  "voice": null
+ },
+ "c1-l2/pattern-vanilla": {
+  "output_sha256": "de1e7cffcf7a4b67f966652fcd7bd3914a214cd41547f0f035fb9168da55d08d",
+  "recipe_sha256": null,
+  "source": "pattern-vanilla.wav",
+  "source_sha256": "446f97a897a64477da2e090e5a238a5a2592f4c8b3aeaaeb387e00b8b6fbbdd2",
+  "voice": null
+ },
+ "c1-l2/strawberry": {
+  "output_sha256": "83ca5e2f5247f090dbefdc1cdb941a1d33d1887ed57d35013ac0bf0a0a8d96cd",
+  "recipe_sha256": null,
+  "source": "strawberry.wav",
+  "source_sha256": "95535aecaf64469feea2c7b184f3d457a03b731ba2625212d2a8bb73b1cc8e43",
+  "voice": null
+ },
+ "c1-l2/vanilla": {
+  "output_sha256": "6b33cf0812b569358c4f1e4ff14597963b8d3d0e578d50aa607c832d102d29fb",
+  "recipe_sha256": null,
+  "source": "vanilla.wav",
+  "source_sha256": "8a71ca1e7d5b0541eb276a8485140b4af51bb67a2c6ef0a548821543dcc6ef6e",
+  "voice": null
+ },
+ "c1-l3/got-chocolate": {
+  "output_sha256": "e876ee14a2197bc03cb0d6bc0468c59404879a81a477b4c8040c46940846d81b",
+  "recipe_sha256": null,
+  "source": "got-chocolate.wav",
+  "source_sha256": "0e7172e8e198d6b8e2db38ea8f710c8b2a1e02c9cf169732b4072818da15dcdf",
+  "voice": null
+ },
+ "c1-l3/got-coconut": {
+  "output_sha256": "f5410793dc402dc884f3a60d18f64ef557f25f2fa626599d6b4dabce216628fd",
+  "recipe_sha256": null,
+  "source": "got-coconut.wav",
+  "source_sha256": "86bca850e71043ba7a4e8d108661c5c1cdeef88583acca0dd434e1d1dd6c60a9",
+  "voice": null
+ },
+ "c1-l3/got-mint": {
+  "output_sha256": "f8394248bf810aa9009805a2e3f08d25e39f7b4dabf0688618d09c95752132df",
+  "recipe_sha256": null,
+  "source": "got-mint.wav",
+  "source_sha256": "d097cd60ccc4542778534526d35278018049a65f170c7f608c394dea557dbfa2",
+  "voice": null
+ },
+ "c1-l3/got-strawberry": {
+  "output_sha256": "e195e9f2e7e27867e5a7de3adb9343cf9065bf2c1cd2c795163fa51d0f2aad14",
+  "recipe_sha256": null,
+  "source": "got-strawberry.wav",
+  "source_sha256": "e2e30e35ffa550952d28d93e3d30bb174e7f022e1033ab19a5b594400673e33f",
+  "voice": null
+ },
+ "c1-l3/got-vanilla": {
+  "output_sha256": "a5e4a7cd067c1bc790eda02325dc851a9383613289bcc7a81bf7ff773dea2f99",
+  "recipe_sha256": null,
+  "source": "got-vanilla.wav",
+  "source_sha256": "827e8274968dfee341c9cbe6f13e63b2574749fc139b8095ad00bc04b735daaf",
+  "voice": null
+ },
  "c1-l3/no.angora": {
   "output_sha256": "7c35e16a62044747cff5792c737047b9d8c032373d8afbf401b3332a1fea071b",
   "recipe_sha256": "01dc4efe092abe496c9e19dc6a9e5531890b671572aabdede4249669029d2d78",
@@ -153,6 +258,55 @@
   "source_sha256": "6e6bfd0c0e60fbff2b29f2a61fafb6c429ae806a89bfac9147230b39aecbc9f9",
   "voice": null
  },
+ "c1-l4/cone": {
+  "output_sha256": "50c29f8c941f3f9d6857a0aceb4a785875b1a840234399af5d254e1b8a3856b8",
+  "recipe_sha256": null,
+  "source": "cone.wav",
+  "source_sha256": "b8a629caa34136d25693f0b2dfc3db392b47be89fe2377c06cb84501380385e9",
+  "voice": null
+ },
+ "c1-l4/cup": {
+  "output_sha256": "23ded1110596ac730ac778ba089158b5769e975acce602220012dacba78216a9",
+  "recipe_sha256": null,
+  "source": "cup.wav",
+  "source_sha256": "cc5014e627dc4e103ac71631fc76f3b1369378719a44760702b1ef419d6cb416",
+  "voice": null
+ },
+ "c1-l4/ended-chocolate": {
+  "output_sha256": "46921ac166e3eed0d756a8644dc36e902173ab5611c5e6e665aa0971cb6fd67a",
+  "recipe_sha256": null,
+  "source": "ended-chocolate.wav",
+  "source_sha256": "bf5437dc1bd723c3360f83848779ffea0f29a2ca9c1b8428ae958401a4d19b49",
+  "voice": null
+ },
+ "c1-l4/ended-coconut": {
+  "output_sha256": "e1dd97df7abbef0cccb563c5fdf2f984fe1542bab40e0b9281ada4933b7c90df",
+  "recipe_sha256": null,
+  "source": "ended-coconut.wav",
+  "source_sha256": "50229ed81fc630bef1690e599fb09960f4f36550abf93909a4d3268053c09089",
+  "voice": null
+ },
+ "c1-l4/ended-mint": {
+  "output_sha256": "d90bde1ace654727552a496d27b687e73daaee832642d0aa8076110249299638",
+  "recipe_sha256": null,
+  "source": "ended-mint.wav",
+  "source_sha256": "ab4233aeb23d59829f4429f3e59fe6fe345d2fa2775a722087dc82223c8a267a",
+  "voice": null
+ },
+ "c1-l4/ended-strawberry": {
+  "output_sha256": "91ba9db2c5ff139941fe1251a331b32e7072a84dee658cb047f29838db5a5199",
+  "recipe_sha256": null,
+  "source": "ended-strawberry.wav",
+  "source_sha256": "5c9077cabc57774bb69d618cc83f512c18a5a6bc4883932e3db14c42c211812d",
+  "voice": null
+ },
+ "c1-l4/ended-vanilla": {
+  "output_sha256": "30a0db46f82e2f8f7ab14f04af591004875e06501cbae9df61d2dbe1f176b502",
+  "recipe_sha256": null,
+  "source": "ended-vanilla.wav",
+  "source_sha256": "c9bcb9f912a3e1a18198092a33026340d96dcc74b1e1f863e95309cb93b17b8c",
+  "voice": null
+ },
  "c1-l4/iip.giant": {
   "output_sha256": "148a3726d257ff8f7833fa2d9b33576bec412ad75f49f46d44c626204b7a7291",
   "recipe_sha256": "01dc4efe092abe496c9e19dc6a9e5531890b671572aabdede4249669029d2d78",
@@ -215,6 +369,13 @@
   "source": "no.lop.wav",
   "source_sha256": "924ee2041c66a7a3d73a3e922e3e68d48c3e4d28124c25ebf196db794b78048a",
   "voice": "own:own:high"
+ },
+ "c1-l4/sprinkles": {
+  "output_sha256": "1212286a661c8b2c64d2e7016959ff50d9273f11a6dbbad9f7f2e9224cc3033b",
+  "recipe_sha256": null,
+  "source": "sprinkles.wav",
+  "source_sha256": "85fdbe43533a2842906229e3e08ac12fa7c49cb3201778b11edef9bcc08f25b3",
+  "voice": null
  },
  "c1-l4/uu.giant": {
   "output_sha256": "5109c46b16ed3ead386399d52c1f9eb265ba545e83015536ceea9a9d1a993114",
@@ -279,70 +440,70 @@
   "source_sha256": "f9f9e3b678ba545b0536cf2c8c8bc5b10bb94319338c7479de476f3d2680e4b1",
   "voice": "own:own:high"
  },
- "c1-l5/iip.angora": {
+ "c1-l6/iip.angora": {
   "output_sha256": "f1f7898eaddf7b7830b34778bb2a79feeb2714781a15b4f65392e0469c3254b4",
   "recipe_sha256": "01dc4efe092abe496c9e19dc6a9e5531890b671572aabdede4249669029d2d78",
   "source": "iip.angora.wav",
   "source_sha256": "563647b716248a7b11986aa24095e98c0ebc4e04c98d8754fc54343ea4ce7325",
   "voice": "own:daisy:low"
  },
- "c1-l5/iip.bun": {
+ "c1-l6/iip.bun": {
   "output_sha256": "980f6597d6302e86207b19adf855a1d21a769223543e4d864057aa0224ba0638",
   "recipe_sha256": "01dc4efe092abe496c9e19dc6a9e5531890b671572aabdede4249669029d2d78",
   "source": "iip.bun.wav",
   "source_sha256": "563647b716248a7b11986aa24095e98c0ebc4e04c98d8754fc54343ea4ce7325",
   "voice": "own:plum:mid"
  },
- "c1-l5/iip.dutch": {
+ "c1-l6/iip.dutch": {
   "output_sha256": "cf2da91716290dc7795f206afb3e3f07fd0653dbee9bcf7f6392730a12b0bc8d",
   "recipe_sha256": "01dc4efe092abe496c9e19dc6a9e5531890b671572aabdede4249669029d2d78",
   "source": "iip.dutch.wav",
   "source_sha256": "4ce32b37411977c6d6141d318494a14de3a604feeae5f5910c65876788b36ad3",
   "voice": "own:plum:high"
  },
- "c1-l5/iip.hare": {
+ "c1-l6/iip.hare": {
   "output_sha256": "421bc83f78007f6fb95c8510c1b4f2ec7cda284504392320b42bd8522fe80f3c",
   "recipe_sha256": null,
   "source": "iip.hare.wav",
   "source_sha256": "83c6f1633960c88b7eff66f1ceecc7eea760ed83dda7a3fab6d6d3bccd1ec9f3",
   "voice": null
  },
- "c1-l5/iip.spot": {
+ "c1-l6/iip.spot": {
   "output_sha256": "563848fb36f2257d78e45da5350a63f33f0e6c662f67b0ad6a9f4652f05eb9aa",
   "recipe_sha256": null,
   "source": "iip.spot.wav",
   "source_sha256": "9c4fa141f9abc2f40e1385ca44a1c4c915472cdc7b274b81d21868f533c538c2",
   "voice": null
  },
- "c1-l5/uu.angora": {
+ "c1-l6/uu.angora": {
   "output_sha256": "14aa54356a5243b33ae5ddcda8e4ff15f3465062a3fdbb3b4af9d90974c66564",
   "recipe_sha256": "01dc4efe092abe496c9e19dc6a9e5531890b671572aabdede4249669029d2d78",
   "source": "uu.angora.wav",
   "source_sha256": "1a6a5c1ec42a0e21d1b107d10967a36d12069f4017aeb96117e231a147f2c14b",
   "voice": "own:daisy:low"
  },
- "c1-l5/uu.bun": {
+ "c1-l6/uu.bun": {
   "output_sha256": "af8edff86579736ad61107c21cef725712fcddfc83d8503aaf967cc8cac09c20",
   "recipe_sha256": "01dc4efe092abe496c9e19dc6a9e5531890b671572aabdede4249669029d2d78",
   "source": "uu.bun.wav",
   "source_sha256": "1a6a5c1ec42a0e21d1b107d10967a36d12069f4017aeb96117e231a147f2c14b",
   "voice": "own:plum:mid"
  },
- "c1-l5/uu.dutch": {
+ "c1-l6/uu.dutch": {
   "output_sha256": "8c15564653cc239c6b0b3a3f9267daaa9ae3037263b87aac24748c565ad650ec",
   "recipe_sha256": "01dc4efe092abe496c9e19dc6a9e5531890b671572aabdede4249669029d2d78",
   "source": "uu.dutch.wav",
   "source_sha256": "4f8d61866f24f1df728bce10eb880b38edfbbc108eb1272a1b7a334c18ae6e1d",
   "voice": "own:plum:high"
  },
- "c1-l5/uu.hare": {
+ "c1-l6/uu.hare": {
   "output_sha256": "a644541e694bc886695088924cdf0a8c32b7cd6a34c051034fe0abc03255ca7e",
   "recipe_sha256": null,
   "source": "uu.hare.wav",
   "source_sha256": "18c2e7766fb187089f8bfa02a5ba1f6740a124f6cd89edb97275e11c9ac559d9",
   "voice": null
  },
- "c1-l5/uu.spot": {
+ "c1-l6/uu.spot": {
   "output_sha256": "3c3870ab2c70a122451ca9a941ca8ff792bae4ce2a926b7dc80fe77636bbb3ce",
   "recipe_sha256": null,
   "source": "uu.spot.wav",

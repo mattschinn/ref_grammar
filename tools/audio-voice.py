@@ -31,8 +31,8 @@ played by a real voice actor: only takes performed for them (<key>.<castId>.wav)
 polished and not converted. "own:plum:high" also re-voices them with one of the childlike
 voices (audio-voice-kid.py) and a pitch: low, mid or high; "own:slow-2:deep" makes them deeper
 (audio-voice-deep.py). audio/lessons/keeper/<kind>-<n>.wav are the shopkeeper's noises and
-asides, for any lesson, in the moose's voice. A take is kept once, in the first lesson that speaks it; the
-site finds it from the chapter's other lessons.
+asides, for any lesson, in the moose's voice. A take is kept once, in any lesson of its chapter (c1-l3 finds
+what lies in c1-l2); its MP3 goes to the same lesson's folder, and the site finds it from there.
 
 Design notes
 ------------
@@ -42,6 +42,8 @@ polished plain take, has to fit every character's voice, so <key>.mp3 and
 therefore happens before conversion, the converter keeps the length, and only a gain is
 applied after it. Durations are checked before encoding. Every MP3 is encoded at the same
 sample rate, because the delay an MP3 encoder adds is counted in samples.
+
+*Plain takes must arrive cut to length:* they are filtered and levelled, never trimmed.
 
 *A take performed for a character has its own timing.* It is a different recording, so
 the plain take's cues don't fit it. The manifest's `source` names the take behind each
@@ -111,7 +113,11 @@ def flavors(d):
 
 
 # the recording of a verb frame with a flavour is <prefix>-<flavour>
-CLIP_PREFIX = {"go-ahead": "pattern", "get-oneself": "got", "end-up": "ended"}
+CLIP_PREFIX = {"go-ahead": "pattern", "get-oneself": "got", "end-up": "ended", "get": "get", "got-me": "mom-got"}
+# the recording of a sentence start alone (START_CLIP in site/src/lib/lesson-sentences.ts)
+START_CLIP = dict(CLIP_PREFIX, **{"got-me": "got-me"})
+# little brothers and sisters speak with another child's voice (`voice:` in site/src/lib/stage/cast.ts)
+SIBLINGS = {"hare2": "hare", "hare3": "hare", "dutch2": "dutch"}
 CUSTOMERS = ["bun", "dutch", "lop", "angora", "puffin", "hare", "hotot", "spot", "giant", "himalayan"]
 COUNTS = ["one", "two", "three"]
 
@@ -125,11 +131,72 @@ def word_ids(treat, parts):
         (["with-sprinkles"] if "topping" in parts and rest.endswith("*") else [])
 
 
+def ended_wholes(d):
+    """The "ended up with a cup", "... a scoop" the steps can need, each one recording
+    (endedSentences() in site/src/lib/picture-lessons.ts)."""
+    out = {}
+    if "end-up" not in d.get("patterns", {}):
+        return []
+
+    def add(got, wanted, parts):
+        if not got or not wanted:
+            return
+        (gv, gf), (wv, wf) = ((t.split(":")[0], t.split(":")[1].rstrip("*").split("+")) for t in (got, wanted))
+        if gf[0] != wf[0]:
+            return                      # it names the flavour: ended-<flavour>
+        if len(gf) != len(wf):
+            out["ended-" + ["one-scoop", "two-scoops", "three-scoops"][len(gf) - 1]] = True
+        elif gv != wv and "vessel" in parts:
+            out["ended-" + gv] = True
+
+    for s in d["steps"]:
+        parts = s.get("parts", [])
+        if s["type"] in ("tell", "judge"):
+            add(s["has"], s.get("wanted"), parts)
+            add(s.get("says"), s.get("wanted"), parts)
+        elif s["type"] == "chain":
+            add(s.get("gets"), s["order"], parts)
+        elif s["type"] == "serve":      # the game can go wrong in any way
+            for k in ("one-scoop", "two-scoops", "three-scoops", "cup", "cone"):
+                out["ended-" + k] = True
+    return list(out)
+
+
+def start_clips(start, pic):
+    """What a sentence start says with one ice cream (startWithEnd() in site/src/lib/lesson-sentences.ts)."""
+    vessel, rest = pic.split(":")
+    return ["in-" + vessel] if isinstance(start, list) else \
+        [CLIP_PREFIX[start[6:]] + "-" + rest.rstrip("*").split("+")[0]]
+
+
 def lesson_keys(d):
     """Every plain recording a lesson wants (as in site/src/lib/picture-lessons.ts)."""
-    return [w["id"] for w in d["words"]] + \
-        (["pattern-" + f for f in flavors(d)] if d.get("pattern") else []) + \
-        [CLIP_PREFIX[p] + "-" + f for p in d.get("patterns", {}) for f in flavors(d)]
+    keys = [w["id"] for w in d["words"]] + \
+        [CLIP_PREFIX[p] + "-" + f for p in d.get("patterns", {}) for f in flavors(d)] + \
+        ["ask-" + l["say"] for m in d.get("moments", {}).values() for l in m["lines"] if l.get("ask") == "true"] + \
+        [START_CLIP[s["start"][6:]] for s in d["steps"] if s["type"] == "start-meet" and isinstance(s["start"], str)] + \
+        ended_wholes(d)
+    return list(dict.fromkeys(keys))
+
+
+def line_clips(l, d):
+    """The recordings of a moment's line, in order (lineClips() in site/src/lib/picture-lessons.ts)."""
+    say = l["say"]
+    if l.get("ask") == "true":  # asked back: its own recording, never the word said flat
+        return ["ask-" + say]
+    if isinstance(say, str):
+        return [say] + ([l["clip"]] if "clip" in l else [])
+    out = []
+    for i, k in enumerate(say):
+        if k.startswith("frame:"):
+            continue
+        then = say[i + 1] if i + 1 < len(say) else ""
+        if then.startswith("frame:") and d["patterns"][then[6:]].get("subject") == k:
+            continue                    # Baam is in the recording of "Baam rímmii benh"
+        before = say[i - 1] if i else ""
+        framed = before.startswith("frame:") and k in flavors(d)
+        out.append(CLIP_PREFIX[before[6:]] + "-" + k if framed else k)
+    return out
 
 
 def spoken_pairs(d):
@@ -140,15 +207,14 @@ def spoken_pairs(d):
     out = {}
     for s in d["steps"]:
         t = s["type"]
-        if t in ("present", "bubble"):
+        if t in ("present", "bubble", "scene"):
             lines = d["moments"][s["moment"]]["lines"]
             if t == "bubble":       # the answer, and the line before it (replayable)
                 blank = int(s["blank"])
                 lines = lines[max(0, blank - 1):blank + 1]
             for l in lines:
-                out[l["say"], l["who"]] = True
-                if "clip" in l:     # a recording made for this line
-                    out[l["clip"], l["who"]] = True
+                for k in line_clips(l, d):
+                    out[k, l["who"]] = True
         elif t in ("flavor-meet", "flavor-name"):   # of the children on the slide, the middle one says it
             out[s["flavor"], s["cast"][len(s["cast"]) // 2]] = True
         elif t in ("word-meet", "word-name"):
@@ -156,6 +222,12 @@ def spoken_pairs(d):
         elif t == "build":
             for w in word_ids(s["pic"], s.get("parts", [])):
                 out[w, s["who"]] = True
+        elif t in ("start-meet", "start-name"):
+            for p in s.get("pics") or [s["pic"]]:
+                for k in start_clips(s["start"], p):
+                    out[k, s["who"]] = True
+            if t == "start-meet" and isinstance(s["start"], str):
+                out[START_CLIP[s["start"][6:]], s["who"]] = True
         elif t == "order-listen":
             out["pattern-" + s["flavor"], s["customer"]] = True
         elif t == "order-say":      # a wrong order is said too: any flavour on offer
@@ -173,13 +245,22 @@ def spoken_pairs(d):
             speakers[s["customer"]] = None
         elif s["type"] == "match":
             for it in s["items"]:
-                out[it["say"], it["who"]] = True
+                framed = it["say"].startswith("frame:")
+                for k in start_clips(it["say"], it.get("holds") or it["wants"]) if framed else [it["say"]]:
+                    out[k, it["who"]] = True
     plain = set(flavors(d))     # yes and no are said too: a claim is put right with one of them first
     for who in speakers:
         for k in lesson_keys(d):
             if k not in plain:
                 out[k, who] = True
-    return list(out)
+    return list(dict.fromkeys((k, SIBLINGS.get(who, who)) for k, who in out))
+
+
+def find_take(rec, lesson, name):
+    """The take of this name: in the lesson's own folder, else in another lesson of its chapter. None: not recorded."""
+    chapter = lesson.split("-")[0] + "-"
+    others = sorted(p.name for p in rec.glob(chapter + "*") if p.is_dir() and p.name != lesson) if "-" in lesson else []
+    return next((p for p in (rec / f / (name + ".wav") for f in [lesson] + others) if p.exists()), None)
 
 
 class Job:
@@ -191,15 +272,16 @@ class Job:
         self.deep = bool(self.kid) and self.kid[-1] == "deep"
         self.who, self.voice = who, None if own_voice and not self.kid else voice
         self.name = key + ("." + who if who else "")
-        self.id = "%s/%s" % (lesson, self.name)
-        rec = root / "audio" / "lessons" / lesson
-        own = rec / (self.name + ".wav")
-        self.src = own if own_voice or own.exists() else rec / (key + ".wav")
-        self.recorded = self.src.exists()
+        rec = root / "audio" / "lessons"
+        take = find_take(rec, lesson, self.name) or (None if own_voice else find_take(rec, lesson, key))
+        self.recorded = take is not None
+        self.src = take or rec / lesson / (self.name + ".wav")
+        home = self.src.parent.name         # published where the take is kept: once
+        self.id = "%s/%s" % (home, self.name)
         self.recipe = TOOLS / "audio-voice-deep.py" if self.deep else \
             root / KID_VOICES / "kid-voices.json" if self.kid else \
             lab / "voice-conversion" / "voices" / (voice + ".json") if self.voice else None
-        self.out = root / "site" / "public" / "audio" / "lessons" / lesson / (self.name + ".mp3")
+        self.out = root / "site" / "public" / "audio" / "lessons" / home / (self.name + ".mp3")
 
     def stamp(self):
         """What the output is made from, for the manifest."""
@@ -314,7 +396,11 @@ def render(todo, root, lab, manifest):
         polished = {}               # one polished take per recording, shared by its voices
         for src in dict.fromkeys(j.src for j in todo):
             try:
-                whole = src.parent.name == KEEPER_DIR and src.stem in WHOLE
+                # the trimmer keeps one unbroken stretch of sound: right for a word, but it
+                # halves a sentence (and drops the t of hóhońt), so plain takes, which are
+                # cut to length already, are never trimmed
+                whole = src.stem in WHOLE if src.parent.name == KEEPER_DIR else \
+                    "." not in src.stem
                 x, sr, rep = audio_polish.polish(
                     str(src), argparse.Namespace(**vars(POLISH), no_trim=whole))
                 if not np.isfinite(rep["lufs_in"]):
@@ -387,6 +473,15 @@ def main():
     casting = json.loads(casting_path.read_text(encoding="utf-8")) if casting_path.exists() else {}
 
     todo, problems = [], []
+    # what each chapter uses, so that one lesson doesn't call another's recordings unused
+    used = {}
+    for f, p in files.items():
+        d = yaml.load(p.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+        names = used.setdefault(f.split("-")[0], set())
+        names.update(lesson_keys(d))
+        names.update("%s.%s" % pair for pair in spoken_pairs(d))
+        names.update(l["clip"] + s for m in d.get("moments", {}).values() for l in m["lines"] if "clip" in l
+                     for s in ("", "." + l["who"]))
     for lesson in dict.fromkeys(args.lesson or files):
         # BaseLoader: every scalar stays a string, so an id like `no` isn't a boolean
         d = yaml.load(files[lesson].read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
@@ -412,22 +507,22 @@ def main():
                     problems.append(p)
             else:
                 state = j.stale(manifest.get(j.id), args.force)
-                if state:
+                if state and j.id not in {x.id for x in todo}:
                     todo.append(j)
                 state = "to do (%s)" % state if state else "up to date"
             if args.dry_run and (j.who or j.recorded):
                 own = j.who and j.recorded and j.src.stem == j.name
                 print("  %-34s %s%s" % (j.name, state, "  [own take]" if own else ""))
         # leftovers are reported, never deleted
-        names = {j.name for j in jobs}
+        names = used[lesson.split("-")[0]]
         stray = sorted(p.name for p in (root / "audio" / "lessons" / lesson).glob("*.wav")
                        if p.stem not in names)
         if stray:
-            print("  recordings this lesson doesn't use (check the name): %s" % ", ".join(stray))
+            print("  recordings no lesson of the chapter uses (check the name): %s" % ", ".join(stray))
         gone = [i for i in manifest if i.rpartition("/")[0] == lesson
                 and i.rpartition("/")[2] not in names]
         if gone:
-            print("  published but no longer used (delete by hand): %s" % ", ".join(gone))
+            print("  published, but no lesson of the chapter uses it now: %s" % ", ".join(gone))
 
     if not args.lesson and KEEPER in casting:
         noises = [Job(root, lab, KEEPER_DIR, p.stem, None, casting[KEEPER])

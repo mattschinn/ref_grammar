@@ -1,0 +1,141 @@
+/* The front page (src/pages/index.astro). Prefix .tb-; the feed inside keeps the
+   wander's .xp- styles (explore.css). The page is a sheet of paper in either theme, so
+   the theme's tokens are pinned to their light values here. */
+
+:root:has(.tb) { overflow-y: scroll; }                /* the feed's scrollbar shouldn't nudge the scene */
+body:has(.tb) { --sl-content-width: 100%; }
+body:has(.tb) .content-panel:has(> .sl-container > h1) { display: none; }
+body:has(.tb) .content-panel, body:has(.tb) main { padding: 0; border: 0; }
+
+body:has(.tb) .sl-container > footer { display: none; }   /* empty here, but it made the opening scroll */
+
+.tb {
+  --slip: #fffdf8; --ink: #2e2a26; --ink-soft: #655d53; --edge: rgb(46 42 38 / 0.6); --blue: #363c5c;
+  --side: clamp(13.5rem, 19vw, 19rem);                /* the outer columns, on a wide screen */
+  --p: 0;                                             /* the downpour's progress, set by the script */
+  --view: max(32rem, calc(100svh - var(--sl-nav-height, 4rem)));
+  --cl-accent: #434b61; --cl-accent-high: #363c5c; --cl-conlang-color: #434b61;
+  --cl-ui-text: var(--ink); --cl-ui-muted: var(--ink-soft); --cl-card-bg: var(--slip); --cl-card-border: rgb(46 42 38 / 0.3);
+  --cl-example-bg: rgb(67 75 97 / 0.06); --cl-highlight-bg: rgb(67 75 97 / 0.14); --cl-example-rule: 3px solid #434b61;
+  position: relative; isolation: isolate; color: var(--ink); background: #f7f3ea; min-height: var(--view);
+}
+.tb p { margin: 0; }
+.tb [hidden] { display: none !important; }
+.tb a { color: var(--cl-accent); }
+.tb-paper { position: fixed; z-index: -1; inset: var(--sl-nav-height, 4rem) 0 0; width: 100%; height: calc(100% - var(--sl-nav-height, 4rem)); }
+/* the paint over the paper: a tall gradient that slides up as things fall, as if the page were
+   going down with them, and comes to rest on its last stretch */
+.tb-wash {
+  position: fixed; z-index: -1; inset: var(--sl-nav-height, 4rem) 0 0; mix-blend-mode: multiply;
+  opacity: min(1, var(--p) * 8);
+  background: linear-gradient(to bottom, #fff 0%, #fdf8ee 22%, #f8f0e1 42%, #fffdf9 62%, #faf3e7 82%, #fdf9f1 100%) 0 calc(var(--p) * 100%) / 100% 600%;
+}
+/* the outer columns, ruled from the top down as things fall. The edge is a pencil line */
+.tb-side {
+  --q: clamp(0, (var(--p) - 0.12) * 1.45, 1);
+  position: fixed; z-index: -1; top: var(--sl-nav-height, 4rem); bottom: 0; width: var(--side); box-sizing: border-box;
+  clip-path: inset(0 -6px calc(100% - var(--q) * 100%) -6px);
+}
+.tb-side.is-left { left: 0; background: linear-gradient(to bottom, #fffefb, #fbf6ec); }
+.tb-side.is-right { right: 0; background: linear-gradient(to bottom, #fffefb, #fbf6ec); }
+.tb-side::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 6px; right: -3px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='240'%3E%3Cg fill='none' stroke='%232e2a26' stroke-linecap='round'%3E%3Cpath d='M3 0C2 30 4.2 52 3.2 84S2 140 3.4 168 2.4 214 3 240' stroke-width='1.5' opacity='.62'/%3E%3Cpath d='M3 0C4 26 2.6 60 3.6 96S3.8 150 2.6 184 3.6 220 3 240' stroke-width='.8' opacity='.45'/%3E%3C/g%3E%3C/svg%3E") repeat-y;
+}
+.tb-side.is-right::after { right: auto; left: -3px; }
+.tb-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tb :is(button, a):focus-visible { outline: 3px solid #434b61; outline-offset: 3px; }
+
+/* every little drawn icon (tumble/icons.js) */
+.tb canvas[data-icon] { display: block; width: var(--i, 5.75rem); height: var(--i, 5.75rem); }
+.tb-again { --i: 2.7rem; position: absolute; z-index: 5; top: 0.9rem; right: calc(var(--side) + 1.2rem); padding: 0.2rem; border-radius: 50%; }
+.tb-again:hover { rotate: 20deg; }
+
+/* the opening */
+.tb-scene { position: relative; overflow: hidden; height: var(--view); }
+.tb-stage { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }   /* things fall in front of the links */
+.tb-scene button {
+  position: absolute; z-index: 2; top: 0; left: 0; padding: 0; border: 0; background: none; border-radius: 40%; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+/* the three ways on, right under the name */
+.tb-ways { position: absolute; top: calc(var(--floor, 64%) + 1.3rem); left: 0; right: 0; display: flex; justify-content: center; gap: clamp(0.8rem, 4vw, 3.5rem); transition: translate 0.3s, opacity 0.3s, visibility 0.3s; }
+.tb-ways a { display: grid; justify-items: center; gap: 0.1rem; min-width: 6.5rem; color: var(--ink); text-decoration: none; font-family: var(--cl-font-body); font-size: 1.3rem; line-height: 1.2; }
+.tb-ways canvas { transition: rotate 0.15s, translate 0.15s; }
+.tb-ways a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.tb-ways a:hover canvas { rotate: -5deg; translate: 0 -4px; }
+.is-named .tb-ways { translate: 0 7.3rem; }           /* room for the coconut's card */
+.is-falling .tb-ways { opacity: 0; visibility: hidden; }
+.tb-card {
+  position: absolute; top: calc(var(--floor, 64%) + 0.9rem); left: 50%; translate: -50% 0; display: grid; justify-items: center;
+  min-width: 5rem; padding: 0.3rem 0.9rem 0.45rem; white-space: nowrap; line-height: 1.2;
+  background: var(--slip); color: var(--ink) !important; text-decoration: none; border: 1.5px solid var(--edge); border-radius: 3px;
+  animation: tb-in 0.28s ease-out;
+}
+.tb-word { font-family: var(--cl-font-conlang); font-size: clamp(1.5rem, 2.4vw, 2.2rem); font-weight: 600; }
+.tb-en { font-family: var(--cl-font-translation); font-style: italic; font-size: 1.15rem; color: var(--ink-soft); }
+.tb-ipa { font-family: var(--cl-font-ipa); font-size: 1rem; }
+.tb-soon { font-family: var(--cl-font-ui); font-size: 0.7rem; color: var(--ink-soft); }
+@keyframes tb-in { from { opacity: 0; transform: translateY(-0.5rem); } }
+
+/* the feed: waits out of sight above, then drops in like everything else, and stops dead */
+.tb-feed { position: absolute; inset: 0 0 auto; visibility: hidden; height: var(--view); overflow: hidden; }
+.is-feed .tb-scene { position: absolute; inset: 0 0 auto; z-index: 2; pointer-events: none; }
+.is-feed .tb-feed { position: relative; visibility: visible; height: auto; overflow: visible; animation: tb-drop 0.62s both; }
+.is-feed:not(.is-settled) { height: var(--view); overflow: hidden; }
+@keyframes tb-drop {
+  0% { transform: translateY(-105%); transform: translateY(calc(-1 * var(--view) * 1.05)); animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.7); }
+  80% { transform: none; animation-timing-function: ease-out; }
+  90% { transform: translateY(-7px); animation-timing-function: ease-in; }
+  100% { transform: none; }
+}
+/* one panel to a view, and the scroll always comes to rest on one. (A panel taller than the
+   view still scrolls inside itself.) */
+:root:has(.tb.is-settled) { scroll-snap-type: y mandatory; scroll-padding-top: var(--sl-nav-height, 4rem); }
+.tb .xp-pane { box-sizing: border-box; min-height: var(--view); scroll-snap-align: start; scroll-snap-stop: always; scroll-margin: 0; }
+.tb .xp-pane:focus { outline: none; }
+.tb .xp { padding: 0 1.2rem; box-sizing: border-box; }
+/* the drawings lie straight on the page's paper */
+.tb .xp-art-stage { background: none; border: 0; box-shadow: none; }
+
+/* the hosts */
+.tb-hosts { position: fixed; z-index: 4; inset: var(--sl-nav-height, 4rem) 0 0; overflow: hidden; pointer-events: none; transition: translate 0.45s; }
+.tb-host { position: absolute; bottom: 1.2rem; width: 0; height: 0; }
+.tb-host > canvas { position: absolute; translate: -50% -95%; max-width: none; }
+.tb-say {
+  position: absolute; translate: -50% 0; width: max-content; padding: 0.35rem; box-sizing: border-box; pointer-events: auto;
+  display: grid; justify-items: center; gap: 0.55rem; text-align: center;
+  background: var(--slip); border: 1.5px solid var(--edge); border-radius: 1.1rem; font-size: 1.08rem; line-height: 1.25; visibility: hidden;
+}
+.is-here .tb-say { visibility: visible; animation: tb-in 0.3s ease-out; }
+.tb a.tb-say { color: var(--blue); text-decoration: none; }
+.tb-ask { display: none; color: var(--ink); }
+.tb-say b { font-family: var(--cl-font-ui); font-weight: 600; font-size: 0.95rem; line-height: 1.2; white-space: nowrap; }
+.tb-say:hover b { text-decoration: underline; text-underline-offset: 0.25em; }
+.tb-say canvas { transition: rotate 0.15s; }
+.tb-say:hover canvas { rotate: -5deg; }
+.tb-say::after {
+  content: ''; position: absolute; left: calc(50% - 0.45rem); bottom: -0.55rem; width: 0.9rem; height: 0.9rem;
+  background: inherit; border: solid var(--edge); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+
+@media (min-width: 1100px) {
+  .tb .xp { max-width: none; margin: 0 var(--side); padding: 0 1.5rem; }
+  .tb-say { width: 12.5rem; padding: 0.7rem 0.8rem 0.8rem; }
+  .tb-ask { display: block; }
+}
+@media (max-width: 1099.9px) {
+  /* no room for columns: the two outer ones become a band along the bottom, and leave with the hosts */
+  .tb-side { top: auto; width: 50%; height: calc(min(17svh, 34vw) * 1.24 + 4.6rem); border-top: 1.5px solid var(--edge); transition: translate 0.45s; }
+  .tb-side.is-right::after { display: none; }
+  .is-reading :is(.tb-hosts, .tb-side) { translate: 0 105%; }
+  /* the first pane shares the screen with the hosts: a small picture, the word and its meaning */
+  .tb .xp-pane:first-child { justify-content: flex-start; padding: 3.2rem 0 calc(min(17svh, 34vw) * 1.24 + 5rem); }
+  .tb .xp-pane:first-child .xp-media { width: min(100%, 34svh, 30rem); margin-bottom: 0.4rem; }
+  .tb .xp-pane:first-child :is(.xp-domains, .xp-example, .xp-links) { display: none; }
+  .tb-again { right: 0.7rem; }
+  .tb-say { --i: 2.5rem; grid-auto-flow: column; align-items: center; gap: 0.3rem; padding: 0.25rem 0.7rem 0.25rem 0.35rem; }
+}
+@media (max-width: 480px) { .tb-ways { --i: 4.4rem; gap: 0.6rem; } .tb-ways a { font-size: 1.1rem; } }
+@media (max-height: 46rem) { .is-named .tb-ways { opacity: 0; visibility: hidden; } }   /* no room for both */
+@media (prefers-reduced-motion: reduce) { .tb-card, .is-here .tb-say, .is-feed .tb-feed { animation: none; } .tb-hosts, .tb-side, .tb-ways, .tb canvas[data-icon] { transition: none; } }

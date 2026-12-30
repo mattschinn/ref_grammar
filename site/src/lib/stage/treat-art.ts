@@ -11,7 +11,7 @@
 import { Recorder, Pencil, PENCIL_DEFAULTS } from '../../vendor/characters/lib/pencil.js';
 import { LOOKS } from '../../vendor/characters/lib/species.js';
 import { setTreatPainter } from '../scene-art';
-import { drawTreat } from './sets';
+import { drawIngredient, drawTreat } from './sets';
 import { treatText, type Treat } from './treat';
 
 const URLS = new Map<string, string>();
@@ -49,3 +49,22 @@ function treatPicture(t: Treat, size = 64): string {
 /** The stage says which pixel density it draws at, so the icons share its baked paper instead of baking another. */
 export function treatDensity(dpr: number) { density = dpr; }
 setTreatPainter(treatPicture);
+
+/** `<img>` HTML for what a flavour is made of (a vanilla flower and its pod, mint leaves, …), `size` CSS px square: the small picture beside its name */
+export function ingredientPicture(flavor: string, size = 48): string {
+  const px = Math.ceil(Math.min(2, window.devicePixelRatio || 1) * size), key = `of:${flavor}|${px}`;
+  let url = URLS.get(key);
+  if (!url) {
+    const R = 2, w = px * R, m = w * 0.05;
+    if (!pen || pen.dpr !== density) pen = new Pencil({ dpr: density, opts: { ...PENCIL_DEFAULTS, ...LOOKS.watercolour.pencil, grade: 5, pres: 1, weight: 1.25 } });
+    rec.reset(1); drawIngredient(rec, flavor, 0, 0, 1);
+    const b = rec.bounds(0), s = Math.min((w - 2 * m) / b.w, (w - 2 * m) / b.h);
+    rec.reset(1); rec.translate(w / 2, w / 2); rec.scale(s, s); rec.translate(-b.x - b.w / 2, -b.y - b.h / 2); drawIngredient(rec, flavor, 0, 0, 1);
+    const f = pen.renderDrawing(rec, { scale: 3.2 * (w / 128), box: { x: 0, y: 0, w, h: w } });
+    const cv = document.createElement('canvas'); cv.width = cv.height = w;
+    cv.getContext('2d')!.drawImage(f.canvas as unknown as HTMLCanvasElement, 0, 0, w, w, 0, 0, w, w);
+    url = cv.toDataURL('image/png');
+    URLS.set(key, url);
+  }
+  return `<img class="pl-of" src="${url}" width="${size}" height="${size}" alt="" draggable="false">`;
+}

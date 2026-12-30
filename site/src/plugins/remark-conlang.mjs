@@ -110,6 +110,14 @@ export default function remarkConlang() {
     const docHeadings = HEADINGS[docFile] || {};
     const dangling = [];
 
+    // 0. Search names a result after the nearest heading above it. In the dictionary that
+    //    would be "Etymology" or "Definition", so search skips those and lands on the entry.
+    if (docFile === 'dictionary.md') {
+      visit(tree, 'heading', (node) => {
+        if (node.depth === 4) node.data = { ...node.data, hProperties: { ...node.data?.hProperties, 'data-pagefind-ignore': 'all' } };
+      });
+    }
+
     // 1. Dictionary headwords: italic conlang forms that exactly match a headword.
     //    Replace the emphasis node with a link wrapping it (preserves italics).
     visit(tree, 'emphasis', (node, index, parent) => {

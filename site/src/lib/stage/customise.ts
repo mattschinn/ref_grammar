@@ -33,5 +33,7 @@ function lay(sp: any, l: Layer): any {
 export function labCharacter(c: CastMember): any {
   const sp = (LAB_CAST as Record<string, any>)[c.character];
   if (!sp) throw new Error(`stage: "${c.character}" is not in vendor/characters/cast.json; run npm run sync-characters`);
-  return [...(c.presets ?? []).map((p) => PRESETS[p]), c.tweaks ?? {}].reduce(lay, sp);
+  const out = [...(c.presets ?? []).map((p) => PRESETS[p]), c.tweaks ?? {}].reduce(lay, sp), more = out.head.extraParts;
+  // `extraParts`: parts on top of the lab's own list (`parts` replaces it)
+  return more ? { ...out, head: { ...out.head, parts: [...(out.head.parts ?? []), ...more], extraParts: undefined } } : out;
 }

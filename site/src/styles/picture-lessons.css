@@ -1,6 +1,6 @@
 /* Picture lessons (Chapter 1+). Prefix .pl-.
    Everything in the player is paper, graphite and watercolour, with the same physical
-   colours in light and dark mode, like a picture book. The bubbles, tiles, board, rack
+   colours in light and dark mode, like a picture book. The bubbles, tiles
    and buttons are pictures drawn by the icons' pencil (src/lib/icon-art/frames.ts,
    rendered by scripts/lesson-icons.mjs --frames) and stretched here with border-image:
    see "the paper pieces". Only the lesson index takes its colours from the --cl-* tokens. */
@@ -9,18 +9,16 @@
    PL Sign: Besley (a Clarendon revival), extra-bold: the shop's painted sign.
    PL Chalk: Caveat Brush: the menu's chalk capitals. It has every accented capital the
    words need but Ṙ (no flavour has one). size-adjust: its letters are small for their
-   size, and the stage sizes the menu rows for an ordinary face.
-   PL Board: Archivo, semibold: the felt letter board (tucked away). */
-@font-face { font-family: 'PL Board'; src: url('/ref_grammar/fonts/picture-lessons/archivo-board.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+   size, and the stage sizes the menu rows for an ordinary face. */
 @font-face { font-family: 'PL Sign'; src: url('/ref_grammar/fonts/picture-lessons/besley-sign.woff2') format('woff2'); font-weight: 800; font-display: swap; }
 @font-face { font-family: 'PL Chalk'; src: url('/ref_grammar/fonts/picture-lessons/caveatbrush-chalk.woff2') format('woff2'); font-display: swap; size-adjust: 118%; }
 
 /* — the shell: the picture gets the window —
    A slim site header, the lesson's own controls in it (in a row of their own on a narrow
-   screen), the scene as large as the rest allows, and the tiles or the board docked at
-   the bottom edge, over the foot of the scene when they are tall. The scene keeps one
-   size through the whole lesson, whatever is docked. */
-html:has(.pl-lesson) { --pl-ink: #2E2A28; --pl-paper: #FBF7EE; /* here, for a dragged tile hangs on the body */ --sl-nav-height: 3rem; --sl-nav-pad-y: 0.3rem; scroll-padding-top: 3rem; }
+   screen), the scene as large as the rest allows, and the tiles or the typewriter docked at
+   the bottom edge. The scene keeps one size through the whole lesson, but for the typewriter
+   it draws back, so that nobody is behind it (picture-engine.ts fit()). */
+html:has(.pl-lesson) { --pl-ink: #2E2A28; --pl-paper: #FBF7EE; /* here, for a dragged tile hangs on the body */ --sl-nav-height: 3rem; --sl-nav-pad-y: 0.3rem; scroll-padding-top: 3rem; overflow-x: clip; /* the arrow beckons past the edge */ }
 html:has(.pl-lesson) main { padding: 0; }
 html:has(.pl-lesson) .main-pane { isolation: auto; } /* so the controls can sit in the header */
 html:has(.pl-lesson) .sl-container { max-width: none; margin: 0; }
@@ -35,6 +33,7 @@ html:has(.pl-lesson) astro-dev-toolbar { display: none; } /* it sits on the tile
   --pl-avail: calc(100vw - var(--sl-content-inline-start, 0rem));
   --pl-w: min(var(--pl-avail) - 0.8rem, (100dvh - var(--sl-nav-height, 3rem) - 0.4rem - var(--pl-head) - var(--pl-foot)) * 16 / 9);
   --pl-gutter: calc((var(--pl-avail) - var(--pl-w)) / 2);
+  --tw-size: clamp(1.9rem, min(9vw, 5dvh), 2.9rem); /* a key of the typewriter; fit() estimates with the same numbers */
   position: relative;
   width: var(--pl-w);
   margin-inline: auto;
@@ -44,7 +43,7 @@ html:has(.pl-lesson) astro-dev-toolbar { display: none; } /* it sits on the tile
 
 /* wide: the scene and the dock share one box, the window's height */
 @media (min-aspect-ratio: 11/10) {
-  .pl-lesson { display: grid; grid-template-columns: 100%; align-content: start; --pl-full: calc(100dvh - var(--sl-nav-height, 3rem) - 0.4rem); /* in a squarish window the dock stays close under the scene */ height: min(var(--pl-full), 56.25vw + 7rem + var(--pl-head)); }
+  .pl-lesson { display: grid; grid-template-columns: 100%; align-content: start; --pl-full: calc(100dvh - var(--sl-nav-height, 3rem) - 0.5rem); /* in a squarish window the dock stays close under the scene */ height: min(var(--pl-full), 56.25vw + 7rem + var(--pl-head)); }
   .pl-lesson > .pl-top { grid-row: 1; }
   .pl-lesson > .pl-stage { grid-area: 2 / 1; align-self: start; }
   .pl-lesson > .pl-below { grid-area: 2 / 1; align-self: end; min-height: 0; height: min(var(--pl-full) - var(--pl-head), 56.25vw + 7rem); align-content: end; }
@@ -57,7 +56,7 @@ html:has(.pl-lesson) astro-dev-toolbar { display: none; } /* it sits on the tile
 }
 
 /* — the paper pieces: a drawn frame each, its corners at a fixed size, the rest stretched — */
-.pl-bubble, .pl-tag, .pl-tile, .pl-slots .pl-slot, .pl-board, .pl-tray, .pl-scoop, .pl-score, .pl-menu, .pl-see, .pl-bar {
+.pl-bubble, .pl-tag, .pl-tile, .pl-slots .pl-slot, .pl-scoop, .pl-score, .pl-menu, .pl-see, .pl-bar {
   --art: url('/ref_grammar/lessons/icons/frames/button.png');
   --cut: 40; /* of the picture, which is twice CSS size */
   --edge: 20px;
@@ -68,7 +67,7 @@ html:has(.pl-lesson) astro-dev-toolbar { display: none; } /* it sits on the tile
 }
 
 /* every piece fetched with the page, so none turns up late in the middle of a step */
-.pl-lesson::after { content: url('/ref_grammar/lessons/icons/frames/button.png') url('/ref_grammar/lessons/icons/frames/trough.png') url('/ref_grammar/lessons/icons/frames/paint.png') url('/ref_grammar/lessons/icons/frames/bubble.png') url('/ref_grammar/lessons/icons/frames/tail.png') url('/ref_grammar/lessons/icons/frames/bubble-you.png') url('/ref_grammar/lessons/icons/frames/tail-you.png') url('/ref_grammar/lessons/icons/frames/tag.png') url('/ref_grammar/lessons/icons/frames/line.png') url('/ref_grammar/lessons/icons/frames/drop.png') url('/ref_grammar/lessons/icons/frames/drop-over.png') url('/ref_grammar/lessons/icons/frames/wave.png') url('/ref_grammar/lessons/icons/frames/thought.png') url('/ref_grammar/lessons/icons/frames/puff.png') url('/ref_grammar/lessons/icons/frames/dot.png') url('/ref_grammar/lessons/icons/frames/bang.png') url('/ref_grammar/lessons/icons/frames/tile.png') url('/ref_grammar/lessons/icons/frames/board.png') url('/ref_grammar/lessons/icons/frames/slot.png') url('/ref_grammar/lessons/icons/frames/slot-over.png') url('/ref_grammar/lessons/icons/frames/letter.png') url('/ref_grammar/lessons/icons/frames/letter-wrong.png') url('/ref_grammar/lessons/icons/frames/letter-right.png') url('/ref_grammar/lessons/icons/frames/rack.png') url('/ref_grammar/lessons/icons/frames/button-on.png') url('/ref_grammar/lessons/icons/frames/sprinkles.png'); position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+.pl-lesson::after { content: url('/ref_grammar/lessons/icons/frames/button.png') url('/ref_grammar/lessons/icons/frames/trough.png') url('/ref_grammar/lessons/icons/frames/paint.png') url('/ref_grammar/lessons/icons/frames/bubble.png') url('/ref_grammar/lessons/icons/frames/tail.png') url('/ref_grammar/lessons/icons/frames/bubble-you.png') url('/ref_grammar/lessons/icons/frames/tail-you.png') url('/ref_grammar/lessons/icons/frames/tag.png') url('/ref_grammar/lessons/icons/frames/line.png') url('/ref_grammar/lessons/icons/frames/drop.png') url('/ref_grammar/lessons/icons/frames/drop-over.png') url('/ref_grammar/lessons/icons/frames/wave.png') url('/ref_grammar/lessons/icons/frames/thought.png') url('/ref_grammar/lessons/icons/frames/puff.png') url('/ref_grammar/lessons/icons/frames/dot.png') url('/ref_grammar/lessons/icons/frames/bang.png') url('/ref_grammar/lessons/icons/frames/tile.png') url('/ref_grammar/lessons/icons/frames/button-on.png') url('/ref_grammar/lessons/icons/frames/sprinkles.png'); position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; }
 
 /* — the controls — */
 .pl-top { position: relative; z-index: 20; display: flex; align-items: center; gap: 0.35rem; height: var(--pl-head); padding-inline: 0.2rem; }
@@ -108,6 +107,8 @@ html:has(.pl-lesson) astro-dev-toolbar { display: none; } /* it sits on the tile
 /* — stage — */
 .pl-stage {
   position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.35s ease;
   width: 100%;
   aspect-ratio: 16 / 9;
   container-type: inline-size;
@@ -158,11 +159,13 @@ html:has(.pl-lesson) astro-dev-toolbar { display: none; } /* it sits on the tile
   color: var(--pl-ink);
   padding: 0.4em 0.85em;
   margin-bottom: 0.95em;
+  width: max-content;
+  max-width: calc(100cqw - 4em);
   white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 0.35em;
-  transition: margin-bottom 0.2s ease, opacity 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 .pl-bubble { --art: url('/ref_grammar/lessons/icons/frames/bubble.png'); --cut: 64; --edge: min(32px, 1.1em); }
 .pl-bubble::after { /* the tail, laid over the bubble's lower line */
@@ -174,6 +177,8 @@ html:has(.pl-lesson) astro-dev-toolbar { display: none; } /* it sits on the tile
   height: 1em;
   background: url('/ref_grammar/lessons/icons/frames/tail.png') 0 0 / 100% 100%;
 }
+.pl-bubble .lp-line { white-space: normal; text-wrap: balance; } /* a long sentence takes two lines rather than leave the picture */
+.pl-bubble.is-shout { font-size: clamp(12px, 2.4cqw, 22px); }
 .pl-bubble.is-away { display: none; } /* stepped aside for a thought */
 .pl-bubble.is-dim { opacity: 0.6; }
 /* the learner's own line, and the bubble a tapped tile goes to: yellow paper */
@@ -185,7 +190,6 @@ html:has(.pl-lesson) astro-dev-toolbar { display: none; } /* it sits on the tile
 /* a click says the line again */
 .pl-bubble.is-say { cursor: pointer; }
 .pl-bubble.is-say:hover { filter: brightness(1.03); }
-.pl-bubble.is-say:focus-visible { outline: none; filter: drop-shadow(0 0 0.3rem #F0B73C); }
 /* "again": a bare curved arrow in the bubble */
 .pl-lesson .pl-bubble .pl-see { --ry-icon: 1.35em; border: 0; border-image: none; padding: 0.1em; margin: -0.2em -0.45em -0.2em 0; line-height: 1; }
 .pl-bubble .pl-see:hover:not(:disabled) img { transform: rotate(-25deg); }
@@ -194,7 +198,7 @@ html:has(.pl-lesson) astro-dev-toolbar { display: none; } /* it sits on the tile
 /* The blanks of an empty bubble, one per word and as long as the word, so a sentence
    looks like one: a pencil line each, and the next to fill a dashed yellow box, big
    enough to hit. */
-.pl-slots { display: inline-flex; align-items: center; gap: 0.35em; min-height: 1.6em; }
+.pl-slots { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.1em 0.35em; min-height: 1.6em; }
 .pl-slots .pl-slot { display: inline-flex; justify-content: center; align-items: center; min-width: max(1.5em, var(--n, 4) * 0.5em); height: 1.5em; background: url('/ref_grammar/lessons/icons/frames/line.png') 50% 88% / 100% 0.28em no-repeat; }
 .pl-slots .pl-slot.is-filled { min-width: 0; background: none; }
 .pl-slots .pl-slot.is-active {
@@ -207,7 +211,7 @@ html:has(.pl-lesson) astro-dev-toolbar { display: none; } /* it sits on the tile
   animation: pl-breathe 1.6s ease-in-out infinite;
 }
 /* while a tile is in the air its places stand out; the one under it fills */
-body:has(> .pl-ghost) .pl-slots .pl-slot:not(.is-filled) { animation: none; filter: drop-shadow(0 0 0.2em #F0B73C); }
+.pl-lesson:has(> .pl-ghost) .pl-slots .pl-slot:not(.is-filled) { animation: none; filter: drop-shadow(0 0 0.2em #F0B73C); }
 .pl-slots .pl-slot.is-over { --art: url('/ref_grammar/lessons/icons/frames/drop-over.png'); --cut: 36; --edge: 0.55em; --out: 3px; animation: none; scale: 1.08; }
 .pl-bubble.is-over { scale: 1.05; }
 @keyframes pl-breathe { 50% { opacity: 0.6; } }
@@ -267,7 +271,7 @@ body:has(> .pl-ghost) .pl-slots .pl-slot:not(.is-filled) { animation: none; filt
 .pl-phase-icon { --ry-icon: 3.6em; line-height: 1; }
 .pl-phase.is-done { inset: auto auto auto 4%; top: 4%; margin: 0; }
 
-/* — the dock: tiles, the board, the desk — */
+/* — the dock: tiles, the typewriter, the desk — */
 .pl-below {
   position: static; /* .pl-next is placed on the whole lesson */
   z-index: 3;
@@ -279,13 +283,14 @@ body:has(> .pl-ghost) .pl-slots .pl-slot:not(.is-filled) { animation: none; filt
   gap: 0.6rem;
   padding: 0.35rem 0;
   color: var(--pl-ink);
+  transition: translate 0.35s ease;
   pointer-events: none; /* the scene shows, and works, between the pieces */
 }
-.pl-below > *, .pl-boardwrap > *, .pl-desk > * { pointer-events: auto; }
-.pl-below > :is(.pl-bank, .pl-boardwrap, .pl-desk) { pointer-events: none; }
+.pl-below > *, .pl-desk > * { pointer-events: auto; }
+.pl-below > :is(.pl-bank, .pl-desk) { pointer-events: none; }
 .pl-below :is(button, a) { pointer-events: auto; }
 .pl-bank { display: flex; flex-wrap: wrap; gap: 0.45rem 0.7rem; justify-content: center; width: 100%; }
-/* a word tile: the letter tiles' big sister */
+/* a word tile */
 .pl-tile, .pl-ghost {
   --art: url('/ref_grammar/lessons/icons/frames/tile.png');
   --cut: 36;
@@ -309,144 +314,15 @@ body:has(> .pl-ghost) .pl-slots .pl-slot:not(.is-filled) { animation: none; filt
 .pl-tile.is-used { visibility: hidden; }
 .pl-ghost { position: fixed; will-change: transform; z-index: 1000; pointer-events: none; transform: rotate(-3deg) scale(1.08); margin: 0; filter: drop-shadow(0 8px 6px rgba(40, 30, 20, 0.28)); }
 
-/* — the spelling board. Two looks share one DOM (picture-engine.ts, BOARD_LOOK):
-     .is-tiles  painted letter tiles, set out on a paper board from a wooden rack.
-                Placed tiles sit a little off-kilter, as in a real game.
-     .is-felt   the changeable felt letter board of round 2, tucked away: kept
-                whole below, switched off. — */
-.pl-boardwrap { display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; align-items: center; gap: 0.3rem 0.7rem; width: 100%; }
-.pl-board, .pl-tray { grid-column: 1; max-width: 100%; }
-.pl-boardwrap > .pl-bell { grid-area: 1 / 2 / span 2; }
-.pl-felt { display: flex; flex-direction: column; }
-.pl-groove { display: flex; flex-wrap: wrap; justify-content: center; }
-.pl-word { display: inline-flex; }
-.pl-board .pl-slot { position: relative; display: inline-flex; justify-content: center; }
-.pl-lt { touch-action: none; padding: 0; display: inline-flex; justify-content: center; }
-.pl-lesson .pl-lt.is-locked { cursor: default; }
 .pl-bell { --ry-icon: clamp(3rem, 7dvh, 4.4rem); line-height: 1; background: none; border: none; padding: 0; }
 .pl-bell:active { transform: translateY(2px); }
-
-/* ---- letter tiles ---- */
-.pl-boardwrap.is-tiles, .pl-ghost.pl-lt.is-tile { --slot: clamp(1.9rem, min(8.4vw, 5.4dvh), 2.9rem); }
-/* a whole sentence's letters: smaller, so the rack stays one row */
-.pl-boardwrap.is-tiles:has(.pl-cell:nth-child(19)) { --slot: clamp(1.75rem, min(8.4vw, 4.8dvh), 2.7rem); }
-@media (min-aspect-ratio: 11/10) { .is-tiles .pl-felt:has(.is-free) { flex-flow: row wrap; justify-content: center; column-gap: calc(var(--slot) * 0.4); } }
-.is-tiles .pl-board { --art: url('/ref_grammar/lessons/icons/frames/board.png'); --cut: 40; --edge: 16px; padding: 0.3rem 0.6rem; }
-.is-tiles .pl-felt { gap: 0.15rem; }
-.is-tiles .pl-groove { gap: 0.15rem calc(var(--slot) * 0.4); }
-.is-tiles .pl-word { gap: 1px; }
-.is-tiles .pl-groove.is-free { gap: 1px; }
-.is-tiles .pl-slot { width: var(--slot); height: var(--slot); align-items: center; background: url('/ref_grammar/lessons/icons/frames/slot.png') 0 0 / 100% 100%; }
-.is-tiles .pl-slot.is-over { background-image: url('/ref_grammar/lessons/icons/frames/slot-over.png'); scale: 1.12; z-index: 1; }
-.is-tiles .pl-slot.is-fixed { background: none; width: calc(var(--slot) * 0.5); }
-.is-tiles .pl-slot[data-ghost]:empty::before {
-  content: attr(data-ghost);
-  font: 600 calc(var(--slot) * 0.6) / 1 var(--cl-font-conlang);
-  color: rgba(46, 42, 40, 0.35);
-}
-.pl-lt.is-tile {
-  --tilt: 0deg;
-  --nx: 0px;
-  --ny: 0px;
-  position: relative;
-  width: calc(var(--slot) * 0.96);
-  height: calc(var(--slot) * 0.96);
-  min-height: 0;
-  align-items: center;
-  border: 0;
-  border-image: none;
-  color: var(--pl-ink);
-  background: url('/ref_grammar/lessons/icons/frames/letter.png') 0 0 / 100% 100%;
-  transform: translate(var(--nx), var(--ny)) rotate(var(--tilt));
-  transition: transform 0.18s ease;
-}
-.pl-lesson button.pl-lt.is-tile, .pl-ghost.pl-lt.is-tile { font: 600 calc(var(--slot) * 0.62) / 1 var(--cl-font-conlang); cursor: grab; }
-.pl-lesson button.pl-lt.is-tile.is-locked { cursor: default; }
-.pl-lt.is-tile .pl-pts { position: absolute; right: 12%; bottom: 11%; font-size: 0.4em; line-height: 1; opacity: 0.7; }
-.pl-lt.is-tile.is-wrong { background-image: url('/ref_grammar/lessons/icons/frames/letter-wrong.png'); }
-.pl-lt.is-tile.is-lifted { opacity: 0.25; }
-/* a finished word's tile takes on the marks of the proper spelling */
-.pl-lt.is-tile.is-marked { background-image: url('/ref_grammar/lessons/icons/frames/letter-right.png'); transform: none; }
-.pl-ghost.pl-lt.is-tile { position: fixed; transform: rotate(-4deg) scale(1.12); transition: none; }
-/* punctuation comes ready on the board, not as a tile */
-.pl-lt.is-punct { height: var(--slot); align-items: center; background: none; border: none; color: var(--pl-ink); font: 600 calc(var(--slot) * 0.7) / 1 var(--cl-font-conlang); }
-/* the rack: a painted ledge the tiles stand on, with gaps where tiles were taken */
-.is-tiles .pl-tray { --art: url('/ref_grammar/lessons/icons/frames/rack.png'); --cut: 32; --edge: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem; padding: 0.25rem 0.6rem 0.35rem; }
-.is-tiles .pl-cell { width: var(--slot); height: var(--slot); display: flex; align-items: center; justify-content: center; border-radius: 14%; background: rgba(60, 35, 15, 0.13); }
-
-/* ---- the felt letter board (round 2; tucked away) ---- */
-.pl-boardwrap.is-felt { --slot: clamp(1.85rem, 7.8vw, 2.45rem); }
-.is-felt .pl-board {
-  padding: 0.5rem;
-  border-radius: 0.3rem;
-  background: linear-gradient(#CF9D57, #B9864A);
-  box-shadow: 0 3px 0 #8E6536, 0 10px 20px rgba(0, 0, 0, 0.16);
-}
-.is-felt .pl-felt {
-  gap: 0.3rem;
-  padding: 0.55rem 0.9rem;
-  border-radius: 2px;
-  background-color: #1F1E22;
-  background-image: repeating-linear-gradient(to bottom, transparent 0 5px, #141316 5px 6.5px);
-}
-.is-felt .pl-groove { gap: 0.1rem calc(var(--slot) * 0.5); }
-.is-felt .pl-word { gap: 0.1rem; }
-.is-felt .pl-groove.is-free { gap: 0.1rem; padding-top: 0.25rem; border-top: 1px dashed rgba(255, 255, 255, 0.1); }
-.is-felt .pl-slot {
-  width: calc(var(--slot) * 0.82);
-  height: calc(var(--slot) * 1.3);
-  align-items: flex-end;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.13);
-}
-.is-felt .pl-slot.is-over { background: rgba(241, 216, 134, 0.2); }
-.is-felt .pl-slot.is-fixed { border-bottom-color: transparent; }
-.is-felt .pl-slot[data-ghost]:empty::before {
-  content: attr(data-ghost);
-  font: 600 calc(var(--slot) * 0.92) / 1.1 'PL Board', 'Arial Narrow', sans-serif;
-  color: rgba(242, 238, 230, 0.24);
-}
-.pl-lt.is-felt {
-  color: #F2EEE6;
-  background: none;
-  border: none;
-  width: calc(var(--slot) * 0.82);
-  height: calc(var(--slot) * 1.3);
-  align-items: flex-end;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7), 0 -0.5px 0 rgba(255, 255, 255, 0.35);
-  transition: color 0.2s;
-}
-.pl-lesson button.pl-lt.is-felt { font: 600 calc(var(--slot) * 0.92) / 1.1 'PL Board', 'Arial Narrow', sans-serif; cursor: grab; }
-.pl-lt.is-felt:focus-visible { outline: 2px solid #F1D886; outline-offset: -2px; border-radius: 3px; }
-.pl-lt.is-felt.is-wrong { color: #E9978A; }
-.pl-lt.is-felt.is-lifted { opacity: 0.25; }
-.pl-ghost.pl-lt.is-felt { color: #F2EEE6; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
-.is-felt .pl-tray {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(calc(var(--slot) * 1.02), 1fr));
-  gap: 0.22rem;
-  padding: 0.4rem;
-  border-radius: 0.3rem;
-  background: linear-gradient(#CF9D57, #B9864A);
-  box-shadow: 0 2px 0 #8E6536;
-}
-.is-felt .pl-cell {
-  height: calc(var(--slot) * 1.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 3px;
-  background: #2A2724;
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
-}
-.is-felt .pl-cell .pl-lt { align-items: center; }
 
 /* on: beside the scene, or over its right edge where there is no margin */
 .pl-lesson .pl-next { --ry-icon: clamp(3.6rem, 9dvh, 5rem); position: absolute; z-index: 4; top: 50%; right: calc(-1 * min(var(--ry-icon) + 0.7rem, var(--pl-gutter) - 0.3rem)); translate: 0 -50%; padding: 0; border: 0; background: none; font-size: 2.4rem; line-height: 1; animation: pl-beckon 2.4s 1.2s ease-in-out infinite; }
 .pl-lesson .pl-next:focus-visible { outline: none; filter: drop-shadow(0 0 0.4rem #F0B73C); }
-/* the tap that starts a lesson, when the browser holds the sound back until then */
-.pl-lesson .pl-start { --ry-icon: clamp(5rem, 16cqw, 9rem); position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; padding: 0; border: 0; background: none; line-height: 1; animation: pl-beckon 2.4s 1.2s ease-in-out infinite; }
-.pl-lesson .pl-start:focus-visible { outline: none; filter: drop-shadow(0 0 0.4rem #F0B73C); }
-.pl-next:hover, .pl-start:hover { filter: brightness(1.05); }
+/* before a lesson starts, a click anywhere starts it */
+.pl-lesson.is-waiting .pl-stage, .pl-lesson.is-waiting .pl-below { cursor: pointer; }
+.pl-next:hover { filter: brightness(1.05); }
 @keyframes pl-beckon { 0%, 70%, 100% { transform: none; } 82% { transform: translateX(0.35rem); } }
 @media (max-aspect-ratio: 11/10) { .pl-lesson .pl-next { position: static; translate: none; } }
 /* a plain paper button; in a bubble, "again" is only its arrow (above) */
@@ -501,27 +377,32 @@ html:has(.pl-index) .content-panel:has(.pl-index) { position: relative; padding-
 @media (min-width: 60rem) { .pl-cards { --in-row: 3; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .ry-ch, .ry-blink, .ry-fan, .pl-slot, .pl-next, .pl-start, .is-pop, .is-shake, .pl-dots i, .pl-bang, .pl-chosen, .pl-see { animation: none !important; }
+  .ry-ch, .ry-blink, .ry-fan, .pl-slot, .pl-next, .is-pop, .is-shake, .pl-dots i, .pl-bang, .pl-chosen, .pl-see { animation: none !important; }
 }
 
 /* — the canvas stage (src/lib/stage/stage.ts; planning/lessons-plan.md §15) —
    Pencil and watercolour on paper: the paper and the wash replace the faded-
    Kodachrome finish, so the grain-and-vignette overlay is off. The set's
-   lettering (menu rows, the sign) is HTML over the canvas. */
+   lettering (menu rows, the sign) is painted into the picture by the stage. */
 .pl-stage.is-canvas { background: #F7F3EA; }
 .pl-stage.is-canvas::after { content: none; }
-.stg-canvas, .stg-text, .stg-hits { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.stg-text { pointer-events: none; z-index: 1; }
+.stg-canvas, .stg-hits { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stg-rain { pointer-events: none; }
 .stg-hits { z-index: 1; pointer-events: none; }
-/* Starlight gives neighbouring elements a top margin, which slid the lettering and the tub buttons down */
-.pl-lesson .stg-text, .pl-lesson .stg-hits { margin: 0 !important; }
-.stg-menu-row, .stg-label { position: absolute; display: flex; align-items: center; white-space: nowrap; overflow: hidden; line-height: 1; }
-.stg-menu-row { font-family: 'PL Chalk', 'PL Sign', sans-serif; font-weight: 400; color: #F4F0E6; font-size: 1.55cqw; letter-spacing: 0.03em; }
-.stg-label.is-sign { justify-content: center; overflow: visible; font-family: 'PL Sign', serif; font-weight: 800; color: #F6EEDC; font-size: 2.05cqw; }
+/* Starlight gives neighbouring elements a top margin, which slid these down */
+.pl-lesson :is(.stg-canvas, .stg-hits, .pl-cover, .pl-veil) { margin: 0 !important; }
+/* the cover lies over the canvas until the first picture is on it, then lets it through */
+.pl-cover { z-index: 2; transition: opacity 0.25s linear; }
+.pl-cover.is-gone { opacity: 0; }
+/* between two scenes: the picture goes white, and the next one comes up out of it (picture-engine.ts) */
+.pl-veil { position: absolute; inset: 0; z-index: 3; background: #FFFEFB; opacity: 0; pointer-events: none; transition: opacity 0.3s ease-in-out; }
+.pl-veil.is-on { opacity: 1; }
+/* what a flavour is made of, beside its name */
+.pl-of { display: inline-block; width: 1.75em; height: 1.75em; margin: -0.35em 0.3em -0.35em -0.15em; vertical-align: middle; }
 
 /* — a right answer (picture-engine.ts praise()) — a thumbs-up pops onto the corner
    of the bubble and eight sparks fly out from it. */
-.pl-yay { position: absolute; right: -1.75em; top: -0.35em; width: 2.3em; height: 2.3em; --ry-icon: 2.3em; z-index: 3; pointer-events: none; animation: pl-yay 0.5s cubic-bezier(.3, 1.7, .5, 1); }
+.pl-yay { position: absolute; right: -1.75em; top: -1em; width: 2.3em; height: 2.3em; --ry-icon: 2.3em; z-index: 3; pointer-events: none; animation: pl-yay 0.5s cubic-bezier(.3, 1.7, .5, 1); }
 .pl-yay svg { display: block; width: 100%; height: 100%; }
 .pl-yay i { position: absolute; left: 50%; top: 50%; width: 0.34em; height: 0.34em; margin: -0.17em; border-radius: 50%; background: var(--c); opacity: 0; transform: rotate(var(--r)) translateX(0.8em); animation: pl-spark 0.75s 0.12s ease-out; }
 .pl-yay i:nth-of-type(4n + 1) { --c: #F0B73C; } .pl-yay i:nth-of-type(4n + 2) { --c: #D8545A; }
@@ -534,10 +415,19 @@ html:has(.pl-index) .content-panel:has(.pl-index) { position: relative; padding-
 @keyframes pl-spark { 0% { opacity: 1; transform: rotate(var(--r)) translateX(0.7em) scale(1); } 100% { opacity: 0; transform: rotate(var(--r)) translateX(3em) scale(0.4); } }
 
 /* what they had wanted, beside their head */
-.pl-thought.is-wish { padding: 0.45em 1em; }
+.pl-thought.is-wish { padding: 0.45em 1em; font-size: clamp(11px, 2.7cqw, 36px); }
+.pl-thought.is-small { padding: 0.35em 0.7em; font-size: clamp(9px, 2cqw, 27px); }
+
+/* a sentence start (start-meet): its end changes and fades, and the start itself never moves; then it stands alone, larger */
+.pl-bubble.is-start .lp-line { text-align: left; }
+.pl-bubble.is-start { justify-content: flex-start; }
+.pl-bubble .lp-line > span { transition: opacity 0.35s ease; }
+.pl-bubble .lp-line > span.is-ending { opacity: 0; }
+.pl-bubble.is-alone { font-size: clamp(20px, 3.7cqw, 50px); }
+.pl-end-line { display: inline-block; width: 2.6em; height: 1em; background: url('/ref_grammar/lessons/icons/frames/line.png') 50% 88% / 100% 0.28em no-repeat; }
 
 /* — the mini-game — */
-.pl-cry { margin-right: 0.35em; }
+.pl-cry { flex: none; margin-right: 0.35em; }
 .pl-score { position: absolute; left: 1.2cqw; top: 1.2cqw; display: flex; align-items: center; gap: 0.35em; padding: 0.1em 0.7em 0.1em 0.4em; color: var(--pl-ink); font: 800 clamp(16px, 2.6cqw, 34px) / 1.3 'PL Sign', Georgia, serif; }
 .pl-lesson .pl-score > * { margin-top: 0; }
 .pl-score svg { width: 1.2em; height: 1.5em; }
@@ -556,4 +446,4 @@ html:has(.pl-index) .content-panel:has(.pl-index) { position: relative; padding-
 .pl-scoop:disabled { opacity: 0.45; cursor: default; translate: none; }
 .pl-bell:disabled { filter: grayscale(0.8); opacity: 0.55; cursor: default; }
 
-@media (prefers-reduced-motion: reduce) { .pl-yay, .pl-yay i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pl-yay, .pl-yay i { animation: none; } .pl-stage, .pl-below { transition: none; } }

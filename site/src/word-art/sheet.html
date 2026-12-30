@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Word art sheet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Dev bench for the picture-dictionary drawings. Served by
+     scripts/word-art-serve.mjs (the site's src/ folder as root):
+       /word-art/sheet.html                      every drawing, live (idle loops; click plays the tap)
+       ?theme=food | ?ids=coffee,egg | ?slug=e   a subset
+       ?strip=1                                  static filmstrips: every idle and tap frame in a row
+       ?size=220  ?boil=0..2                     cell size; boil state for strips
+     scripts/word-art-shot.mjs screenshots it headlessly. -->
+<style>
+  :root { --ink: #2E2A26; --muted: #8a8378; }
+  body { margin: 0; padding: 16px 20px 40px; background: #ECE6DA; color: var(--ink); font: 13px/1.35 system-ui, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  h2 { font-size: 14px; margin: 22px 0 8px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .cell { width: var(--s); }
+  .art { width: var(--s); height: var(--s); border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .wa-tappable { cursor: pointer; outline-offset: 3px; }
+  .lab { margin-top: 4px; }
+  .lab b { font-size: 13px; } .lab span { color: var(--muted); }
+  .row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 10px; }
+  .row .name { width: 150px; flex: none; padding-top: 4px; }
+  .row canvas { border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+  .fl { font-size: 10px; color: var(--muted); text-align: center; }
+  .warn { color: #a60; white-space: pre-wrap; font: 12px monospace; }
+  .err { color: #b00; white-space: pre-wrap; font: 12px monospace; }
+</style>
+</head>
+<body>
+<h1>Word art</h1>
+<div id="out"></div>
+<script type="module">
+  const q = new URLSearchParams(location.search);
+  const out = document.getElementById("out");
+  const fail = (e) => { const p = document.createElement("pre"); p.className = "err"; p.textContent = String(e && e.stack || e); out.prepend(p); document.title = "ERROR"; };
+  addEventListener("error", (e) => fail(e.error || e.message));
+  try {
+    const { loadArt } = await import("./dev-registry.js");
+    const { ART, errors } = await loadArt(null, "?v=" + Date.now());
+    for (const e of errors) { const w = document.createElement("pre"); w.className = "warn"; w.textContent = "warning: " + e; out.prepend(w); }
+    const { mountArt, paintFrame, animOf, density, useRegistry } = await import("./runtime.js");
+    useRegistry(ART);
+    const size = +(q.get("size") || (q.has("strip") ? 180 : 240));
+    const ids = q.get("ids")?.split(",").map((s) => s.trim()).filter(Boolean);
+    const theme = q.get("theme"), slug = q.get("slug");
+    let pick = Object.values(ART);
+    if (ids) pick = ids.map((id) => ART[id] || (fail(`no drawing "${id}"`), null)).filter(Boolean);
+    if (theme) pick = pick.filter((d) => d.theme === theme);
+    if (slug) pick = pick.filter((d) => [].concat(d.slug).includes(slug));
+    document.querySelector("h1").textContent = `Word art — ${pick.length} drawing${pick.length === 1 ? "" : "s"}`;
+    out.style.setProperty("--s", size + "px");
+    const byTheme = {};
+    for (const d of pick) (byTheme[d.theme] ||= []).push(d);
+    const dpr = density(1.5), boil = +(q.get("boil") || 0);
+    for (const [th, defs] of Object.entries(byTheme)) {
+      const h = document.createElement("h2"); h.textContent = th; out.appendChild(h);
+      if (q.has("strip")) {
+        for (const d of defs) {
+          const row = document.createElement("div"); row.className = "row";
+          row.innerHTML = `<div class="name"><b>${d.id}</b><br><span>${[].concat(d.slug).join(", ")}</span><br><span>${d.en || ""}</span></div>`;
+          out.appendChild(row);
+          for (const anim of ["idle", "tap"]) {
+            if (anim === "tap" && !d.tap) continue;
+            const n = animOf(d, anim).frames;
+            for (let f = 0; f < n; f++) {
+              const wrap = document.createElement("div");
+              const cv = document.createElement("canvas"); cv.width = cv.height = Math.round(size * dpr); cv.style.width = cv.style.height = size + "px";
+              wrap.appendChild(cv);
+              const lab = document.createElement("div"); lab.className = "fl"; lab.textContent = `${anim} ${f + 1}/${n}`; wrap.appendChild(lab);
+              row.appendChild(wrap);
+              try { paintFrame(cv.getContext("2d"), d.id, anim, f, boil, size, dpr); } catch (e) { fail(`${d.id} ${anim} ${f}: ${e.stack || e}`); }
+            }
+          }
+        }
+      } else {
+        const grid = document.createElement("div"); grid.className = "grid"; out.appendChild(grid);
+        for (const d of defs) {
+          const cell = document.createElement("div"); cell.className = "cell";
+          const art = document.createElement("div"); art.className = "art"; cell.appendChild(art);
+          cell.insertAdjacentHTML("beforeend", `<div class="lab"><b>${d.id}</b> <span>${[].concat(d.slug).join(", ")}${d.tap ? " · tap" : ""}${d.idle?.frames > 1 ? " · idle " + d.idle.frames : ""}</span></div>`);
+          grid.appendChild(cell);
+          mountArt(art, d.id);
+        }
+      }
+    }
+    document.title = document.title === "ERROR" ? "ERROR" : "READY";
+  } catch (e) { fail(e); }
+</script>
+</body>
+</html>

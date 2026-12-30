@@ -1,0 +1,6 @@
+/* The lessons' own parts (src/lib/lesson-parts/): the typewriter (.tw-), and the
+   dictionary pane and the words in bubbles that open it (.lp-). Pictures: art/, drawn by
+   test/paint.mjs, and the lessons' frames. Paper and pencil keep one set of colours in
+   light and dark mode, like the rest of the player. */
+@import './typewriter.css';
+@import './dictionary-pane.css';

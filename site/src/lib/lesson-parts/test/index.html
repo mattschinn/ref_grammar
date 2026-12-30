@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson parts</title>
+<link rel="stylesheet" href="/src/styles/fonts.css">
+<link rel="stylesheet" href="/src/styles/tokens.css">
+<link rel="stylesheet" href="/src/styles/picture-lessons.css">
+<link rel="stylesheet" href="/src/styles/lesson-icons.css">
+<link rel="stylesheet" href="../lesson-parts.css">
+<style>
+  body { margin: 0; background: #17181C; font-family: 'DM Sans', sans-serif; color: #ddd; }
+  nav, #out { position: absolute; z-index: 30; left: 0; top: 0; opacity: .75; }
+  #out { top: auto; bottom: 0; pointer-events: none; }
+  .pl-stage { aspect-ratio: 16/9; background: #F7F3EA; }
+  .who { position: absolute; left: 46%; bottom: 12%; width: 13%; height: 48%; border-radius: 50% 50% 20% 20%; background: #d9c3a5; }
+  nav { display: flex; gap: .3rem; } nav button { font-size: .7rem; }
+  #out { font-size: .7rem; margin: 0; }
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<div class="pl-lesson not-content"><div class="pl-stage"><i class="who"></i><div class="pl-overlay"><div class="pl-bubble" style="left:8%;bottom:62%"></div></div></div><div class="pl-below"></div></div>
+<pre id="out"></pre>
+<script type="module" src="./page.ts"></script>
+</body>
+</html>

@@ -26,7 +26,7 @@ const QUALITY: Record<string, number> = { sharp: 1.5, normal: 1, fast: 0.7 };
 const BASE_S = 3.1;            // set units per world unit for a figure at customer scale (as stage-test.ts)
 const EPS = 0.18;
 const LESSON_FLAVORS = ['vanilla', 'chocolate', 'coconut', 'mint', 'strawberry', 'pistachio', 'oreo', 'mango', 'hazelnut'];
-const SAMPLE_MENU = ['BĄUIIÄ', 'HOHO', 'THRÁWEII', 'BENH', 'HÓHOŃT'];
+const SAMPLE_MENU = ['BĄIÍA', 'HOHO', 'THRÁAEI', 'BENH', 'HÓHOŃT'];
 const STAND_GAIT = { hipAmp: 0, kneeAmp: 0, ankleAmp: 0, armSwing: 0, elbowSw: 0, pelvRot: 0, list: 0, sway: 0, bounce: 0, lean: 0, stepW: 3, armOut: 9, elbow: 14 };
 
 export function mountSetsBench(root: HTMLElement) {

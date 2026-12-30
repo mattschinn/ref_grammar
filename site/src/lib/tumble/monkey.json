@@ -1,0 +1,100 @@
+{
+ "id": "primates-spider-monkey",
+ "kind": "primates",
+ "name": "Spider monkey",
+ "type": "biped",
+ "note": "Five limbs, if you count the tail (you should)",
+ "params": {
+  "armLen": 46,
+  "legLen": 56,
+  "girth": 16,
+  "limbW": 8.5,
+  "headR": 27
+ },
+ "head": {
+  "eyeSpace": 0.42,
+  "eyeScale": 1.2,
+  "pupil": 0.14,
+  "noseShape": 0,
+  "noseSize": 0,
+  "mouthDrop": 0.52,
+  "mouthW": 0.44,
+  "blush": 0,
+  "aspect": 1.02,
+  "ears": "side",
+  "earLen": 0.2,
+  "earInner": "#D2A496",
+  "tail": {
+   "len": 46,
+   "w": 6,
+   "up": 1.25,
+   "back": 0.8,
+   "bend": 34,
+   "curl": 210
+  },
+  "hue": 17,
+  "sat": 20,
+  "light": 38,
+  "shirt": "hsl(28 72% 66%)",
+  "earC": "#C99A7E",
+  "parts": [
+   {
+    "kind": "mTuft",
+    "colour": "#75594E",
+    "n": 4,
+    "len": 0.34,
+    "spread": 36
+   },
+   {
+    "kind": "mShape",
+    "colour": "#E0B698",
+    "points": [
+     [
+      0,
+      -0.42
+     ],
+     [
+      0.367,
+      -0.56
+     ],
+     [
+      0.714,
+      -0.3
+     ],
+     [
+      0.632,
+      0.16
+     ],
+     [
+      0.612,
+      0.6
+     ],
+     [
+      0,
+      0.86
+     ],
+     [
+      -0.612,
+      0.6
+     ],
+     [
+      -0.632,
+      0.16
+     ],
+     [
+      -0.714,
+      -0.3
+     ],
+     [
+      -0.367,
+      -0.56
+     ]
+    ]
+   },
+   {
+    "kind": "mNostrils"
+   }
+  ]
+ },
+ "ranges": {}
+}

@@ -1,0 +1,88 @@
+clip,line,key,take,suggested,source,start,end,dur,peak_db,clipped,f0,heard,warn,picked
+11-vanilla_t1,11,vanilla,1,0,part2,3.38,4.51,1.13,-16.9,0,207,baːi5a,,0
+11-vanilla_t2,11,vanilla,2,1,part2,6.14,6.96,0.82,-14.0,0,215,bɑ5ji5ɑ5,,1
+11-vanilla_t3,11,vanilla,3,0,part2,8.19,8.99,0.8,-16.8,0,213,baːjia,,0
+12-chocolate_t1,12,chocolate,1,0,part2,11.91,12.9,0.99,-16.2,0,220,xou5xou5,,0
+12-chocolate_t2,12,chocolate,2,1,part2,13.93,14.96,1.03,-9.3,0,256,xhou5xou5,,1
+12-chocolate_t3,12,chocolate,3,0,part2,18.35,19.42,1.07,-15.5,0,196,xɑu5hɑu5,,0
+13-strawberry_t1,13,strawberry,1,0,part2,22.67,23.64,0.97,-10.4,0,358,ðɹɑːlweɪ,"high, excited voice",0
+13-strawberry_t2,13,strawberry,2,0,part2,24.94,26.22,1.28,-13.5,0,316,θɹɑːwəɪ,,0
+13-strawberry_t3,13,strawberry,3,0,part2,26.97,27.84,0.87,-8.9,0,367,θɹɔwəɪ,"high, excited voice",0
+13-strawberry_t4,13,strawberry,4,1,part2,29.12,30.02,0.9,-10.5,0,295,θɹɑːwəɪ,,1
+14-mint_t1,14,mint,1,0,part2,33.39,34.4,1.01,-20.8,0,209,baːns,,0
+14-mint_t2,14,mint,2,0,part2,35.87,36.8,0.93,-19.9,0,212,banis,,0
+14-mint_t3,14,mint,3,0,part2,38.57,39.51,0.94,-13.2,0,235,daːn,"may start with d, not b",1
+14-mint_t4,14,mint,4,0,part2,41.22,42.13,0.91,-10.0,0,186,bɛnɬ,,0
+14-mint_t5,14,mint,5,1,part2,42.99,43.86,0.87,-13.9,0,227,bɛn,,0
+15-coconut_t1,15,coconut,1,0,part2,48.73,50.03,1.3,-11.7,0,226,hoːhʌnt,,0
+15-coconut_t2,15,coconut,2,0,part2,51.54,52.98,1.44,-10.0,0,228,hɑhulit,,0
+15-coconut_t3,15,coconut,3,1,part2,54.59,55.72,1.13,-16.3,0,233,hɑhuːnt,,0
+15-coconut_t4,15,coconut,4,0,part2,57.58,58.67,1.09,-20.7,0,205,hɑhunt,,0
+15-coconut_t5,15,coconut,5,0,part2,62.48,63.57,1.09,-17.3,0,235,hɑhuːt,,1
+15-coconut_t6,15,coconut,6,0,part2,65.39,66.94,1.55,-14.5,0,258,haʊhoːst,,0
+15-coconut_t7,15,coconut,7,0,part2,68.62,69.7,1.08,-11.4,0,218,haʊhuːt,,0
+16-cup_t1,16,cup,1,1,part2,73.82,74.54,0.72,-15.7,0,246,hreːp,,0
+16-cup_t2,16,cup,2,0,part2,75.73,76.52,0.79,-13.2,0,263,freːb,,0
+16-cup_t3,16,cup,3,0,part2,79.82,80.47,0.65,-14.9,0,266,ʃɪp,may sound like “ship”,0
+16-cup_t4,16,cup,4,0,part2,82.52,83.18,0.66,-15.4,0,256,hrab,,1
+17-cone_t1,17,cone,1,0,part2,86.82,87.86,1.04,-16.8,0,239,huːn,a pause in the middle,0
+17-cone_t2,17,cone,2,0,part2,89.22,89.63,0.41,-8.8,0,246,xonɡ5ŋ,much shorter than the others,0
+17-cone_t3,17,cone,3,1,part2,90.99,91.69,0.7,-16.1,0,229,xonɡ5n,,1
+17-cone_t4,17,cone,4,0,part2,93.23,93.92,0.69,-15.5,0,229,khonɡ5niɜ,,0
+18-sprinkles_t1,18,sprinkles,1,0,part2,99.18,100.32,1.14,-14.8,0,225,ɐspɹɪŋkwɛst,,0
+18-sprinkles_t2,18,sprinkles,2,0,part2,101.51,102.75,1.24,-13.1,0,285,ɐspɹɪŋɡwɪθ,,0
+18-sprinkles_t3,18,sprinkles,3,0,part2,104.55,106.16,1.61,-15.2,0,242,ɐspɹɪŋɡwɛs,,0
+18-sprinkles_t4,18,sprinkles,4,1,part2,107.77,109.11,1.34,-16.9,0,235,ɛspɹɪɡwəs,,1
+18-sprinkles_t5,18,sprinkles,5,0,part2,111.4,112.77,1.37,-20.2,0,219,ɐspɹɪŋɡwɛs,,0
+19-pattern-vanilla_t1,19,pattern-vanilla,1,0,part3a,3.78,5.25,1.47,-16.7,0,238,uːnestbania,,0
+19-pattern-vanilla_t2,19,pattern-vanilla,2,0,part3a,8.07,9.62,1.55,-19.7,0,249,uːnhasbaiːa,,0
+19-pattern-vanilla_t3,19,pattern-vanilla,3,0,part3a,12.18,13.58,1.4,-12.0,0,418,uːnhabaiːja,"high, excited voice",0
+19-pattern-vanilla_t4,19,pattern-vanilla,4,1,part3a,15.56,17.12,1.56,-19.2,0,231,oːnheðbaniːa,,0
+19-pattern-vanilla_t5,19,pattern-vanilla,5,0,part3a,19.98,21.63,1.65,-19.2,0,226,onhesvaa,,1
+20-pattern-chocolate_t1,20,pattern-chocolate,1,0,part3a,28.77,30.15,1.38,-14.5,0,243,oːnahɛðhʌlhoː,,0
+20-pattern-chocolate_t2,20,pattern-chocolate,2,1,part3a,31.86,33.08,1.22,-14.7,0,214,uːnhɛðhoːhoʊ,,0
+20-pattern-chocolate_t3,20,pattern-chocolate,3,0,part3a,39.3,40.82,1.52,-14.6,0,215,ɑu5wnahɛðxou5hou5,,1
+20-pattern-chocolate_t4,20,pattern-chocolate,4,0,part3a,44.32,45.62,1.3,-10.0,0,254,ou5nhɛðhaʊhou5,,0
+20-pattern-chocolate_t5,20,pattern-chocolate,5,0,part3a,47.32,48.77,1.45,-13.1,0,383,u5nxai5txou5xou5,"high, excited voice",0
+21-pattern-strawberry_t1,21,pattern-strawberry,1,1,part3a,54.1,55.73,1.63,-14.3,0,277,ʊnhʌθɹɑːveːɹ,,0
+21-pattern-strawberry_t2,21,pattern-strawberry,2,0,part3a,57.92,59.26,1.34,-14.5,0,284,uːnhʌðəɹaʊweɪ,,1
+21-pattern-strawberry_t3,21,pattern-strawberry,3,0,part3a,61.76,63.44,1.68,-3.6,55,476,oʊnhɪsθɹɑːweɪ,"too loud, distorted; high, excited voice; a pause in the middle",0
+21-pattern-strawberry_t4,21,pattern-strawberry,4,0,part3a,65.79,67.12,1.33,-8.3,0,373,olheθtɹaːwe,"high, excited voice",0
+22-pattern-mint_t1,22,pattern-mint,1,0,part3a,71.93,73.4,1.47,-14.3,0,247,ɔnɐhɛðbɛl,you said “scratch” right after it,0
+22-pattern-mint_t2,22,pattern-mint,2,0,part3a,76.78,78.44,1.66,-16.8,0,258,oʊnəhʌzbɛns,,1
+22-pattern-mint_t3,22,pattern-mint,3,1,part3a,80.38,81.91,1.53,-17.9,0,280,uːnhɛðbɛn,,0
+22-pattern-mint_t4,22,pattern-mint,4,0,part3a,84.63,86.15,1.52,-15.2,0,269,uːnhæsbɛn,,0
+23-pattern-coconut_t1,23,pattern-coconut,1,0,part3a,94.25,96.67,2.42,-12.9,0,220,oʊnhæzhoʊhʊndd,,0
+23-pattern-coconut_t2,23,pattern-coconut,2,0,part3a,99.19,100.96,1.77,-8.9,0,240,oːnhɛzhoːhuːnt,,0
+23-pattern-coconut_t3,23,pattern-coconut,3,1,part3a,102.94,104.68,1.74,-14.4,0,283,uːnəhɛðhoːhʊnt,,0
+23-pattern-coconut_t4,23,pattern-coconut,4,0,part3a,111.94,113.49,1.55,-11.2,0,278,ʔuːnahaðhɑwhun,,0
+23-pattern-coconut_t5,23,pattern-coconut,5,0,part3a,116.99,119.11,2.12,-9.5,0,234,uːnaheðhuːhunt,,1
+24-got-vanilla_t1,24,got-vanilla,1,1,part3b,4.47,6.05,1.58,-14.1,0,246,rʉmaseːbaiːa,,0
+24-got-vanilla_t2,24,got-vanilla,2,0,part3b,7.64,9.05,1.41,-18.6,0,271,nʉsebaiɐ,,1
+25-got-chocolate_t1,25,got-chocolate,1,0,part3b,14.95,16.38,1.43,-13.0,0,234,ũnəɜsei5xou5xou5,,1
+25-got-chocolate_t2,25,got-chocolate,2,0,part3b,22.59,24.21,1.62,-13.7,0,225,miːnastaɪhoːhoː,,0
+25-got-chocolate_t3,25,got-chocolate,3,1,part3b,27.18,28.55,1.37,-10.9,0,253,y5dʉmasei5xaʊhoː,,0
+26-got-strawberry_t1,26,got-strawberry,1,0,part3b,32.84,34.9,2.06,-14.0,0,242,huːmʌstəhatθɹɑːweɪ,may stumble: an extra syllable,0
+26-got-strawberry_t2,26,got-strawberry,2,1,part3b,36.72,38.35,1.63,-11.4,0,298,ɹʉmʌðəθɹɑːweɪ,,0
+26-got-strawberry_t3,26,got-strawberry,3,0,part3b,40.17,41.7,1.53,-10.3,0,235,vømʌsefsɹɑːwaɪ,,0
+26-got-strawberry_t4,26,got-strawberry,4,0,part3b,45.07,46.65,1.58,-14.4,0,260,ɹʌmʌθəɪθɹɑːwəɪ,,1
+27-got-mint_t1,27,got-mint,1,0,part3b,51.9,53.03,1.13,-12.9,0,254,vmasiːban,,0
+27-got-mint_t2,27,got-mint,2,1,part3b,55.47,56.94,1.47,-13.1,0,271,ɹimasɛban,,1
+27-got-mint_t3,27,got-mint,3,0,part3b,59.03,60.52,1.49,-9.2,0,411,wiːməntsəsbɛn,"high, excited voice; a pause in the middle",0
+28-got-coconut_t1,28,got-coconut,1,0,part3b,66.05,67.56,1.51,-2.7,0,311,mømasteːhoːhuːd,a thump under it,0
+28-got-coconut_t2,28,got-coconut,2,1,part3b,69.47,70.86,1.39,-14.9,0,305,vʌmasəɪhoːhʊnt,,0
+28-got-coconut_t3,28,got-coconut,3,0,part3b,73.19,74.7,1.51,-7.6,0,343,ɔɨmasəhoːhʊnt,,1
+29-ended-vanilla_t1,29,ended-vanilla,1,0,part3c,5.48,7.23,1.75,-12.9,0,232,enʉɾʌppʌspaːnia,,0
+29-ended-vanilla_t2,29,ended-vanilla,2,1,part3c,9.77,11.46,1.69,-11.1,0,222,enɹapbasbaɣaɪa,,0
+29-ended-vanilla_t3,29,ended-vanilla,3,0,part3c,14.3,15.89,1.59,-21.4,0,212,enəəplʌsbɔŋija,,1
+30-ended-chocolate_t1,30,ended-chocolate,1,1,part3c,20.84,22.97,2.13,-15.3,0,224,ennʉrʌpʌshoːhoː,,0
+30-ended-chocolate_t2,30,ended-chocolate,2,0,part3c,25.73,27.82,2.09,-17.7,0,244,ʌnnʉdʌbʌsvhɔhoː,,1
+31-ended-strawberry_t1,31,ended-strawberry,1,1,part3c,36.86,39.09,2.23,-17.5,0,238,ʌndɹəpɛstɑːweɪ,,0
+31-ended-strawberry_t2,31,ended-strawberry,2,0,part3c,41.88,43.93,2.05,-16.7,0,215,enʉrʉpestɹaːʌ,,1
+31-ended-strawberry_t3,31,ended-strawberry,3,0,part3c,48.85,51.17,2.32,-15.1,0,229,ʌnʉdəpʌswaːweɪ,,0
+32-ended-mint_t1,32,ended-mint,1,1,part3c,56.23,58.14,1.91,-16.1,0,235,eʉɹʌpɹʌθpens,,0
+32-ended-mint_t2,32,ended-mint,2,0,part3c,60.89,62.67,1.78,-14.0,0,275,enʊɹʉbɐspan,,0
+32-ended-mint_t3,32,ended-mint,3,0,part3c,64.95,67.09,2.14,-14.3,0,281,enʉnʉpʌzpɹen,,1
+33-ended-coconut_t1,33,ended-coconut,1,1,part3c,73.63,76.11,2.48,-15.7,0,258,ɛnnʉɖʉbʌðhoːhuːnt,,1
+33-ended-coconut_t2,33,ended-coconut,2,0,part3c,78.48,80.42,1.94,-15.4,0,291,anlbaðhhuːn,may skip a sound,0
+33-ended-coconut_t3,33,ended-coconut,3,0,part3c,83.16,85.8,2.64,-8.9,0,322,ɛsdødapɛsmɛhʉnt,sounds unclear to the computer,0

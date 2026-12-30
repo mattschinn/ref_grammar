@@ -1,0 +1,68 @@
+# What each lesson recording says, in IPA. Read by tools/lipsync/build.py; see README.md.
+#
+# This follows the recording, not the spelling: respelling a word changes nothing here.
+# Spaces part the words (a pause may fall there). Stress marks are ignored by the aligner.
+# A list gives several readings: each clip gets the one that fits it best.
+# A clip not covered here takes its IPA from planning/lesson-forms.md, else one drafted from
+# its spelling in the lesson file; build.py reports which, since nobody has compared it with
+# the recording.
+
+# by word id (<key> of <key>.mp3 and <key>.<castId>.mp3)
+words:
+  hello: oˈhi
+  thanks: o
+  thanks-lots: oː ˈbɛlo
+  welcome: [ˈɾɛlkm̩lkm̩, ˈɾɛlkəmɛlkəm, ˈɾɛlkm̩ɛlkm̩]
+  youre-welcome: [ˈɾɛlkm̩lkm̩, ˈɾɛlkəmɛlkəm, ˈɾɛlkm̩ɛlkm̩]
+  go-ahead: oːˈhɛ
+  bye: hiɐ noˈbɛʔ
+  "yes": ɾi
+  "no": ɛˈɑ
+  uu: u
+  iip: ip
+  vanilla: [bɑ̃ˈiɐ, bɑˈjiɐ]
+  chocolate: hoˈho
+  strawberry: ˈθɻɑwɛi
+  mint: [bɛn̥, bɛn̥t]
+  coconut: [ˈhohon̩t, ˈhohon̥t]
+  cup: ɾ̥ɪp
+  cone: hõ
+  sprinkles: ɛˈspɻɪŋkw̩z
+  # sentence starts alone (<prefix> without a flavor), and "ended up with" said in one go with what is not a flavor
+  pattern: oːnɐˈhɛθ
+  got: ɾɪmːɑˈzɛ
+  ended: [ɛnɪɾɪpɛθ, ɛnɪpɛθ, ɛnɻ̩pɛθ, ɛnɻ̩pθ]
+  got-me: ˈɾɪmːi
+  ended-cup: [ɛnɻ̩pɛθ ɐ ɾ̥ɪp, ɛnɻ̩pθ ɐ ɾ̥ɪp]
+  ended-cone: [ɛnɻ̩pɛθ ɐ hõ, ɛnɻ̩pθ ɐ hõ]
+  ended-one-scoop: [ɛnɻ̩pɛθ ei ɛskʷup, ɛnɻ̩pθ ei ɛskʷup]
+  ended-two-scoops: [ɛnɻ̩pɛθ ɛskʷup toɛm, ɛnɻ̩pθ ɛskʷup toɛm]
+  ended-three-scoops: [ɛnɻ̩pɛθ ɛskʷup θɻiɛm, ɛnɻ̩pθ ɛskʷup θɻiɛm]
+
+# by the prefix of <prefix>-<flavor>: the frame, then the flavor's own IPA from above
+# (not recorded yet, so to be compared with the takes when they come: mom-got, got-me, and the ended-… ones in words)
+frames:
+  pattern: [oːnɐˈhɛ ɻɪθ, oːnɐˈhɛθ, oːnɐˈhɛ ɛθ]
+  got: ɾɪmːɑˈzɛ
+  # the takes have a loud vowel between p and θ, whatever the spelling (Ennirpth, now Enrpth)
+  ended: [ɛnɪɾɪpɛθ, ɛnɪpɛθ, ɛnɻ̩pɛθ, ɛnɻ̩pθ]
+  # not recorded: "get them" (Retm); no lesson uses it at the moment
+  get: ɾɛtm̩
+  mom-got: ˈbɑm ˈɾɪmːi
+
+# keeper/<kind>-<n>.mp3. closed: the lips stay shut, so there is nothing to move.
+# pulses: a laugh; the mouth opens on each burst of sound.
+keeper:
+  hello-all: oˈhi
+  your-turn: oːˈhɛ
+  bye-all: hiɐ noˈbɛʔ
+  oh-dear: u
+  chuckle: pulses
+  laugh: pulses
+  mm-hm: closed
+  hm: closed
+  hum: closed
+  grunt: closed
+
+# one recording that differs from its word: "c1-l1/hello.moose": oˈhi
+clips: {}

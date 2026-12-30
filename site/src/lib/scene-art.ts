@@ -1,4 +1,4 @@
-// Scene art for the picture lessons (Chapter 1: the Tenpenny Creamery).
+// Scene art for the picture lessons (Chapter 1: Ŕlthsné Éaskrií).
 //
 // Pure string-building SVG generators, with no DOM. The same module renders
 // cover thumbnails at build time and live scenes in the browser.
@@ -804,7 +804,7 @@ function streetBack() {
   s += puffinEmblem(400, 160, 25);
   // navy sign with cream serif lettering
   s += rect(298, 216, 204, 44, 3, PAL.navy) + rect(302, 220, 196, 36, 2, 'none', { stroke: PAL.cream, 'stroke-width': 0.8 });
-  s += el('text', { x: 400, y: 241, 'text-anchor': 'middle', 'font-family': 'PL Sign, Georgia, serif', 'font-weight': 800, 'font-size': 16, fill: PAL.cream }, 'Tenpenny Creamery');
+  s += el('text', { x: 400, y: 241, 'text-anchor': 'middle', 'font-family': 'PL Sign, Georgia, serif', 'font-weight': 800, 'font-size': 16, fill: PAL.cream }, 'Ŕlthsné Éaskrií');
   s += el('text', { x: 400, y: 252, 'text-anchor': 'middle', 'font-family': 'PL Sign, Georgia, serif', 'font-weight': 800, 'font-size': 6, 'letter-spacing': 0.6, fill: PAL.cream }, 'EST. 1931 · SPRUCE HEAD, MAINE');
   // painted lobster buoys, in matching pairs on both walls
   for (const sd of [-1, 1]) {

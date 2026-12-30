@@ -24,7 +24,7 @@ function cleanHeadingText(text) {
 }
 
 // Strip inline Markdown emphasis/code markers for plain-text card display.
-function stripInline(s) {
+export function stripInline(s) {
   return s
     .replace(/`([^`]*)`/g, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
@@ -92,6 +92,7 @@ export function parseDictionary(md) {
   let sawH1 = false;
   let inEntries = false;
   let cur = null;
+  let inDef = false; // inside the entry's "#### Definition"
   const push = () => { if (cur) { entries.push(cur); cur = null; } };
 
   for (const raw of md.split(/\r?\n/)) {
@@ -109,12 +110,15 @@ export function parseDictionary(md) {
         inEntries = /^4\.?\s+Entries/i.test(text);
       } else if (level === 3 && inEntries) {
         push();
-        cur = { headword: text, slug, pos: '', ipa: '', foot: '', shortDef: '', domains: [], exampleIds: [] };
+        cur = { headword: text, slug, pos: '', ipa: '', foot: '', shortDef: '', definition: '', domains: [], exampleIds: [] };
       }
+      inDef = level === 4 && /^Definition/i.test(text);
       continue;
     }
 
     if (!cur) continue;
+    if (/^---\s*$/.test(raw)) inDef = false;
+    if (inDef) cur.definition += raw + '\n';
     if (!cur.domains.length) {
       const dm = raw.match(/^\*\*Domains:\*\*\s*(.+?)\.?\s*$/);
       // labels are lowercase kebab-case; anything else ([Open] stubs, prose) is ignored

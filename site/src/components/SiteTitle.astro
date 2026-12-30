@@ -1,0 +1,31 @@
+---
+// Starlight's site title, with a button before it that folds the sidebar away on
+// wide screens. Folded is the default; the choice is kept per browser ('ry-nav').
+// The state lives on <html data-nav>, set in the head (astro.config.mjs) before the
+// first paint so nothing jumps; the layout side of it is in styles/site-theme.css.
+// Below 50rem Starlight's own menu button takes over and this one is hidden.
+import Default from '@astrojs/starlight/components/SiteTitle.astro';
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+{hasSidebar && (
+  <button type="button" class="ry-nav-btn print:hidden" aria-controls="starlight__sidebar" aria-expanded="false" aria-label="Site menu" title="Site menu">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6.6c5-.5 11-.3 16-.1M4 12.2c6-.4 10 .1 16-.3M4 17.6c4 .3 11-.4 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+  </button>
+)}
+<Default><slot /></Default>
+
+<script is:inline>
+  {
+    const b = document.querySelector('.ry-nav-btn'), d = document.documentElement.dataset;
+    const say = () => b.setAttribute('aria-expanded', String(d.nav !== 'closed'));
+    if (b) {
+      say();
+      b.addEventListener('click', () => {
+        d.nav = d.nav === 'closed' ? 'open' : 'closed';
+        try { localStorage.setItem('ry-nav', d.nav); } catch {}
+        say();
+      });
+    }
+  }
+</script>

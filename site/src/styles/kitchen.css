@@ -1,0 +1,102 @@
+/* The kitchen (prototype front page, /kitchen/). Prefix .kt-. The room is always
+   daylight, so the parts lying on it use its own paper and ink, not the theme's. */
+
+body:has(.kt) { --sl-content-width: 100%; }
+body:has(.kt) .content-panel:has(> .sl-container > h1) { display: none; }
+body:has(.kt) .content-panel { padding: 0; border: 0; }
+body:has(.kt) main { padding: 0; }
+body:has(.kt) .sl-markdown-content > * { margin: 0; }
+
+.kt { --paper: #fdfbf4; --ink: #2e2a26; --ink-soft: #655d53; position: relative; color: var(--ink); }
+.kt p { margin: 0; }
+.kt [hidden] { display: none; }
+
+/* the view: fills the window; the room covers it and is anchored to the table */
+.kt-pan {
+  --view: calc(100svh - var(--sl-nav-height, 4rem));
+  position: relative; height: min(var(--view), 56.25vw);
+  display: flex; align-items: flex-end;
+  overflow: auto hidden; background: #efe3c6;
+}
+.kt-room {
+  position: relative; flex: none; container-type: inline-size;
+  width: 100%; aspect-ratio: 16 / 9;
+  opacity: 0; transition: opacity 0.5s;
+}
+.kt-room.is-ready { opacity: 1; }
+.kt-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.kt-thing { position: absolute; pointer-events: none; max-width: none; }
+
+.kt-hit {
+  position: absolute; padding: 0; border: 0; background: none; cursor: pointer;
+  border-radius: 1.2rem; -webkit-tap-highlight-color: transparent;
+}
+.kt-hit:hover { background: radial-gradient(closest-side, rgb(255 252 235 / 0.5), transparent); }
+.kt-hit:focus-visible, .kt-book:focus-visible, .kt-card:focus-visible { outline: 3px solid #434b61; outline-offset: 2px; }
+
+/* word cards: slips of paper set out by each thing */
+.kt-card {
+  position: absolute; translate: -50% 0; z-index: 2;
+  display: grid; justify-items: center; min-width: 5.5rem; padding: 0.3rem 0.75rem 0.4rem;
+  background: var(--paper); color: var(--ink) !important; text-decoration: none; white-space: nowrap;
+  border: 1.5px solid rgb(46 42 38 / 0.6); border-radius: 3px; line-height: 1.2;
+  animation: kt-card 0.28s ease-out;
+}
+.kt-card.is-now { z-index: 3; }
+.kt-word { font-family: var(--cl-font-conlang); font-size: clamp(1.35rem, 2.1cqw, 2.1rem); font-weight: 600; }
+.kt-en { font-family: var(--cl-font-translation); font-style: italic; font-size: 1.05rem; color: var(--ink-soft); }
+/* only the newest card carries the pronunciation */
+.kt-ipa, .kt-soon { display: none; }
+.kt-card.is-now .kt-ipa { display: block; font-family: var(--cl-font-ipa); font-size: 0.95rem; }
+.kt-card.is-now .kt-soon { display: block; font-family: var(--cl-font-ui); font-size: 0.7rem; color: var(--ink-soft); }
+@keyframes kt-card { from { opacity: 0; transform: translateY(-0.5rem); } }
+
+.kt-book {
+  position: absolute; display: grid; place-items: center; text-decoration: none;
+  color: #fffaf0 !important; font-family: var(--cl-font-conlang); font-weight: 600; font-size: 2.1cqw; line-height: 1;
+}
+.kt-book.is-small { font-size: 1.6cqw; }
+.kt-book:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* what the moose says */
+.kt-say {
+  position: absolute; z-index: 3; width: max-content; max-width: min(17rem, 26cqw); padding: 0.7rem 1rem;
+  display: grid; gap: 0.6rem; justify-items: start;
+  background: var(--paper); border: 1.5px solid rgb(46 42 38 / 0.6); border-radius: 1.1rem;
+  font-family: var(--cl-font-body); font-size: 1.15rem; line-height: 1.3;
+}
+.kt-say::after {
+  content: ''; position: absolute; right: 7rem; bottom: -0.55rem; width: 0.95rem; height: 0.95rem;
+  background: inherit; border: solid rgb(46 42 38 / 0.6); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+
+/* the name, and the two other ways in */
+.kt-intro { position: absolute; z-index: 4; top: 1.6rem; left: clamp(1rem, 3.4vw, 4rem); }
+.kt-title { font-family: var(--cl-font-heading); font-weight: var(--cl-heading-weight); font-size: clamp(2.2rem, 4.2vw, 4rem); line-height: 1; color: #363c5c; }
+.kt-sub { font-style: italic; margin-top: 0.3rem !important; color: var(--ink-soft); }
+.kt-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 0.9rem !important; }
+.kt-learn {
+  padding: 0.5rem 1rem; border-radius: 0.5rem; background: #363c5c; color: #fffaf0 !important;
+  font-family: var(--cl-font-ui); font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none;
+}
+.kt-learn:hover { background: #4a527a; }
+.kt-read { color: var(--ink-soft) !important; font-size: 1.05rem; }
+
+.kt-more { padding: 1.4rem; text-align: center; }
+
+/* narrow: the name and the moose's words sit above, and the room pans sideways */
+@media (max-width: 60rem) {
+  .kt { background: #efe3c6; }
+  .kt-intro { position: static; padding: 1rem 1rem 0.9rem; }
+  .kt-pan { --view: max(24rem, calc(100svh - var(--sl-nav-height, 4rem) - 15.5rem)); height: var(--view); }
+  .kt-room { width: max(100%, calc(var(--view) * 16 / 9)); }
+  .kt-say {
+    position: relative; inset: auto !important; box-sizing: border-box; height: 4.2rem; margin: 0 1rem 0.6rem;
+    width: auto; max-width: none; padding: 0.4rem 0.8rem;
+    display: flex; align-items: center; justify-content: space-between; font-size: 1.02rem; line-height: 1.2;
+  }
+  .kt-say .kt-learn { flex: none; font-size: 0.9rem; padding: 0.5rem 0.75rem; }
+  .kt-say::after { right: 2rem; }
+  .kt-more a { color: var(--ink) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .kt-card { animation: none; } .kt-room { transition: none; } }
